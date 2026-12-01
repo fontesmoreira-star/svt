@@ -102,9 +102,10 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - 📁 **Chapitre 1 · Puberté et reproduction humaine**
     - [Devenir adulte : la puberté](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/devenir-adulte.html) · Séance animée · 45 min
 
-### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 15 activités
+### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 16 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 3e](https://fontesmoreira-star.github.io/svt/3e/automatismes.html)
+- 📌 **Toute l'année** · [¿Podemos vivir en Marte ? · Misión Base Marciana](https://fontesmoreira-star.github.io/svt/3e/3e_svt_dnl_espa_ol_podemos_vivir_en_marte.html)
 - 📂 **Thème 1 · Le vivant et son évolution** · [page](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/)
   - 📁 **Chapitre 1 · L'information génétique**
     - [Je révise le chapitre 1](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/revision-chapitre-1.html) · Révision · activités 1 à 6
