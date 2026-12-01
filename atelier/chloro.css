@@ -1,0 +1,23 @@
+/* ---------- 5e EIST · Mission 7 · Activité 1 · Glucose et lumière (complète lune.css) ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.95rem;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{width:1rem;height:1rem;border-radius:50%;display:inline-block;flex:none}
+.legend i.ring{background:transparent;border:3px solid #2f9fd6}
+.legend i.hx{background:#f4c430;border:1.5px solid #8a6500;border-radius:0;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+[data-l][aria-pressed="true"],[data-a][aria-pressed="true"],[data-pre][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.eq span{display:inline-block;white-space:nowrap}
+.eq{white-space:normal;overflow-x:visible;font-size:1.2rem;font-weight:800;text-align:center;padding:.35rem;border-radius:8px;background:var(--accent-soft);font-variant-numeric:tabular-nums}
+.tpst{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.tpst li{border:1.5px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.9rem;color:var(--muted)}
+.tpst li.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.tpst li.done{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.tpst li.done::before{content:"✓ "}
+.lgrid2{display:grid;gap:.8rem;align-items:start}
+@media (min-width:760px){.lgrid2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.tpc{display:grid;gap:.5rem}
+.tpc p{margin:0}
+.prew{align-items:center}
+.mypara{font-size:1.05rem;line-height:1.6;border-left:4px solid var(--key);padding:.4rem .8rem;background:var(--key-soft);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mrow .mv{max-width:60%;min-width:6rem;white-space:normal;line-height:1.25;text-align:left}
+.chipb{white-space:normal;text-align:left;padding:.35rem .9rem}
+.rowq .seg button{white-space:normal;text-align:left;line-height:1.2;padding:.3rem .8rem}

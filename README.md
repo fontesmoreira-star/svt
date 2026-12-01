@@ -35,7 +35,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 <!-- plan:debut (généré par outils/generer_pages.py, ne pas modifier à la main) -->
 ## Plan du site
 
-### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 16 activités
+### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 17 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 5e](https://fontesmoreira-star.github.io/svt/5e/automatismes.html)
 - ▫️ **Mission 1 · Le système solaire · Les voyages dans l'espace …** · à venir
@@ -76,9 +76,10 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - 📁 **Chapitre 2 · La programmation**
     - [Découvrir la programmation avec le robot Thymio](https://fontesmoreira-star.github.io/svt/5e/mission-6/programmation/decouvrir-thymio.html) · Activité 2
     - [Créer son programme avec le robot Thymio](https://fontesmoreira-star.github.io/svt/5e/mission-6/programmation/programmer-thymio.html) · Activité 3
-- ▫️ **Mission 7 · Nourrir les marsonautes · La nutrition des végétaux** · à venir
+- 📂 **Mission 7 · Nourrir les marsonautes** · [page](https://fontesmoreira-star.github.io/svt/5e/mission-7/)
   - ▫️ Chapitre 1 · Nourrir les marsonautes · à venir
-  - ▫️ Chapitre 2 · La nutrition des végétaux · à venir
+  - 📁 **Chapitre 2 · La nutrition des végétaux**
+    - [Les végétaux fabriquent-ils du glucose à la lumière ?](https://fontesmoreira-star.github.io/svt/5e/mission-7/nutrition-vegetaux/glucose-lumiere.html) · Activité 1
 - ▫️ **Mission 8 · L'énergie et ses conversions : les circuits électriques** · à venir
   - ▫️ Chapitre 1 · L'énergie et ses conversions : les circuits électriques · à venir
 - ▫️ **Mission 9 · La respiration des animaux** · à venir

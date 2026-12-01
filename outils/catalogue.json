@@ -231,7 +231,7 @@
     },
     {
      "id": "mission-7",
-     "titre": "Mission 7",
+     "titre": "Mission 7 · Nourrir les marsonautes",
      "chapitres": [
       {
        "id": "nourrir-marsonautes",
@@ -239,7 +239,15 @@
       },
       {
        "id": "nutrition-vegetaux",
-       "titre": "La nutrition des végétaux"
+       "titre": "La nutrition des végétaux",
+       "activites": [
+        {
+         "fichier": "glucose-lumiere.html",
+         "tag": "Activité 1",
+         "titre": "Les végétaux fabriquent-ils du glucose à la lumière ?",
+         "desc": "Une plante à la lumière et à l'obscurité, des perles de glucose qui forment l'amidon, trois tubes d'eau iodée, le TP virtuel de la feuille au cache noir et un protocole à critiquer, puis le raisonnement dans un ordre judicieux. Deux versions : guidée ou experte. Fiche mémo à recopier."
+        }
+       ]
       }
      ]
     },
