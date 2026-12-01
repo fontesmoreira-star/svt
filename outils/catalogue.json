@@ -486,6 +486,12 @@
          "tag": "Activité 3",
          "titre": "La place de l'Homme dans l'évolution",
          "desc": "Un Phylogène simplifié : tableaux de caractères, boîtes emboîtées, traits sur l'arbre et groupes, chez les vertébrés puis chez les primates, puis le bilan. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "lignee-humaine.html",
+         "tag": "Activité 4",
+         "titre": "L'histoire de la lignée humaine",
+         "desc": "La bipédie en animation, les fiches de cinq espèces (lieu, époque, taille, crâne, activités), le tableau qui se remplit, puis une frise pour repérer les espèces qui ont vécu en même temps. Deux versions : guidée ou exigeante."
         }
        ]
       }
