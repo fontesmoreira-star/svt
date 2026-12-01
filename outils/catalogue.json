@@ -783,6 +783,12 @@
          "tag": "Simulation · 2 versions",
          "titre": "Activité 2 · Les populations évoluent-elles ? Le modèle de Hardy-Weinberg",
          "desc": "Une population d'araignées paon : compter génotypes et allèles, faire se rencontrer les gamètes au hasard, construire le modèle de Hardy-Weinberg génération après génération (carré de croisement, tableur, Python), le confronter aux observations du manuel, puis tester sélection sexuelle, prédation, dérive, migration et mutation ; entraînement sur les groupes MN et la drépanocytose. Version guidée ou exigeante."
+        },
+        {
+         "fichier": "route-natura2000-hesperange.html",
+         "tag": "Simulation · 2 versions",
+         "titre": "Activité 3 · Une route dans la zone Natura 2000 : le contournement d'Hesperange",
+         "desc": "Étude d'impact du « Module Sud » de la N3 sur la zone Natura 2000 de la vallée de l'Alzette : carte simplifiée (espèces, deux variantes du tracé), aire mesurée par quadrillage, fragmentation et bande de dérangement ; dérive génétique d'une population hypothétique coupée en P2 (900) et P3 (100) sur 1 000 générations, diversité génétique sur 50 simulations ; passage à faune et migrants, solutions éviter-réduire-compenser. Version guidée ou exigeante."
         }
        ]
       },
