@@ -1,0 +1,27 @@
+/* ---------- Terminale ES · 3.1 · Activité 4 : estimer la biodiversité (complète mouv.css, lune.css et simc.css) ---------- */
+.hw{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+.hw > *{min-width:0}
+.hw .seg{display:flex;flex-wrap:wrap}
+.hw .seg button{white-space:normal;line-height:1.25;flex:1 1 auto;min-width:0}
+.hwleg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem}
+.hwleg li{display:flex;align-items:center;gap:.4rem;font-size:.9rem;background:none;padding:0}
+.hwleg .lg{display:inline-block;width:1.6rem;height:.85rem;border-radius:3px;flex:none;border:1px solid var(--line)}
+.spchips{display:flex;flex-wrap:wrap;gap:.4rem}
+.spc{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.35rem .7rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.spc .dot{width:.9rem;height:.9rem;border-radius:50%;flex:none}
+.spc[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+.spc:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.figbox svg{display:block;max-width:100%;height:auto}
+.zbox{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.mcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.mcard{padding:.5rem .65rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
+.mcard p{margin:.1rem 0}
+.mcard.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+table.t.sk td.c{text-align:center;font-weight:800}
+table.t.sk .sm{color:var(--muted);font-size:.85rem}
+.okk{color:var(--ok)}
+.nok{color:var(--muted)}
+.flowb{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.4rem 0 .8rem}
+.flowb span{padding:.45rem .65rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;line-height:1.3}
+.flowb b{color:var(--muted);font-size:1.1rem}
+@media (max-width:640px){.flowb{flex-direction:column;align-items:stretch}.flowb b{text-align:center}.mcards{grid-template-columns:minmax(0,1fr)}}

@@ -809,6 +809,12 @@
          "tag": "Simulation · 2 versions",
          "titre": "Activité 3 · Une route dans la zone Natura 2000 : le contournement d'Hesperange",
          "desc": "Étude d'impact du « Module Sud » de la N3 sur la zone Natura 2000 de la vallée de l'Alzette : carte simplifiée (espèces, deux variantes du tracé), aire mesurée par quadrillage, fragmentation et bande de dérangement ; dérive génétique d'une population hypothétique coupée en P2 (900) et P3 (100) sur 1 000 générations, diversité génétique sur 50 simulations ; passage à faune et migrants, solutions éviter-réduire-compenser. Version guidée ou exigeante."
+        },
+        {
+         "fichier": "estimer-biodiversite.html",
+         "tag": "Simulation · 2 versions",
+         "titre": "Activité 4 · Estimer la biodiversité : des inventaires à l'ADN environnemental",
+         "desc": "Richesse spécifique, abondance et équitabilité de quatre zones (indice de Simpson en version exigeante) ; courbe d'accumulation d'une prairie simulée ; requins de Nouvelle-Calédonie inventoriés par ADN environnemental, plongées et vidéos (Boussarie et al., 2018) ; plancton identifié par la morphologie ou par l'ADN (Tara Oceans, échelle logarithmique). Version guidée ou exigeante."
         }
        ]
       },
