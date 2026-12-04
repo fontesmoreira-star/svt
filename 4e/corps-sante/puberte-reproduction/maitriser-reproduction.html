@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maîtriser la reproduction</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout : bandeau SVT vert foncé ; vues Sommaire (missions → tuiles de séances), Séance (barre collante avec minuteur, 4 cartes-questions dont le document animé), Révision, Progression, Bilan ; colonne 980 px (1400 px en projection) */
+:root{
+  --bg:#eff4f1; --surface:#ffffff; --surface-2:#e3ede7; --ink:#0f2d36; --muted:#46626c; --line:#bfd2d4;
+  --teal:#1f6b45; --teal-ink:#ffffff; --teal-soft:#dbeee2;
+  --band:#123d2a; --band-ink:#eaf5ee; --band-muted:#a8cdb5;
+  --ok:#17703c; --ok-soft:#dcf1e3; --bad:#b3261e; --bad-soft:#fbe2df;
+  --info:#1d5fa8; --info-soft:#e4eefb; --warn:#a14f00; --warn-soft:#fdebd6; --key:#17703c; --key-soft:#dcf1e3;
+  --t-r6:#6a3fa0; --t-sp:#0b6170; --t-se:#a14f00; --t-doc:#1d5fa8;
+  --sky:#0e1a2b; --sun:#f2b705; --sunglow:rgba(242,183,5,.35); --water:#4b9fd6; --water-2:#2f7fb5; --ice:#cfe8f7;
+  --blood:#c62828; --blood-2:#6d4c8a; --leaf:#3f8f3a; --leaf-2:#8cc66b; --bark:#8a5a2b; --soil:#7a5536;
+  --org:#d9822b; --bact:#cf5d17; --nerve:#e0b100; --muscle:#d9665b; --bone:#e9e2cf; --skin:#f1c9a5;
+  --metal:#7d8d93; --wire:#37474f; --lamp:#ffd54f; --iodine-b:#1b1d4a; --iodine-y:#c9a227; --lava:#e65100; --rock:#4e4a47; --rock-l:#c9bfae;
+  --paper:#fffdf6; --o2:#1d5fa8; --co2:#7a6b5d; --glu:#d39b00;
+  --f-display:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --f-num:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --fs:22px; --maxw:980px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b171b; --surface:#12242a; --surface-2:#1a3138; --ink:#e4eff1; --muted:#a3bac1; --line:#2f4a52;
+  --teal:#6fcf97; --teal-ink:#06261a; --teal-soft:#173a28;
+  --band:#0b2a1c; --band-ink:#e4f2ea; --band-muted:#93c2a6;
+  --ok:#66d695; --ok-soft:#173826; --bad:#ff8f84; --bad-soft:#3d1c1a;
+  --info:#8ab8f2; --info-soft:#15263b; --warn:#f3a95c; --warn-soft:#352310; --key:#66d695; --key-soft:#173826;
+  --t-r6:#c2a6f2; --t-sp:#5cc6d3; --t-se:#f3a95c; --t-doc:#8ab8f2;
+  --sky:#050b14; --water:#3d8fc0; --water-2:#2a6f9e; --ice:#9fc6de; --blood:#ef5350; --blood-2:#9575cd; --leaf:#5cae55; --leaf-2:#9fd17f; --bark:#b07a44; --soil:#9b7350;
+  --metal:#9aaab0; --wire:#b0bec5; --bone:#d8d0bb; --rock:#8a8580; --rock-l:#d8cfbf; --paper:#1d2a22; --o2:#8ab8f2; --co2:#b6a898;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0b171b; --surface:#12242a; --surface-2:#1a3138; --ink:#e4eff1; --muted:#a3bac1; --line:#2f4a52;
+  --teal:#6fcf97; --teal-ink:#06261a; --teal-soft:#173a28;
+  --band:#0b2a1c; --band-ink:#e4f2ea; --band-muted:#93c2a6;
+  --ok:#66d695; --ok-soft:#173826; --bad:#ff8f84; --bad-soft:#3d1c1a;
+  --info:#8ab8f2; --info-soft:#15263b; --warn:#f3a95c; --warn-soft:#352310; --key:#66d695; --key-soft:#173826;
+  --t-r6:#c2a6f2; --t-sp:#5cc6d3; --t-se:#f3a95c; --t-doc:#8ab8f2;
+  --sky:#050b14; --water:#3d8fc0; --water-2:#2a6f9e; --ice:#9fc6de; --blood:#ef5350; --blood-2:#9575cd; --leaf:#5cae55; --leaf-2:#9fd17f; --bark:#b07a44; --soil:#9b7350;
+  --metal:#9aaab0; --wire:#b0bec5; --bone:#d8d0bb; --rock:#8a8580; --rock-l:#d8cfbf; --paper:#1d2a22; --o2:#8ab8f2; --co2:#b6a898;
+  color-scheme:dark;
+}
+html{font-size:var(--fs)}
+html.proj{--maxw:1400px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.5;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.band{background:var(--band);color:var(--band-ink)}
+.band .wrap{padding-block:16px 18px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--band-muted)}
+.band h1{font-size:clamp(1.4rem,4.4vw,2.1rem);font-weight:800;margin-top:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{min-height:48px;min-width:48px;padding:0 12px;border-radius:12px;border:1.5px solid color-mix(in oklab,var(--band-ink) 35%,transparent);background:transparent;color:var(--band-ink);font-weight:700;cursor:pointer;font-size:.9rem}
+.tbtn[aria-pressed="true"]{background:var(--band-ink);color:var(--band)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+
+main .wrap{padding-block:22px 64px}
+section.view{display:flex;flex-direction:column;gap:20px}
+.kicker{font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.h2{font-size:clamp(1.3rem,3.4vw,1.75rem);font-weight:800}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:52px;padding:0 18px;border-radius:14px;border:2px solid var(--teal);background:var(--teal);color:var(--teal-ink);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none}
+.btn{max-width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.weak .btn{white-space:normal;justify-content:flex-start;text-align:left;padding-block:8px}
+@media (max-width:560px){.hl{display:none}.sbar .ttl{font-size:.95rem}.sbar .wrap{gap:6px 8px}}
+.btn.sm{min-height:48px;padding:0 12px;font-size:.9rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+
+.box{border-radius:14px;padding:12px 16px;border-left:6px solid;display:flex;flex-direction:column;gap:6px;min-width:0}
+.box .bt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+.box.info{background:var(--info-soft);border-color:var(--info)}.box.info .bt{color:var(--info)}
+.box.warn{background:var(--warn-soft);border-color:var(--warn)}.box.warn .bt{color:var(--warn)}
+.box.key{background:var(--key-soft);border-color:var(--key)}.box.key .bt{color:var(--key)}
+
+/* Sommaire */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+@media (max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.stat{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}
+.stat .k{font-size:.9rem;color:var(--muted);font-weight:700}
+.stat .v{font-family:var(--f-num);font-weight:700;font-size:1.25rem}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.mission{display:flex;flex-direction:column;gap:10px}
+.mhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.mhead h3{font-size:1.1rem;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.tile{min-height:96px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .tn{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.tile .tt{font-size:.9rem;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.badge{font-family:var(--f-num);font-size:.9rem;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
+.badge.full{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+.badge.part{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.tile.cur{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+
+/* Séance */
+.sbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.sbar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding-block:6px}
+.sbar .ttl{font-weight:800;min-width:0}
+.timer{display:flex;align-items:center;gap:6px}
+.tclock{font-family:var(--f-num);font-weight:700;font-size:1.15rem;min-width:4.2ch;text-align:center;padding:4px 10px;border-radius:10px;background:var(--surface-2)}
+.tclock.low{background:var(--warn-soft);color:var(--warn)}
+.tclock.end{background:var(--bad-soft);color:var(--bad)}
+.ibtn{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700}
+.sco{font-family:var(--f-num);font-weight:700;padding:4px 10px;border-radius:10px;background:var(--teal-soft)}
+.shead{display:flex;flex-direction:column;gap:4px}
+.snav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:80px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.qnum{font-family:var(--f-num);font-weight:800;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--teal-ink);flex:none}
+.tag{font-size:.9rem;font-weight:700;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;display:inline-block;max-width:100%}
+.tag.r6{color:var(--t-r6)}.tag.sp{color:var(--t-sp)}.tag.se{color:var(--t-se)}.tag.doc{color:var(--t-doc)}
+a.tag{text-decoration:none}
+.qstat{margin-left:auto;font-size:.9rem;font-weight:700;color:var(--muted)}
+.qstat.ok{color:var(--ok)}.qstat.bad{color:var(--bad)}
+.qtext{font-weight:700;font-size:1.05rem}
+.ins{font-size:.9rem;color:var(--muted)}
+.part{display:flex;flex-direction:column;gap:8px;min-width:0}
+.part+.part{border-top:1px dashed var(--line);padding-top:12px}
+.pq{font-weight:700}
+.fields{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.grow{flex:1 1 260px}
+.field label{font-size:.9rem;font-weight:700;color:var(--muted)}
+.inp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input.ans{min-height:52px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:1rem;min-width:0;width:100%}
+input.ans.num{width:8ch;font-family:var(--f-num);font-weight:700}
+input.ans.good{border-color:var(--ok);background:var(--ok-soft)}
+input.ans.badi{border-color:var(--bad);background:var(--bad-soft)}
+.mk{font-weight:700;font-size:.9rem;white-space:nowrap}
+.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.opt .ck{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;font-size:.9rem;font-weight:800}
+.opt.radio .ck{border-radius:50%}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.opt[aria-pressed="true"] .ck{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.opt.okm{border-color:var(--ok);background:var(--ok-soft)}
+.opt.badm{border-color:var(--bad);background:var(--bad-soft)}
+.opt.gone{opacity:.35;text-decoration:line-through;pointer-events:none}
+.ordbox{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px;border-radius:12px;border:2px dashed var(--line);background:var(--bg);align-items:center}
+.ordbox.okb{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.ordbox.badb{border-style:solid;border-color:var(--bad);background:var(--bad-soft)}
+.chipw{min-height:48px;padding:0 14px;border-radius:999px;border:2px solid var(--teal);background:var(--surface);font-weight:700;cursor:pointer}
+.chipw.placed{background:var(--teal-soft)}
+.chipw .no{font-family:var(--f-num);margin-right:6px;color:var(--teal)}
+.chipw:disabled{border-color:var(--line);color:var(--muted);opacity:.5}
+.mrow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--surface-2)}
+.mrow .rl{font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qbtns{display:flex;flex-wrap:wrap;gap:10px}
+.fb{border-radius:12px;padding:10px 14px}
+.fb.ok{background:var(--ok-soft);border:2px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border:2px solid var(--bad)}
+.hint{background:var(--warn-soft);border-radius:12px;padding:10px 14px}
+.hint b{color:var(--warn)}
+.corr{border-left:5px solid var(--key);background:var(--key-soft);border-radius:0 12px 12px 0;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.corr .ct{font-weight:700;color:var(--key)}
+
+/* Document animé */
+.doc{display:flex;flex-direction:column;gap:12px;background:var(--surface-2);border-radius:14px;padding:12px;min-width:0}
+.dcap{font-style:italic;color:var(--muted)}
+.anim{display:flex;flex-direction:column;gap:10px;min-width:0}
+.anim .stage-wrap{background:var(--surface);border-radius:12px;border:1px solid var(--line);overflow:hidden;min-width:0}
+svg.stg{display:block;width:100%;height:auto;font-family:var(--f-body)}
+svg.stg text{fill:var(--ink);font-size:18px}
+svg.stg text.m{fill:var(--muted)}
+svg.stg text.b{font-weight:700}
+svg.stg text.w{fill:#fff}
+svg.stg .tk{stroke:var(--ink);stroke-width:2}
+svg.stg .ln{stroke:var(--line);stroke-width:1}
+.actl{display:flex;flex-wrap:wrap;gap:8px}
+.anote{font-size:.9rem;color:var(--muted)}
+.alive{min-height:1.5em;font-weight:700;color:var(--teal)}
+.simtag{align-self:flex-start;font-size:.9rem;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:2px 10px;border-radius:999px}
+.dtable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--surface);border-radius:10px;overflow:hidden}
+.dtable th,.dtable td{padding:7px 10px;border:1px solid var(--line);text-align:left;font-size:.95rem}
+.dtable th{background:var(--teal-soft)}
+.tscroll{overflow-x:auto;border-radius:10px}
+.endcard{background:var(--band);color:var(--band-ink);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.endcard .big{font-family:var(--f-num);font-weight:700;font-size:clamp(1.8rem,6vw,2.6rem)}
+.endcard .muted{color:var(--band-muted)}
+.endcard .btn.ghost{color:var(--band-ink);border-color:var(--band-muted)}
+
+/* Progression / bilan */
+.pbar{display:flex;flex-direction:column;gap:6px}
+.pbar .pl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.track{height:16px;border-radius:8px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.track span{display:block;height:100%;background:var(--ok)}
+.weak{display:flex;flex-direction:column;gap:8px}
+.weak button{text-align:left}
+.bilantext{white-space:pre-wrap;font-family:var(--f-num);font-size:.9rem;background:var(--surface-2);border-radius:12px;padding:14px;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+input.name{min-height:52px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);width:min(100%,16em)}
+.overlay{position:fixed;inset:0;z-index:20;background:var(--surface);overflow:auto;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ovin{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.ovname{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,7vw,3.6rem)}
+.ovtot{font-family:var(--f-num);font-weight:700;font-size:clamp(2.6rem,11vw,5.4rem);color:var(--teal);line-height:1}
+.ovlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.ovitem{background:var(--surface-2);border-radius:12px;padding:12px;font-size:1.2rem;font-weight:700}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>
+/* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
+(function(){
+  if(window.claude) return;
+  function save(o){
+    return new Promise(function(res,rej){
+      try{
+        var txt=(o&&o.data!=null)?String(o.data):"";
+        var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download=(o&&o.filename)||"bilan.txt"; a.style.display="none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url); a.remove();},15000);
+        res();
+      }catch(e){ rej({code:"failed"}); }
+    });
+  }
+  window.claude={use:function(name){
+    return name==="downloads" ? Promise.resolve({save:save}) : Promise.reject(new Error("indisponible"));
+  }};
+})();
+</script>
+</head>
+<body>
+<header class="band" id="band">
+  <div class="wrap">
+    <div style="min-width:0">
+      <div class="eyebrow">4e SVT · Le corps humain et la santé · 45 minutes</div>
+      <h1>Maîtriser la reproduction, se protéger</h1>
+    </div>
+    <div class="tools" role="group" aria-label="Affichage">
+      <button class="tbtn" id="fsMinus" aria-label="Réduire le texte">A−</button>
+      <button class="tbtn" id="fsPlus" aria-label="Agrandir le texte">A+</button>
+      <button class="tbtn" id="proj" aria-pressed="false">Projection</button>
+      <button class="tbtn" id="theme">Thème</button>
+    </div>
+  </div>
+</header>
+<div class="sbar" id="sbar" hidden>
+  <div class="wrap">
+    <button class="btn ghost sm" data-go="home" aria-label="Retour au sommaire"><span aria-hidden="true">←</span><span class="hl">&nbsp;Sommaire</span></button>
+    <span class="ttl" id="sbTitle"></span>
+    <div class="timer" id="timerBox">
+      <span class="tclock" id="tclock" role="timer" aria-label="Minuteur">45:00</span>
+      <button class="ibtn" id="tPlay" aria-label="Lancer ou mettre en pause le minuteur">▶</button>
+      <button class="ibtn" id="tReset" aria-label="Remettre le minuteur à 45 minutes">↺</button>
+    </div>
+    <span class="sco"><span class="hl">Score : </span><span id="sbScore"></span></span>
+  </div>
+</div>
+<main><div class="wrap" id="app"></div></main>
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="ovname">
+  <div class="ovin">
+    <div class="row" style="justify-content:space-between"><div class="kicker" id="ovkick">À montrer au professeur</div><button class="btn" id="ovClose">Fermer</button></div>
+    <div class="ovname" id="ovname"></div>
+    <div><div class="muted" id="ovsub"></div><div class="ovtot" id="ovtot"></div></div>
+    <div class="ovlist" id="ovlist"></div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+/* ===================== CONTENU · Maîtriser la reproduction, se protéger (4e) ===================== */
+const M=(...o)=>({t:"mcq",o});
+const X=(k,...o)=>({t:"multi",k,o});
+const W=(a,s,x)=>Object.assign({t:"txt",a,s},x||{});
+const F=(...f)=>({t:"txtf",f:f.map(x=>({l:x[0],a:x[1],s:x[2]}))});
+const N=(...f)=>({t:"num",f:f.map(x=>({l:x[0],u:x[1],v:x[2],tol:x[3]||0,alt:x[4]}))});
+const O=(...o)=>({t:"order",o});
+const R=(r,c,a)=>({t:"match",r,c,a});
+const C=(h,...parts)=>({t:"parts",h,parts:parts.map(p=>Object.assign({q:p[0]},p[1]))});
+const Q=(id,lv,title,text,spec,corr)=>({q:{id,lv,title,text,spec,corr}});
+const H=html=>({html});
+const A=(an,qid)=>({an,qid});
+
+/* Expérience des verres (étape 4) : 16 verres, 3 tours d'échanges ; le verre n°6 (indice 5) est contaminé au départ.
+   Chaque tour forme 8 paires. Situation 1 : les paires d'indice impair se protègent ; situation 2 : toutes. */
+const VERRES={n:16,start:5,tours:[
+ [[5,11],[0,3],[1,8],[2,13],[4,15],[6,9],[7,12],[10,14]],
+ [[11,14],[5,2],[0,9],[1,6],[3,12],[4,7],[8,15],[10,13]],
+ [[5,9],[11,0],[14,12],[2,7],[1,3],[4,6],[8,10],[13,15]]]};
+function protege(mode,i){return mode===2||(mode===1&&i%2===1);}
+function contamines(mode,nt){const c=new Set([VERRES.start]);VERRES.tours.slice(0,nt==null?3:nt).forEach(t=>{const add=[];t.forEach((p,i)=>{if(!protege(mode,i)&&(c.has(p[0])||c.has(p[1])))add.push(p[0],p[1]);});add.forEach(x=>c.add(x));});return c;}
+const NV=[0,1,2].map(m=>contamines(m).size);
+/* hCG dans l'urine (étape 2, valeurs simulées) : [jour après la fécondation, quantité en u.a.] ; seuil du test : 25 u.a. */
+const HCG=[[0,0],[7.9,0],[8,1],[9,3],[10,6],[11,11],[12,18],[13,30],[14,50],[15,80],[16,120]],SEUIL=25;
+
+const MISSION="Depuis la puberté, les appareils reproducteurs fonctionnent : un enfant peut être conçu. Comment commence une grossesse ? Comment choisir le moment d'avoir un enfant, se protéger des infections, aider un couple qui n'y arrive pas ? En <b>5 étapes</b>, tu vas relier le fonctionnement du corps aux moyens de <b>maîtriser la reproduction</b>.";
+const TITRE_BILAN="MAÎTRISER LA REPRODUCTION — 4e SVT, fécondation, grossesse, contraception, IST et PMA";
+const TITRE_COURT="Maîtriser la reproduction";
+const TITRE_CAHIER="De la fécondation à la maîtrise de la reproduction";
+const FICHIER="bilan-reproduction-";
+
+const STEPS=[
+{id:"e1",t:"La rencontre : fécondation et nidation",min:9,goal:"Situer la fécondation et la nidation dans l'appareil reproducteur de la femme.",blocks:[
+  H(`<p>Dans « Devenir adulte », tu as vu qu'un ovule est libéré à chaque cycle, vers le 14<sup>e</sup> jour. Que se passe-t-il si un rapport sexuel a lieu à ce moment-là ? Lance l'animation et suis l'ovule et les spermatozoïdes.</p><div class="box info"><div class="bt">ℹ︎ Contenu · Deux mots à connaître</div><p><b>Fécondation</b> : union d'un spermatozoïde et d'un ovule ; elle forme une <b>cellule-œuf</b>.<br><b>Nidation</b> : implantation de l'embryon dans la muqueuse de l'utérus ; c'est le début de la grossesse.</p></div>`),
+  A("voyage"),
+  Q("e1a","f","Les étapes","Remets dans l'ordre ce que tu as observé.",
+    C("Tout commence par la rencontre des deux cellules reproductrices et se termine dans la paroi de l'utérus.",["",O("L'ovule et les spermatozoïdes se rencontrent.","Un seul spermatozoïde entre dans l'ovule : c'est la fécondation.","La cellule-œuf se divise pendant qu'elle descend la trompe.","L'embryon arrive dans la cavité de l'utérus.","L'embryon s'implante dans la muqueuse de l'utérus : c'est la nidation.")]),
+    "Rencontre de l'ovule et des spermatozoïdes → fécondation (un seul spermatozoïde entre dans l'ovule) → divisions de la cellule-œuf pendant la descente dans la trompe → arrivée de l'embryon dans l'utérus → nidation dans la muqueuse."),
+  Q("e1b","f","Le lieu de la rencontre","Où a lieu la fécondation ?",
+    C("Relance l'animation et mets en pause quand le spermatozoïde entre dans l'ovule.",["",M("Dans une trompe.","Dans l'utérus.","Dans l'ovaire.","Dans le vagin.")]),
+    "La fécondation a lieu dans une trompe, où l'ovule, libéré par l'ovaire, rencontre les spermatozoïdes qui ont remonté l'utérus."),
+  Q("e1c","m","Des chiffres","Observe l'animation jusqu'au bout.",
+    C("Les étiquettes de l'animation et le compteur de jours en haut à gauche te donnent les réponses.",["",N(["Nombre de spermatozoïdes qui entrent dans l'ovule","",1,0,[[200,"200 millions de spermatozoïdes sont déposés, mais combien entrent vraiment dans l'ovule ?"]]],["Jour de la nidation, après la fécondation","",7,1])]),
+    "Sur environ 200 millions de spermatozoïdes déposés, un seul entre dans l'ovule. L'embryon s'implante dans la muqueuse de l'utérus environ 7 jours après la fécondation."),
+  Q("e1d","d","Des règles le 28e jour","Une femme a ses règles au 28e jour de son cycle. Que peut-on en déduire pour ce cycle ?",
+    C("Rappelle-toi « Devenir adulte » : que devient la muqueuse de l'utérus s'il n'y a pas d'embryon à accueillir ?",["",M("Aucun embryon ne s'est implanté : sans nidation, la muqueuse se détache, ce sont les règles.","Un embryon s'est implanté dans l'utérus.","Elle n'a certainement pas ovulé.","La fécondation a eu lieu dans l'utérus.")]),
+    "Les règles montrent que la muqueuse de l'utérus s'est détachée : aucun embryon ne s'y est implanté. Il n'y a donc pas eu de nidation, ni de grossesse, pendant ce cycle. On ne peut pas savoir s'il y a eu ovulation.")
+]},
+{id:"e2",t:"Enceinte ? Le test de grossesse",min:8,goal:"Expliquer ce que détecte un test de grossesse et à partir de quand il fonctionne.",blocks:[
+  H(`<p>Après la nidation, l'embryon fabrique une hormone, l'<b>hCG</b>. Elle passe dans le sang, puis dans l'urine. Grâce à elle, la muqueuse de l'utérus est maintenue : les règles n'ont plus lieu.</p><p>Trois femmes font un test de grossesse :</p><ul style="margin:0;padding-left:1.3em"><li><b>Mme A</b> : rapport sexuel non protégé il y a 3 jours ;</li><li><b>Mme B</b> : règles en retard de 4 jours ;</li><li><b>Mme C</b> : règles en cours.</li></ul><div class="box info"><div class="bt">ℹ︎ Contenu · Lire un test</div><p>Bande <b>C</b> (contrôle) : le test a bien fonctionné.<br>Bande <b>T</b> (test) : elle apparaît seulement si l'urine contient assez d'hCG.</p></div>`),
+  A("test"),
+  Q("e2a","f","Le test de Mme B","Le test de Mme B montre deux bandes, C et T. Que peut-on en conclure ?",
+    C("La bande T n'apparaît que s'il y a assez d'hCG dans l'urine. Qui fabrique l'hCG ?",["",M("Son urine contient de l'hCG : un embryon s'est implanté dans son utérus, elle est enceinte.","Son urine contient des spermatozoïdes.","Le test n'a pas fonctionné.","Elle va bientôt avoir ses règles.")]),
+    "La bande T montre que l'urine de Mme B contient de l'hCG. Cette hormone est fabriquée par l'embryon après la nidation : Mme B est enceinte, ce qui explique son retard de règles."),
+  H(`<p>Le graphique montre la quantité d'hCG dans l'urine pendant les jours qui suivent la fécondation. La <b>zone verte</b> correspond aux quantités que le test détecte (à partir de ${SEUIL} u.a.).</p>`),
+  A("hcg"),
+  Q("e2b","m","Lire le graphique","Lance le tracé, puis touche la courbe pour lire les valeurs.",
+    C("Cherche d'abord le jour où la courbe quitte 0, puis celui où elle entre dans la zone verte.",["",N(["L'hCG apparaît dans l'urine vers le jour","",8,1],["Le test la détecte à partir du jour","",13,.5,[[8,"Au jour 8, l'hCG est présente, mais en trop petite quantité pour le test : cherche l'entrée dans la zone verte."]]])]),
+    "L'hCG apparaît dans l'urine vers le 8e jour après la fécondation, juste après la nidation (jour 7). Elle dépasse le seuil du test (25 u.a.) à partir du 13e jour environ : c'est à peu près la date à laquelle les règles auraient dû arriver."),
+  Q("e2c","d","Le test de Mme A","Mme A a eu un rapport sexuel non protégé il y a 3 jours. Son test est négatif (seulement la bande C). Peut-on affirmer qu'elle n'est pas enceinte ?",
+    C("Combien de jours après la fécondation l'embryon s'implante-t-il ? À partir de quel jour le test détecte-t-il l'hCG ?",["",M("Non : s'il y a eu fécondation, l'embryon ne s'est pas encore implanté et ne fabrique pas encore d'hCG. Il faudra refaire un test plus tard.","Oui : un test négatif prouve toujours l'absence de grossesse.","Oui : il faut au moins un mois pour qu'une fécondation ait lieu.","Non : le test ne détecte que les spermatozoïdes.")]),
+    "Non. La nidation a lieu environ 7 jours après la fécondation, et le test ne détecte l'hCG qu'à partir du 13e jour environ. Trois jours après le rapport, le test est forcément négatif : il faut le refaire à la date prévue des règles.")
+]},
+{id:"e3",t:"La contraception : bloquer une étape",min:12,goal:"Relier chaque moyen de contraception à l'étape de la reproduction qu'il empêche.",blocks:[
+  H(`<p>La <b>contraception</b> permet de choisir le moment d'avoir un enfant. Chaque moyen agit sur une étape que tu connais : l'ovulation, le trajet des spermatozoïdes, la fécondation ou la nidation. Choisis un moyen, lance l'animation et observe où le trajet s'arrête.</p>`),
+  A("contra"),
+  Q("e3a","m","Où agit chaque moyen ?","Associe chaque moyen de contraception à son mode d'action.",
+    C("Pour chaque moyen, regarde l'ovaire au moment de l'ovulation, puis l'endroit où s'arrêtent les spermatozoïdes.",["",R(["Préservatif","Pilule (un comprimé par jour)","Implant (sous la peau du bras)","Stérilet au cuivre (dans l'utérus)"],["Bloque l'ovulation","Retient les spermatozoïdes : ils ne remontent pas dans l'utérus","Rend les spermatozoïdes inactifs dans l'utérus"],[1,0,0,2])]),
+    "Le préservatif est une barrière : il retient les spermatozoïdes, qui ne peuvent pas remonter dans l'utérus. La pilule et l'implant libèrent des hormones qui bloquent l'ovulation : aucun ovule n'est libéré. Le stérilet au cuivre, placé dans l'utérus, rend les spermatozoïdes inactifs ; il empêche aussi la nidation."),
+  H(`<p>Aucun moyen n'est efficace à 100 %. Compare le nombre de grossesses non prévues sur <b>100 couples</b> pendant <b>un an</b>, selon le moyen choisi et la façon de l'utiliser.</p>`),
+  A("effi"),
+  Q("e3b","m","Classer","Classe ces moyens du plus efficace au moins efficace, en utilisation courante.",
+    C("Plus il y a de grossesses non prévues sur 100 couples, moins le moyen est efficace.",["",O("Implant","Stérilet au cuivre","Pilule","Préservatif","Aucune contraception")]),
+    "En utilisation courante : implant (0,1 grossesse pour 100 couples en un an) → stérilet au cuivre (0,8) → pilule (7) → préservatif (13) → aucune contraception (85)."),
+  Q("e3c","d","Parfaite ou courante ?","Avec la pilule : 0,3 grossesse pour 100 couples en utilisation parfaite, mais 7 en utilisation courante. Comment l'expliquer ?",
+    C("La pilule se prend chaque jour. Que se passe-t-il si on l'oublie ?",["",M("Des comprimés oubliés : l'ovulation n'est plus bloquée et peut avoir lieu.","La pilule perd son efficacité avec le temps.","La pilule n'agit que sur les spermatozoïdes.","En utilisation courante, la pilule protège aussi des IST.")]),
+    "La pilule n'est efficace que si elle est prise régulièrement. Après un oubli, l'ovulation peut avoir lieu et une fécondation devient possible. L'implant et le stérilet, qui ne demandent rien au quotidien, ont presque la même efficacité dans les deux cas.")
+]},
+{id:"e4",t:"Les IST : se protéger",min:9,goal:"Expliquer comment se propagent les IST et comment s'en protéger.",blocks:[
+  H(`<p>Les <b>infections sexuellement transmissibles</b> (IST) sont dues à des virus ou à des bactéries (VIH, papillomavirus, chlamydia…) qui passent d'une personne à l'autre lors de rapports sexuels non protégés. Souvent, elles ne se voient pas.</p><p>Pour comprendre leur propagation, refais l'<b>expérience des verres</b> : 16 élèves ont chacun un verre de liquide incolore. Un seul verre est « contaminé », mais personne ne sait lequel. À chaque tour, chacun échange un peu de liquide avec un autre élève. À la fin, un révélateur colore en rose les verres contaminés.</p>`),
+  A("verres"),
+  Q("e4a","f","Compter","Fais l'expérience dans les trois situations (3 tours à chaque fois), ajoute le révélateur, puis compte les verres roses.",
+    C("Choisis une situation, fais les 3 tours, ajoute le révélateur et compte. Recommence pour chaque situation.",["",N(["Personne ne se protège","verres roses",NV[0],0],["Une paire sur deux se protège","verres roses",NV[1],0],["Tout le monde se protège","verre(s) rose(s)",NV[2],0])]),
+    "Sans protection : "+NV[0]+" verres sur 16 sont contaminés après 3 tours (le nombre double à chaque tour). Si une paire sur deux se protège : "+NV[1]+" verres. Si tout le monde se protège : "+NV[2]+" seul verre, celui du départ."),
+  Q("e4b","m","Conclure","Que montre cette expérience ?",
+    C("Avant le révélateur, pouvais-tu savoir quels verres étaient contaminés ? Et quand tout le monde se protège ?",["",M("Une seule personne contaminée peut, sans le savoir, contaminer beaucoup d'autres personnes ; le préservatif bloque la transmission.","Les IST ne se transmettent qu'au premier échange.","On voit tout de suite qui est contaminé.","Le préservatif n'a aucun effet sur la transmission.")]),
+    "Une seule personne contaminée, qui ne le sait pas, peut transmettre l'infection à de nombreuses personnes, qui la transmettent à leur tour. Rien ne se voit sans test. Le préservatif empêche le passage des microbes : il bloque la chaîne de transmission."),
+  Q("e4c","d","Se protéger","Quels moyens protègent des IST ou limitent leur propagation ?",
+    C("Parmi les moyens de contraception, un seul est une barrière entre les deux partenaires.",["",X(3,"Le préservatif, à chaque rapport sexuel","La vaccination contre certains virus (papillomavirus, hépatite B)","Le dépistage, pour se soigner et ne pas transmettre l'infection sans le savoir","La pilule","Le stérilet au cuivre")]),
+    "Le préservatif (externe ou interne) est le seul moyen de contraception qui protège aussi des IST. La vaccination protège contre certains virus (papillomavirus, hépatite B). Le dépistage permet de se soigner et d'éviter de transmettre l'infection. La pilule et le stérilet n'empêchent pas le passage des microbes.")
+]},
+{id:"e5",t:"Des choix responsables",min:7,goal:"Expliquer sur quoi reposent les comportements responsables : respect de l'autre, choix d'avoir un enfant, protection, aide médicale.",blocks:[
+  H(`<p>Certains couples n'arrivent pas à avoir d'enfant. La médecine peut les aider : c'est la <b>procréation médicalement assistée</b> (PMA). Observe une <b>fécondation in vitro</b> (FIV : « dans le verre »), puis sa variante, l'<b>ICSI</b>.</p>`),
+  A("fiv"),
+  Q("e5a","d","Quelle aide pour quel couple ?","Associe chaque situation à l'aide la plus adaptée.",
+    C("Pour chaque couple, demande-toi quelle étape est impossible : la rencontre dans la trompe ? l'entrée du spermatozoïde dans l'ovule ? la production de spermatozoïdes ?",["",R(["Les trompes de Mme A sont bouchées : l'ovule et les spermatozoïdes ne peuvent pas se rencontrer.","M. B produit peu de spermatozoïdes, et ils bougent peu.","M. X (« Devenir adulte », étape 2) ne produit aucun spermatozoïde."],["FIV : fécondation dans une boîte, puis embryon placé dans l'utérus","ICSI : un spermatozoïde injecté directement dans l'ovule","Don de spermatozoïdes par un donneur"],[0,1,2])]),
+    "Mme A : la FIV contourne les trompes bouchées, car la fécondation a lieu dans une boîte et l'embryon est placé directement dans l'utérus. M. B : avec l'ICSI, le spermatozoïde est injecté dans l'ovule, il n'a pas besoin de nager. M. X : sans aucun spermatozoïde, le couple peut avoir recours à un don de spermatozoïdes."),
+  Q("e5b","m","Vrai ou idée reçue ?","Pour chaque phrase, choisis Vrai ou Faux.",
+    C("Repense à tout ce que tu as vu : ovulation, contraception, IST. Pour la 4e phrase, pense au respect de l'autre.",["",R(["On peut être enceinte dès le premier rapport sexuel.","La pilule protège aussi des IST.","On peut avoir une IST sans le savoir.","Un rapport sexuel n'a lieu qu'avec l'accord libre des deux partenaires, qui peuvent changer d'avis à tout moment.","Après un rapport non protégé, il n'y a plus rien à faire."],["Vrai","Faux"],[0,1,0,0,1])]),
+    "1. Vrai : dès la puberté, une ovulation peut avoir lieu, même au premier rapport. 2. Faux : seul le préservatif protège des IST. 3. Vrai : beaucoup d'IST ne donnent aucun signe, d'où l'intérêt du dépistage. 4. Vrai : le consentement des deux partenaires est indispensable et peut être retiré à tout moment ; un acte sexuel sans consentement est puni par la loi. 5. Faux : la contraception d'urgence (« pilule du lendemain »), vendue en pharmacie sans ordonnance, se prend le plus tôt possible, au plus tard 3 à 5 jours après selon la pilule ; un dépistage des IST est aussi conseillé. On peut en parler à l'infirmière ou l'infirmier scolaire, ou à un médecin.")
+]}
+];
+
+const CAHIER=[
+ "La fécondation a lieu dans une trompe : un seul spermatozoïde entre dans l'ovule et forme une cellule-œuf. Celle-ci se divise en descendant vers l'utérus. Environ 7 jours après la fécondation, l'embryon s'implante dans la muqueuse de l'utérus : c'est la nidation, le début de la grossesse.",
+ "Après la nidation, l'embryon fabrique une hormone, l'hCG, qui maintient la muqueuse de l'utérus : il n'y a plus de règles. Le test de grossesse détecte l'hCG dans l'urine, mais seulement quelques jours après la nidation.",
+ "La contraception permet de choisir le moment d'avoir un enfant en bloquant une étape : la pilule et l'implant empêchent l'ovulation ; le préservatif retient les spermatozoïdes, qui ne peuvent pas atteindre l'ovule ; le stérilet au cuivre rend les spermatozoïdes inactifs et empêche la nidation. Un moyen n'est efficace que s'il est bien utilisé.",
+ "Les IST sont dues à des virus ou à des bactéries transmis lors de rapports sexuels non protégés ; elles passent souvent inaperçues. Le préservatif est le seul moyen de contraception qui protège aussi des IST ; la vaccination et le dépistage complètent la prévention.",
+ "La procréation médicalement assistée (FIV, ICSI, don de cellules reproductrices) aide les couples qui n'arrivent pas à avoir d'enfant. Une sexualité responsable repose sur le respect de l'autre et de son consentement, le choix du moment d'avoir un enfant et la protection de sa santé et de celle de l'autre."
+];
+
+/* ===================== MOTEUR ===================== */
+const KEY="reproduction-4e-v1";
+const $=id=>document.getElementById(id);
+const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const frn=(x,d)=>Number(x).toLocaleString("fr-FR",{maximumFractionDigits:d==null?2:d,minimumFractionDigits:0});
+const DEF={name:"",fs:22,proj:false,theme:null,qs:{},box:{},last:{},lastSn:0};
+let S;
+try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=JSON.parse(JSON.stringify(DEF));}
+["qs","box","last"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={};});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function qst(id){return S.qs[id]||(S.qs[id]={a:{},tries:0,hints:0});}
+
+/* ---------- données ---------- */
+function norm(sp){return sp.t==="parts"?sp:{t:"parts",h:sp.h,parts:[sp]};}
+const QS=[];STEPS.forEach((s,si)=>s.blocks.forEach(b=>{if(b.q){const q=b.q;q.spec=norm(q.spec);q.sn=si+1;q.tagRaw="";q.tc={f:"sp",m:"se",d:"r6"}[q.lv];q.tl={f:"🟢 Facile",m:"🟡 Moyen",d:"🔴 Défi"}[q.lv];QS.push(q);}}));
+const QBY={};QS.forEach((q,i)=>{q.k=i+1;QBY[q.id]=q;});
+function nz(s){return String(s==null?"":s).toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/₂/g,"2").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;let p=new Array(n+1);for(let j=0;j<=n;j++)p[j]=j;for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function has(t,alts,exact){const T=" "+t+" ",toks=t.split(" ");return alts.split("|").some(st=>{st=nz(st);if(!st)return false;if(T.indexOf(" "+st)>=0)return true;
+  if(!exact&&st.indexOf(" ")<0&&st.length>=5){const tol=st.length>=9?2:1;return toks.some(w=>w.length>=st.length-1&&lev(w.slice(0,st.length),st)<=tol);}return false;});}
+function parseNum(s){const t=String(s==null?"":s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(",",".");return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):null;}
+
+/* ---------- mélange déterministe ---------- */
+function seedOf(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function perm(n,seed){const a=[...Array(n).keys()];let x=seed||1;for(let i=n-1;i>0;i--){x=(Math.imul(x,1103515245)+12345)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  if(n>1&&a.every((v,i)=>v===i)){a.push(a.shift());}return a;}
+
+/* ---------- évaluation ---------- */
+function evalPart(p,a){
+  switch(p.t){
+    case "txt":{const t=nz(a);if(!t)return {empty:true};
+      if(p.bad&&has(t,p.bad,true))return {ok:false};
+      if(p.p){const f=p.p.filter(x=>has(t,x)).length;return {ok:f>=p.n,found:f};}
+      const al=Array.isArray(p.a)?p.a:[p.a];return {ok:al.every(x=>has(t,x))};}
+    case "txtf":{const v=a||[];if(p.f.some((f,i)=>!nz(v[i])))return {empty:true};const m=p.f.map((f,i)=>{const t=nz(v[i]);const al=Array.isArray(f.a)?f.a:[f.a];return al.every(x=>has(t,x));});return {ok:m.every(Boolean),m};}
+    case "mcq":{if(a==null)return {empty:true};return {ok:a===0};}
+    case "multi":{const v=a||[];if(!v.length)return {empty:true};const wrong=v.some(i=>i>=p.k),good=v.filter(i=>i<p.k).length;return {ok:!wrong&&(p.min?good>=p.min:good===p.k)};}
+    case "num":{const v=a||[];const x=p.f.map((f,i)=>parseNum(v[i]));if(x.some(y=>y===null))return {empty:true};const m=p.f.map((f,i)=>Math.abs(x[i]-f.v)<=f.tol+1e-9);
+      let msg="";p.f.forEach((f,i)=>{if(!m[i]&&f.alt&&f.alt.some(z=>Math.abs(x[i]-z[0])<1e-9))msg=f.alt.find(z=>Math.abs(x[i]-z[0])<1e-9)[1];});return {ok:m.every(Boolean),m,msg};}
+    case "order":{const v=a||[];if(v.length<p.o.length)return {empty:true};const m=v.map((x,i)=>x===i);return {ok:m.every(Boolean),m};}
+    case "match":{const v=a||[];if(p.r.some((r,i)=>v[i]==null))return {empty:true};const m=p.r.map((r,i)=>v[i]===p.a[i]);return {ok:m.every(Boolean),m};}
+  }
+  return {ok:false};
+}
+function evalQ(q,ans){const rs=q.spec.parts.map((p,i)=>evalPart(p,ans[i]));return {parts:rs,empty:rs.some(r=>r.empty),ok:rs.every(r=>r.ok)};}
+
+/* ---------- coups de pouce ---------- */
+const ART=/^(le |la |les |l'|l’|un |une |des |du |de la |de l'|d'|en |dans |au |aux |par |se |sa |son |ses )+/i;
+function words(s){return String(s).split(/\s*,\s*|\s+et\s+|\s*;\s*/).map(w=>w.replace(ART,"").replace(/\(.*?\)/g,"").replace(/…/g,"").trim()).filter(Boolean);}
+function txtHint(s,L){const w=words(s);if(L===1)return "Commence par « "+w.map(x=>x[0].toUpperCase()+"…").join(" », « ")+" ».";return w.map(x=>"« "+x.slice(0,Math.max(2,Math.ceil(x.length/2)))+"… » ("+x.replace(/[\s’'-]/g,"").length+" lettres)").join(" ; ");}
+function wrongOrder(q,pi,p){return perm(p.o.length,seedOf(q.id+"w"+pi)).filter(i=>i>=(p.t==="multi"?p.k:1));}
+function hintFx(q,L){ // effets cumulés pour le niveau L
+  const fx={txt:[],gone:{},ord:{},mt:{}};const sp=q.spec;const steps=[];
+  if(sp.h)steps.push({h:sp.h});steps.push({lv:1});steps.push({lv:2});
+  for(let s=0;s<Math.min(L,steps.length);s++){const st=steps[s];
+    if(st.h){fx.txt.push(st.h);continue;}
+    sp.parts.forEach((p,pi)=>{const pre=sp.parts.length>1?"Partie "+(pi+1)+" : ":"";const lv=st.lv;
+      if(p.t==="txt"){fx.txt.push(pre+(p.h&&lv===1?p.h:txtHint(p.s,lv)));}
+      else if(p.t==="txtf"){p.f.forEach(f=>fx.txt.push(pre+f.l+" — "+txtHint(f.s,lv)));}
+      else if(p.t==="mcq"){const n=Math.min(lv,p.o.length-2);if(n>0){fx.gone[pi]=n;fx.txt.push(pre+(n>1?n+" mauvaises réponses sont barrées.":"Une mauvaise réponse est barrée."));}else fx.txt.push(pre+"Relis bien la question et le document : une seule réponse est juste.");}
+      else if(p.t==="multi"){if(lv===1)fx.txt.push(pre+"Il y a "+p.k+" bonne"+(p.k>1?"s":"")+" réponse"+(p.k>1?"s":"")+(p.min?" (il en faut au moins "+p.min+")":"")+".");else{fx.gone[pi]=1;fx.txt.push(pre+"Une mauvaise réponse est barrée.");}}
+      else if(p.t==="num"){if(lv===1)fx.txt.push(pre+(p.h||"Relis le document et pose le calcul dans ton cahier."));else p.f.forEach(f=>{const d=Math.max(1,Math.abs(f.v)*.25);fx.txt.push(pre+f.l+" : entre "+frn(Math.floor(f.v-d))+" et "+frn(Math.ceil(f.v+d))+(f.u?" "+f.u:"")+".");});}
+      else if(p.t==="order"){fx.ord[pi]=Math.min(lv,p.o.length-1);const t=pre+"Début de l'ordre : "+p.o.slice(0,fx.ord[pi]).join(" → ")+" → …";if(fx.oi&&fx.oi[pi]!=null)fx.txt[fx.oi[pi]]=t;else{(fx.oi=fx.oi||{})[pi]=fx.txt.length;fx.txt.push(t);}}
+      else if(p.t==="match"){const r0=fx.mt[pi]||0;fx.mt[pi]=Math.min(lv,p.r.length-1);for(let r=r0;r<fx.mt[pi];r++)fx.txt.push(pre+"« "+p.r[r]+" » → « "+p.c[p.a[r]]+" »");}
+    });
+  }
+  return {fx,max:steps.length};
+}
+
+/* ---------- carte-question ---------- */
+const lastFb={};
+const LETTERS="ABCDEFGH";
+function insOf(p){return {txt:p.p?"Tape ta réponse (sépare les éléments par des virgules).":"Tape ta réponse.",txtf:"Tape tes réponses.",mcq:"Choisis la bonne réponse.",multi:p.min?"Coche au moins "+p.min+" bonnes réponses (et aucune fausse).":"Coche toutes les bonnes réponses.",num:"Tape un nombre.",order:"Touche les étiquettes dans le bon ordre (touche une étiquette placée pour la retirer).",match:"Pour chaque ligne, choisis la bonne réponse."}[p.t];}
+function buildCard(q,ctx){
+  const st=ctx.st(q),c=document.createElement("article");c.className="qcard";c.id="card-"+q.id;
+  let tagHtml='<span class="tag '+q.tc+'">'+esc(q.tl)+'</span>';
+  if(ctx.mode==="seance"){const m=/s[ée]ance n°(\d+)/i.exec(q.tagRaw);const tgt=q.tc==="sp"?q.sn-1:m?+m[1]:0;if(tgt>0)tagHtml='<a class="tag '+q.tc+'" href="#s'+tgt+'" aria-label="'+esc(q.tl)+' : revoir la séance n°'+tgt+'">'+esc(q.tl)+(q.tc==="sp"?" (n°"+tgt+")":"")+' ↗</a>';}
+  if(ctx.mode==="rev")tagHtml='<span class="tag sp">Séance n°'+q.sn+'</span>'+tagHtml;
+  c.innerHTML='<div class="qhead"><span class="qnum">'+(ctx.num||q.k)+'</span>'+tagHtml+'<span class="qstat" id="st-'+ctx.p+q.id+'"></span></div>'+
+    (q.title?'<h3>'+esc(q.title)+'</h3>':'')+(q.doc?'<div class="doc" id="doc-'+ctx.p+q.id+'"></div>':'')+
+    '<p class="qtext">'+esc(q.text)+'</p><div class="stack" id="body-'+ctx.p+q.id+'"></div>'+
+    '<div class="qbtns"><button class="btn" id="chk-'+ctx.p+q.id+'">Vérifier</button><button class="btn ghost" id="hnt-'+ctx.p+q.id+'">Coup de pouce</button></div>'+
+    '<div id="fb-'+ctx.p+q.id+'" aria-live="polite"></div><div class="stack" id="hs-'+ctx.p+q.id+'" style="gap:8px"></div><div id="co-'+ctx.p+q.id+'"></div>';
+  ctx.host.appendChild(c);
+  if(q.doc)buildDoc(q,c.querySelector("#doc-"+ctx.p+q.id),ctx);
+  const body=c.querySelector("#body-"+ctx.p+q.id);
+  q.spec.parts.forEach((p,pi)=>{const d=document.createElement("div");d.className="part";d.id="pt-"+ctx.p+q.id+"-"+pi;body.appendChild(d);});
+  c.querySelector("#chk-"+ctx.p+q.id).onclick=()=>check(q,ctx);
+  c.querySelector("#hnt-"+ctx.p+q.id).onclick=()=>{st.hints=(st.hints||0)+1;ctx.save();renderCard(q,ctx);};
+  body.addEventListener("click",e=>{const b=e.target.closest("button[data-pi]");if(!b||b.disabled)return;const pi=+b.dataset.pi,p=q.spec.parts[pi];let a=st.a[pi];
+    if(p.t==="mcq")a=+b.dataset.v;
+    else if(p.t==="multi"){a=(a||[]).slice();const v=+b.dataset.v,ix=a.indexOf(v);if(ix>=0)a.splice(ix,1);else a.push(v);}
+    else if(p.t==="order"){a=(a||[]).slice();const v=+b.dataset.v;if(b.dataset.placed){const ix=a.indexOf(v);if(ix>=0)a.splice(ix,1);}else if(a.indexOf(v)<0)a.push(v);}
+    else if(p.t==="match"){a=(a||[]).slice();a[+b.dataset.r]=+b.dataset.v;}
+    st.a[pi]=a;delete lastFb[ctx.p+q.id];ctx.save();renderPart(q,pi,ctx);renderStatus(q,ctx);});
+  body.addEventListener("input",e=>{const i=e.target.closest("input[data-pi]");if(!i)return;const pi=+i.dataset.pi,p=q.spec.parts[pi];
+    if(p.t==="txt")st.a[pi]=i.value;else{const a=(st.a[pi]||[]).slice();a[+i.dataset.f]=i.value;st.a[pi]=a;}
+    i.classList.remove("good","badi");if(lastFb[ctx.p+q.id]){delete lastFb[ctx.p+q.id];renderStatus(q,ctx);}ctx.save();});
+  body.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input"))check(q,ctx);});
+  renderCard(q,ctx);
+  return c;
+}
+function curEval(q,ctx){const st=ctx.st(q);const L=lastFb[ctx.p+q.id];if(L)return L;if(st.done)return evalQ(q,st.a);return null;}
+function renderPart(q,pi,ctx){
+  const st=ctx.st(q),p=q.spec.parts[pi],d=document.getElementById("pt-"+ctx.p+q.id+"-"+pi);if(!d)return;
+  const a=st.a[pi],E=curEval(q,ctx),r=E?E.parts[pi]:null,hx=hintFx(q,st.hints||0).fx,id=ctx.p+q.id+"-"+pi;
+  const mark=ok=>ok?'<span class="mk ok">✓ juste</span>':'<span class="mk bad">✗ à revoir</span>';
+  let h=(p.q?'<p class="pq">'+esc(p.q)+'</p>':'')+'<p class="ins">'+insOf(p)+'</p>';
+  if(p.t==="txt"){const ok=r&&!r.empty?r.ok:null;h+='<div class="inp"><label class="sr" for="in-'+id+'">Ta réponse</label><input class="ans'+(ok===true?" good":ok===false?" badi":"")+'" id="in-'+id+'" data-pi="'+pi+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(a||"")+'" placeholder="'+(p.p?"réponse 1, réponse 2…":"Ta réponse")+'">'+(ok===null?"":mark(ok))+'</div>';}
+  else if(p.t==="txtf"){h+='<div class="fields">'+p.f.map((f,i)=>{const ok=r&&r.m?r.m[i]:null;return '<div class="field grow"><label for="in-'+id+'-'+i+'">'+esc(f.l)+'</label><div class="inp"><input class="ans'+(ok===true?" good":ok===false?" badi":"")+'" id="in-'+id+'-'+i+'" data-pi="'+pi+'" data-f="'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc((a||[])[i]||"")+'">'+(ok==null?"":mark(ok))+'</div></div>';}).join("")+'</div>';}
+  else if(p.t==="num"){h+='<div class="fields">'+p.f.map((f,i)=>{const ok=r&&r.m?r.m[i]:null;return '<div class="field"><label for="in-'+id+'-'+i+'">'+esc(f.l)+'</label><div class="inp"><input class="ans num'+(ok===true?" good":ok===false?" badi":"")+'" id="in-'+id+'-'+i+'" data-pi="'+pi+'" data-f="'+i+'" inputmode="decimal" autocomplete="off" value="'+esc((a||[])[i]||"")+'">'+(f.u?'<span class="muted">'+esc(f.u)+'</span>':'')+(ok==null?"":mark(ok))+'</div></div>';}).join("")+'</div>';}
+  else if(p.t==="mcq"||p.t==="multi"){const pm=perm(p.o.length,seedOf(q.id+"o"+pi)),multi=p.t==="multi",sel=multi?(a||[]):[a],gone=wrongOrder(q,pi,p).filter(i=>sel.indexOf(i)<0).slice(0,hx.gone[pi]||0);
+    h+='<div class="opts" role="group">'+pm.map((oi,j)=>{const on=sel.indexOf(oi)>=0;let cls="opt"+(multi?"":" radio");if(gone.indexOf(oi)>=0&&!on)cls+=" gone";if(r&&!r.empty&&on)cls+=(multi?(oi<p.k):(oi===0))?" okm":" badm";
+      return '<button class="'+cls+'" data-pi="'+pi+'" data-v="'+oi+'" aria-pressed="'+on+'"'+(gone.indexOf(oi)>=0&&!on?' aria-disabled="true" tabindex="-1"':'')+'><span class="ck" aria-hidden="true">'+(on?"✓":"")+'</span><span style="flex:1;min-width:0">'+esc(p.o[oi])+'</span>'+(r&&!r.empty&&on?(multi?(oi<p.k?'<span class="mk ok">✓</span>':'<span class="mk bad">✗</span>'):mark(oi===0)):"")+'</button>';}).join("")+'</div>';
+    if(r&&!r.empty&&!r.ok&&multi)h+='<p class="ins">'+((a||[]).some(i=>i>=p.k)?"Au moins une case cochée est fausse.":"Il manque au moins une bonne réponse.")+'</p>';}
+  else if(p.t==="order"){const pm=perm(p.o.length,seedOf(q.id+"r"+pi)),v=a||[],pre=hx.ord[pi]||0;
+    const cls=r&&!r.empty?(r.ok?" okb":" badb"):"";
+    h+='<div class="ordbox'+cls+'" aria-label="Ton ordre">'+(v.length?v.map((oi,j)=>'<button class="chipw placed" data-pi="'+pi+'" data-v="'+oi+'" data-placed="1" aria-label="Position '+(j+1)+' : '+esc(p.o[oi])+'. Toucher pour retirer."><span class="no">'+(j+1)+'</span>'+esc(p.o[oi])+(r&&!r.empty?(r.m[j]?" ✓":" ✗"):"")+'</button>').join(""):'<span class="muted small">Ton ordre apparaîtra ici.</span>')+'</div>'+
+      '<div class="opts inline">'+pm.map(oi=>'<button class="chipw" data-pi="'+pi+'" data-v="'+oi+'"'+(v.indexOf(oi)>=0?" disabled":"")+'>'+esc(p.o[oi])+'</button>').join("")+'</div>';
+    if(pre)h+='';}
+  else if(p.t==="match"){const v=a||[];h+=p.r.map((row,ri)=>{const ok=r&&r.m?r.m[ri]:null;return '<div class="mrow"><div class="rl"><span>'+esc(row)+'</span>'+(ok==null?"":mark(ok))+'</div><div class="opts inline" role="group" aria-label="'+esc(row)+'">'+p.c.map((ch,ci)=>{const on=v[ri]===ci;return '<button class="opt radio'+(on&&ok!=null?(ok?" okm":" badm"):"")+'" data-pi="'+pi+'" data-r="'+ri+'" data-v="'+ci+'" aria-pressed="'+on+'"><span class="ck" aria-hidden="true">'+(on?"✓":"")+'</span><span>'+esc(ch)+'</span></button>';}).join("")+'</div></div>';}).join("");}
+  if(r&&!r.empty&&r.msg)h+='<p class="ins" style="color:var(--warn);font-weight:700">'+esc(r.msg)+'</p>';
+  const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
+  d.innerHTML=h;
+  if(aid&&d.querySelector("#"+CSS.escape(aid))){const el=$(aid);try{el.focus({preventScroll:true});if(pos!=null&&el.setSelectionRange)el.setSelectionRange(pos,pos);}catch(e){}}
+}
+function renderStatus(q,ctx){
+  const st=ctx.st(q),s=$("st-"+ctx.p+q.id),fb=$("fb-"+ctx.p+q.id);if(!s)return;
+  if(st.done){s.textContent=st.first?"✓ Réussi au 1er essai":"✓ Réussi";s.className="qstat ok";}
+  else if(st.tries){s.textContent="✗ "+st.tries+" essai"+(st.tries>1?"s":"");s.className="qstat bad";}else{s.textContent="";s.className="qstat";}
+  const L=lastFb[ctx.p+q.id];
+  if(L&&L.empty)fb.innerHTML='<div class="fb bad">Réponds à toutes les parties avant de vérifier.</div>';
+  else if(L&&L.ok)fb.innerHTML='<div class="fb ok"><strong>✓ Juste !</strong> '+(st.first&&st.tries===1?"Du premier coup, bravo.":"Bien corrigé.")+'</div>';
+  else if(L)fb.innerHTML='<div class="fb bad"><strong>✗ Pas encore.</strong> '+(q.spec.parts.length>1?"Vérifie les parties marquées ✗. ":"")+'Utilise un coup de pouce, puis corrige ta réponse (le corrigé apparaît au 2e essai).</div>';
+  else fb.innerHTML="";
+  const H=hintFx(q,st.hints||0),hb=$("hnt-"+ctx.p+q.id);
+  hb.disabled=(st.hints||0)>=H.max||!!st.done;hb.textContent=(st.hints||0)>=H.max?"Plus de coup de pouce":"Coup de pouce "+((st.hints||0)+1)+"/"+H.max;
+  $("hs-"+ctx.p+q.id).innerHTML=H.fx.txt.length?'<div class="hint"><b>💡 Coup de pouce :</b> '+H.fx.txt.map(esc).join("<br>")+'</div>':"";
+  $("co-"+ctx.p+q.id).innerHTML=(st.done||st.tries>=2)?'<div class="corr"><span class="ct">✔&#xFE0E; Corrigé</span><p>'+esc(q.corr)+'</p></div>':"";
+  $("chk-"+ctx.p+q.id).textContent=st.done?"Vérifier à nouveau":"Vérifier";
+}
+function renderCard(q,ctx){q.spec.parts.forEach((p,pi)=>renderPart(q,pi,ctx));renderStatus(q,ctx);}
+function check(q,ctx){
+  const st=ctx.st(q),E=evalQ(q,st.a);
+  if(E.empty){lastFb[ctx.p+q.id]={empty:true,parts:E.parts};renderStatus(q,ctx);return;}
+  st.tries=(st.tries||0)+1;const firstTime=st.first===undefined;if(firstTime)st.first=E.ok;if(E.ok)st.done=true;
+  lastFb[ctx.p+q.id]=E;ctx.after(q,E,firstTime);ctx.save();renderCard(q,ctx);
+}
+
+/* ---------- document ---------- */
+let CLEAN=[];
+function cleanup(){CLEAN.forEach(f=>{try{f();}catch(e){}});CLEAN=[];}
+function buildDoc(q,box,ctx){
+  const d=q.doc;
+  box.innerHTML='<p class="dcap">'+esc(d.cap||"")+'</p><div class="anim" id="an-'+ctx.p+q.id+'"></div>'+
+   '<details'+(ctx.mode==="seance"?" open":"")+'><summary class="btn ghost sm" style="list-style:none">Tableau du document</summary><div class="tscroll" style="margin-top:8px"><table class="dtable"><thead><tr>'+d.table[0].map(c=>'<th scope="col">'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+d.table.slice(1).map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+esc(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join("")+'</tr>').join("")+'</tbody></table></div></details>';
+  const an=box.querySelector(".anim"),key=q.spec.an,fn=ANIMS[key];
+  if(!fn){an.innerHTML='<p class="anote">Animation à venir.</p>';return;}
+  const api={solved:()=>!!ctx.st(q).done,_s:[],onSolve(f){this._s.push(f);}};
+  ctx.apis[q.id]=api;
+  try{fn(an,api);}catch(e){console.error(e);an.innerHTML='<p class="anote">Animation indisponible.</p>';}
+}
+
+/* ---------- outils d'animation ---------- */
+const NS="http://www.w3.org/2000/svg";
+function E(tag,at,par){const e=document.createElementNS(NS,tag);if(at)for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+function TX(par,x,y,s,at){const t=E("text",Object.assign({x:x,y:y},at||{}),par);t.textContent=s;if(at&&at.fill)t.style.fill=at.fill;if(at&&at["font-size"])t.style.fontSize=at["font-size"]+"px";return t;}
+function stage(box,w,h,label){const wr=document.createElement("div");wr.className="stage-wrap";const s=E("svg",{viewBox:"0 0 "+w+" "+h,class:"stg",role:"img","aria-label":label||"Animation"});wr.appendChild(s);box.appendChild(wr);return s;}
+function ctl(box,defs){const r=document.createElement("div");r.className="actl";const bs=defs.map(d=>{const b=document.createElement("button");b.className="btn ghost sm";b.textContent=d[0];b.onclick=()=>d[1](b);if(d[2])b.setAttribute("aria-pressed","false");r.appendChild(b);return b;});box.appendChild(r);return bs;}
+function press(bs,b){bs.forEach(x=>{if(x.hasAttribute("aria-pressed"))x.setAttribute("aria-pressed",x===b?"true":"false");});}
+function live(box,t){const p=document.createElement("p");p.className="alive";p.setAttribute("aria-live","polite");p.textContent=t||"";box.appendChild(p);return p;}
+function note(box,t,sim){if(sim){const s=document.createElement("span");s.className="simtag";s.textContent="⚠︎ Valeurs simulées";box.appendChild(s);}if(t){const p=document.createElement("p");p.className="anote";p.textContent=t;box.appendChild(p);}}
+let LOOPS=[];
+function loop(fn){const o={on:true,last:0};const f=ts=>{if(!o.on)return;const dt=o.last?Math.min(.1,(ts-o.last)/1000):0;o.last=ts;if(fn(dt,ts)===false){o.on=false;return;}requestAnimationFrame(f);};requestAnimationFrame(f);LOOPS.push(o);return o;}
+function stopLoops(){LOOPS.forEach(o=>o.on=false);LOOPS=[];}
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+function tween(ms,fn,done){if(RM)ms=1;let t=0;return loop(dt=>{t+=dt*1000;const u=Math.min(1,t/ms);fn(ease(u),u);if(u>=1){if(done)done();return false;}});}
+const lerp=(a,b,u)=>a+(b-a)*u;
+function hash(k){const x=Math.sin(k*12.9898+78.233)*43758.5453;return x-Math.floor(x);}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||"#888";}
+/* graphique réactif : cfg {xmax,xstep,xlab,ymin,ymax,ystep,ylab,f(x),dec,band:[lo,hi],bandLab,col} */
+function chart(box,cfg){
+  const wr=document.createElement("div");wr.className="stage-wrap";box.appendChild(wr);
+  const rd=document.createElement("p");rd.className="alive";rd.setAttribute("aria-live","polite");rd.textContent="Touche la courbe pour lire une valeur.";box.appendChild(rd);
+  const o={p:0,sel:null};
+  function draw(){
+    const W=Math.max(280,wr.clientWidth||600),fs=Math.max(14,Math.round((parseFloat(getComputedStyle(document.documentElement).fontSize)||22)*.7)),H=Math.round(Math.max(240,Math.min(W*.55,fs*17)));
+    const L=fs*3.4,R=fs*1.2,T=fs*1.2,B=fs*3.4,pw=W-L-R,ph=H-T-B;
+    const X=x=>L+x/cfg.xmax*pw,Y=y=>T+ph-(y-cfg.ymin)/(cfg.ymax-cfg.ymin)*ph;o.X=X;o.L=L;o.pw=pw;
+    wr.innerHTML="";const s=E("svg",{viewBox:"0 0 "+W+" "+H,class:"stg",role:"img","aria-label":cfg.aria||cfg.ylab},wr);s.style.fontSize=fs+"px";
+    const st={"font-size":fs};
+    if(cfg.band){E("rect",{x:L,y:Y(cfg.band[1]),width:pw,height:Y(cfg.band[0])-Y(cfg.band[1]),fill:"var(--ok-soft)"},s);if(cfg.bandLab)TX(s,L+pw-6,Y(cfg.band[1])+fs+2,cfg.bandLab,Object.assign({"text-anchor":"end",fill:"var(--ok)"},st)).style.fill="var(--ok)";}
+    for(let y=cfg.ymin;y<=cfg.ymax+1e-9;y+=cfg.ystep){E("line",{x1:L,x2:L+pw,y1:Y(y),y2:Y(y),class:"ln"},s);TX(s,L-6,Y(y)+fs*.35,frn(+y.toFixed(3)),Object.assign({"text-anchor":"end",class:"m"},st));}
+    for(let x=0;x<=cfg.xmax+1e-9;x+=cfg.xstep){E("line",{x1:X(x),x2:X(x),y1:T,y2:T+ph,class:"ln"},s);TX(s,X(x),T+ph+fs*1.2,cfg.xfmt?cfg.xfmt(x):frn(x),Object.assign({"text-anchor":"middle",class:"m"},st));}
+    E("path",{d:"M"+L+" "+T+"V"+(T+ph)+"H"+(L+pw),fill:"none",class:"tk"},s);
+    if(cfg.zero!=null)E("line",{x1:L,x2:L+pw,y1:Y(cfg.zero),y2:Y(cfg.zero),stroke:"var(--muted)","stroke-dasharray":"6 5"},s);
+    TX(s,L+pw/2,H-6,cfg.xlab,Object.assign({"text-anchor":"middle",class:"b"},st));
+    const yl=TX(s,0,0,cfg.ylab,Object.assign({"text-anchor":"middle",class:"b",transform:"translate("+(fs*1.05)+" "+(T+ph/2)+") rotate(-90)"},st));
+    const SER=cfg.series||[{f:cfg.f,col:cfg.col}];
+    if(o.p>0){SER.forEach(se=>{let d="";const n=Math.max(60,Math.round(pw/3));for(let i=0;i<=n;i++){const x=Math.min(o.p,cfg.xmax*i/n);d+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(se.f(x)).toFixed(1);if(x>=o.p)break;}
+      E("path",{d:d,fill:"none",stroke:se.col||"var(--bad)","stroke-width":3.5,"stroke-linejoin":"round","stroke-dasharray":se.dash||""},s);
+      E("circle",{cx:X(o.p),cy:Y(se.f(o.p)),r:6,fill:se.col||"var(--bad)"},s);});
+      if(cfg.series)cfg.series.forEach((se,i)=>{E("line",{x1:L+10,x2:L+40,y1:T+12+i*(fs+8),y2:T+12+i*(fs+8),stroke:se.col,"stroke-width":4,"stroke-dasharray":se.dash||""},s);TX(s,L+48,T+12+i*(fs+8)+fs*.35,se.lab,Object.assign({class:"b"},st));});}
+    else TX(s,L+pw/2,T+ph/2,"Appuie sur « Lancer »",Object.assign({"text-anchor":"middle",class:"m"},st));
+    if(o.sel!=null&&o.sel<=o.p+1e-9){const x=o.sel;E("line",{x1:X(x),x2:X(x),y1:T,y2:T+ph,stroke:"var(--teal)","stroke-dasharray":"4 4"},s);SER.forEach(se=>E("circle",{cx:X(x),cy:Y(se.f(x)),r:7,fill:"var(--teal)"},s));}
+    s.addEventListener("pointerdown",e=>{const r=s.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;let x=(px-L)/pw*cfg.xmax;x=Math.round(x/(cfg.snap||cfg.xstep))*(cfg.snap||cfg.xstep);if(x<0||x>o.p+1e-9){o.sel=null;rd.textContent="Touche la courbe pour lire une valeur.";}else{o.sel=x;rd.textContent=cfg.read(x,cfg.f?cfg.f(x):null);}draw();});
+  }
+  o.set=p=>{o.p=p;draw();};o.draw=draw;
+  let ro=null;if(window.ResizeObserver){let lw=0;ro=new ResizeObserver(()=>{const w=wr.clientWidth;if(Math.abs(w-lw)>2){lw=w;draw();}});ro.observe(wr);CLEAN.push(()=>ro.disconnect());}
+  draw();return o;
+}
+/* contrôles Lancer / Pause / Recommencer pour une progression 0→max */
+function player(box,max,speed,onP,onEnd){
+  const o={p:0,run:false};let lp=null;
+  const bs=ctl(box,[["▶ Lancer",()=>{if(o.p>=max)o.p=0;if(RM){o.p=max;onP(o.p);end();return;}o.run=true;upd();lp=loop(dt=>{if(!o.run)return false;o.p=Math.min(max,o.p+dt*speed);onP(o.p);if(o.p>=max){o.run=false;end();upd();return false;}});}],["⏸ Pause",()=>{o.run=false;upd();}],["↺ Recommencer",()=>{o.run=false;o.p=0;onP(0);upd();}]]);
+  function end(){if(onEnd)onEnd();}
+  function upd(){bs[0].disabled=o.run;bs[1].disabled=!o.run;}
+  upd();o.bs=bs;return o;
+}
+
+/* ===================== ANIMATIONS · Maîtriser la reproduction ===================== */
+const ANIMS={};
+const G=(par,at)=>E("g",at||{},par);
+function hidden(el,h){el.style.display=h?"none":"";}
+function piece(pts){return x=>{if(x<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++){if(x<=pts[i][0]){const k=(x-pts[i-1][0])/(pts[i][0]-pts[i-1][0]);return lerp(pts[i-1][1],pts[i][1],k);}}return pts[pts.length-1][1];};}
+function slider(box,label,min,max,val,step,on){const w=document.createElement("div");w.className="field";const id="sl"+Math.random().toString(36).slice(2,8);
+  w.innerHTML='<label for="'+id+'">'+esc(label)+'</label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" style="width:100%;height:48px;accent-color:var(--teal)">';
+  box.appendChild(w);const i=w.querySelector("input");i.addEventListener("input",()=>on(+i.value));return i;}
+function seq(steps,done){let i=0;const o={stop:false};(function next(){if(o.stop)return;if(i>=steps.length){if(done)done();return;}const st=steps[i++];tween(st[0],st[1],next);})();return o;}
+function sperm(par,k){const g=G(par),tail=E("path",{d:"",fill:"none",stroke:"var(--ink)","stroke-width":1.6,"stroke-linecap":"round"},g),head=E("ellipse",{cx:0,cy:0,rx:6*(k||1),ry:3.6*(k||1),fill:"var(--info)",stroke:"var(--ink)","stroke-width":1},g);
+  return {g,head,set(x,y,ang,t){let d="M-5 0";for(let i=1;i<=8;i++)d+=" L"+(-5-i*3.2*(k||1)).toFixed(1)+" "+(Math.sin(t*14+i*.9)*i*.55).toFixed(1);tail.setAttribute("d",d);g.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+") rotate("+ang.toFixed(1)+")");}};}
+const C_OV="#f5b301",C_HCG="#8e24aa",C_PINK="#ec407a";
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const seg=(P,a,b)=>clamp((P-a)/(b-a),0,1);
+
+/* Appareil reproducteur de la femme : même dessin que le cycle de « Devenir adulte » (muqueuse épaisse) */
+function appareil(s){
+  const TL=E("path",{d:"M252 96 C200 60 140 70 112 108",fill:"none",stroke:"#d98a9e","stroke-width":13,"stroke-linecap":"round"},s);
+  const TR=E("path",{d:"M388 96 C440 60 500 70 528 108",fill:"none",stroke:"#d98a9e","stroke-width":13,"stroke-linecap":"round"},s);
+  E("ellipse",{cx:96,cy:136,rx:30,ry:21,fill:"#fde7d6",stroke:"#c98b6b","stroke-width":2.5},s);E("ellipse",{cx:544,cy:136,rx:30,ry:21,fill:"#fde7d6",stroke:"#c98b6b","stroke-width":2.5},s);
+  const fol=E("circle",{cx:540,cy:134,r:15,fill:"#f5d76e",stroke:"#a8674a","stroke-width":2},s);
+  E("path",{d:"M236 84 Q320 60 404 84 Q416 190 352 268 H288 Q224 190 236 84Z",fill:"#e9a3b3",stroke:"#b5647a","stroke-width":3},s);
+  const out=i=>"M"+(250+i)+" "+(92+i*.5)+" Q320 "+(72+i*.8)+" "+(390-i)+" "+(92+i*.5)+" Q"+(400-i*1.3)+" 186 "+(346-i*.5)+" "+(258-i*.3)+" H"+(294+i*.5)+" Q"+(240+i*1.3)+" 186 "+(250+i)+" "+(92+i*.5)+"Z";
+  E("path",{d:out(0),fill:"#c2185b",opacity:.85},s);E("path",{d:out(30),fill:"#fff5f7"},s);
+  E("rect",{x:298,y:262,width:44,height:72,rx:8,fill:"#f3c6d0",stroke:"#b5647a","stroke-width":2.5},s);
+  const lb=(t,x,y,a)=>TX(s,x,y,t,{"text-anchor":a||"middle","font-size":14,class:"b"});
+  lb("ovaire",96,180);lb("ovaire",544,180);lb("trompe",166,52);lb("trompe",474,52);lb("vagin",352,318,"start");
+  lb("utérus",204,240,"end");E("line",{x1:208,y1:236,x2:258,y2:206,stroke:"var(--ink)","stroke-width":1.3},s);
+  lb("muqueuse",432,236,"start");E("line",{x1:366,y1:206,x2:428,y2:230,stroke:"var(--ink)","stroke-width":1.3},s);
+  /* trajets (invisibles) du vagin jusqu'à l'entrée de chaque trompe */
+  const hid=d=>E("path",{d,fill:"none",stroke:"none"},s);
+  const side=[[hid("M320 328 L320 262 C322 214 290 150 282 112 L252 96"),TL],[hid("M320 328 L320 262 C318 214 350 150 358 112 L388 96"),TR]].map(z=>({a:z[0],t:z[1],la:z[0].getTotalLength(),lt:z[1].getTotalLength()}));
+  const desc=hid("M388 96 L360 110 C352 124 346 142 346 160");
+  return {TL,TR,fol,side,desc,dl:desc.getTotalLength()};
+}
+function onRoute(r,d){return d<=r.la?r.a.getPointAtLength(Math.max(0,d)):r.t.getPointAtLength(Math.min(r.lt,d-r.la));}
+/* embryon : n cellules (1, 2, 4, 8, 16) ou blastocyste (n = 0) dans son enveloppe */
+function embryo(g,n){g.innerHTML="";E("circle",{r:10,fill:"#fff3c4",stroke:"#8a6500","stroke-width":1.4},g);
+  const cell=(x,y,r)=>E("circle",{cx:x,cy:y,r,fill:C_OV,stroke:"#8a6500","stroke-width":.8},g);
+  if(n===1){cell(0,0,7);E("circle",{r:2,fill:"#6d4c00"},g);}
+  else if(n===2){cell(-4,0,4.6);cell(4,0,4.6);}
+  else if(n===4){[[-3.6,-3.6],[3.6,-3.6],[-3.6,3.6],[3.6,3.6]].forEach(p=>cell(p[0],p[1],3.7));}
+  else if(n===8){cell(0,0,2.8);for(let i=0;i<7;i++){const a=i/7*Math.PI*2;cell(Math.cos(a)*5.6,Math.sin(a)*5.6,2.7);}}
+  else if(n===16){for(let i=0;i<11;i++){const a=i/11*Math.PI*2;cell(Math.cos(a)*6.6,Math.sin(a)*6.6,2);}for(let i=0;i<5;i++){const a=i/5*Math.PI*2;cell(Math.cos(a)*2.8,Math.sin(a)*2.8,1.9);}}
+  else{for(let i=0;i<16;i++){const a=i/16*Math.PI*2;E("ellipse",{cx:Math.cos(a)*7.7,cy:Math.sin(a)*7.7,rx:2.2,ry:1.3,transform:"rotate("+(a*180/Math.PI+90)+" "+(Math.cos(a)*7.7)+" "+(Math.sin(a)*7.7)+")",fill:C_OV,stroke:"#8a6500","stroke-width":.6},g);}
+    [[-3.6,-2],[-3.6,2],[-1.4,0]].forEach(p=>cell(p[0],p[1],2.2));}
+}
+function nCells(day){return day<1?1:day<2?2:day<3?4:day<3.8?8:day<4.6?16:0;}
+
+/* 1 et 3 · Le trajet des cellules reproductrices, avec ou sans moyen de contraception */
+const METH={none:{n:"Aucun moyen"},pres:{n:"Préservatif"},pil:{n:"Pilule"},imp:{n:"Implant"},diu:{n:"Stérilet au cuivre"}};
+function parcours(box,withMeth){
+  const s=stage(box,640,372,withMeth?"Appareil reproducteur de la femme : trajet de l'ovule et des spermatozoïdes selon le moyen de contraception choisi":"Appareil reproducteur de la femme : ovulation, trajet des spermatozoïdes, fécondation dans la trompe, descente de l'embryon et nidation dans la muqueuse de l'utérus");
+  const A=appareil(s),R=A.side[1],Lf=A.side[0],AMP=R.la+R.lt*.62,ampP=R.t.getPointAtLength(R.lt*.62);
+  /* éléments propres aux moyens de contraception */
+  const xPres=G(s,{opacity:0});E("path",{d:"M304 262 L304 318 Q320 344 336 318 L336 262",fill:"rgba(79,195,247,.28)",stroke:"#0288d1","stroke-width":2.5},xPres);TX(xPres,292,300,"préservatif",{"text-anchor":"end","font-size":14,class:"b",fill:"#0277bd"});
+  const xDiu=G(s,{opacity:0});E("path",{d:"M296 132 Q320 120 344 132",fill:"none",stroke:"#90a4ae","stroke-width":5,"stroke-linecap":"round"},xDiu);E("line",{x1:320,y1:126,x2:320,y2:226,stroke:"#90a4ae","stroke-width":5,"stroke-linecap":"round"},xDiu);
+  let zz="M320 150";for(let j=1;j<=15;j++)zz+=" L"+(j%2?314:326)+" "+(150+j*4);E("path",{d:zz,fill:"none",stroke:"#c77c32","stroke-width":2.2},xDiu);TX(xDiu,196,296,"stérilet au cuivre",{"text-anchor":"middle","font-size":14,class:"b",fill:"#a0522d"});E("line",{x1:236,y1:282,x2:312,y2:206,stroke:"#a0522d","stroke-width":1.3},xDiu);
+  const xHor=G(s,{opacity:0});const xHorT=TX(xHor,24,346,"",{"font-size":14,class:"b",fill:"#6a1b9a"});
+  const xPil=G(xHor);E("rect",{x:26,y:292,width:40,height:18,rx:9,fill:"#ce93d8",stroke:"#6a1b9a","stroke-width":2},xPil);E("line",{x1:46,y1:292,x2:46,y2:310,stroke:"#6a1b9a","stroke-width":2},xPil);
+  const xImp=G(xHor);E("rect",{x:24,y:296,width:58,height:8,rx:4,fill:"#b39ddb",stroke:"#4527a0","stroke-width":1.5},xImp);
+  /* ovule, spermatozoïdes, embryon */
+  const halo=E("circle",{r:0,fill:"#f48fb1",opacity:.55},s);
+  const ovo=G(s,{opacity:0});const ovC=E("circle",{r:8.5,fill:C_OV,stroke:"#8a6500","stroke-width":2},ovo),ovN=E("circle",{r:2.4,fill:"#6d4c00"},ovo),ovM=E("circle",{r:2,fill:"var(--info)",opacity:0},ovo),ovR=E("circle",{r:11.5,fill:"none",stroke:"#8a6500","stroke-width":1.4,opacity:0},ovo);
+  const emb=G(s,{opacity:0});let embN=-1;
+  const SP=[];for(let i=0;i<27;i++){const h=hash(i+3),h2=hash(i*7+1);let side=R,dd,grp;
+    if(i<7){grp="vag";dd=10+h*40;}else if(i<15){grp="ute";dd=88+h*(R.la-130);}else if(i<21){grp="tube";side=Lf;dd=Lf.la+Lf.lt*(.3+h*.4);}else{grp="tube";dd=i===21?AMP-11:R.la+R.lt*(.34+h*.24);}
+    const o=sperm(s,.55);const t0=.9+(i===21?.02:h2*.28),t1=t0+2.05*dd/AMP;SP.push({o,side,dd,grp,t0,t1:Math.min(t1,i===21?3.05:3.25),k:i});}
+  /* textes */
+  const tm=TX(s,18,30,"",{class:"b","font-size":19}),cnt=TX(s,622,30,"",{"text-anchor":"end","font-size":15,class:"b",fill:"var(--info)"});
+  const msg=live(box,"");let mode="none",P=0,t=0;
+  function setMode(m){mode=m;xPres.setAttribute("opacity",m==="pres"?1:0);xDiu.setAttribute("opacity",m==="diu"?1:0);xHor.setAttribute("opacity",m==="pil"||m==="imp"?1:0);
+    xPil.setAttribute("opacity",m==="pil"?1:0);xImp.setAttribute("opacity",m==="imp"?1:0);xHorT.textContent=m==="pil"?"pilule : un comprimé par jour":m==="imp"?"implant : sous la peau du bras":"";
+    A.fol.setAttribute("r",m==="pil"||m==="imp"?6:15);A.fol.setAttribute("fill",m==="pil"||m==="imp"?"#fbd0b6":"#f5d76e");draw();}
+  function draw(){
+    const noOv=mode==="pil"||mode==="imp",fec=mode==="none",day=(P-3.2)/6*7;
+    /* ovule : ovulation puis attente dans la trompe */
+    if(noOv||P<=0){ovo.setAttribute("opacity",0);}
+    else{const u=seg(P,0,1);let x,y;if(u<.2){x=lerp(540,528,u/.2);y=lerp(134,108,u/.2);}else{const p=R.t.getPointAtLength(R.lt*(1-(u-.2)/.8*.38));x=p.x;y=p.y;}
+      ovo.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+")");const fade=fec?0:seg(P,4.2,5.2);ovo.setAttribute("opacity",fec&&P>=3.6?0:1-fade);}
+    if(!noOv)A.fol.setAttribute("r",P>0.2?0:15);
+    const fz=fec?seg(P,3.05,3.45):0;ovR.setAttribute("opacity",fec&&P>=3.3?1:0);ovM.setAttribute("opacity",fec&&P>=3.3&&P<3.6?1:0);ovM.setAttribute("cx",lerp(6,0,seg(P,3.3,3.6)));
+    /* spermatozoïdes */
+    SP.forEach(q=>{let d=q.dd;if(mode==="pres")d=6+hash(q.k*5)*30;else if(mode==="diu"&&d>100)d=96+hash(q.k*11)*(q.side.la-140);
+      const u=seg(P,q.t0,q.t1),cur=d*ease(u);let p=onRoute(q.side,cur),p2=onRoute(q.side,cur+3),ang=Math.atan2(p2.y-p.y,p2.x-p.x)*180/Math.PI,x=p.x,y=p.y;
+      const w=(hash(q.k*3+2)-.5)*(cur<q.side.la-40?18:5),nx=-(p2.y-p.y)/3,ny=(p2.x-p.x)/3;x+=nx*w;y+=ny*w;
+      if(u>=1){x+=Math.sin(t*2.1+q.k)*2.5;y+=Math.cos(t*1.7+q.k*2)*2.5;ang+=Math.sin(t*3+q.k)*25;}
+      const winner=fec&&q.k===21;if(winner&&P>=3.05){x=lerp(x,ampP.x,fz);y=lerp(y,ampP.y,fz);}
+      let op=P<.88?0:1;
+      if(winner)op=P>=3.3?0:op;
+      else if(mode==="pres")op*=1-seg(P,3.4,4.2);
+      else if(mode==="diu"&&q.grp!=="vag")op*=1-seg(P,q.t1+.4,q.t1+1);
+      else if(q.grp==="tube")op*=1-seg(P,3.6,4.6);
+      else op*=1-seg(P,q.t1,q.t1+.6);
+      q.o.head.setAttribute("fill",mode==="diu"&&u>=1&&q.grp!=="vag"?"#9e9e9e":"var(--info)");
+      q.o.set(x,y,ang,u>=1&&mode==="diu"&&q.grp!=="vag"?0:t);q.o.g.setAttribute("opacity",op);});
+    /* embryon : divisions, descente, nidation */
+    if(fec&&P>=3.6){const n=nCells(day);if(n!==embN){embN=n;embryo(emb,n);}let x,y;
+      if(day<4){const p=R.t.getPointAtLength(R.lt*.62*(1-ease(clamp(day/4,0,1))));x=p.x;y=p.y;}
+      else if(day<5.5){const p=A.desc.getPointAtLength(A.dl*ease((day-4)/1.5));x=p.x;y=p.y;}
+      else if(day<6.3){x=346;y=160+Math.sin(t*2)*2;}
+      else{const u=ease(clamp((day-6.3)/.7,0,1));x=lerp(346,372,u);y=160;}
+      emb.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+")");emb.setAttribute("opacity",1);
+      const hu=clamp((day-6.3)/.7,0,1);halo.setAttribute("cx",x);halo.setAttribute("cy",y);halo.setAttribute("r",hu*20);}
+    else{emb.setAttribute("opacity",0);halo.setAttribute("r",0);}
+    /* temps et compteur */
+    tm.textContent=P<=0?"Jour 14 du cycle":P<.9?"Ovulation (jour 14 du cycle)":P<3.2?"Quelques heures après le rapport":fec?"Jour "+Math.min(7,Math.floor(day+1e-6))+" après la fécondation":"Quelques jours plus tard";
+    cnt.textContent=P<.88?"":P<1.8||(mode==="pres"&&P<4.2)?"spermatozoïdes : ≈ 200 millions":mode==="pres"?"":P<2.6?"spermatozoïdes : quelques millions":P<3.3?(mode==="diu"?"":"spermatozoïdes : quelques centaines"):fec&&P<4.4?"un seul entre dans l'ovule":"";
+    let m;
+    if(P<=0)m=withMeth?"Choisis un moyen, puis lance l'animation.":"Lance l'animation.";
+    else if(P<.9)m=noOv?"Jour 14 : observe l'ovaire.":"Ovulation : un ovule quitte l'ovaire et entre dans la trompe.";
+    else if(P<1.8)m=mode==="pres"?"Des millions de spermatozoïdes sont déposés… observe où ils se trouvent.":"Environ 200 millions de spermatozoïdes sont déposés dans le vagin ; beaucoup ne passent pas le col de l'utérus.";
+    else if(P<3.2)m=mode==="pres"?"Les spermatozoïdes restent dans le préservatif.":mode==="diu"?"Dans l'utérus, près du stérilet, les spermatozoïdes ralentissent puis s'arrêtent.":"Les spermatozoïdes remontent l'utérus ; quelques centaines seulement atteignent les trompes.";
+    else if(!fec)m=mode==="pres"?"Fin : les spermatozoïdes sont restés dans le préservatif ; aucun n'a atteint l'utérus. Pas de fécondation, pas de grossesse.":mode==="diu"?"Fin : aucun spermatozoïde n'a atteint l'ovule, qui disparaît au bout de 24 h. Pas de fécondation, pas de grossesse.":"Fin : les spermatozoïdes ont atteint les trompes, mais aucun ovule n'a quitté l'ovaire. Pas de fécondation, pas de grossesse.";
+    else if(P<3.6)m="Un seul spermatozoïde entre dans l'ovule : la cellule-œuf est formée.";
+    else if(day<4)m="La cellule-œuf se divise en descendant la trompe : 2, 4, 8, 16 cellules…";
+    else if(day<6.3)m="L'embryon arrive dans la cavité de l'utérus.";
+    else if(day<7-1e-6)m="L'embryon s'enfonce dans la muqueuse de l'utérus.";
+    else m="Jour 7 : l'embryon est implanté dans la muqueuse de l'utérus. Une grossesse commence.";
+    msg.textContent=m;}
+  if(!RM)loop(dt=>{t+=dt;draw();});
+  let pl=null;
+  if(withMeth){const keys=Object.keys(METH);const bs=ctl(box,keys.map(k=>[METH[k].n,b=>{press(bs,b);setMode(k);if(pl)pl.bs[2].click();},1]));press(bs,bs[0]);}
+  pl=player(box,10,.78,p=>{P=p;draw();});
+  setMode("none");
+  note(box,withMeth?"Schéma simplifié, vu de face. Le préservatif est représenté dans le vagin pour montrer son rôle de barrière.":"Schéma simplifié, vu de face. Les cellules ne sont pas à l'échelle : un ovule mesure 0,1 mm, un spermatozoïde 0,06 mm.");
+}
+ANIMS.voyage=(box)=>parcours(box,false);
+ANIMS.contra=(box)=>parcours(box,true);
+
+/* 2 · Test de grossesse virtuel */
+ANIMS.test=(box)=>{
+  const s=stage(box,640,280,"Test de grossesse virtuel : une goutte d'urine est déposée sur la bandelette ; la bande C apparaît toujours, la bande T seulement si l'urine contient assez d'hCG");
+  const W=[{n:"Mme A",h:0},{n:"Mme B",h:90},{n:"Mme C",h:0}],X0=[60,150,240];
+  const sel=E("rect",{x:0,y:58,width:80,height:150,rx:12,fill:"var(--teal-soft)",stroke:"var(--teal)","stroke-width":2.5,opacity:0},s);
+  W.forEach((w,i)=>{const g=G(s,{transform:"translate("+X0[i]+" 140)"});E("path",{d:"M-24 -48 L24 -48 L20 40 Q0 50 -20 40Z",fill:"#fff",stroke:"var(--muted)","stroke-width":2.5},g);E("path",{d:"M-22.4 -12 L22.4 -12 L20 40 Q0 50 -20 40Z",fill:"#f2d64b",opacity:.8},g);TX(g,0,76,w.n,{"text-anchor":"middle","font-size":15,class:"b"});});
+  const st=G(s);E("rect",{x:300,y:118,width:320,height:50,rx:8,fill:"#ffffff",stroke:"var(--muted)","stroke-width":2.5},st);E("rect",{x:302,y:120,width:62,height:46,rx:6,fill:"#eceff1"},st);
+  E("rect",{x:430,y:128,width:162,height:30,rx:6,fill:"#fafafa",stroke:"#90a4ae","stroke-width":1.5},st);
+  TX(s,478,108,"T",{"text-anchor":"middle","font-size":17,class:"b"});TX(s,546,108,"C",{"text-anchor":"middle","font-size":17,class:"b"});TX(s,333,190,"dépôt de l'urine",{"text-anchor":"middle","font-size":13,class:"m"});TX(s,511,190,"fenêtre de lecture",{"text-anchor":"middle","font-size":13,class:"m"});
+  const front=E("rect",{x:302,y:120,width:0,height:46,fill:"#f8bbd0",opacity:.55},s);
+  const bT=E("rect",{x:475,y:130,width:7,height:26,fill:"#ad1457",opacity:0},s),bC=E("rect",{x:543,y:130,width:7,height:26,fill:"#ad1457",opacity:0},s);
+  const drop=E("circle",{r:7,fill:"#f2d64b",stroke:"#b59b00","stroke-width":1.5,opacity:0},s);
+  const res=TX(s,460,240,"Choisis une urine à tester.",{"text-anchor":"middle","font-size":17,class:"b"});
+  const msg=live(box,"Choisis l'urine d'une des trois femmes.");let run=null;
+  function test(i){if(run)run.stop=true;const w=W[i];sel.setAttribute("x",X0[i]-40);sel.setAttribute("opacity",1);front.setAttribute("width",0);bT.setAttribute("opacity",0);bC.setAttribute("opacity",0);res.textContent="Test en cours…";msg.textContent="Test de l'urine de "+w.n+"…";
+    run=seq([[700,u=>{drop.setAttribute("opacity",u<1?1:0);drop.setAttribute("cx",lerp(X0[i],333,u));drop.setAttribute("cy",100-Math.sin(u*Math.PI)*60+u*43);}],
+      [1500,u=>{front.setAttribute("width",316*u);}],[500,u=>{bC.setAttribute("opacity",u);bT.setAttribute("opacity",w.h>=SEUIL?u:0);}]],
+      ()=>{const r=w.h>=SEUIL?"bandes C et T":"bande C seulement";res.textContent=w.n+" : "+r;msg.textContent="Résultat pour "+w.n+" : "+r+".";});}
+  const bs=ctl(box,W.map((w,i)=>["Urine de "+w.n,b=>{press(bs,b);test(i);},1]));
+  note(box,"Bandelette simplifiée : la bande T apparaît quand la quantité d'hCG dépasse le seuil du test.");
+};
+
+/* 2 · Quantité d'hCG dans l'urine après la fécondation */
+ANIMS.hcg=(box)=>{
+  note(box,"",true);
+  const f=piece(HCG);
+  const c=chart(box,{xmax:16,xstep:2,snap:.5,xlab:"Jours après la fécondation",ymin:0,ymax:125,ystep:25,ylab:"hCG dans l'urine (u.a.)",band:[SEUIL,125],bandLab:"détectée par le test",f,col:C_HCG,
+    aria:"Quantité d'hCG dans l'urine en fonction du nombre de jours après la fécondation",read:(x,y)=>"Jour "+frn(x,1)+" : hCG ≈ "+frn(y,0)+" u.a., "+(y>=SEUIL?"détectée par le test.":"non détectée par le test.")});
+  const msg=live(box,"Lance le tracé.");
+  player(box,16,2.4,p=>{c.set(p);msg.textContent=p<=0?"Lance le tracé.":"Jour "+frn(p,1)+" après la fécondation";});
+  const d=document.createElement("details");d.innerHTML='<summary class="btn ghost sm" style="list-style:none">Tableau des valeurs</summary><div class="tscroll" style="margin-top:8px"><table class="dtable"><thead><tr><th scope="col">Jour après la fécondation</th><th scope="col">hCG (u.a.)</th><th scope="col">Détectée par le test ?</th></tr></thead><tbody>'+
+    [0,7,8,9,10,11,12,13,14,15,16].map(j=>{const v=f(j);return '<tr><th scope="row">'+j+'</th><td>'+frn(v,0)+'</td><td>'+(v>=SEUIL?"oui":"non")+'</td></tr>';}).join("")+'</tbody></table></div>';box.appendChild(d);
+  note(box,"u.a. : unité arbitraire. Seuil du test : "+SEUIL+" u.a.");
+};
+
+/* 3 · Efficacité : grossesses non prévues pour 100 couples pendant un an */
+const EFFI=[{n:"Aucune contraception",v:[85,85]},{n:"Préservatif",v:[13,2]},{n:"Pilule",v:[7,.3]},{n:"Stérilet au cuivre",v:[.8,.6]},{n:"Implant",v:[.1,.1]}];
+ANIMS.effi=(box)=>{
+  const s=stage(box,640,330,"100 couples pendant un an : les couples ayant une grossesse non prévue se colorent selon le moyen de contraception et la façon de l'utiliser");
+  const ord=[...Array(100).keys()].sort((a,b)=>hash(a*13+5)-hash(b*13+5)),dots=[];
+  for(let i=0;i<100;i++){const c=i%10,r=Math.floor(i/10);dots.push(E("circle",{cx:34+c*29,cy:28+r*29,r:11,fill:"var(--surface-2)",stroke:"var(--muted)","stroke-width":1.5},s));}
+  const tN=TX(s,470,46,"",{"text-anchor":"middle","font-size":18,class:"b"}),tU=TX(s,470,72,"",{"text-anchor":"middle","font-size":15,class:"m"}),tM=TX(s,470,118,"",{"text-anchor":"middle","font-size":16,class:"b"});
+  TX(s,470,160,"Grossesses non prévues",{"text-anchor":"middle","font-size":15,class:"b"});const tV=TX(s,470,206,"",{"text-anchor":"middle","font-size":40,class:"b",fill:C_PINK}),tS=TX(s,470,234,"",{"text-anchor":"middle","font-size":14,class:"m"});
+  E("circle",{cx:368,cy:290,r:9,fill:"var(--surface-2)",stroke:"var(--muted)","stroke-width":1.5},s);TX(s,384,295,"couple",{"font-size":14});E("circle",{cx:470,cy:290,r:9,fill:C_PINK,stroke:"var(--muted)","stroke-width":1.5},s);TX(s,486,295,"grossesse non prévue",{"font-size":14});
+  const msg=live(box,"");let mi=0,us=0,P=0;
+  function draw(){const v=EFFI[mi].v[us],k=Math.floor(v*Math.min(12,P)/12+1e-9);dots.forEach((d,i)=>d.setAttribute("fill",ord.indexOf(i)<k?C_PINK:"var(--surface-2)"));
+    tN.textContent=EFFI[mi].n;tU.textContent=us?"utilisation parfaite":"utilisation courante";tM.textContent="Mois : "+Math.floor(P)+" / 12";
+    const done=P>=12;tV.textContent=done?frn(v,1)+" / 100":P>0?k+" / 100":"?";tS.textContent=done&&v<1?"moins d'un couple sur 100 (≈ "+frn(v*10,0)+" sur 1 000)":done?"couples en un an":"";
+    msg.textContent=P<=0?"Choisis un moyen et une utilisation, puis lance l'année.":done?EFFI[mi].n+", "+(us?"utilisation parfaite":"utilisation courante")+" : "+frn(v,1)+" grossesse"+(v>=2?"s":"")+" non prévue"+(v>=2?"s":"")+" pour 100 couples en un an.":"Mois "+Math.floor(P)+" sur 12…";}
+  let pl=null;const rs=()=>{if(pl)pl.bs[2].click();else draw();};
+  const b1=ctl(box,EFFI.map((e,i)=>[e.n,b=>{press(b1,b);mi=i;rs();},1]));press(b1,b1[0]);
+  const b2=ctl(box,[["Utilisation courante",b=>{press(b2,b);us=0;rs();},1],["Utilisation parfaite",b=>{press(b2,b);us=1;rs();},1]]);press(b2,b2[0]);
+  pl=player(box,12,2.4,p=>{P=p;draw();});draw();
+  const d=document.createElement("details");d.innerHTML='<summary class="btn ghost sm" style="list-style:none">Tableau des valeurs</summary><div class="tscroll" style="margin-top:8px"><table class="dtable"><thead><tr><th scope="col">Moyen</th><th scope="col">Utilisation courante</th><th scope="col">Utilisation parfaite</th></tr></thead><tbody>'+
+    EFFI.map(e=>'<tr><th scope="row">'+esc(e.n)+'</th><td>'+frn(e.v[0],1)+'</td><td>'+frn(e.v[1],1)+'</td></tr>').join("")+'</tbody></table></div>';box.appendChild(d);
+  note(box,"Données réelles : nombre de grossesses non prévues pour 100 couples pendant la première année d'utilisation. Utilisation courante : avec les oublis et les erreurs ; utilisation parfaite : toujours bien utilisé. D'après Trussell et coll., Contraceptive Technology (2018), repris par le Guttmacher Institute (2020).");
+};
+
+/* 4 · Expérience des verres : propagation d'une IST */
+ANIMS.verres=(box)=>{
+  const s=stage(box,640,462,"Seize verres numérotés ; à chaque tour, les verres échangent du liquide deux par deux ; le révélateur colore en rose les verres contaminés");
+  const pos=i=>[95+(i%4)*150,72+Math.floor(i/4)*96];
+  const LN=G(s),CUPS=[];
+  for(let i=0;i<16;i++){const p=pos(i),g=G(s,{transform:"translate("+p[0]+" "+p[1]+")"});const liq=E("path",{d:"M-20.2 -6 L20.2 -6 L17 26 L-17 26Z",fill:"#e1f5fe"},g);E("path",{d:"M-23 -30 L23 -30 L18 27 L-18 27Z",fill:"none",stroke:"var(--ink)","stroke-width":2.2},g);
+    TX(g,0,50,"n°"+(i+1),{"text-anchor":"middle","font-size":18,class:"b"});CUPS.push({g,liq});}
+  const drops=[0,1].map(()=>E("circle",{r:5,fill:"#4fc3f7",stroke:"var(--ink)","stroke-width":1,opacity:0},s));
+  const indic=E("circle",{r:6,fill:"#ad1457",opacity:0},s);
+  const sit=TX(s,320,450,"",{"text-anchor":"middle","font-size":18,class:"b"});
+  const msg=live(box,""),sr=document.createElement("p");sr.className="sr";sr.setAttribute("aria-live","polite");box.appendChild(sr);
+  const SIT=["Personne ne se protège","Une paire sur deux se protège","Tout le monde se protège"];
+  let mode=0,tour=0,rev=false,busy=null;
+  function reset(){if(busy)busy.stop=true;busy=null;tour=0;rev=false;LN.innerHTML="";CUPS.forEach(c=>c.liq.setAttribute("fill","#e1f5fe"));drops.forEach(d=>d.setAttribute("opacity",0));indic.setAttribute("opacity",0);sr.textContent="";upd("Situation : "+SIT[mode].toLowerCase()+". Fais le tour n°1.");}
+  function upd(m){sit.textContent=SIT[mode]+" · tour "+tour+" / 3"+(rev?" · révélateur ajouté":"");bT.textContent=tour<3?"▶ Faire le tour n°"+(tour+1):"Les 3 tours sont faits";bT.disabled=tour>=3||!!busy||rev;bR.disabled=tour<3||rev||!!busy;if(m)msg.textContent=m;}
+  function round(){if(busy||tour>=3)return;const T=VERRES.tours[tour];LN.innerHTML="";const steps=[];
+    T.forEach((pr,i)=>{const a=pos(pr[0]),b=pos(pr[1]),pt=protege(mode,i);let ln=null;
+      steps.push([RM?1:420,u=>{if(!ln){ln=E("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:pt?"var(--muted)":"var(--teal)","stroke-width":3,"stroke-dasharray":pt?"6 5":""},LN);if(pt)TX(LN,(a[0]+b[0])/2,(a[1]+b[1])/2+7,"🛡",{"text-anchor":"middle","font-size":20});}
+        const v=pt?Math.sin(u*Math.PI)*.42:u;drops[0].setAttribute("cx",lerp(a[0],b[0],v));drops[0].setAttribute("cy",lerp(a[1],b[1],v));drops[1].setAttribute("cx",lerp(b[0],a[0],v));drops[1].setAttribute("cy",lerp(b[1],a[1],v));drops.forEach(d=>d.setAttribute("opacity",u<1?1:0));
+        if(u>=1)ln.setAttribute("opacity",.35);}]);});
+    busy=seq(steps,()=>{busy=null;tour++;upd(tour<3?"Tour "+tour+" terminé : rien ne se voit, tous les verres ont le même aspect. Fais le tour n°"+(tour+1)+".":"Les 3 tours sont faits. Ajoute le révélateur.");});upd();}
+  function reveal(){if(busy||tour<3||rev)return;const C=contamines(mode,3),steps=[];
+    for(let i=0;i<16;i++){const p=pos(i);steps.push([RM?1:130,u=>{indic.setAttribute("opacity",u<1?1:0);indic.setAttribute("cx",p[0]);indic.setAttribute("cy",p[1]-60+u*50);if(u>=1&&C.has(i))CUPS[i].liq.setAttribute("fill",C_PINK);}]);}
+    busy=seq(steps,()=>{busy=null;rev=true;upd("Révélateur ajouté : les verres contaminés sont devenus roses. Compte-les.");sr.textContent="Verres roses : "+[...C].sort((a,b)=>a-b).map(i=>"n°"+(i+1)).join(", ")+".";});upd();}
+  const bm=ctl(box,SIT.map((n,i)=>[n,b=>{press(bm,b);mode=i;reset();},1]));press(bm,bm[0]);
+  const ba=ctl(box,[["▶ Faire le tour n°1",()=>round()],["🧪 Ajouter le révélateur",()=>reveal()],["↺ Recommencer",()=>reset()]]);const bT=ba[0],bR=ba[1];
+  reset();
+  note(box,"Modèle : chaque échange représente un rapport sexuel ; 🛡 = échange protégé par un préservatif. Un verre rose représente une personne infectée.");
+};
+
+/* 5 · La fécondation in vitro (FIV) et l'ICSI */
+ANIMS.fiv=(box)=>{
+  const s=stage(box,640,330,"Fécondation in vitro en quatre étapes : prélèvement des ovules, fécondation dans une boîte, développement des embryons, transfert d'un embryon dans l'utérus");
+  const ZT=[["1 · Prélèvement","des ovules"],["2 · Fécondation","dans une boîte"],["3 · Culture","2 à 5 jours"],["4 · Transfert","dans l'utérus"]],zb=[];
+  ZT.forEach((z,i)=>{zb.push(E("rect",{x:i*160+4,y:4,width:152,height:322,rx:12,fill:"var(--surface-2)",stroke:"var(--line)","stroke-width":2},s));TX(s,i*160+80,28,z[0],{"text-anchor":"middle","font-size":15,class:"b"});TX(s,i*160+80,47,z[1],{"text-anchor":"middle","font-size":14});
+    if(i)E("path",{d:"M"+(i*160-7)+" 300 l12 8 l-12 8z",fill:"var(--muted)"},s);});
+  /* 1 · ovaire et aiguille */
+  E("ellipse",{cx:80,cy:160,rx:52,ry:36,fill:"#fde7d6",stroke:"#c98b6b","stroke-width":2.5},s);const F1=[[58,150],[94,142],[88,176]];F1.forEach(p=>E("circle",{cx:p[0],cy:p[1],r:12,fill:"#f5d76e",stroke:"#a8674a","stroke-width":1.5},s));
+  const needle=E("line",{x1:30,y1:300,x2:30,y2:300,stroke:"#607d8b","stroke-width":3,"stroke-linecap":"round"},s);TX(s,80,250,"aiguille",{"text-anchor":"middle","font-size":13,class:"m"});
+  /* 2 · boîte */
+  E("ellipse",{cx:240,cy:180,rx:64,ry:42,fill:"#e1f5fe",stroke:"#4fa3d1","stroke-width":2.5},s);const D2=[[214,170],[250,196],[268,162]];
+  const pip=G(s,{opacity:0});E("path",{d:"M0 0 L60 40",stroke:"#78909c","stroke-width":3,fill:"none"},pip);TX(s,240,250,"boîte de culture",{"text-anchor":"middle","font-size":13,class:"m"});
+  /* 3 · embryon agrandi */
+  E("circle",{cx:400,cy:170,r:58,fill:"#e1f5fe",stroke:"#4fa3d1","stroke-width":2.5},s);const em3=G(s,{opacity:0});const dj=TX(s,400,262,"",{"text-anchor":"middle","font-size":16,class:"b"});TX(s,400,284,"étuve à 37 °C",{"text-anchor":"middle","font-size":13,class:"m"});
+  /* 4 · utérus */
+  E("path",{d:"M508 112 Q560 96 612 112 Q620 190 578 244 H542 Q500 190 508 112Z",fill:"#c2185b",opacity:.85},s);E("path",{d:"M524 122 Q560 112 596 122 Q596 182 566 228 H554 Q524 182 524 122Z",fill:"#fff5f7"},s);
+  TX(s,560,284,"utérus",{"text-anchor":"middle","font-size":13,class:"m"});const cath=E("line",{x1:560,y1:320,x2:560,y2:320,stroke:"#607d8b","stroke-width":3,"stroke-linecap":"round"},s);const em4=G(s,{opacity:0}),halo4=E("circle",{cx:590,cy:170,r:0,fill:"#f48fb1",opacity:.55},s);s.appendChild(em4);
+  /* ovules et spermatozoïdes mobiles */
+  const OV=F1.map(()=>{const g=G(s,{opacity:0});E("circle",{r:8,fill:C_OV,stroke:"#8a6500","stroke-width":1.5},g);const ring=E("circle",{r:11,fill:"none",stroke:"#8a6500","stroke-width":1.3,opacity:0},g);return {g,ring};});
+  const SPZ=[];for(let i=0;i<12;i++)SPZ.push({o:sperm(s,.5),k:i,tgt:i%3,a:hash(i+9)*Math.PI*2});
+  const msg=live(box,"");let P=0,t=0,icsi=false,emN=-1,em4N=-1;
+  function draw(){zb.forEach((z,i)=>z.setAttribute("stroke",P>0&&Math.min(3,Math.floor(P))===i&&P<4?"var(--teal)":"var(--line)"));zb.forEach((z,i)=>z.setAttribute("stroke-width",P>0&&Math.min(3,Math.floor(P))===i&&P<4?4:2));
+    /* 1 */const u1=seg(P,0,1);needle.setAttribute("x2",lerp(30,F1[1][0],seg(u1,0,.3)));needle.setAttribute("y2",lerp(300,F1[1][1]+12,seg(u1,0,.3)));needle.setAttribute("opacity",P<1.05?1:0);
+    OV.forEach((o,i)=>{let x,y,op=1;const a=seg(u1,.3+i*.1,.55+i*.1),b=seg(P,.8,1.1);
+      if(P<=0||a<=0){x=F1[i][0];y=F1[i][1];op=P>0?1:0;}else if(b<=0){x=lerp(F1[i][0],30,a);y=lerp(F1[i][1],300,a);op=a<1?1:0;}else{x=lerp(60,D2[i][0],b);y=lerp(300,D2[i][1],b)-Math.sin(b*Math.PI)*80;}
+      if(P>=1.1){x=D2[i][0];y=D2[i][1];op=P<2.6?1:0;}o.g.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+")");o.g.setAttribute("opacity",op);o.ring.setAttribute("opacity",P>=1.8?1:0);});
+    /* 2 */const u2=seg(P,1.1,2);
+    pip.setAttribute("opacity",icsi&&P>1.1&&P<2.05?1:0);if(icsi){const j=Math.min(2,Math.floor(u2*3)),v=(u2*3)%1,tg=D2[j];pip.setAttribute("transform","translate("+(tg[0]+60-Math.sin(Math.min(1,v)*Math.PI)*52).toFixed(1)+" "+(tg[1]+40-Math.sin(Math.min(1,v)*Math.PI)*35).toFixed(1)+")");}
+    SPZ.forEach(q=>{const tg=D2[q.tgt];let x,y,op=0,ang=0;
+      if(!icsi){const r=lerp(70,13,ease(seg(u2,.05,.75)));x=tg[0]+Math.cos(q.a)*r*(q.k<3?lerp(1,0,seg(u2,.75,.9)):1);y=tg[1]+Math.sin(q.a)*r*.7*(q.k<3?lerp(1,0,seg(u2,.75,.9)):1);ang=q.a*180/Math.PI+180;op=P>1.1&&P<2.6?(q.k<3?1-seg(u2,.85,.95):1-seg(P,2,2.6)):0;}
+      else if(q.k<3){const v=seg(u2,q.k/3,(q.k+1)/3);x=lerp(tg[0]+26,tg[0],ease(seg(v,.3,.6)));y=lerp(tg[1]+18,tg[1],ease(seg(v,.3,.6)));ang=215;op=P>1.1&&v>.25&&v<.62?1:0;}
+      q.o.set(x||0,y||0,ang,t);q.o.g.setAttribute("opacity",op);});
+    /* 3 */const day=seg(P,2.1,2.9)*5;if(P>=2.05&&P<3.9){const n=nCells(day<.5?0.5:day-.1);if(n!==emN){emN=n;embryo(em3,n);}em3.setAttribute("transform","translate(400 170) scale(4.2)");em3.setAttribute("opacity",1);dj.textContent="Jour "+Math.max(1,Math.ceil(day-1e-6));}else{em3.setAttribute("opacity",0);dj.textContent="";}
+    /* 4 */const u4=seg(P,3,4);cath.setAttribute("y2",lerp(320,176,seg(u4,0,.35)-seg(u4,.55,.8)));cath.setAttribute("opacity",P>3&&u4<.8?1:0);
+    if(P>=3.05){if(em4N<0){em4N=0;embryo(em4,0);}let x=560,y=lerp(320,176,seg(u4,0,.35));if(u4>.8){x=lerp(560,596,ease(seg(u4,.8,1)));y=176;}em4.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+")");em4.setAttribute("opacity",1);halo4.setAttribute("cx",x);halo4.setAttribute("cy",y);halo4.setAttribute("r",seg(u4,.85,1)*17);}else{em4.setAttribute("opacity",0);halo4.setAttribute("r",0);}
+    msg.textContent=P<=0?"Lance l'animation : 4 étapes.":P<1?"1 · Après un traitement hormonal, plusieurs ovules mûrissent ; on les prélève dans l'ovaire avec une fine aiguille.":P<2.05?(icsi?"2 · ICSI : un seul spermatozoïde est injecté directement dans chaque ovule, avec une micropipette.":"2 · FIV : les ovules sont placés dans une boîte avec des spermatozoïdes ; un spermatozoïde entre dans chaque ovule."):P<3?"3 · Les cellules-œufs se divisent : les embryons se développent 2 à 5 jours.":P<4?"4 · Un embryon est déposé dans l'utérus à l'aide d'un fin tube.":"Fin : l'embryon peut s'implanter dans la muqueuse (nidation). Change de technique et compare l'étape 2.";}
+  if(!RM)loop(dt=>{t+=dt;draw();});
+  let pl=null;const bs=ctl(box,[["FIV classique",b=>{press(bs,b);icsi=false;if(pl)pl.bs[2].click();},1],["ICSI",b=>{press(bs,b);icsi=true;if(pl)pl.bs[2].click();},1]]);press(bs,bs[0]);
+  pl=player(box,4.3,.36,p=>{P=p;draw();});draw();
+  note(box,"Schéma simplifié : cellules agrandies, pas à l'échelle.");
+};
+
+/* ===================== VUES · activité à étapes ===================== */
+const app=$("app"),NST=STEPS.length,NQ=QS.length,TOTAL=45*60;
+const stepQs=s=>s.blocks.filter(b=>b.q).map(b=>b.q);
+function scoreOf(s){let f=0,t=0,d=0;stepQs(s).forEach(q=>{const st=S.qs[q.id];if(st&&st.tries){t++;if(st.first)f++;}if(st&&st.done)d++;});return {f,t,d,n:stepQs(s).length};}
+function totals(){let f=0,t=0;STEPS.forEach(s=>{const r=scoreOf(s);f+=r.f;t+=r.t;});return {f,t};}
+function pct(f,t){return t?Math.round(100*f/t):0;}
+let curCtx=null;
+
+/* ---------- réglages ---------- */
+function applyFs(){const r=document.documentElement;r.classList.toggle("proj",!!S.proj);r.style.setProperty("--fs",(S.proj?Math.max(S.fs,30):S.fs)+"px");$("proj").setAttribute("aria-pressed",S.proj?"true":"false");}
+function applyTheme(){if(S.theme)document.documentElement.setAttribute("data-theme",S.theme);else document.documentElement.removeAttribute("data-theme");}
+$("fsMinus").onclick=()=>{S.fs=Math.max(20,S.fs-2);applyFs();save();};
+$("fsPlus").onclick=()=>{S.fs=Math.min(34,S.fs+2);applyFs();save();};
+$("proj").onclick=()=>{S.proj=!S.proj;applyFs();save();};
+$("theme").onclick=()=>{const dark=S.theme?S.theme==="dark":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);S.theme=dark?"light":"dark";applyTheme();save();};
+
+/* ---------- minuteur de séance (45 min, continue d'une étape à l'autre) ---------- */
+const TM={left:TOTAL,run:false,last:0,iv:null};
+function tDraw(){const s=Math.max(0,Math.ceil(TM.left)),c=$("tclock");c.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);c.className="tclock"+(s===0?" end":s<=300?" low":"");$("tPlay").textContent=TM.run?"⏸":"▶";$("tPlay").setAttribute("aria-label",TM.run?"Mettre le minuteur en pause":"Lancer le minuteur");}
+function tStart(){if(TM.left<=0)TM.left=TOTAL;TM.run=true;TM.last=performance.now();clearInterval(TM.iv);TM.iv=setInterval(()=>{const n=performance.now();TM.left-=(n-TM.last)/1000;TM.last=n;if(TM.left<=0){TM.left=0;TM.run=false;clearInterval(TM.iv);}tDraw();},500);tDraw();}
+function tStop(){TM.run=false;clearInterval(TM.iv);tDraw();}
+$("tPlay").onclick=()=>{TM.run?tStop():tStart();};
+$("tReset").onclick=()=>{tStop();TM.left=TOTAL;tDraw();};
+
+/* ---------- routage ---------- */
+function go(h){if(location.hash!=="#"+h)location.hash=h;else route();}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(t){e.preventDefault();go(t.dataset.go);}});
+window.addEventListener("hashchange",route);
+function route(){
+  const h=(location.hash||"#home").slice(1);stopLoops();cleanup();curCtx=null;window.scrollTo(0,0);
+  const i=STEPS.findIndex(s=>s.id===h);$("sbar").hidden=i<0;
+  if(i>=0)viewStep(i);else if(h==="bilan")viewBilan();else viewHome();
+}
+function updScore(){const T=totals();$("sbScore").textContent=T.f+" / "+NQ;}
+
+/* ---------- accueil ---------- */
+function viewHome(){
+  const T=totals();let nx=STEPS.findIndex(s=>scoreOf(s).t<scoreOf(s).n);if(nx<0)nx=NST-1;
+  app.innerHTML='<section class="view"><div class="card stack"><div class="kicker">Ta mission</div>'+
+   '<p>'+MISSION+'</p>'+
+   '<p class="muted">Ton score compte la réponse au <b>premier essai</b>. Ensuite, tu peux utiliser les coups de pouce et corriger autant que tu veux.</p>'+
+   '<div class="field"><label for="pname">Prénom ou numéro (facultatif, reste sur cet iPad)</label><input class="name" id="pname" autocomplete="off" maxlength="40" value="'+esc(S.name)+'"></div>'+
+   '<div class="quick"><button class="btn" data-go="'+STEPS[nx].id+'">▶ '+(T.t?"Reprendre à l\'étape ":"Commencer : étape ")+(nx+1)+'</button><button class="btn ghost" data-go="bilan">📄 Mon bilan</button></div></div>'+
+   '<div class="mission"><div class="mhead"><h3>Les 5 étapes</h3><span class="muted small">environ 45 minutes</span></div><div class="tiles">'+STEPS.map((s,i)=>{const r=scoreOf(s);
+     return '<button class="tile'+(i===nx?" cur":"")+'" data-go="'+s.id+'"><span class="tn"><span>Étape '+(i+1)+'</span><span class="badge '+(r.t===r.n?(r.f===r.n?"full":"part"):r.t?"part":"")+'">'+(r.t?r.f+"/"+r.n:"à faire")+'</span></span><span class="tt">'+esc(s.t)+' · '+s.min+' min</span></button>';}).join("")+'</div></div></section>';
+  $("pname").addEventListener("input",e=>{S.name=e.target.value;save();});
+}
+
+/* ---------- étape ---------- */
+function viewStep(i){
+  const s=STEPS[i];$("sbTitle").textContent="Étape "+(i+1)+" / "+NST;
+  app.innerHTML='<section class="view"><div class="shead"><div class="kicker">Étape '+(i+1)+' sur '+NST+' · environ '+s.min+' minutes</div><h2 class="h2">'+esc(s.t)+'</h2></div>'+
+   '<div class="box key"><div class="bt">🎯 Règle clé · Objectif</div><p>'+esc(s.goal)+'</p></div><div class="stack" id="host" style="gap:18px"></div><div id="endSlot"></div>'+
+   '<div class="snav">'+(i>0?'<button class="btn ghost" data-go="'+STEPS[i-1].id+'">← Étape '+i+'</button>':'<button class="btn ghost" data-go="home">← Accueil</button>')+'<button class="btn" data-go="'+(i<NST-1?STEPS[i+1].id:"bilan")+'">'+(i<NST-1?"Étape "+(i+2)+" →":"Mon bilan →")+'</button></div></section>';
+  const host=$("host");
+  const ctx=curCtx={mode:"act",p:"",host,apis:{},st:q=>qst(q.id),save,after:(q,E)=>{if(E.ok)(ctx.apis[q.id]||[]).forEach(a=>a._s.forEach(f=>{try{f();}catch(e){}}));updStep(i);}};
+  s.blocks.forEach(b=>{
+    if(b.html){const d=document.createElement("div");d.className="stack";d.innerHTML=b.html;host.appendChild(d);}
+    else if(b.an){const c=document.createElement("div");c.className="card";const an=document.createElement("div");an.className="anim";c.appendChild(an);host.appendChild(c);
+      const api={solved:()=>b.qid?!!qst(b.qid).done:true,_s:[],onSolve(f){this._s.push(f);}};if(b.qid)(ctx.apis[b.qid]=ctx.apis[b.qid]||[]).push(api);
+      try{ANIMS[b.an](an,api);}catch(e){console.error(e);an.innerHTML='<p class="anote">Animation indisponible.</p>';}}
+    else if(b.q)buildCard(b.q,ctx);});
+  updStep(i);if(!TM.run&&TM.left===TOTAL)tStart();else tDraw();
+}
+function updStep(i){updScore();const s=STEPS[i],r=scoreOf(s),slot=$("endSlot");if(!slot)return;
+  if(r.t<r.n){slot.innerHTML="";return;}
+  slot.innerHTML='<div class="endcard" aria-live="polite"><div class="kicker" style="color:var(--band-muted)">Étape '+(i+1)+' terminée</div><div class="big">'+r.f+' / '+r.n+'</div><p>'+(r.f===r.n?"Tout juste au premier essai !":r.d===r.n?"Tout est corrigé : bien joué.":"Corrige les questions marquées ✗ avant de continuer, si tu as le temps.")+'</p></div>';
+}
+
+/* ---------- bilan ---------- */
+function today(){const d=new Date();return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear();}
+function attempted(){return QS.filter(q=>S.qs[q.id]&&S.qs[q.id].tries).length;}
+function bilanText(){const T=totals(),L=[];
+  L.push(TITRE_BILAN);L.push("Élève : "+(S.name.trim()||"non renseigné")+"   Date : "+today());L.push("");
+  L.push("RÉSUMÉ DE L'ACTIVITÉ");STEPS.forEach((s,i)=>L.push("  Étape "+(i+1)+" · "+s.t+" — "+s.goal));L.push("");
+  L.push("MON BILAN");L.push("  Score au premier essai : "+T.f+" / "+NQ+" ("+attempted()+" questions traitées sur "+NQ+")");
+  STEPS.forEach((s,i)=>{const r=scoreOf(s);L.push("  Étape "+(i+1)+" : "+(r.t?r.f+" / "+r.n+(r.t<r.n?" (incomplète)":""):"non faite"));});
+  const w=QS.filter(q=>{const st=S.qs[q.id];return st&&st.tries&&!st.first;}).map(q=>"étape "+q.sn+" « "+q.title+" »"+(S.qs[q.id].done?" (corrigée)":""));
+  L.push("  Questions ratées au premier essai : "+(w.length?w.join(" ; "):"aucune"));
+  if(unlocked()){L.push("");L.push("BILAN À RECOPIER DANS LE CAHIER");CAHIER.forEach((c,i)=>L.push("  "+(i+1)+". "+c));}
+  return L.join("\n");}
+function unlocked(){return attempted()>=NQ-2||!!S.unlock;}
+function viewBilan(){
+  const T=totals(),ok=unlocked();
+  app.innerHTML='<section class="view"><div class="shead"><div class="kicker">Fin de l\'activité</div><h2 class="h2">Mon bilan</h2></div>'+
+   '<div class="card stack"><div class="field"><label for="pname">Prénom ou numéro (facultatif, reste sur cet iPad)</label><input class="name" id="pname" autocomplete="off" maxlength="40" value="'+esc(S.name)+'"></div>'+
+   '<div class="stats"><div class="stat"><div class="k">Réussies au 1er essai</div><div class="v">'+T.f+' / '+NQ+'</div></div><div class="stat"><div class="k">Questions traitées</div><div class="v">'+attempted()+' / '+NQ+'</div></div>'+STEPS.map((s,i)=>{const r=scoreOf(s);return '<div class="stat"><div class="k">Étape '+(i+1)+'</div><div class="v">'+(r.t?r.f+" / "+r.n:"—")+'</div></div>';}).join("")+'</div></div>'+
+   (ok?'<div class="box key"><div class="bt">✏️ Règle clé · Bilan à recopier dans le cahier</div><p><b>'+esc(TITRE_CAHIER)+'</b></p><ol style="margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px">'+CAHIER.map(c=>'<li>'+esc(c)+'</li>').join("")+'</ol></div>'
+      :'<div class="box warn"><div class="bt">⚠︎ Vigilance · Bilan à recopier</div><p>Il s\'affichera quand tu auras traité presque toutes les questions ('+attempted()+' / '+NQ+' pour l\'instant).</p><div><button class="btn ghost sm" id="unl">Mon professeur m\'autorise à l\'afficher</button></div></div>')+
+   '<div class="card stack"><div class="kicker">Exporter</div><div class="bilantext" id="bilanText"></div><div class="row"><button class="btn" id="dlB" hidden>⬇ Exporter mon résumé et mon bilan (.txt)</button><button class="btn ghost" id="cpB">Copier</button><button class="btn ghost" id="bProf">Montrer au professeur</button></div><p class="muted" id="bMsg" aria-live="polite"></p></div>'+
+   '<div class="row"><button class="btn ghost" data-go="home">← Accueil</button><button class="btn ghost" id="rst">Tout recommencer</button></div></section>';
+  $("bilanText").textContent=bilanText();
+  $("pname").addEventListener("input",e=>{S.name=e.target.value;save();$("bilanText").textContent=bilanText();});
+  if($("unl"))$("unl").onclick=()=>{S.unlock=true;save();viewBilan();};
+  $("cpB").onclick=()=>{const t=bilanText(),msg=$("bMsg");const sel=()=>{const r=document.createRange();r.selectNodeContents($("bilanText"));const g=getSelection();g.removeAllRanges();g.addRange(r);msg.textContent="Le texte est sélectionné : copie-le avec ton iPad.";};try{navigator.clipboard.writeText(t).then(()=>{msg.textContent="Bilan copié.";},sel);}catch(e){sel();}};
+  if(DL)$("dlB").hidden=false;
+  $("dlB").onclick=()=>{if(!DL)return;const msg=$("bMsg"),nm=(S.name.trim()||"eleve").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9_-]+/g,"-").slice(0,30)||"eleve";
+    DL.save({filename:FICHIER+nm+".txt",data:bilanText()}).then(()=>{msg.textContent="Fichier téléchargé.";},()=>{msg.textContent="Téléchargement impossible ici : utilise « Copier ».";});};
+  $("bProf").onclick=()=>{$("ovkick").textContent="Bilan à montrer au professeur";$("ovname").textContent=S.name.trim()||"Élève";$("ovsub").textContent=TITRE_COURT+" · score au premier essai";$("ovtot").textContent=T.f+" / "+NQ;
+    $("ovlist").innerHTML=STEPS.map((s,i)=>{const r=scoreOf(s);return '<div class="ovitem">Étape '+(i+1)+'<div style="font-family:var(--f-num)">'+(r.t?r.f+" / "+r.n:"—")+'</div></div>';}).join("");$("overlay").hidden=false;$("ovClose").focus();};
+  let arm=false;$("rst").onclick=()=>{if(!arm){arm=true;$("rst").textContent="Confirmer : effacer mes réponses";return;}S.qs={};S.unlock=false;save();TM.left=TOTAL;tStop();go("home");};
+}
+$("ovClose").onclick=()=>{$("overlay").hidden=true;};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("overlay").hidden=true;});
+let DL=null;try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>{DL=d;const b=$("dlB");if(b&&d)b.hidden=false;}).catch(()=>{});}catch(e){}
+
+applyFs();applyTheme();tDraw();route();
+window.__t={S:()=>S,STEPS,QS,evalQ,QBY,go};
+
+})();
+</script>
+<footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>

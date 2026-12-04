@@ -93,7 +93,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 - ▫️ **Mission 13 · Les signaux lumineux** · à venir
   - ▫️ Chapitre 1 · Les signaux lumineux · à venir
 
-### [4e SVT](https://fontesmoreira-star.github.io/svt/4e/) · 2 activités
+### [4e SVT](https://fontesmoreira-star.github.io/svt/4e/) · 3 activités
 
 - 📂 **Thème 1 · La planète Terre, l'environnement et l'action humaine** · [page](https://fontesmoreira-star.github.io/svt/4e/planete-terre/)
   - 📁 **Chapitre 1 · La tectonique des plaques**
@@ -102,6 +102,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 - 📂 **Thème 3 · Le corps humain et la santé** · [page](https://fontesmoreira-star.github.io/svt/4e/corps-sante/)
   - 📁 **Chapitre 1 · Puberté et reproduction humaine**
     - [Devenir adulte : la puberté](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/devenir-adulte.html) · Séance animée · 45 min
+    - [Maîtriser la reproduction, se protéger](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/maitriser-reproduction.html) · Séance animée · 45 min
 
 ### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 17 activités
 
