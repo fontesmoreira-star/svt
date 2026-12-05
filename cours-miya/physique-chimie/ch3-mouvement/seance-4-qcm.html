@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 4 PC QCM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout : une colonne de lecture large, une question par écran, outils d'accessibilité en tête. Identité PC = bleu foncé. */
+:root{
+  --fs:24px;
+  --paper:#f6f8fc; --surface:#ffffff; --ink:#0f1d33; --muted:#3c4a63;
+  --pc:#163a7a; --pc-band:#163a7a; --pc-tint:#e4ecf9;
+  --line:#8796b2; --ok:#17602f; --ok-bg:#e1f2e6; --ko:#9e2418; --ko-bg:#fbe4df;
+  --focus:#c05a00; --data-bg:#eef3fb;
+  --font:Verdana,"Atkinson Hyperlegible",Arial,sans-serif;
+  --bw:2px;
+}
+:root[data-contrast="high"]{
+  --paper:#ffffff; --surface:#ffffff; --ink:#000000; --muted:#000000;
+  --pc:#002a80; --pc-band:#002a80; --pc-tint:#ffffff; --line:#000000;
+  --ok:#004d1a; --ok-bg:#ffffff; --ko:#8a0000; --ko-bg:#ffffff; --data-bg:#ffffff; --bw:3px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+    --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+    --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+  --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+  --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-contrast="high"]{
+    --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+    --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+    --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+  }
+}
+:root[data-theme="dark"][data-contrast="high"]{
+  --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+  --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+  --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+}
+
+html{font-size:var(--fs)}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.5;margin:0;overflow-wrap:break-word}
+*,*::before,*::after{box-sizing:border-box}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.band{height:12px;background:var(--pc-band)}
+header.top{background:var(--pc-tint);border-bottom:var(--bw) solid var(--pc)}
+header.top .wrap{padding-block:.6rem .7rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
+.subject{min-width:0}
+.subject b{display:block;color:var(--pc);font-size:1.15rem;letter-spacing:.06em;line-height:1.2}
+.subject span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.tool{min-height:48px;min-width:48px;padding:.2rem .6rem;font:inherit;font-size:.75rem;font-weight:bold;color:var(--pc);background:var(--surface);border:var(--bw) solid var(--pc);border-radius:10px;cursor:pointer}
+.tool[aria-pressed="true"]{outline:3px solid var(--pc);outline-offset:1px}
+
+main .wrap{padding-block:1.2rem 3rem;display:flex;flex-direction:column;gap:1rem}
+h1,h2{line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:1.4rem}
+h2{font-size:1.2rem}
+p{margin:0}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:1rem}
+.kicker{font-size:.8rem;font-weight:bold;color:var(--pc);letter-spacing:.05em;text-transform:uppercase}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3rem}
+
+.btn{min-height:56px;font:inherit;font-weight:bold;padding:.4rem 1.1rem;border-radius:12px;cursor:pointer;border:4px solid var(--pc);background:var(--pc-tint);color:var(--ink);text-align:center}
+.btn.ghost{background:var(--surface);color:var(--pc);border-width:var(--bw)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.7rem}
+.row .btn{flex:1 1 12rem}
+
+.progress{display:flex;flex-direction:column;gap:.35rem}
+.progress .lab{font-size:.8rem;font-weight:bold;color:var(--muted)}
+.bar{height:14px;border:2px solid var(--pc);border-radius:8px;overflow:hidden;background:var(--surface)}
+.bar i{display:block;height:100%;background:var(--pc-band)}
+
+.stem{font-size:1.05rem}
+.data{background:var(--data-bg);border:var(--bw) dashed var(--pc);border-radius:12px;padding:.7rem .9rem}
+.data .t{font-weight:bold;color:var(--pc);font-size:.85rem}
+.opts{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.opt{width:100%;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem .7rem;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:var(--bw) solid var(--line);border-radius:12px;padding:.5rem .8rem;cursor:pointer}
+.opt .L{grid-row:1 / span 2;width:2em;height:2em;display:grid;place-items:center;border:var(--bw) solid var(--pc);border-radius:8px;font-weight:bold;color:var(--pc)}
+.opt .txt{min-width:0;overflow-wrap:normal}
+.opt .mark{grid-column:2;font-size:.85rem;font-weight:bold}
+.opt[aria-pressed="true"]{border-width:4px;border-color:var(--pc);background:var(--pc-tint)}
+.opt[aria-pressed="true"] .L{border-width:4px;text-decoration:underline}
+.opt.good{border:4px solid var(--ok);background:var(--ok-bg)}
+.opt.bad{border:4px solid var(--ko);background:var(--ko-bg)}
+.opt.good .mark{color:var(--ok)} .opt.bad .mark{color:var(--ko)}
+.opt:disabled{cursor:default;opacity:1}
+.idk{align-self:flex-start;min-height:48px;font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}
+
+.fb{border-radius:12px;padding:.8rem 1rem;border:var(--bw) solid}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}
+.fb.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb .v{font-weight:bold;font-size:1.1rem}
+.fb.ok .v{color:var(--ok)} .fb.ko .v{color:var(--ko)}
+.fb .why{margin-top:.4rem}
+.step{display:block;margin-top:.25rem}
+sub,sup{font-size:.68em;line-height:0}
+.vec{display:inline-block;position:relative;padding-top:.35em;line-height:1}
+.vec::before{content:"";position:absolute;left:0;right:.15em;top:.05em;border-top:2px solid currentColor}
+.vec::after{content:"";position:absolute;right:0;top:-.12em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}
+.nw{white-space:nowrap}
+
+.total{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.total b{font-size:2.2rem;color:var(--pc);font-variant-numeric:tabular-nums}
+.parts{display:grid;gap:.7rem}
+.prt{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:center;border:var(--bw) solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--surface)}
+.prt .n{min-width:0;font-weight:bold}
+.prt .sc{font-weight:bold;font-variant-numeric:tabular-nums;color:var(--pc)}
+.prt .st{grid-column:1 / -1;font-size:.85rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.dots{letter-spacing:.12em;font-size:.95rem}
+.report{white-space:pre-wrap;font-family:var(--font);font-size:.8rem;line-height:1.45;background:var(--data-bg);border:2px solid var(--line);border-radius:12px;padding:.8rem;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;margin:0}
+.mail{overflow-wrap:anywhere;word-break:break-all;font-weight:bold;user-select:all;-webkit-user-select:all}
+.status{min-height:1.5em;font-weight:bold}
+details{border:var(--bw) solid var(--line);border-radius:12px;background:var(--surface)}
+summary{min-height:56px;padding:.7rem 1rem;cursor:pointer;font-weight:bold;color:var(--pc)}
+details .inner{padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.9rem}
+.rev{border-top:2px solid var(--line);padding-top:.7rem}
+.rev .h{font-weight:bold}
+.small{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+
+/* Dessins SVG (chronophotographies, vecteurs) partagés par toutes les apps */
+:root{--dz:#a8326e;--hl:#b85400;--floor:#5b6b86;--trail:#1f5fbf;--cone:#ffd35a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}}
+:root[data-theme="dark"]{--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}
+.t-ink{fill:var(--ink)} .t-muted{fill:var(--muted)} .t-pc{fill:var(--pc)} .t-hl{fill:var(--hl)} .t-ok{fill:var(--ok)} .t-ko{fill:var(--ko)} .t-dz{fill:var(--dz)}
+.s-ink{stroke:var(--ink);fill:none} .s-line{stroke:var(--line);fill:none} .s-floor{stroke:var(--floor);fill:none}
+.dz{stroke:var(--dz);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dzh{fill:var(--dz)}
+.pt{fill:var(--trail)} .pt2{fill:var(--hl)}
+.vecl{stroke:var(--hl);stroke-width:5;stroke-linecap:round;fill:none}
+.vech{fill:var(--hl)}
+.path{stroke:var(--trail);stroke-width:3;fill:none;stroke-dasharray:7 6}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:.3rem auto 0;font-family:var(--font)}
+
+</style>
+<script>
+/* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
+(function(){
+  if(window.claude) return;
+  function save(o){
+    return new Promise(function(res,rej){
+      try{
+        var txt=(o&&o.data!=null)?String(o.data):"";
+        var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download=(o&&o.filename)||"bilan.txt"; a.style.display="none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url); a.remove();},15000);
+        res();
+      }catch(e){ rej({code:"failed"}); }
+    });
+  }
+  window.claude={use:function(name){
+    return name==="downloads" ? Promise.resolve({save:save}) : Promise.reject(new Error("indisponible"));
+  }};
+})();
+</script>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+<div class="subject"><b>PHYSIQUE-CHIMIE</b><span>2nde · Séance 4 · QCM de fin de séance : le mouvement</span></div>
+<div class="tools" role="group" aria-label="Affichage">
+<button class="tool" id="fsMinus" type="button" aria-label="Texte plus petit">A−</button>
+<button class="tool" id="fsPlus" type="button" aria-label="Texte plus grand">A+</button>
+<button class="tool" id="hc" type="button" aria-pressed="false">Contraste +</button>
+<button class="tool" id="theme" type="button">Thème : auto</button>
+</div></div></header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+/* Dessins des documents (chronophotographies, vecteurs) : SVG en texte, couleurs par variables CSS */
+const K=(()=>{
+ const f=v=>(+v).toFixed(1),SUB="₀₁₂₃₄₅₆₇₈₉";
+ const pt=(x,y,c,r)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r||10}" class="${c||"pt"}"/>`;
+ const tx=(x,y,t,o)=>{o=o||{};return `<text x="${f(x)}" y="${f(y)}" font-size="${o.s||26}" text-anchor="${o.a||"middle"}" font-weight="${o.b?"bold":"normal"}" class="${o.c||"t-ink"}">${t}</text>`;};
+ const arrow=(x1,y1,x2,y2,hs)=>{hs=hs||15;const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,bx=x2-ux*hs,by=y2-uy*hs,w=hs*.55;
+  return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(bx+ux*2)}" y2="${f(by+uy*2)}" class="vecl"/><polygon points="${[x2,y2,bx+uy*w,by-ux*w,bx-uy*w,by+ux*w].map(f).join(" ")}" class="vech"/>`;};
+ const svg=(vb,body,label)=>`<div class="fig"><svg viewBox="${vb}" role="img" aria-label="${label}">${body}</svg></div>`;
+ const M=i=>"M"+SUB[i];
+ /* positions du grand jeté : 8 points, Δt = 0,1 s */
+ const Q=[];for(let i=0;i<8;i++){const t=i/7;Q.push([40+340*t,300-388*t*(1-t)]);}
+ function jete(hl,vecs,label){let b=`<path d="M40 300 Q210 106 380 300" class="path"/>`;
+  if(vecs)for(let i=0;i<7;i++){const [a,c]=Q[i],[d,e]=Q[i+1];b+=arrow(a,c,a+.85*(d-a),c+.85*(e-c));}
+  Q.forEach(([x,y],i)=>{b+=pt(x,y,hl.includes(i)?"pt2":"pt")+tx(x,y+40,M(i),{s:26,b:1});});
+  return svg("14 182 392 170",b,label);}
+ /* chronophotographies en lignes */
+ function rows(R,label){let b="",h=0;R.forEach(r=>{b+=tx(2,r.y+10,r.n,{s:30,b:1,a:"start",c:"t-pc"});r.p.forEach(([x,y])=>b+=pt(x,y,"pt",11));h=Math.max(h,r.y+r.dh);});
+  return svg(`0 0 420 ${h}`,b,label);}
+ function strip(xs,lab,dist,label){let b="";const stag=lab&&!dist&&xs.some((x,i)=>i&&x-xs[i-1]<44);for(let i=0;i<xs.length;i++){b+=pt(xs[i],64,"pt",11)+tx(xs[i],stag&&i%2?38:108,lab?M(i):"",{s:26,b:1});
+   if(dist&&i<xs.length-1){const a=xs[i]+10,c=xs[i+1]-10;b+=`<path d="M${f(a)} 44 L${f(a)} 36 L${f(c)} 36 L${f(c)} 44" class="s-ink" style="stroke-width:2"/>`+tx((a+c)/2,26,dist[i],{s:22,c:"t-muted"});}}
+  return svg("0 0 420 118",b,label);}
+ function circle(label){let b=`<circle cx="210" cy="170" r="120" class="path"/>`;
+  for(let i=0;i<8;i++){const a=-Math.PI/2-i*Math.PI/4,x=210+120*Math.cos(a),y=170+120*Math.sin(a);
+   b+=arrow(x,y,x+72*Math.sin(a),y-72*Math.cos(a))+pt(x,y);}
+  return svg("0 0 420 340",b,label);}
+ return {pt,tx,arrow,svg,jete,rows,strip,circle,Q,M};
+})();
+
+const S=t=>`<span class="step">${t}</span>`;
+const CONF={store:"qcm-s4-mouvement-v1",h1:"QCM de fin de séance : le mouvement",dur:"8 minutes",
+ head:"QCM DE FIN DE SÉANCE 4 — PHYSIQUE-CHIMIE 2nde",sub:"Décrire un mouvement",
+ subj:"Bilan QCM séance 4 PC – Mouvement",file:"bilan-QCM-seance4-mouvement.txt",
+ allGood:"les 4 parties sont en place. Prochaine étape : le devoir maison."};
+const PARTS=[
+ {n:1,title:"Partie 1 · Le référentiel",cover:"Immobile ou en mouvement : par rapport à quoi&nbsp;?",
+  advice:"Précise toujours le référentiel : un objet est immobile ou en mouvement PAR RAPPORT À quelque chose."},
+ {n:2,title:"Partie 2 · Trajectoire et type de mouvement",cover:"Modèle du point, chronophotographie, uniforme, accéléré ou ralenti.",
+  advice:"Forme de la trajectoire d'abord, écarts entre les points ensuite. Et on compte les intervalles, pas les points."},
+ {n:3,title:"Partie 3 · Vitesse et conversions",cover:"v = d / Δt, conversions m/s ↔ km/h, puissances de 10. Calculatrice autorisée.",
+  advice:"v = d / Δt (on divise !). m/s → km/h : × 3,6 ; km/h → m/s : ÷ 3,6. Vérifie toujours que le résultat est plausible."},
+ {n:4,title:"Partie 4 · Le vecteur vitesse",cover:"Tracer un vecteur vitesse à l'échelle, vecteur constant ou non.",
+  advice:"v ≈ MM′ / Δt, puis l'échelle donne la longueur de la flèche. Vecteur constant = même direction, même sens, même longueur."}
+];
+const Q=[
+ {p:1,stem:"Une danseuse est debout sur un chariot qui traverse la scène. Dans le référentiel du chariot, elle est&nbsp;:",opts:["en mouvement rectiligne","immobile","en mouvement circulaire","en mouvement accéléré"],a:1,
+  notion:"Relativité du mouvement",why:"Sa position ne change pas par rapport au chariot : elle est <b>immobile dans le référentiel du chariot</b>. Elle est en mouvement rectiligne seulement par rapport à la scène."},
+ {p:1,stem:"Pour étudier le mouvement d'un satellite autour de la Terre, on choisit le référentiel&nbsp;:",opts:["terrestre","géocentrique","héliocentrique","lié au satellite"],a:1,
+  notion:"Choisir un référentiel adapté",why:"Le satellite tourne autour de la Terre : référentiel <b>géocentrique</b> (lié au centre de la Terre). Dans le référentiel du satellite, il serait immobile : on ne pourrait rien étudier."},
+ {p:2,stem:"Quand on modélise une danseuse par un point, on perd l'information sur&nbsp;:",opts:["sa trajectoire","sa vitesse","la position de ses bras","sa position sur la scène"],a:2,
+  notion:"Modèle du point : perte d'informations",why:"Le point garde la position, la trajectoire et la vitesse. Il <b>perd la forme du corps</b> : bras, jambes, rotation."},
+ {p:2,stem:"Voici une chronophotographie (même Δt entre deux points, mouvement de gauche à droite). Le mouvement est&nbsp;:",
+  data:()=>K.strip([40,74,124,190,272,370],false,null,"Six points alignés de plus en plus espacés"),opts:["rectiligne uniforme","rectiligne accéléré","rectiligne ralenti","circulaire"],a:1,
+  notion:"Lire une chronophotographie",why:"Points alignés → rectiligne. Écarts de plus en plus <b>grands</b> → de plus en plus de distance pendant chaque Δt → <b>accéléré</b>."},
+ {p:2,stem:"Sur une chronophotographie, Δt = 0,20 s. Quelle durée sépare la position M<sub>0</sub> de la position M<sub>5</sub>&nbsp;?",opts:["0,20 s","1,0 s","1,2 s","5,0 s"],a:1,
+  notion:"Compter les intervalles sur une chronophotographie",why:"De M<sub>0</sub> à M<sub>5</sub> : <b>5 intervalles</b> (6 points). 5 × 0,20 s = <b>1,0 s</b>. 1,2 s : on a compté les points au lieu des intervalles."},
+ {p:3,stem:"Une danseuse parcourt 20 m en 5,0 s. Sa vitesse moyenne est&nbsp;:",opts:["100 m/s","4,0 m/s","0,25 m/s","25 m/s"],a:1,
+  notion:"Calculer une vitesse moyenne",why:"v = d / Δt = 20 m / 5,0 s = <b>4,0 m/s</b>. 100 m/s : on a multiplié. 0,25 m/s : on a divisé dans le mauvais sens."},
+ {p:3,stem:"72 km/h, c'est&nbsp;:",opts:["20 m/s","259 m/s","72 m/s","7,2 m/s"],a:0,
+  notion:"Convertir km/h → m/s",why:"De km/h vers m/s : ÷ 3,6. 72 ÷ 3,6 = <b>20 m/s</b>. 259 m/s : on a multiplié (et en m/s le nombre doit être plus petit)."},
+ {p:3,stem:"Une vidéo filme la danseuse à 50 images par seconde. La durée Δt entre deux images vaut&nbsp;:",opts:["2 × 10<sup>−2</sup> s","5 × 10<sup>1</sup> s","2 × 10<sup>2</sup> s","5 × 10<sup>−2</sup> s"],a:0,
+  notion:"Durée entre deux images ; écriture scientifique",why:"50 images en 1 s : Δt = 1 s / 50 = 0,02 s = <b>2 × 10<sup>−2</sup> s</b>. 5 × 10<sup>1</sup> s = 50 s : c'est le nombre d'images, pas une durée."},
+ {p:4,stem:"Sur une chronophotographie : M<sub>2</sub>M<sub>3</sub> = 0,40 m et Δt = 0,10 s. Échelle des vitesses : 1 cm ↔ 2 m/s. La flèche du vecteur vitesse en M<sub>2</sub> mesure&nbsp;:",opts:["0,4 cm","2,0 cm","4,0 cm","8,0 cm"],a:1,
+  notion:"Tracer un vecteur vitesse à l'échelle",why:S("v<sub>2</sub> ≈ M<sub>2</sub>M<sub>3</sub> / Δt = 0,40 m / 0,10 s = 4,0 m/s")+S("1 cm pour 2 m/s, donc 4,0 m/s → <b>2,0 cm</b>.")+S("4,0 cm : on a oublié l'échelle. 8,0 cm : on a multiplié par 2 au lieu de diviser.")},
+ {p:4,stem:"Un mouvement dont le vecteur vitesse garde la même direction, le même sens et la même longueur est&nbsp;:",opts:["circulaire uniforme","rectiligne uniforme","rectiligne accéléré","curviligne"],a:1,
+  notion:"Vecteur vitesse constant ⇔ rectiligne uniforme",why:"Même direction → trajectoire droite ; même longueur → vitesse constante : <b>rectiligne uniforme</b>. Dans un mouvement circulaire uniforme, la direction change."}
+];
+
+(function(){
+"use strict";
+const MAIL="fontes.moreira@gmail.com";
+const STORE=CONF.store;
+const LET=["A","B","C","D"];
+const N=Q.length,NP=PARTS.length;
+const dataOf=q=>typeof q.data==="function"?q.data():q.data;
+
+/* ---------- état ---------- */
+const fresh=()=>({i:0,intro:true,started:false,done:false,ans:{},t0:null,t1:null,sel:null});
+let st=fresh();
+let ui={fs:24,hc:false,theme:"auto"};
+function load(){try{const r=localStorage.getItem(STORE);if(r){const o=JSON.parse(r);if(o&&o.st)st=Object.assign(fresh(),o.st);if(o&&o.ui)ui=Object.assign(ui,o.ui);}}catch(e){}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({st,ui}));}catch(e){}}
+
+/* ---------- affichage ---------- */
+const root=document.documentElement;
+const hostTheme=root.getAttribute("data-theme");
+function applyUI(){
+ root.style.setProperty("--fs",ui.fs+"px");
+ if(ui.hc)root.setAttribute("data-contrast","high");else root.removeAttribute("data-contrast");
+ if(ui.theme==="light"||ui.theme==="dark")root.setAttribute("data-theme",ui.theme);
+ else{if(hostTheme)root.setAttribute("data-theme",hostTheme);else root.removeAttribute("data-theme");}
+ document.getElementById("hc").setAttribute("aria-pressed",ui.hc?"true":"false");
+ document.getElementById("theme").textContent="Thème : "+({auto:"auto",light:"clair",dark:"sombre"})[ui.theme];
+}
+document.getElementById("fsMinus").onclick=()=>{ui.fs=Math.max(18,ui.fs-2);applyUI();save();};
+document.getElementById("fsPlus").onclick=()=>{ui.fs=Math.min(40,ui.fs+2);applyUI();save();};
+document.getElementById("hc").onclick=()=>{ui.hc=!ui.hc;applyUI();save();};
+document.getElementById("theme").onclick=()=>{ui.theme=({auto:"light",light:"dark",dark:"auto"})[ui.theme];applyUI();save();};
+
+const app=document.getElementById("app");
+function show(html){app.innerHTML=html;window.scrollTo(0,0);const h=app.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
+function progress(){const n=Object.keys(st.ans).length;
+ return `<div class="progress"><span class="lab">${n} question${n>1?"s":""} sur ${N} terminée${n>1?"s":""}</span><div class="bar" aria-hidden="true"><i style="width:${Math.round(n/N*100)}%"></i></div></div>`;}
+
+function renderStart(){
+ const resume=st.started&&!st.done;
+ show(`<h1>${CONF.h1}</h1>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.6rem">
+  <p><b>${N} questions</b> en <b>${NP} parties</b>. Durée conseillée : <b>${CONF.dur}</b>.</p>
+  <ul class="list"><li>Une seule bonne réponse par question.</li><li>Pas de points négatifs : réponds à tout.</li><li>Tu as le droit à la calculatrice.</li>
+   <li>Si tu ne sais vraiment pas, appuie sur « Je ne sais pas encore » : ça m'aide à savoir quoi travailler.</li></ul>
+ </div></div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Les ${NP} parties</span>
+  <ol class="list">${PARTS.map(p=>`<li><b>${p.title.split(" · ")[1]}</b></li>`).join("")}</ol></div></div>
+ <p class="small">Ce QCM vérifie ce que tu as compris pendant la séance. Ce n'est pas une note de classe.</p>
+ <div class="row"><button class="btn" id="go" type="button">${resume?"Reprendre (question "+Math.min(st.i+1,N)+")":"Commencer"}</button></div>`);
+ document.getElementById("go").onclick=()=>{if(!st.started){st.started=true;st.t0=Date.now();}save();route();};
+}
+function renderIntro(){
+ const p=PARTS[Q[st.i].p-1];const n=Q.filter(x=>x.p===p.n).length;
+ show(`${progress()}<span class="kicker">Partie ${p.n} sur ${NP}</span><h1>${p.title.split(" · ")[1]}</h1>
+ <div class="card"><p>${p.cover}</p></div><p>${n} question${n>1?"s":""}.</p>
+ <div class="row"><button class="btn" id="go" type="button">C'est parti</button></div>`);
+ document.getElementById("go").onclick=()=>{st.intro=false;save();route();};
+}
+function renderQ(){
+ const i=st.i,q=Q[i],p=PARTS[q.p-1],done=st.ans[i];
+ const sel=done?done.c:st.sel;const data=dataOf(q);
+ const optsHtml=q.opts.map((o,k)=>{
+  let cls="opt",mark="";const pressed=(sel===k)?"true":"false";
+  if(done){if(k===q.a){cls+=" good";mark="✓ Bonne réponse";}else if(k===done.c){cls+=" bad";mark="✗ Ta réponse";}}
+  else if(sel===k){mark="◉ Choisie";}
+  return `<li><button class="${cls}" type="button" data-k="${k}" aria-pressed="${pressed}" ${done?"disabled":""}><span class="L" aria-hidden="true">${LET[k]}</span><span class="txt">${o}</span>${mark?`<span class="mark">${mark}</span>`:""}</button></li>`;
+ }).join("");
+ let fb="";
+ if(done){
+  if(done.ok)fb=`<div class="fb ok" role="status"><div class="v">✓ Bonne réponse !</div><div class="why">${q.why}</div></div>`;
+  else if(done.c===-1)fb=`<div class="fb ko" role="status"><div class="v">✗ Pas encore su. La bonne réponse est ${LET[q.a]}.</div><div class="why">${q.why}</div></div>`;
+  else fb=`<div class="fb ko" role="status"><div class="v">✗ Pas tout à fait. La bonne réponse est ${LET[q.a]}.</div><div class="why">${q.why}</div></div>`;
+ }
+ const last=i===N-1;
+ show(`${progress()}<span class="kicker">${p.title}</span><h2>Question ${i+1} sur ${N}</h2>
+ <p class="stem">${q.stem}</p>
+ ${data?`<div class="data"><div class="t">Données</div><div>${data}</div></div>`:""}
+ <ul class="opts">${optsHtml}</ul>
+ ${done?fb:`<button class="idk" id="idk" type="button">Je ne sais pas encore</button>`}
+ <div class="row">${done?`<button class="btn" id="next" type="button">${last?"Voir mon bilan":"Question suivante →"}</button>`
+  :`<button class="btn" id="val" type="button" ${sel===null||sel===undefined?"disabled":""}>Valider ma réponse</button>`}</div>`);
+ if(!done){
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.sel=+b.dataset.k;save();keepSel(+b.dataset.k);});
+  document.getElementById("val").onclick=()=>answer(st.sel);
+  document.getElementById("idk").onclick=()=>answer(-1);
+ }else document.getElementById("next").onclick=next;
+}
+function keepSel(k){
+ app.querySelectorAll(".opt").forEach(b=>{const on=+b.dataset.k===k;b.setAttribute("aria-pressed",on?"true":"false");
+  let m=b.querySelector(".mark");if(on){if(!m){m=document.createElement("span");m.className="mark";b.appendChild(m);}m.textContent="◉ Choisie";}else if(m)m.remove();});
+ const v=document.getElementById("val");if(v)v.disabled=false;
+}
+function answer(c){if(c===null||c===undefined)return;const q=Q[st.i];st.ans[st.i]={c:c,ok:c===q.a};st.sel=null;save();renderQ();
+ const fb=app.querySelector(".fb");if(fb)fb.scrollIntoView({block:"nearest"});}
+function next(){if(st.i>=N-1){st.done=true;st.t1=st.t1||Date.now();save();route();return;}
+ const prev=Q[st.i].p;st.i++;st.sel=null;st.intro=Q[st.i].p!==prev;save();route();}
+
+/* ---------- bilan ---------- */
+function stats(){return PARTS.map(p=>{const idx=Q.map((q,i)=>i).filter(i=>Q[i].p===p.n);const sc=idx.filter(i=>st.ans[i]&&st.ans[i].ok).length;return {p,idx,sc,tot:idx.length};});}
+const level=(s,t)=>s===t?"Acquis":(s/t>=0.5?"Fragile":"À revoir");
+const dots=(s,t)=>"●".repeat(s)+"○".repeat(t-s);
+function fmtDate(t){const d=new Date(t);const z=n=>String(n).padStart(2,"0");return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} à ${z(d.getHours())}h${z(d.getMinutes())}`;}
+function plain(h){const d=document.createElement("div");d.innerHTML=String(h).replace(/<sup>(.*?)<\/sup>/g,(m,x)=>x.split("").map(c=>({"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","−":"⁻"}[c]||c)).join("")).replace(/<sub>(.*?)<\/sub>/g,(m,x)=>x.split("").map(c=>"₀₁₂₃₄₅₆₇₈₉"[+c]||c).join(""));return d.textContent.replace(/\s+/g," ").trim();}
+function advice(S2){const tot=S2.reduce((a,b)=>a+b.sc,0);const weak=S2.slice().sort((a,b)=>a.sc/a.tot-b.sc/b.tot)[0];
+ if(weak.sc===weak.tot)return "Bravo ("+tot+"/"+N+") : "+CONF.allGood;
+ return "Priorité à la "+weak.p.title.replace("Partie","partie")+". "+weak.p.advice;}
+function bilanText(){
+ const S2=stats(),tot=S2.reduce((a,b)=>a+b.sc,0);const dur=st.t0&&st.t1?Math.max(1,Math.round((st.t1-st.t0)/60000)):null;
+ const L=[CONF.head,CONF.sub,"Élève : (écris ton prénom)","Fait le "+fmtDate(st.t1||Date.now())+(dur?" · durée : "+dur+" min":""),"","SCORE TOTAL : "+tot+"/"+N];
+ S2.forEach(s=>L.push(s.p.title+" : "+s.sc+"/"+s.tot+" ("+level(s.sc,s.tot)+")"));
+ L.push("","DÉTAIL (réponse donnée / bonne réponse)");
+ Q.forEach((q,i)=>{const a=st.ans[i];
+  if(!a)L.push("Q"+(i+1)+" — pas de réponse (attendu "+LET[q.a]+")");
+  else if(a.ok)L.push("Q"+(i+1)+" ✓ "+LET[a.c]);
+  else if(a.c===-1)L.push("Q"+(i+1)+" ✗ je ne sais pas encore (attendu "+LET[q.a]+" : "+plain(q.opts[q.a])+")");
+  else L.push("Q"+(i+1)+" ✗ "+LET[a.c]+" : "+plain(q.opts[a.c])+" (attendu "+LET[q.a]+" : "+plain(q.opts[q.a])+")");});
+ const wrong=Q.map((q,i)=>i).filter(i=>!(st.ans[i]&&st.ans[i].ok));
+ L.push("","NOTIONS À REVOIR");if(!wrong.length)L.push("- Aucune : tout est juste !");wrong.forEach(i=>L.push("- Q"+(i+1)+" : "+Q[i].notion));
+ L.push("","CONSEIL",advice(S2));return L.join("\n");
+}
+let dl=null;
+function renderEnd(){
+ const S2=stats(),tot=S2.reduce((a,b)=>a+b.sc,0);const txt=bilanText();
+ const wrong=Q.map((q,i)=>i).filter(i=>!(st.ans[i]&&st.ans[i].ok));
+ const wa="https://wa.me/?text="+encodeURIComponent(txt);
+ const gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(MAIL)+"&su="+encodeURIComponent(CONF.subj)+"&body="+encodeURIComponent(txt);
+ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ show(`<span class="kicker">Bilan</span><h1>Bravo, tu as terminé le QCM !</h1>
+ <div class="card"><div class="total"><b>${tot}/${N}</b><span>bonnes réponses</span></div></div>
+ <div class="parts">${S2.map(s=>`<div class="prt"><span class="n">${s.p.title}</span><span class="sc">${s.sc}/${s.tot}</span>
+  <span class="st"><span class="dots" aria-hidden="true">${dots(s.sc,s.tot)}</span><b>${level(s.sc,s.tot)}</b></span></div>`).join("")}</div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Notions à revoir</span>
+  ${wrong.length?`<ul class="list">${wrong.map(i=>`<li>Q${i+1} : ${esc(Q[i].notion)}</li>`).join("")}</ul>`:"<p>Aucune : tout est juste !</p>"}</div></div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Conseil</span><p>${esc(advice(S2))}</p></div></div>
+ <h2>Envoie ton bilan à Mr Moreira</h2>
+ <div class="row">
+  <button class="btn" id="dl" type="button" hidden>Télécharger mon bilan</button>
+  <button class="btn" id="cp" type="button">Copier mon bilan</button>
+  <a class="btn ghost" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par WhatsApp</a>
+  <a class="btn ghost" href="${gm}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par Gmail</a>
+ </div>
+ <p class="status" id="msg" role="status" aria-live="polite"></p>
+ <p>Adresse de Mr Moreira :<br><span class="mail">${MAIL}</span></p>
+ <p class="small">Tu peux aussi sélectionner le texte ci-dessous et le copier.</p>
+ <pre class="report" id="rep">${esc(txt)}</pre>
+ <details><summary>Revoir les corrections des ${N} questions</summary><div class="inner">
+  ${Q.map((q,i)=>{const a=st.ans[i];const ok=a&&a.ok;const yours=!a?"pas de réponse":(a.c===-1?"je ne sais pas encore":LET[a.c]);const data=dataOf(q);
+   return `<div class="rev"><div class="h">Q${i+1} ${ok?"✓ juste":"✗ à revoir"}</div><p>${q.stem}</p>${data?`<div class="data"><div class="t">Données</div><div>${data}</div></div>`:""}<p>Ta réponse : <b>${yours}</b> · Bonne réponse : <b>${LET[q.a]}</b> (${q.opts[q.a]})</p><p>${q.why}</p></div>`;}).join("")}
+ </div></details>
+ <details><summary>Recommencer le QCM</summary><div class="inner"><p>Attention : tes réponses seront effacées. Envoie ton bilan avant.</p>
+  <div class="row"><button class="btn ghost" id="rs" type="button">Oui, tout effacer et recommencer</button></div></div></details>`);
+ const msg=document.getElementById("msg");
+ document.getElementById("cp").onclick=()=>{
+  const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("rep"));const s=window.getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Le texte est sélectionné : appuie sur « Copier ».";};
+  try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent="✓ Bilan copié. Colle-le dans un message.";},fallback);}catch(e){fallback();}
+ };
+ const dbtn=document.getElementById("dl");if(dl)dbtn.hidden=false;
+ dbtn.onclick=async()=>{if(!dl)return;try{await dl.save({filename:CONF.file,data:txt});msg.textContent="✓ Bilan téléchargé.";}
+  catch(e){const c=e&&e.code;msg.textContent=c==="declined"?"Téléchargement annulé.":(c==="rate_limited"?"Patiente un instant puis réessaie.":"Le téléchargement ne marche pas ici : utilise « Copier » ou WhatsApp.");}};
+ document.getElementById("rs").onclick=()=>{st=fresh();save();route();};
+}
+function route(){if(!st.started)return renderStart();if(st.done)return renderEnd();if(st.intro)return renderIntro();return renderQ();}
+load();applyUI();route();
+try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{dl=d;const b=document.getElementById("dl");if(b&&dl)b.hidden=false;}).catch(()=>{});}}catch(e){}
+})();
+
+</script>
+<footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>

@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 4 PC Exercices</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout : une colonne de lecture large, une question par écran, outils d'accessibilité en tête. Identité PC = bleu foncé. */
+:root{
+  --fs:24px;
+  --paper:#f6f8fc; --surface:#ffffff; --ink:#0f1d33; --muted:#3c4a63;
+  --pc:#163a7a; --pc-band:#163a7a; --pc-tint:#e4ecf9;
+  --line:#8796b2; --ok:#17602f; --ok-bg:#e1f2e6; --ko:#9e2418; --ko-bg:#fbe4df;
+  --focus:#c05a00; --data-bg:#eef3fb;
+  --font:Verdana,"Atkinson Hyperlegible",Arial,sans-serif;
+  --bw:2px;
+}
+:root[data-contrast="high"]{
+  --paper:#ffffff; --surface:#ffffff; --ink:#000000; --muted:#000000;
+  --pc:#002a80; --pc-band:#002a80; --pc-tint:#ffffff; --line:#000000;
+  --ok:#004d1a; --ok-bg:#ffffff; --ko:#8a0000; --ko-bg:#ffffff; --data-bg:#ffffff; --bw:3px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+    --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+    --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+  --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+  --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-contrast="high"]{
+    --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+    --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+    --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+  }
+}
+:root[data-theme="dark"][data-contrast="high"]{
+  --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+  --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+  --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+}
+
+html{font-size:var(--fs)}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.5;margin:0;overflow-wrap:break-word}
+*,*::before,*::after{box-sizing:border-box}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.band{height:12px;background:var(--pc-band)}
+header.top{background:var(--pc-tint);border-bottom:var(--bw) solid var(--pc)}
+header.top .wrap{padding-block:.6rem .7rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
+.subject{min-width:0}
+.subject b{display:block;color:var(--pc);font-size:1.15rem;letter-spacing:.06em;line-height:1.2}
+.subject span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.tool{min-height:48px;min-width:48px;padding:.2rem .6rem;font:inherit;font-size:.75rem;font-weight:bold;color:var(--pc);background:var(--surface);border:var(--bw) solid var(--pc);border-radius:10px;cursor:pointer}
+.tool[aria-pressed="true"]{outline:3px solid var(--pc);outline-offset:1px}
+
+main .wrap{padding-block:1.2rem 3rem;display:flex;flex-direction:column;gap:1rem}
+h1,h2{line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:1.4rem}
+h2{font-size:1.2rem}
+p{margin:0}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:1rem}
+.kicker{font-size:.8rem;font-weight:bold;color:var(--pc);letter-spacing:.05em;text-transform:uppercase}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3rem}
+
+.btn{min-height:56px;font:inherit;font-weight:bold;padding:.4rem 1.1rem;border-radius:12px;cursor:pointer;border:4px solid var(--pc);background:var(--pc-tint);color:var(--ink);text-align:center}
+.btn.ghost{background:var(--surface);color:var(--pc);border-width:var(--bw)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.7rem}
+.row .btn{flex:1 1 12rem}
+
+.progress{display:flex;flex-direction:column;gap:.35rem}
+.progress .lab{font-size:.8rem;font-weight:bold;color:var(--muted)}
+.bar{height:14px;border:2px solid var(--pc);border-radius:8px;overflow:hidden;background:var(--surface)}
+.bar i{display:block;height:100%;background:var(--pc-band)}
+
+.stem{font-size:1.05rem}
+.data{background:var(--data-bg);border:var(--bw) dashed var(--pc);border-radius:12px;padding:.7rem .9rem}
+.data .t{font-weight:bold;color:var(--pc);font-size:.85rem}
+.opts{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.opt{width:100%;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem .7rem;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:var(--bw) solid var(--line);border-radius:12px;padding:.5rem .8rem;cursor:pointer}
+.opt .L{grid-row:1 / span 2;width:2em;height:2em;display:grid;place-items:center;border:var(--bw) solid var(--pc);border-radius:8px;font-weight:bold;color:var(--pc)}
+.opt .txt{min-width:0;overflow-wrap:normal}
+.opt .mark{grid-column:2;font-size:.85rem;font-weight:bold}
+.opt[aria-pressed="true"]{border-width:4px;border-color:var(--pc);background:var(--pc-tint)}
+.opt[aria-pressed="true"] .L{border-width:4px;text-decoration:underline}
+.opt.good{border:4px solid var(--ok);background:var(--ok-bg)}
+.opt.bad{border:4px solid var(--ko);background:var(--ko-bg)}
+.opt.good .mark{color:var(--ok)} .opt.bad .mark{color:var(--ko)}
+.opt:disabled{cursor:default;opacity:1}
+.idk{align-self:flex-start;min-height:48px;font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}
+
+.fb{border-radius:12px;padding:.8rem 1rem;border:var(--bw) solid}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}
+.fb.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb .v{font-weight:bold;font-size:1.1rem}
+.fb.ok .v{color:var(--ok)} .fb.ko .v{color:var(--ko)}
+.fb .why{margin-top:.4rem}
+.step{display:block;margin-top:.25rem}
+sub,sup{font-size:.68em;line-height:0}
+.vec{display:inline-block;position:relative;padding-top:.35em;line-height:1}
+.vec::before{content:"";position:absolute;left:0;right:.15em;top:.05em;border-top:2px solid currentColor}
+.vec::after{content:"";position:absolute;right:0;top:-.12em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}
+.nw{white-space:nowrap}
+
+.total{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.total b{font-size:2.2rem;color:var(--pc);font-variant-numeric:tabular-nums}
+.parts{display:grid;gap:.7rem}
+.prt{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:center;border:var(--bw) solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--surface)}
+.prt .n{min-width:0;font-weight:bold}
+.prt .sc{font-weight:bold;font-variant-numeric:tabular-nums;color:var(--pc)}
+.prt .st{grid-column:1 / -1;font-size:.85rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.dots{letter-spacing:.12em;font-size:.95rem}
+.report{white-space:pre-wrap;font-family:var(--font);font-size:.8rem;line-height:1.45;background:var(--data-bg);border:2px solid var(--line);border-radius:12px;padding:.8rem;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;margin:0}
+.mail{overflow-wrap:anywhere;word-break:break-all;font-weight:bold;user-select:all;-webkit-user-select:all}
+.status{min-height:1.5em;font-weight:bold}
+details{border:var(--bw) solid var(--line);border-radius:12px;background:var(--surface)}
+summary{min-height:56px;padding:.7rem 1rem;cursor:pointer;font-weight:bold;color:var(--pc)}
+details .inner{padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.9rem}
+.rev{border-top:2px solid var(--line);padding-top:.7rem}
+.rev .h{font-weight:bold}
+.small{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+
+/* Dessins SVG (chronophotographies, vecteurs) partagés par toutes les apps */
+:root{--dz:#a8326e;--hl:#b85400;--floor:#5b6b86;--trail:#1f5fbf;--cone:#ffd35a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}}
+:root[data-theme="dark"]{--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}
+.t-ink{fill:var(--ink)} .t-muted{fill:var(--muted)} .t-pc{fill:var(--pc)} .t-hl{fill:var(--hl)} .t-ok{fill:var(--ok)} .t-ko{fill:var(--ko)} .t-dz{fill:var(--dz)}
+.s-ink{stroke:var(--ink);fill:none} .s-line{stroke:var(--line);fill:none} .s-floor{stroke:var(--floor);fill:none}
+.dz{stroke:var(--dz);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dzh{fill:var(--dz)}
+.pt{fill:var(--trail)} .pt2{fill:var(--hl)}
+.vecl{stroke:var(--hl);stroke-width:5;stroke-linecap:round;fill:none}
+.vech{fill:var(--hl)}
+.path{stroke:var(--trail);stroke-width:3;fill:none;stroke-dasharray:7 6}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:.3rem auto 0;font-family:var(--font)}
+
+/* Entraînement : une carte par étape, la suivante apparaît quand la précédente est réglée */
+.lvl{display:inline-flex;align-items:center;gap:.35rem;font-weight:bold;font-size:.85rem;border:2px solid var(--line);border-radius:999px;padding:.15rem .7rem;background:var(--surface)}
+.stepcard{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.8rem}
+.stepcard.cur{border:4px solid var(--pc)}
+.stepcard .sl{font-size:.8rem;font-weight:bold;color:var(--pc);text-transform:uppercase;letter-spacing:.05em}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.field input{font:inherit;font-size:1.05rem;min-height:56px;width:5em;max-width:100%;padding:.2rem .5rem;border:3px solid var(--pc);border-radius:10px;background:var(--paper);color:var(--ink)}
+.field input.e{width:3.6em}
+.field input:disabled{border-style:dashed;opacity:.9}
+.field .pw{display:inline-flex;align-items:flex-start;gap:.25rem}
+.field .pw .ten{font-size:1.05rem;padding-top:.7rem}
+.field .unit{font-weight:bold}
+.sign{min-width:48px;min-height:48px;font:inherit;font-weight:bold;border:2px solid var(--pc);border-radius:10px;background:var(--surface);color:var(--pc);cursor:pointer}
+.cls{display:flex;flex-direction:column;gap:.7rem}
+.clsrow{border:2px solid var(--line);border-radius:12px;padding:.6rem .7rem;display:flex;flex-direction:column;gap:.45rem}
+.clsrow .it{font-weight:bold;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}
+.clsrow .res{font-size:.85rem;font-weight:bold}
+.clsrow .res.ok{color:var(--ok)} .clsrow .res.ko{color:var(--ko)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{min-height:48px;font:inherit;font-size:.9rem;padding:.2rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{border:4px solid var(--pc);background:var(--pc-tint);font-weight:bold}
+.chip:disabled{cursor:default}
+.hints{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.hints li{border-left:6px solid var(--pc);background:var(--data-bg);padding:.45rem .7rem;border-radius:0 10px 10px 0}
+.hints b{color:var(--pc)}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.acts .btn{flex:1 1 9rem;min-height:52px;font-size:.9rem}
+.err{color:var(--ko);font-weight:bold;font-size:.9rem}
+.fix{border-radius:12px;padding:.8rem 1rem;border:var(--bw) solid var(--pc);background:var(--data-bg)}
+.fix .v{font-weight:bold}
+.tree{margin:.3rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.tree li{border-left:6px solid var(--pc);padding:.15rem .6rem}
+.sim{font-size:.8rem;color:var(--muted);font-style:normal}
+
+</style>
+<script>
+/* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
+(function(){
+  if(window.claude) return;
+  function save(o){
+    return new Promise(function(res,rej){
+      try{
+        var txt=(o&&o.data!=null)?String(o.data):"";
+        var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download=(o&&o.filename)||"bilan.txt"; a.style.display="none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url); a.remove();},15000);
+        res();
+      }catch(e){ rej({code:"failed"}); }
+    });
+  }
+  window.claude={use:function(name){
+    return name==="downloads" ? Promise.resolve({save:save}) : Promise.reject(new Error("indisponible"));
+  }};
+})();
+</script>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+<div class="subject"><b>PHYSIQUE-CHIMIE</b><span>2nde · Séance 4 · Exercices : décrire un mouvement</span></div>
+<div class="tools" role="group" aria-label="Affichage">
+<button class="tool" id="fsMinus" type="button" aria-label="Texte plus petit">A−</button>
+<button class="tool" id="fsPlus" type="button" aria-label="Texte plus grand">A+</button>
+<button class="tool" id="hc" type="button" aria-pressed="false">Contraste +</button>
+<button class="tool" id="theme" type="button">Thème : auto</button>
+</div></div></header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+/* Dessins des documents (chronophotographies, vecteurs) : SVG en texte, couleurs par variables CSS */
+const K=(()=>{
+ const f=v=>(+v).toFixed(1),SUB="₀₁₂₃₄₅₆₇₈₉";
+ const pt=(x,y,c,r)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r||10}" class="${c||"pt"}"/>`;
+ const tx=(x,y,t,o)=>{o=o||{};return `<text x="${f(x)}" y="${f(y)}" font-size="${o.s||26}" text-anchor="${o.a||"middle"}" font-weight="${o.b?"bold":"normal"}" class="${o.c||"t-ink"}">${t}</text>`;};
+ const arrow=(x1,y1,x2,y2,hs)=>{hs=hs||15;const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,bx=x2-ux*hs,by=y2-uy*hs,w=hs*.55;
+  return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(bx+ux*2)}" y2="${f(by+uy*2)}" class="vecl"/><polygon points="${[x2,y2,bx+uy*w,by-ux*w,bx-uy*w,by+ux*w].map(f).join(" ")}" class="vech"/>`;};
+ const svg=(vb,body,label)=>`<div class="fig"><svg viewBox="${vb}" role="img" aria-label="${label}">${body}</svg></div>`;
+ const M=i=>"M"+SUB[i];
+ /* positions du grand jeté : 8 points, Δt = 0,1 s */
+ const Q=[];for(let i=0;i<8;i++){const t=i/7;Q.push([40+340*t,300-388*t*(1-t)]);}
+ function jete(hl,vecs,label){let b=`<path d="M40 300 Q210 106 380 300" class="path"/>`;
+  if(vecs)for(let i=0;i<7;i++){const [a,c]=Q[i],[d,e]=Q[i+1];b+=arrow(a,c,a+.85*(d-a),c+.85*(e-c));}
+  Q.forEach(([x,y],i)=>{b+=pt(x,y,hl.includes(i)?"pt2":"pt")+tx(x,y+40,M(i),{s:26,b:1});});
+  return svg("14 182 392 170",b,label);}
+ /* chronophotographies en lignes */
+ function rows(R,label){let b="",h=0;R.forEach(r=>{b+=tx(2,r.y+10,r.n,{s:30,b:1,a:"start",c:"t-pc"});r.p.forEach(([x,y])=>b+=pt(x,y,"pt",11));h=Math.max(h,r.y+r.dh);});
+  return svg(`0 0 420 ${h}`,b,label);}
+ function strip(xs,lab,dist,label){let b="";const stag=lab&&!dist&&xs.some((x,i)=>i&&x-xs[i-1]<44);for(let i=0;i<xs.length;i++){b+=pt(xs[i],64,"pt",11)+tx(xs[i],stag&&i%2?38:108,lab?M(i):"",{s:26,b:1});
+   if(dist&&i<xs.length-1){const a=xs[i]+10,c=xs[i+1]-10;b+=`<path d="M${f(a)} 44 L${f(a)} 36 L${f(c)} 36 L${f(c)} 44" class="s-ink" style="stroke-width:2"/>`+tx((a+c)/2,26,dist[i],{s:22,c:"t-muted"});}}
+  return svg("0 0 420 118",b,label);}
+ function circle(label){let b=`<circle cx="210" cy="170" r="120" class="path"/>`;
+  for(let i=0;i<8;i++){const a=-Math.PI/2-i*Math.PI/4,x=210+120*Math.cos(a),y=170+120*Math.sin(a);
+   b+=arrow(x,y,x+72*Math.sin(a),y-72*Math.cos(a))+pt(x,y);}
+  return svg("0 0 420 340",b,label);}
+ return {pt,tx,arrow,svg,jete,rows,strip,circle,Q,M};
+})();
+
+const L=t=>`<span class="step">${t}</span>`;
+const SIM=`<span class="sim">Document simulé (schéma), pour l'exercice.</span>`;
+const CONF={store:"s4-mouvement-ex-v1",h1:"Séance 4 : décrire un mouvement",
+ lead:`<p><b>18 exercices</b> en <b>4 parties</b>. Durée : <b>35 minutes environ</b>. Ce que tu ne finis pas pendant la séance, tu le termines à la maison : ta progression est gardée sur cet appareil.</p>`,
+ head:"SÉANCE 4 — EXERCICES — PHYSIQUE-CHIMIE 2nde",sub:"Décrire un mouvement",
+ subj:"Bilan séance 4 PC – Exercices mouvement",file:"bilan-seance4-exercices.txt",
+ end:"Bravo, tu as terminé les exercices de la séance 4 !",
+ allGood:"Excellent travail : les 4 parties sont acquises. Passe au QCM de fin de séance."};
+
+const PARTS=[
+ {n:1,title:"Partie 1 · Le référentiel",cover:"Un mouvement se décrit toujours <b>par rapport à</b> un objet de référence : le référentiel. Immobile ou en mouvement ? Ça dépend du référentiel !",
+  advice:"Avant de dire « il bouge » ou « il est immobile », demande-toi toujours : par rapport à quoi ? C'est le référentiel."},
+ {n:2,title:"Partie 2 · Trajectoire et type de mouvement",cover:"On modélise le système par un point. Sur une chronophotographie, la <b>forme</b> donne rectiligne, circulaire ou curviligne ; les <b>écarts</b> entre les points (à Δt égal) disent si c'est uniforme, accéléré ou ralenti.",
+  advice:"Deux questions, dans l'ordre : 1) la forme de la trajectoire (droite, cercle, courbe) ; 2) les écarts entre les points à Δt égal (égaux, croissants, décroissants). Et on compte les intervalles, pas les points."},
+ {n:3,title:"Partie 3 · Vitesse et conversions",cover:"v = d / Δt, avec d en m et Δt en s pour avoir v en m/s. De m/s vers km/h : × 3,6 ; de km/h vers m/s : ÷ 3,6. Calculatrice autorisée. Écris les nombres avec une virgule : 2,5.",
+  advice:"Écris la formule, convertis d'abord en m et en s, garde l'unité à chaque ligne, puis vérifie : un humain court à quelques m/s, et en km/h le nombre est plus grand qu'en m/s."},
+ {n:4,title:"Partie 4 · Le vecteur vitesse",cover:"Le vecteur vitesse en M part de M, suit la droite (MM′) dans le sens du mouvement, et sa longueur dépend de la valeur v (échelle). On calcule v ≈ MM′ / Δt.",
+  advice:"Pour tracer un vecteur vitesse : calcule v ≈ MM′ / Δt, transforme v en longueur avec l'échelle, puis trace la flèche à partir de M, vers M′. Un vecteur constant veut dire : même direction, même sens ET même longueur."}
+];
+
+const EX=[
+/* ===== PARTIE 1 : RÉFÉRENTIEL ===== */
+{p:1,lvl:"F",title:"Immobile ou en mouvement&nbsp;?",notion:"Relativité du mouvement : préciser le référentiel",
+ doc:"Méthode : je regarde si la position change <b>par rapport à l'objet cité</b>.",
+ steps:[{kind:"classify",q:"Pour chaque situation, choisis la bonne réponse.",opts:["immobile","en mouvement"],
+  items:[{t:"La danseuse debout sur le chariot qui roule, par rapport au chariot",a:0},{t:"La même danseuse, par rapport à la scène",a:1},{t:"Un passager assis dans un train qui roule, par rapport au train",a:0},{t:"Le même passager, par rapport au quai",a:1},{t:"Le quai, par rapport au train",a:1},{t:"Un spectateur assis, par rapport à la scène",a:0}],
+  hints:["Pour chaque ligne : sa position change-t-elle par rapport à l'objet cité&nbsp;?","Le passager reste à sa place dans le train, mais il s'éloigne du quai.","Piège : vu depuis le train, c'est le quai qui défile. Le quai est donc en mouvement par rapport au train."],
+  fix:"Danseuse : immobile par rapport au chariot, en mouvement par rapport à la scène. Passager : immobile par rapport au train, en mouvement par rapport au quai. <b>Le quai est en mouvement par rapport au train</b> : vu du train, il défile. Spectateur : immobile par rapport à la scène. Un objet n'est jamais « immobile » tout court : il l'est <b>par rapport à</b> un référentiel."}]},
+{p:1,lvl:"M",title:"Choisir le bon référentiel",notion:"Choisir un référentiel adapté au mouvement étudié",
+ doc:"Référentiel <b>terrestre</b> : lié au sol (la scène, la salle, le quai…).<br>Référentiel <b>géocentrique</b> : lié au centre de la Terre (pour la Lune, les satellites).<br>Référentiel <b>héliocentrique</b> : lié au centre du Soleil (pour les planètes).",
+ steps:[
+ {kind:"choice",q:"Étape 1 : pour étudier le grand jeté d'une danseuse, on choisit le référentiel&nbsp;:",opts:["terrestre","géocentrique","héliocentrique"],a:0,
+  hints:["Par rapport à quoi la danseuse se déplace-t-elle&nbsp;?","Elle saute au-dessus de la scène.","La scène est liée au sol."],fix:"Le mouvement a lieu sur la scène, liée au sol : <b>référentiel terrestre</b>."},
+ {kind:"choice",q:"Étape 2 : pour étudier le mouvement de la Terre autour du Soleil&nbsp;:",opts:["terrestre","géocentrique","héliocentrique"],a:2,
+  hints:["L'objet de référence ne peut pas être la Terre elle-même.","La Terre tourne autour de quel astre&nbsp;?","« Hélios » veut dire Soleil en grec."],fix:"<b>Héliocentrique</b> : lié au centre du Soleil."},
+ {kind:"choice",q:"Étape 3 : pour étudier le mouvement de la Lune autour de la Terre&nbsp;:",opts:["terrestre","géocentrique","héliocentrique"],a:1,
+  hints:["La Lune tourne autour de quel astre&nbsp;?","On prend le centre de la Terre comme référence.","« Géo » veut dire Terre en grec."],fix:"<b>Géocentrique</b> : lié au centre de la Terre."}]},
+{p:1,lvl:"F",title:"Les bonnes échelles",notion:"Échelles de temps et de longueur adaptées à un mouvement",
+ steps:[
+ {kind:"choice",q:"Un grand jeté dure environ&nbsp;:",opts:["0,7 milliseconde","0,7 seconde","7 minutes","7 heures"],a:1,
+  hints:["Compte dans ta tête pendant un saut.","Un saut dure moins d'une seconde, mais on le voit bien.","Environ une demi-seconde à une seconde."],fix:"Environ <b>0,7 s</b> : l'échelle de temps pertinente est la <b>seconde</b>."},
+ {kind:"choice",q:"La longueur d'un grand jeté est de l'ordre de&nbsp;:",opts:["2 mm","2 m","2 km","2 000 km"],a:1,
+  hints:["Compare avec ta taille.","Un grand jeté couvre à peu près la taille d'une personne.","De l'ordre du mètre."],fix:"De l'ordre de <b>2 m</b> : l'échelle de longueur pertinente est le <b>mètre</b>."},
+ {kind:"choice",q:"Pour le mouvement de la Terre autour du Soleil, l'échelle de temps pertinente est&nbsp;:",opts:["la seconde","l'heure","le jour","l'année"],a:3,
+  hints:["Combien de temps la Terre met-elle pour faire un tour autour du Soleil&nbsp;?","C'est la durée qui définit nos saisons.","Un tour = une année."],fix:"Un tour complet dure <b>1 an</b> : l'échelle pertinente est l'<b>année</b>."}]},
+{p:1,lvl:"D",title:"Qui a raison&nbsp;?",notion:"La vitesse dépend du référentiel (translation)",
+ doc:"Un TGV roule à 300 km/h en ligne droite. Dans le TGV, une contrôleuse marche à 5 km/h par rapport au train.",
+ steps:[
+ {kind:"choice",q:"Léa : « Le passager assis est immobile. » Tom : « Non, il roule à 300 km/h. » Qui a raison&nbsp;?",opts:["Léa seulement","Tom seulement","Les deux : Léa dans le référentiel du train, Tom dans le référentiel terrestre","Personne"],a:2,
+  hints:["Léa et Tom utilisent-ils le même objet de référence&nbsp;?","Léa regarde le passager depuis le train, Tom depuis le sol.","Une description de mouvement n'a de sens qu'avec son référentiel."],fix:"<b>Les deux</b> ont raison, chacun dans son référentiel : immobile par rapport au train, 300 km/h par rapport au sol. D'où la règle : <b>toujours préciser le référentiel</b>."},
+ {kind:"int",q:"La contrôleuse marche vers l'<b>avant</b> du train. Sa vitesse par rapport au sol vaut&nbsp;:",a:305,unit:"km/h",
+  hints:["Par rapport au sol, le train l'emporte déjà à 300 km/h.","Elle avance en plus de 5 km/h, dans le même sens.","300 + 5."],fix:"Même sens : 300 + 5 = <b>305 km/h</b> par rapport au sol, mais 5 km/h par rapport au train."},
+ {kind:"int",q:"Elle marche maintenant vers l'<b>arrière</b> du train, toujours à 5 km/h par rapport au train. Sa vitesse par rapport au sol&nbsp;:",a:295,unit:"km/h",
+  hints:["Cette fois, elle marche dans le sens opposé au train.","Sa marche « enlève » un peu de vitesse par rapport au sol.","300 − 5."],fix:"Sens opposé : 300 − 5 = <b>295 km/h</b>. C'est l'idée du moonwalk du mémo : si elle marchait vers l'arrière à 300 km/h, elle ferait du surplace par rapport au sol !"}]},
+
+/* ===== PARTIE 2 : TRAJECTOIRE ===== */
+{p:2,lvl:"F",title:"Un point pour toute la danseuse",notion:"Modéliser un système par un point : ce qu'on garde et ce qu'on perd",
+ steps:[
+ {kind:"choice",q:"Pour étudier un grand jeté, on suit un seul point de la danseuse. Le meilleur choix est&nbsp;:",opts:["le bout du pied","le bout de la main","le centre du bassin","le bout du nez"],a:2,
+  hints:["Les mains et les pieds font aussi leurs propres mouvements.","On veut un point qui suit le déplacement du corps entier.","Le point le plus proche du centre du corps."],fix:"Le <b>centre du bassin</b> suit le déplacement du corps entier. La main et le pied bougent aussi par rapport au corps : ils ajouteraient des mouvements parasites."},
+ {kind:"classify",q:"Avec ce modèle (un seul point), qu'est-ce qu'on garde et qu'est-ce qu'on perd&nbsp;?",opts:["gardé","perdu"],
+  items:[{t:"La position de la danseuse sur la scène",a:0},{t:"La trajectoire de son centre",a:0},{t:"La position de ses bras",a:1},{t:"La rotation de son corps",a:1},{t:"La vitesse de son centre",a:0},{t:"L'ouverture de ses jambes",a:1}],
+  hints:["Le point dit où est la danseuse et comment ce point se déplace.","Tout ce qui concerne la forme du corps disparaît.","Bras, jambes et rotation : perdus."],fix:"<b>Gardé</b> : position, trajectoire et vitesse du centre. <b>Perdu</b> : bras, jambes, rotation du corps. C'est la « perte d'informations » du modèle du point."}]},
+{p:2,lvl:"F",title:"Quelle trajectoire&nbsp;?",notion:"Caractériser une trajectoire : rectiligne, circulaire, curviligne",
+ steps:[{kind:"classify",q:"Choisis le type de trajectoire (dans le référentiel de la scène, sauf indication).",opts:["rectiligne","circulaire","curviligne"],
+  items:[{t:"La main tendue pendant une pirouette",a:1},{t:"Une danseuse qui traverse la scène en ligne droite",a:0},{t:"Le bassin pendant un grand jeté",a:2},{t:"Une balle lâchée sans vitesse, qui tombe",a:0},{t:"Un point de la roue du chariot, par rapport au chariot",a:1}],
+  hints:["Imagine la trace laissée par le point : une droite, un cercle ou une autre courbe&nbsp;?","Pendant une pirouette, la main tourne autour de l'axe du corps.","Une balle lâchée tombe tout droit ; le bassin pendant un jeté monte puis redescend en courbe."],
+  fix:"Pirouette (main) et roue par rapport au chariot : <b>circulaire</b>. Traversée en ligne droite et balle lâchée : <b>rectiligne</b>. Grand jeté : <b>curviligne</b> (une courbe qui n'est pas un cercle)."}]},
+{p:2,lvl:"M",title:"Lire des chronophotographies",notion:"Reconnaître un mouvement uniforme, accéléré ou ralenti sur une chronophotographie",
+ doc:()=>"Quatre chronophotographies. Même durée Δt entre deux points. Le mouvement va de gauche à droite."+K.rows([
+   {n:"A",y:40,dh:40,p:[0,1,2,3,4,5,6].map(i=>[40+56*i,40])},
+   {n:"B",y:112,dh:40,p:[40,130,202,258,302,338,368].map(x=>[x,112])},
+   {n:"C",y:184,dh:40,p:[40,64,100,148,208,280,368].map(x=>[x,184])},
+   {n:"D",y:262,dh:56,p:[0,1,2,3,4,5,6].map(i=>{const t=i/6;return [40+328*t,300-260*t*(1-t)];})}],"Quatre chronophotographies A, B, C et D")+SIM,
+ steps:[{kind:"classify",q:"Pour chaque chronophotographie, choisis le type de mouvement.",opts:["rectiligne uniforme","rectiligne accéléré","rectiligne ralenti","curviligne"],
+  items:[{t:"Chronophotographie A",a:0},{t:"Chronophotographie B",a:2},{t:"Chronophotographie C",a:1},{t:"Chronophotographie D",a:3}],
+  hints:["D'abord la forme : les points sont-ils alignés&nbsp;?","Ensuite les écarts entre deux points voisins : égaux, de plus en plus grands, ou de plus en plus petits&nbsp;?","A : écarts égaux. B : écarts qui diminuent. C : écarts qui augmentent. D : points non alignés."],
+  fix:"A : alignés, écarts égaux → <b>rectiligne uniforme</b>. B : écarts qui diminuent → <b>rectiligne ralenti</b>. C : écarts qui augmentent → <b>rectiligne accéléré</b>. D : points sur une courbe → <b>curviligne</b>."}]},
+{p:2,lvl:"M",title:"Mesurer sur une chronophotographie (guidé)",notion:"Exploiter une chronophotographie : compter les intervalles, calculer une vitesse",
+ doc:()=>"Une danseuse traverse la scène. <b>Δt = 0,50 s</b> entre deux positions. Distances réelles :"+K.strip([50,130,210,290,370],true,["1,0 m","1,0 m","1,0 m","1,0 m"],"Cinq positions M0 à M4 espacées de 1,0 m")+SIM,
+ steps:[
+ {kind:"choice",q:"Étape 1 : le mouvement est&nbsp;:",opts:["rectiligne uniforme","rectiligne accéléré","rectiligne ralenti"],a:0,
+  hints:["Les points sont-ils alignés&nbsp;?","Les écarts sont-ils égaux&nbsp;?","Alignés et écarts égaux."],fix:"Points alignés, écarts égaux : <b>rectiligne uniforme</b>."},
+ {kind:"num",q:"Étape 2 : quelle durée sépare M<sub>0</sub> de M<sub>4</sub>&nbsp;?",a:2,tol:.001,unit:"s",
+  hints:["Compte les intervalles entre M<sub>0</sub> et M<sub>4</sub>, pas les points.","Il y a 4 intervalles (5 points).","4 × 0,50 s."],fix:L("Entre M<sub>0</sub> et M<sub>4</sub> : <b>4 intervalles</b> (5 points, mais 4 « sauts »).")+L("Δt = 4 × 0,50 s = <b>2,0 s</b>")},
+ {kind:"num",q:"Étape 3 : quelle distance sépare M<sub>0</sub> de M<sub>4</sub>&nbsp;?",a:4,tol:.001,unit:"m",
+  hints:["Additionne les distances entre points voisins.","4 intervalles de 1,0 m.","4 × 1,0 m."],fix:"d = 4 × 1,0 m = <b>4,0 m</b>"},
+ {kind:"num",q:"Étape 4 : vitesse moyenne entre M<sub>0</sub> et M<sub>4</sub>, v = d / Δt =",a:2,tol:.001,unit:"m/s",
+  hints:["Utilise d de l'étape 3 et Δt de l'étape 2.","v = 4,0 m / 2,0 s.","= 2,0 m/s."],fix:L("v = d / Δt")+L("v = 4,0 m / 2,0 s")+L("v = <b>2,0 m/s</b>")}]},
+
+/* ===== PARTIE 3 : VITESSE ===== */
+{p:3,lvl:"F",title:"La formule de la vitesse (guidé)",notion:"Calculer une vitesse moyenne v = d / Δt et la convertir",
+ doc:"Une danseuse traverse la scène : d = 12 m en Δt = 4,0 s.",
+ steps:[
+ {kind:"choice",q:"Étape 1 : quelle formule&nbsp;?",opts:["v = d × Δt","v = d / Δt","v = Δt / d","v = d + Δt"],a:1,
+  hints:["L'unité m/s, c'est des mètres <b>divisés</b> par des secondes.","On divise une distance par une durée.","v = d / Δt."],fix:"<b>v = d / Δt</b> : l'unité m/s le rappelle (m divisés par s)."},
+ {kind:"num",q:"Étape 2 : calcule v.",a:3,tol:.001,unit:"m/s",
+  hints:["Remplace d et Δt par leurs valeurs.","12 / 4,0.","= 3,0."],fix:L("v = d / Δt")+L("v = 12 m / 4,0 s")+L("v = <b>3,0 m/s</b>")},
+ {kind:"choice",q:"Étape 3 : pour exprimer v en km/h, je&nbsp;:",opts:["divise par 3,6","multiplie par 3,6","multiplie par 60","multiplie par 1 000"],a:1,
+  hints:["De m/s vers km/h.","En km/h, le nombre doit être plus grand.","× 3,6."],fix:"De m/s vers km/h : <b>× 3,6</b>."},
+ {kind:"num",q:"Étape 4 : v en km/h =",a:10.8,tol:.001,unit:"km/h",
+  hints:["3,0 × 3,6.","Utilise la calculatrice.","= 10,8."],fix:"3,0 × 3,6 = <b>10,8 km/h</b>. Contrôle : le nombre en km/h est plus grand ✓"}]},
+{p:3,lvl:"F",title:"D'où vient le 3,6&nbsp;?",notion:"Comprendre la conversion m/s ↔ km/h",
+ steps:[
+ {kind:"int",q:"1 h = combien de secondes&nbsp;?",a:3600,unit:"s",hints:["1 h = 60 min.","1 min = 60 s.","60 × 60."],fix:"1 h = 60 × 60 s = <b>3 600 s</b>."},
+ {kind:"int",q:"1 km = combien de mètres&nbsp;?",a:1000,unit:"m",hints:["« kilo » veut dire mille.","1 kg = 1 000 g.","1 km = 1 000 m."],fix:"1 km = <b>1 000 m</b>."},
+ {kind:"choice",q:"1 m/s, c'est 1 m chaque seconde. En 1 h (3 600 s), on parcourt 3 600 m, soit 3,6 km. Donc 1 m/s =",opts:["3,6 km/h","0,28 km/h","3 600 km/h","1 km/h"],a:0,
+  hints:["Relis : en 1 h, on parcourt 3,6 km.","Une distance en km parcourue en 1 h, c'est une vitesse en km/h.","3,6 km en 1 h."],fix:"1 m/s = <b>3,6 km/h</b>. C'est pour ça qu'on multiplie par 3,6 (= 3 600 ÷ 1 000)."}]},
+{p:3,lvl:"M",title:"Conversions toute seule",notion:"Convertir des vitesses m/s ↔ km/h",
+ doc:"m/s → km/h : × 3,6 · km/h → m/s : ÷ 3,6",
+ steps:[
+ {kind:"num",q:"36 km/h =",a:10,tol:.001,unit:"m/s",hints:["De km/h vers m/s.","÷ 3,6.","36 ÷ 3,6 = 10."],fix:"36 ÷ 3,6 = <b>10 m/s</b>."},
+ {kind:"num",q:"5,0 m/s =",a:18,tol:.001,unit:"km/h",hints:["De m/s vers km/h.","× 3,6.","5,0 × 3,6 = 18."],fix:"5,0 × 3,6 = <b>18 km/h</b>."},
+ {kind:"num",q:"90 km/h =",a:25,tol:.001,unit:"m/s",hints:["De km/h vers m/s.","÷ 3,6.","90 ÷ 3,6 = 25."],fix:"90 ÷ 3,6 = <b>25 m/s</b>."},
+ {kind:"num",q:"1,5 m/s =",a:5.4,tol:.001,unit:"km/h",hints:["De m/s vers km/h.","× 3,6.","1,5 × 3,6 = 5,4."],fix:"1,5 × 3,6 = <b>5,4 km/h</b> (la vitesse d'une marche rapide)."}]},
+{p:3,lvl:"M",title:"Attention aux unités (guidé)",notion:"Convertir en m et en s avant de calculer une vitesse",
+ doc:"Échauffement : une danseuse court 1,2 km en 4,0 min.",
+ steps:[
+ {kind:"int",q:"Étape 1 : 1,2 km =",a:1200,unit:"m",hints:["1 km = 1 000 m.","1,2 × 1 000.","= 1 200."],fix:"1,2 km = 1,2 × 1 000 m = <b>1 200 m</b>."},
+ {kind:"int",q:"Étape 2 : 4,0 min =",a:240,unit:"s",hints:["1 min = 60 s.","4,0 × 60.","= 240."],fix:"4,0 min = 4,0 × 60 s = <b>240 s</b>."},
+ {kind:"num",q:"Étape 3 : v = d / Δt =",a:5,tol:.001,unit:"m/s",hints:["Utilise les valeurs en m et en s.","1 200 / 240.","= 5,0."],fix:L("v = d / Δt")+L("v = 1 200 m / 240 s")+L("v = <b>5,0 m/s</b>")},
+ {kind:"choice",q:"Étape 4 : ce résultat est-il plausible&nbsp;?",opts:["Oui : 5,0 m/s = 18 km/h, une course rapide mais humaine","Non : c'est beaucoup trop rapide pour un humain","Non : c'est beaucoup trop lent pour une course"],a:0,
+  hints:["Convertis en km/h pour mieux te représenter la vitesse.","5,0 × 3,6 = 18 km/h.","Un bon coureur fait 15 à 20 km/h."],fix:"5,0 m/s = 18 km/h : une course rapide, mais humaine. <b>Plausible ✓</b>"}]},
+{p:3,lvl:"M",title:"Trouver la durée (guidé)",notion:"Choisir la formule (v, d ou Δt) et écrire le résultat en écriture scientifique",
+ doc:"Le son se propage dans l'air à v = 340 m/s. Le studio de danse mesure d = 17 m de long.<ul class=\"tree\"><li>Je cherche v → v = d / Δt</li><li>Je cherche d → d = v × Δt</li><li>Je cherche Δt → Δt = d / v</li></ul>",
+ steps:[
+ {kind:"choice",q:"Étape 1 : je cherche le temps que met le son pour traverser le studio. Formule&nbsp;:",opts:["Δt = d × v","Δt = d / v","Δt = v / d"],a:1,
+  hints:["Regarde l'arbre de choix dans les données.","Je cherche une durée.","Δt = d / v."],fix:"Je cherche Δt → <b>Δt = d / v</b>. Contrôle des unités : m ÷ (m/s) = s ✓"},
+ {kind:"num",q:"Étape 2 : Δt =",a:0.05,tol:.001,unit:"s",hints:["17 / 340.","Utilise la calculatrice.","= 0,05."],fix:L("Δt = d / v")+L("Δt = 17 m / 340 m/s")+L("Δt = <b>0,050 s</b>")},
+ {kind:"sci",q:"Étape 3 : écris 0,050 s en écriture scientifique.",m:5,e:-2,tol:.001,unit:"s",
+  hints:["Le nombre de devant doit être entre 1 et 10.","0,05 = 5 centièmes.","5 × 10<sup>−2</sup>."],fix:"0,050 s = <b>5,0 × 10<sup>−2</sup> s</b> (5 centièmes de seconde : le son traverse le studio presque instantanément)."}]},
+{p:3,lvl:"D",title:"Est-ce plausible&nbsp;?",notion:"Contrôler la plausibilité d'une vitesse",
+ doc:"Une danseuse parcourt 15 m en 3,0 s. Léo écrit : v = 15 × 3,0 = 45 m/s.",
+ steps:[
+ {kind:"choice",q:"Le résultat de Léo est-il plausible&nbsp;?",opts:["Oui : 45 m/s est une vitesse normale pour une danseuse","Non : 45 m/s = 162 km/h, plus vite qu'une voiture sur la route ; il a multiplié au lieu de diviser","Non : il fallait additionner","Oui, mais il faut l'écrire en km/h"],a:1,
+  hints:["Convertis 45 m/s en km/h.","45 × 3,6 = 162 km/h.","Quelle opération fallait-il faire&nbsp;?"],fix:"45 m/s = 162 km/h : <b>impossible</b> pour une danseuse. Léo a multiplié au lieu de diviser."},
+ {kind:"num",q:"Calcule la bonne vitesse.",a:5,tol:.001,unit:"m/s",hints:["v = d / Δt.","15 / 3,0.","= 5,0."],fix:L("v = d / Δt")+L("v = 15 m / 3,0 s")+L("v = <b>5,0 m/s</b> (18 km/h)")},
+ {kind:"choice",q:"Ordre de grandeur : un humain qui court a une vitesse d'environ&nbsp;:",opts:["0,5 m/s","5 m/s","50 m/s","500 m/s"],a:1,
+  hints:["0,5 m/s = 1,8 km/h : plus lent que la marche.","50 m/s = 180 km/h : une voiture de course.","Il reste…"],fix:"Environ <b>5 m/s</b> (≈ 18 km/h). Repère utile : marche ≈ 1 m/s, course ≈ 5 m/s, voiture en ville ≈ 14 m/s."}]},
+
+/* ===== PARTIE 4 : VECTEUR VITESSE ===== */
+{p:4,lvl:"F",title:"Les 4 caractéristiques du vecteur vitesse",notion:"Caractéristiques du vecteur vitesse en un point M",
+ doc:"Le vecteur vitesse au point M est tracé à l'aide de la position suivante M′.",
+ steps:[{kind:"classify",q:"Associe chaque caractéristique à sa description.",opts:["le point M","la droite (MM′)","de M vers M′","proportionnelle à v (échelle)"],
+  items:[{t:"Son origine (point de départ)",a:0},{t:"Sa direction",a:1},{t:"Son sens",a:2},{t:"Sa longueur",a:3}],
+  hints:["La flèche part du point étudié.","La direction est une droite ; le sens dit de quel côté va la flèche.","La longueur se calcule avec la valeur v et l'échelle."],
+  fix:"Origine : <b>le point M</b>. Direction : <b>la droite (MM′)</b>. Sens : <b>de M vers M′</b> (le sens du mouvement). Longueur : <b>proportionnelle à v</b>, selon l'échelle."}]},
+{p:4,lvl:"M",title:"Vecteur vitesse au sommet du saut (guidé)",notion:"Calculer v ≈ MM′ / Δt et tracer le vecteur à l'échelle",
+ doc:()=>"Grand jeté : <b>Δt = 0,10 s</b>. Distance réelle <b>M<sub>3</sub>M<sub>4</sub> = 0,30 m</b>. Échelle des vitesses : <b>1 cm ↔ 1 m/s</b>."+K.jete([3,4],false,"Positions M0 à M7 du grand jeté, M3 et M4 en orange")+SIM,
+ steps:[
+ {kind:"choice",q:"Étape 1 : la vitesse au point M<sub>3</sub> s'approche par&nbsp;:",opts:["v<sub>3</sub> ≈ M<sub>3</sub>M<sub>4</sub> × Δt","v<sub>3</sub> ≈ M<sub>3</sub>M<sub>4</sub> / Δt","v<sub>3</sub> ≈ Δt / M<sub>3</sub>M<sub>4</sub>","v<sub>3</sub> ≈ M<sub>0</sub>M<sub>7</sub> / Δt"],a:1,
+  hints:["C'est toujours une distance divisée par une durée.","On prend la distance entre M<sub>3</sub> et la position <b>suivante</b>.","v<sub>3</sub> ≈ M<sub>3</sub>M<sub>4</sub> / Δt."],fix:"<b>v<sub>3</sub> ≈ M<sub>3</sub>M<sub>4</sub> / Δt</b> : la distance jusqu'à la position suivante, divisée par Δt."},
+ {kind:"num",q:"Étape 2 : v<sub>3</sub> ≈",a:3,tol:.001,unit:"m/s",hints:["0,30 / 0,10.","Utilise la calculatrice.","= 3,0."],fix:L("v<sub>3</sub> ≈ M<sub>3</sub>M<sub>4</sub> / Δt")+L("v<sub>3</sub> ≈ 0,30 m / 0,10 s")+L("v<sub>3</sub> ≈ <b>3,0 m/s</b>")},
+ {kind:"num",q:"Étape 3 : avec l'échelle 1 cm ↔ 1 m/s, la flèche mesure&nbsp;:",a:3,tol:.001,unit:"cm",hints:["1 m/s est représenté par 1 cm.","3,0 m/s est représenté par…","3,0 cm."],fix:"3,0 m/s → <b>3,0 cm</b>."},
+ {kind:"choice",q:"Étape 4 : la flèche part de M<sub>3</sub> et va&nbsp;:",opts:["vers M<sub>2</sub>, vers l'arrière","vers M<sub>4</sub>, à l'horizontale","verticalement vers le haut","verticalement vers le bas"],a:1,
+  hints:["Sens du mouvement : de M<sub>3</sub> vers la position suivante.","Regarde M<sub>3</sub> et M<sub>4</sub> sur le schéma : à la même hauteur&nbsp;?","Ils sont à la même hauteur."],fix:"De M<sub>3</sub> <b>vers M<sub>4</sub>, à l'horizontale</b> : au sommet du saut, la danseuse ne monte plus et ne descend pas encore."}]},
+{p:4,lvl:"M",title:"Comment varie le vecteur vitesse&nbsp;?",notion:"Décrire la variation du vecteur vitesse",
+ doc:()=>"Grand jeté : les vecteurs vitesse sont tracés en orange, à l'échelle."+K.jete([],true,"Positions M0 à M7 du grand jeté avec les vecteurs vitesse")+SIM,
+ steps:[
+ {kind:"choice",q:"Pendant la montée (de M<sub>0</sub> à M<sub>3</sub>), la longueur des flèches&nbsp;:",opts:["augmente","diminue","reste la même"],a:1,
+  hints:["Compare la flèche en M<sub>0</sub> et la flèche en M<sub>3</sub>.","La flèche en M<sub>0</sub> est la plus longue.","Elles raccourcissent."],fix:"Elles <b>raccourcissent</b> : la danseuse ralentit en montant."},
+ {kind:"choice",q:"La direction des flèches&nbsp;:",opts:["reste la même","change : les flèches tournent"],a:1,
+  hints:["Les flèches sont-elles parallèles entre elles&nbsp;?","En M<sub>0</sub>, la flèche monte ; en M<sub>6</sub>, elle descend.","Elles tournent."],fix:"La direction <b>change</b> : les flèches suivent la courbe."},
+ {kind:"choice",q:"Le mouvement du bassin pendant le grand jeté est&nbsp;:",opts:["rectiligne uniforme","rectiligne accéléré","curviligne, avec une vitesse qui varie"],a:2,
+  hints:["La trajectoire est-elle une droite&nbsp;?","Les flèches changent de longueur.","Courbe + longueur variable."],fix:"<b>Curviligne</b>, et la valeur de la vitesse <b>varie</b> (elle diminue puis augmente)."}]},
+{p:4,lvl:"D",title:"Le piège du cercle",notion:"Vecteur vitesse constant ⇔ mouvement rectiligne uniforme",
+ doc:()=>"Une danseuse fait le tour de la scène sur un cercle, en parcourant la même distance pendant chaque Δt. Ses vecteurs vitesse sont tracés en orange."+K.circle("Huit positions sur un cercle avec des vecteurs vitesse de même longueur")+SIM,
+ steps:[
+ {kind:"choice",q:"La valeur de sa vitesse&nbsp;:",opts:["augmente","diminue","reste constante"],a:2,
+  hints:["Même distance pendant chaque Δt…","Les flèches ont-elles la même longueur&nbsp;?","Oui."],fix:"Même distance pendant chaque Δt, flèches de même longueur : la valeur v <b>reste constante</b>."},
+ {kind:"choice",q:"Son vecteur vitesse est-il constant&nbsp;?",opts:["Oui, car sa valeur est constante","Non, car sa direction change à chaque instant","Oui, car le cercle est régulier"],a:1,
+  hints:["Un vecteur, c'est une valeur ET une direction ET un sens.","Les flèches pointent-elles toutes du même côté&nbsp;?","Elles tournent avec le cercle."],fix:"<b>Non</b> : la valeur est constante, mais la <b>direction change</b>. Un vecteur constant doit garder sa valeur, sa direction et son sens."},
+ {kind:"choice",q:"Son mouvement est&nbsp;:",opts:["rectiligne uniforme","circulaire uniforme","circulaire accéléré"],a:1,
+  hints:["Forme de la trajectoire&nbsp;?","Valeur de la vitesse&nbsp;?","Cercle + valeur constante."],fix:"<b>Circulaire uniforme</b>. Seul le mouvement rectiligne uniforme a un vecteur vitesse constant."}]}
+];
+
+(function(){
+"use strict";
+const MAIL="fontes.moreira@gmail.com";
+const STORE=CONF.store;
+const LET=["A","B","C","D","E"];
+const LV={F:"🟢 Facile",M:"🟡 Moyen",D:"🔴 Défi"};
+const NP=PARTS.length;
+
+/* ---------- outils texte ---------- */
+const SUPM={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","−":"⁻","-":"⁻","e":"ᵉ"};
+const SUBM={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","−":"₋"};
+const sup=t=>String(t).split("").map(c=>SUPM[c]||c).join("");
+const sub=t=>String(t).split("").map(c=>SUBM[c]||c).join("");
+function uni(h){h=String(h).replace(/<sup>(.*?)<\/sup>/g,(m,t)=>sup(t)).replace(/<sub>(.*?)<\/sub>/g,(m,t)=>sub(t));
+ const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim();}
+const fmt=x=>String(+x.toPrecision(6)).replace(".",",").replace("-","−");
+function parseNum(s){if(s===undefined||s===null)return NaN;
+ s=String(s).replace(/\s/g,"").replace(/,/g,".").replace(/[−–]/g,"-");
+ if(s===""||!/^[-+]?\d*\.?\d+$/.test(s))return NaN;return Number(s);}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const docOf=x=>typeof x.doc==="function"?x.doc():x.doc;
+
+/* ---------- état ---------- */
+const fresh=()=>({started:false,done:false,e:0,intro:true,t0:null,t1:null,R:{}});
+let st=fresh();
+let ui={fs:24,hc:false,theme:"auto"};
+let review=null,reviewRestore=null;
+function load(){try{const r=localStorage.getItem(STORE);if(r){const o=JSON.parse(r);if(o&&o.st)st=Object.assign(fresh(),o.st);if(o&&o.ui)ui=Object.assign(ui,o.ui);}}catch(e){}}
+function save(){if(review!==null)return;try{localStorage.setItem(STORE,JSON.stringify({st,ui}));}catch(e){}}
+const key=(e,s)=>e+"-"+s;
+function R(e,s){const k=key(e,s);if(!st.R[k])st.R[k]={done:false,tries:0,hints:0,pts:null,first:null,shown:false,val:null,last:null,msg:""};return st.R[k];}
+const ptsOf=s=>s.kind==="classify"?s.items.length:1;
+
+/* ---------- affichage ---------- */
+const root=document.documentElement;
+const hostTheme=root.getAttribute("data-theme");
+function applyUI(){
+ root.style.setProperty("--fs",ui.fs+"px");
+ if(ui.hc)root.setAttribute("data-contrast","high");else root.removeAttribute("data-contrast");
+ if(ui.theme==="light"||ui.theme==="dark")root.setAttribute("data-theme",ui.theme);
+ else{if(hostTheme)root.setAttribute("data-theme",hostTheme);else root.removeAttribute("data-theme");}
+ document.getElementById("hc").setAttribute("aria-pressed",ui.hc?"true":"false");
+ document.getElementById("theme").textContent="Thème : "+({auto:"auto",light:"clair",dark:"sombre"})[ui.theme];
+}
+document.getElementById("fsMinus").onclick=()=>{ui.fs=Math.max(18,ui.fs-2);applyUI();save();};
+document.getElementById("fsPlus").onclick=()=>{ui.fs=Math.min(40,ui.fs+2);applyUI();save();};
+document.getElementById("hc").onclick=()=>{ui.hc=!ui.hc;applyUI();save();};
+document.getElementById("theme").onclick=()=>{ui.theme=({auto:"light",light:"dark",dark:"auto"})[ui.theme];applyUI();save();};
+
+const app=document.getElementById("app");
+function show(html,keep){
+ const y=window.scrollY;app.innerHTML=html;
+ if(keep){window.scrollTo(0,y);return;}
+ window.scrollTo(0,0);const h=app.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
+}
+function progress(){const n=st.e,T=EX.length;
+ return `<div class="progress"><span class="lab">Exercice ${Math.min(n+1,T)} sur ${T}</span><div class="bar" aria-hidden="true"><i style="width:${Math.round(n/T*100)}%"></i></div></div>`;}
+
+function renderStart(){
+ const resume=st.started&&!st.done;
+ show(`<h1>${CONF.h1}</h1>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.6rem">${CONF.lead}
+  <ul class="list">
+   <li>Chaque exercice a un niveau : 🟢 Facile, 🟡 Moyen ou 🔴 Défi.</li>
+   <li>Ton score compte ta <b>première</b> réponse. Ensuite, tu peux réessayer autant que tu veux.</li>
+   <li>Bloquée ? Prends un indice (3 par question), puis regarde la correction.</li>
+   <li>Calculatrice autorisée. Écris les nombres avec une virgule : 2,5.</li>
+  </ul></div></div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Les ${NP} parties</span>
+  <ol class="list">${PARTS.map(p=>`<li><b>${p.title.split(" · ")[1]}</b></li>`).join("")}</ol></div></div>
+ <div class="row"><button class="btn" id="go" type="button">${resume?"Reprendre (exercice "+(st.e+1)+")":"Commencer"}</button></div>`);
+ document.getElementById("go").onclick=()=>{if(!st.started){st.started=true;st.t0=Date.now();}save();route();};
+}
+function renderIntro(){
+ const p=PARTS[EX[st.e].p-1];const n=EX.filter(x=>x.p===p.n).length;
+ show(`${progress()}<span class="kicker">Partie ${p.n} sur ${NP}</span><h1>${p.title.split(" · ")[1]}</h1>
+ <div class="card"><p>${p.cover}</p></div><p>${n} exercice${n>1?"s":""}.</p>
+ <div class="row"><button class="btn" id="go" type="button">C'est parti</button></div>`);
+ document.getElementById("go").onclick=()=>{st.intro=false;save();route();};
+}
+
+function inputHtml(x,ei,si,s,r){
+ const dis=r.done?"disabled":"";const v=r.val||{};const id=`i${ei}-${si}`;
+ if(s.kind==="choice"){
+  return `<ul class="opts">${s.opts.map((o,k)=>{
+   let cls="opt",mark="";const sel=v.c===k;
+   if(r.done){if(k===s.a){cls+=" good";mark="✓ Bonne réponse";}else if(r.last&&r.last.c===k&&!r.last.ok){cls+=" bad";mark="✗ Ta réponse";}}
+   else if(r.last&&r.last.c===k&&!r.last.ok){cls+=" bad";mark="✗ Pas cette réponse";}
+   else if(sel)mark="◉ Choisie";
+   return `<li><button class="${cls}" type="button" data-act="pick" data-k="${k}" aria-pressed="${sel?"true":"false"}" ${dis}><span class="L" aria-hidden="true">${LET[k]}</span><span class="txt">${o}</span>${mark?`<span class="mark">${mark}</span>`:""}</button></li>`;}).join("")}</ul>`;
+ }
+ if(s.kind==="classify"){
+  const picks=v.p||[];const lc=r.last&&r.last.items;
+  return `<div class="cls">${s.items.map((it,j)=>{
+   let res="";
+   if(r.done)res=`<span class="res ok">✓ ${esc(uni(s.opts[it.a]))}</span>`;
+   else if(lc&&lc[j]!==undefined)res=lc[j]?`<span class="res ok">✓ juste</span>`:`<span class="res ko">✗ à changer</span>`;
+   return `<div class="clsrow"><div class="it"><span>${it.t}</span>${res}</div><div class="chips" role="group" aria-label="${esc(uni(it.t))}">${s.opts.map((o,k)=>`<button class="chip" type="button" data-act="cls" data-j="${j}" data-k="${k}" aria-pressed="${picks[j]===k?"true":"false"}" ${dis}>${o}</button>`).join("")}</div></div>`;}).join("")}</div>`;
+ }
+ if(s.kind==="int"||s.kind==="num"){
+  return `<div class="field"><input id="${id}" data-f="v" type="text" inputmode="decimal" autocomplete="off" value="${esc(v.v||"")}" ${dis} aria-label="Ta réponse">${s.unit?`<span class="unit">${s.unit}</span>`:""}</div>`;
+ }
+ if(s.kind==="sci"){
+  return `<div class="field"><input id="${id}m" data-f="m" type="text" inputmode="decimal" autocomplete="off" value="${esc(v.m||"")}" ${dis} aria-label="Nombre devant la puissance de 10"><span class="pw"><span class="ten">× 10</span><input id="${id}e" class="e" data-f="e" type="text" inputmode="text" autocomplete="off" value="${esc(v.e||"")}" ${dis} aria-label="Exposant de 10" style="margin-top:-.3rem"><button class="sign" type="button" data-act="sign" ${dis} aria-label="Changer le signe de l'exposant">±</button></span>${s.unit?`<span class="unit">${s.unit}</span>`:""}</div><p class="small">Le nombre de gauche entre 1 et 10, puis l'exposant (le bouton ± ajoute ou enlève le signe −).</p>`;
+ }
+ if(s.kind==="rel"){
+  return `<div class="field"><span class="pw"><span class="ten">=</span><input id="${id}e" class="e" data-f="e" type="text" inputmode="text" autocomplete="off" value="${esc(v.e||"")}" ${dis} aria-label="Ta réponse (nombre entier, positif ou négatif)" style="margin-top:-.3rem;width:4.2em"><button class="sign" type="button" data-act="sign" ${dis} aria-label="Changer le signe">±</button></span></div><p class="small">Le bouton ± ajoute ou enlève le signe −.</p>`;
+ }
+ if(s.kind==="exp"){
+  return `<div class="field"><span class="pw"><span class="ten">= 10</span><input id="${id}e" class="e" data-f="e" type="text" inputmode="text" autocomplete="off" value="${esc(v.e||"")}" ${dis} aria-label="Exposant de 10" style="margin-top:-.3rem"><button class="sign" type="button" data-act="sign" ${dis} aria-label="Changer le signe de l'exposant">±</button></span></div>`;
+ }
+ return "";
+}
+function expected(s){
+ if(s.kind==="choice")return LET[s.a]+" ("+uni(s.opts[s.a])+")";
+ if(s.kind==="classify")return s.items.map(it=>uni(it.t)+" → "+uni(s.opts[it.a])).join(" ; ");
+ if(s.kind==="int"||s.kind==="num")return fmt(s.a)+(s.unit?" "+uni(s.unit):"");
+ if(s.kind==="sci")return fmt(s.m)+" × 10"+sup(String(s.e).replace("-","−"))+(s.unit?" "+uni(s.unit):"");
+ if(s.kind==="exp")return "10"+sup(String(s.e).replace("-","−"));
+ if(s.kind==="rel")return fmt(s.a);
+ return "";
+}
+function stepHtml(x,ei,si,isCur){
+ const s=x.steps[si],r=R(ei,si),n=x.steps.length;
+ const hintsHtml=r.hints?`<ul class="hints">${s.hints.slice(0,r.hints).map((h,k)=>`<li><b>Indice ${k+1} :</b> ${h}</li>`).join("")}</ul>`:"";
+ let fb="";
+ if(r.done){
+  if(r.first===true)fb=`<div class="fb ok" role="status"><div class="v">✓ Juste du premier coup !</div><div class="why">${s.fix}</div></div>`;
+  else if(r.shown)fb=`<div class="fix" role="status"><div class="v">Correction</div><div class="why">${s.fix}</div></div>`;
+  else fb=`<div class="fb ok" role="status"><div class="v">✓ Juste ! (après un nouvel essai)</div><div class="why">${s.fix}</div></div>`;
+ }else if(r.msg){
+  fb=`<div class="${r.msgType==="err"?"err":"fb ko"}" role="status">${r.msgType==="err"?r.msg:`<div class="v">${r.msg}</div>`}</div>`;
+ }
+ const acts=r.done?"":`<div class="acts">
+  <button class="btn" type="button" data-act="check">Vérifier</button>
+  <button class="btn ghost" type="button" data-act="hint" ${r.hints>=3?"disabled":""}>${r.hints>=3?"Plus d'indice":"Indice "+(r.hints+1)+" sur 3"}</button>
+  ${r.tries>0?`<button class="btn ghost" type="button" data-act="showfix">Voir la correction</button>`:""}
+ </div>`;
+ return `<section class="stepcard${isCur&&!r.done?" cur":""}" data-e="${ei}" data-s="${si}" id="sc${si}">
+  ${n>1?`<span class="sl">Question ${si+1} sur ${n}</span>`:""}
+  <p class="stem">${s.q}</p>
+  ${inputHtml(x,ei,si,s,r)}
+  ${hintsHtml}${fb}${acts}</section>`;
+}
+function curStep(ei){const x=EX[ei];for(let i=0;i<x.steps.length;i++){if(!R(ei,i).done)return i;}return x.steps.length;}
+function renderEx(keep){
+ const ei=st.e,x=EX[ei],p=PARTS[x.p-1],cs=curStep(ei),all=cs>=x.steps.length;
+ let steps="";for(let i=0;i<=Math.min(cs,x.steps.length-1);i++)steps+=stepHtml(x,ei,i,i===cs);
+ const last=ei===EX.length-1,doc=docOf(x);
+ show(`${progress()}
+  <span class="kicker">${p.title}</span>
+  <div><span class="lvl">${LV[x.lvl]}</span></div>
+  <h2>Ex. ${ei+1} · ${x.title}</h2>
+  ${doc?`<div class="data"><div class="t">Données</div><div>${doc}</div></div>`:""}
+  ${steps}
+  ${all?`<div class="row"><button class="btn" type="button" data-act="nextex">${last?"Voir mon bilan":"Exercice suivant →"}</button></div>`:""}`,keep);
+}
+
+/* ---------- interactions ---------- */
+app.addEventListener("input",ev=>{
+ const t=ev.target;if(!t.dataset||!t.dataset.f)return;
+ const card=t.closest(".stepcard");if(!card)return;
+ const r=R(+card.dataset.e,+card.dataset.s);r.val=r.val||{};r.val[t.dataset.f]=t.value;
+ if(r.msgType==="err"){r.msg="";r.msgType="";}
+ save();
+});
+app.addEventListener("keydown",ev=>{
+ if(ev.key!=="Enter")return;const t=ev.target;if(!t.dataset||!t.dataset.f)return;
+ const card=t.closest(".stepcard");if(!card)return;const b=card.querySelector('[data-act="check"]');if(b){ev.preventDefault();b.click();}
+});
+app.addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-act]");if(!b)return;
+ const act=b.dataset.act;
+ if(act==="nextex")return nextEx();
+ const card=b.closest(".stepcard");if(!card)return;
+ const ei=+card.dataset.e,si=+card.dataset.s,s=EX[ei].steps[si],r=R(ei,si);
+ r.val=r.val||{};
+ if(act==="pick"){r.val.c=+b.dataset.k;r.msg="";save();renderEx(true);return;}
+ if(act==="cls"){r.val.p=r.val.p||[];r.val.p[+b.dataset.j]=+b.dataset.k;r.msg="";save();renderEx(true);return;}
+ if(act==="sign"){let e=String(r.val.e||"").trim().replace(/[−–]/g,"-");e=e.startsWith("-")?e.slice(1):"-"+e;r.val.e=e.replace("-","−");save();renderEx(true);focusIn(si,"e");return;}
+ if(act==="hint"){if(r.hints<3)r.hints++;save();renderEx(true);return;}
+ if(act==="showfix"){r.done=true;r.shown=true;save();renderEx(true);scrollToStep(si+1);return;}
+ if(act==="check"){check(ei,si,s,r);save();renderEx(true);if(r.done)scrollToStep(si+1);else scrollToStep(si);return;}
+});
+function focusIn(si,f){const c=document.getElementById("sc"+si);if(!c)return;const i=c.querySelector(`[data-f="${f}"]`);if(i)i.focus();}
+function scrollToStep(si){const c=document.getElementById("sc"+si)||app.querySelector("[data-act=nextex]");if(c)c.scrollIntoView({block:"nearest"});}
+
+function check(ei,si,s,r){
+ const v=r.val||{};let ok=false,pts=0,ans="";
+ r.msgType="";
+ if(s.kind==="choice"){
+  if(v.c===undefined||v.c===null){r.msg="Choisis d'abord une réponse.";r.msgType="err";return;}
+  ok=v.c===s.a;pts=ok?1:0;ans=LET[v.c]+" ("+uni(s.opts[v.c])+")";r.last={c:v.c,ok};
+ }else if(s.kind==="classify"){
+  const pk=v.p||[];
+  if(s.items.some((it,j)=>pk[j]===undefined||pk[j]===null)){r.msg="Choisis une réponse pour chaque ligne.";r.msgType="err";return;}
+  const res=s.items.map((it,j)=>pk[j]===it.a);pts=res.filter(Boolean).length;ok=pts===s.items.length;
+  ans=s.items.map((it,j)=>res[j]?null:uni(it.t)+" → "+uni(s.opts[pk[j]])).filter(Boolean).join(" ; ");
+  r.last={items:res};
+  if(r.first===null)r.firstExp=s.items.map((it,j)=>res[j]?null:uni(it.t)+" → "+uni(s.opts[it.a])).filter(Boolean).join(" ; ");
+ }else if(s.kind==="int"||s.kind==="num"){
+  const x=parseNum(v.v);
+  if(isNaN(x)){r.msg="Écris un nombre (avec une virgule si besoin, par exemple 2,5).";r.msgType="err";return;}
+  ok=s.kind==="int"?x===s.a:Math.abs(x-s.a)<=Math.max(1e-9,Math.abs(s.a)*(s.tol||0.02));pts=ok?1:0;ans=fmt(x)+(s.unit?" "+uni(s.unit):"");
+ }else if(s.kind==="sci"){
+  const m=parseNum(v.m),e=parseNum(v.e);
+  if(isNaN(m)||isNaN(e)||!Number.isInteger(e)){r.msg="Remplis les deux cases : le nombre (ex. 2,5) et l'exposant (ex. −3).";r.msgType="err";return;}
+  ans=fmt(m)+" × 10"+sup(String(e).replace("-","−"))+(s.unit?" "+uni(s.unit):"");
+  const val=m*Math.pow(10,e),target=s.m*Math.pow(10,s.e);
+  const valueOk=Math.abs(val-target)<=Math.abs(target)*(s.tol||0.02);
+  const sciOk=Math.abs(m)>=1&&Math.abs(m)<10;
+  ok=valueOk&&sciOk;pts=ok?1:0;
+  if(valueOk&&!sciOk){r.tries++;if(r.first===null){r.first=false;r.pts=0;r.firstAns=ans+" (bonne valeur, pas en écriture scientifique)";r.hintsBefore=r.hints;}
+   r.msg="✗ La valeur est juste, mais ce n'est pas l'écriture scientifique : le premier nombre doit être entre 1 et 10.";return;}
+ }else if(s.kind==="rel"){
+  const e=parseNum(v.e);
+  if(isNaN(e)||!Number.isInteger(e)){r.msg="Écris un nombre entier (par exemple −5 ou 7).";r.msgType="err";return;}
+  ok=e===s.a;pts=ok?1:0;ans=fmt(e);
+ }else if(s.kind==="exp"){
+  const e=parseNum(v.e);
+  if(isNaN(e)||!Number.isInteger(e)){r.msg="Écris l'exposant (un nombre entier, par exemple −4).";r.msgType="err";return;}
+  ok=e===s.e;pts=ok?1:0;ans="10"+sup(String(e).replace("-","−"));
+ }
+ r.tries++;
+ if(r.first===null){r.first=ok;r.pts=pts;r.firstAns=ans;r.hintsBefore=r.hints;}
+ if(ok){r.done=true;r.msg="";}
+ else r.msg=s.kind==="classify"?"✗ Pas encore tout juste. Change les lignes marquées « à changer », ou prends un indice.":"✗ Pas encore. Relis la question, prends un indice ou réessaie.";
+}
+let nextEx=function(){
+ if(review!==null&&reviewRestore){reviewRestore();return;}
+ if(st.e>=EX.length-1){st.done=true;st.t1=st.t1||Date.now();save();route();return;}
+ const prev=EX[st.e].p;st.e++;st.intro=EX[st.e].p!==prev;save();route();
+};
+
+/* ---------- bilan ---------- */
+function stats(){
+ return PARTS.map(p=>{let got=0,tot=0;EX.forEach((x,ei)=>{if(x.p!==p.n)return;x.steps.forEach((s,si)=>{tot+=ptsOf(s);const r=st.R[key(ei,si)];if(r&&r.pts)got+=r.pts;});});return {p,got,tot};});
+}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const level=(a,b)=>{const q=pct(a,b);return q>=80?"Acquis":(q>=50?"Fragile":"À revoir");};
+function fmtDate(t){const d=new Date(t);const z=n=>String(n).padStart(2,"0");return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} à ${z(d.getHours())}h${z(d.getMinutes())}`;}
+function misses(){const out=[];EX.forEach((x,ei)=>x.steps.forEach((s,si)=>{const r=st.R[key(ei,si)];if(!r||r.first!==true)out.push({ei,si,x,s,r});}));return out;}
+function advice(S){
+ const w=S.slice().sort((a,b)=>pct(a.got,a.tot)-pct(b.got,b.tot))[0];
+ if(pct(w.got,w.tot)>=80)return CONF.allGood;
+ return "Priorité à la "+w.p.title.replace("Partie","partie")+". "+w.p.advice;
+}
+function bilanText(){
+ const S=stats(),got=S.reduce((a,b)=>a+b.got,0),tot=S.reduce((a,b)=>a+b.tot,0);
+ const dur=st.t0&&st.t1?Math.max(1,Math.round((st.t1-st.t0)/60000)):null;
+ const hints=Object.values(st.R).reduce((a,r)=>a+(r.hints||0),0);
+ const T=[CONF.head,CONF.sub,"Élève : (écris ton prénom)","Fait le "+fmtDate(st.t1||Date.now())+(dur?" · durée : "+dur+" min":""),"",
+  "SCORE AU PREMIER ESSAI : "+got+"/"+tot+" ("+pct(got,tot)+" %)"];
+ S.forEach(s=>T.push(s.p.title+" : "+s.got+"/"+s.tot+" ("+pct(s.got,s.tot)+" %, "+level(s.got,s.tot)+")"));
+ T.push("Indices utilisés : "+hints,"","PAR EXERCICE");
+ EX.forEach((x,ei)=>{let g=0,t=0,h=0;x.steps.forEach((s,si)=>{t+=ptsOf(s);const r=st.R[key(ei,si)];if(r){g+=r.pts||0;h+=r.hints||0;}});
+  T.push("Ex "+(ei+1)+" ["+({F:"Facile",M:"Moyen",D:"Défi"})[x.lvl]+"] "+uni(x.title)+" : "+g+"/"+t+(h?" · "+h+" indice"+(h>1?"s":""):""));});
+ const m=misses();
+ T.push("","ERREURS AU PREMIER ESSAI (1re réponse / attendu)");
+ if(!m.length)T.push("- Aucune !");
+ m.forEach(o=>{const lab="Ex "+(o.ei+1)+(o.x.steps.length>1?" q"+(o.si+1):"");
+  if(!o.r||o.r.first===null)T.push("- "+lab+" : pas de réponse (attendu "+expected(o.s)+")");
+  else T.push("- "+lab+" : "+o.r.firstAns+" / attendu "+(o.r.firstExp||expected(o.s))+(o.r.hintsBefore?" ("+o.r.hintsBefore+" indice"+(o.r.hintsBefore>1?"s":"")+" avant)":""));});
+ const notions=[...new Set(m.map(o=>o.x.notion))];
+ T.push("","NOTIONS À REVOIR");if(!notions.length)T.push("- Aucune !");notions.forEach(n=>T.push("- "+n));
+ T.push("","CONSEIL",uni(advice(S)));
+ return T.join("\n");
+}
+let dl=null;
+function renderEnd(){
+ const S=stats(),got=S.reduce((a,b)=>a+b.got,0),tot=S.reduce((a,b)=>a+b.tot,0);
+ const txt=bilanText();const m=misses();const notions=[...new Set(m.map(o=>o.x.notion))];
+ const wa="https://wa.me/?text="+encodeURIComponent(txt);
+ const gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(MAIL)+"&su="+encodeURIComponent(CONF.subj)+"&body="+encodeURIComponent(txt);
+ const bar=(a,b)=>{const k=Math.round(pct(a,b)/20);return "●".repeat(k)+"○".repeat(5-k);};
+ show(`<span class="kicker">Bilan</span><h1>${CONF.end}</h1>
+ <div class="card"><div class="total"><b>${got}/${tot}</b><span>au premier essai (${pct(got,tot)} %)</span></div></div>
+ <div class="parts">${S.map(s=>`<div class="prt"><span class="n">${s.p.title}</span><span class="sc">${s.got}/${s.tot}</span>
+  <span class="st"><span class="dots" aria-hidden="true">${bar(s.got,s.tot)}</span><b>${level(s.got,s.tot)}</b> (${pct(s.got,s.tot)} %)</span></div>`).join("")}</div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Notions à revoir</span>
+  ${notions.length?`<ul class="list">${notions.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:"<p>Aucune : tout était juste du premier coup !</p>"}</div></div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Conseil</span><p>${advice(S)}</p></div></div>
+ <h2>Envoie ton bilan à Mr Moreira</h2>
+ <div class="row">
+  <button class="btn" id="dl" type="button" hidden>Télécharger mon bilan</button>
+  <button class="btn" id="cp" type="button">Copier mon bilan</button>
+  <a class="btn ghost" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par WhatsApp</a>
+  <a class="btn ghost" href="${gm}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par Gmail</a>
+ </div>
+ <p class="status" id="msg" role="status" aria-live="polite"></p>
+ <p>Adresse de Mr Moreira :<br><span class="mail">${MAIL}</span></p>
+ <p class="small">Tu peux aussi sélectionner le texte ci-dessous et le copier.</p>
+ <pre class="report" id="rep">${esc(txt)}</pre>
+ <details><summary>Refaire un exercice</summary><div class="inner">
+  <p class="small">Ton score de premier essai ne change pas. Choisis l'exercice à revoir.</p>
+  <div class="row">${EX.map((x,i)=>`<button class="btn ghost" type="button" data-go="${i}" style="flex:1 1 100%">Ex. ${i+1} · ${x.title}</button>`).join("")}</div>
+ </div></details>
+ <details><summary>Tout recommencer</summary><div class="inner"><p>Attention : tes réponses seront effacées. Envoie ton bilan avant.</p>
+  <div class="row"><button class="btn ghost" id="rs" type="button">Oui, tout effacer et recommencer</button></div></div></details>`);
+ const msg=document.getElementById("msg");
+ document.getElementById("cp").onclick=()=>{
+  const fallback=()=>{const rg=document.createRange();rg.selectNodeContents(document.getElementById("rep"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg);msg.textContent="Le texte est sélectionné : appuie sur « Copier ».";};
+  try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent="✓ Bilan copié. Colle-le dans un message.";},fallback);}catch(e){fallback();}
+ };
+ const db=document.getElementById("dl");if(dl)db.hidden=false;
+ db.onclick=async()=>{if(!dl)return;try{await dl.save({filename:CONF.file,data:txt});msg.textContent="✓ Bilan téléchargé.";}
+  catch(e){const c=e&&e.code;msg.textContent=c==="declined"?"Téléchargement annulé.":(c==="rate_limited"?"Patiente un instant puis réessaie.":"Le téléchargement ne marche pas ici : utilise « Copier » ou WhatsApp.");}};
+ app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{review=+b.dataset.go;renderReview();});
+ document.getElementById("rs").onclick=()=>{st=fresh();save();route();};
+}
+/* revoir un exercice après le bilan : affichage remis à zéro, le score enregistré ne change pas */
+function renderReview(){
+ const ei=review;const tmp=fresh();tmp.started=true;tmp.e=ei;tmp.intro=false;
+ const backup=st;st=tmp;renderEx(false);
+ const back=document.createElement("div");back.className="row";
+ back.innerHTML=`<button class="btn ghost" type="button" id="backb">← Retour au bilan</button>`;app.appendChild(back);
+ const restore=()=>{st=backup;review=null;reviewRestore=null;save();route();};
+ document.getElementById("backb").onclick=restore;reviewRestore=restore;
+}
+function route(){
+ if(review!==null)return;
+ if(!st.started)return renderStart();
+ if(st.done)return renderEnd();
+ if(st.intro)return renderIntro();
+ return renderEx(false);
+}
+load();applyUI();route();
+try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{dl=d;const b=document.getElementById("dl");if(b&&dl)b.hidden=false;}).catch(()=>{});}}catch(e){}
+})();
+
+</script>
+<footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>

@@ -1104,6 +1104,36 @@
          "desc": "Gaz nobles, duel Na contre Cl, tableau des charges et noms des ions : pourquoi les atomes deviennent des ions, en 4 scènes animées."
         }
        ]
+      },
+      {
+       "id": "ch3-mouvement",
+       "titre": "Chapitre 3 · Décrire un mouvement",
+       "activites": [
+        {
+         "fichier": "seance-4-memo-anime.html",
+         "tag": "Séance 4 · Mémo animé",
+         "titre": "Décrire un mouvement en 4 animations",
+         "desc": "Le référentiel (danseuse sur un chariot, moonwalk), le grand jeté modélisé par un point, uniforme / accéléré / ralenti, vitesse et vecteur vitesse."
+        },
+        {
+         "fichier": "seance-4-exercices.html",
+         "tag": "Séance 4 · Exercices",
+         "titre": "Référentiel, trajectoire, vitesse et vecteur vitesse",
+         "desc": "18 exercices guidés puis en autonomie : chronophotographies, v = d / Δt, conversions km/h ↔ m/s, vecteur vitesse à l'échelle."
+        },
+        {
+         "fichier": "seance-4-qcm.html",
+         "tag": "Séance 4 · QCM",
+         "titre": "QCM de fin de séance 4",
+         "desc": "10 questions en 4 parties, bilan téléchargeable."
+        },
+        {
+         "fichier": "seance-4-devoir.html",
+         "tag": "Devoir maison",
+         "titre": "Devoir de la séance 4",
+         "desc": "L'ascenseur, le pas chassé, le marathon, la lumière du Soleil et un vecteur vitesse à l'échelle."
+        }
+       ]
       }
      ]
     }

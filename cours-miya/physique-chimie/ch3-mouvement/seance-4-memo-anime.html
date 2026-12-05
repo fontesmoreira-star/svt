@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 4 PC Mémo animé</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout : une colonne de lecture large, une question par écran, outils d'accessibilité en tête. Identité PC = bleu foncé. */
+:root{
+  --fs:24px;
+  --paper:#f6f8fc; --surface:#ffffff; --ink:#0f1d33; --muted:#3c4a63;
+  --pc:#163a7a; --pc-band:#163a7a; --pc-tint:#e4ecf9;
+  --line:#8796b2; --ok:#17602f; --ok-bg:#e1f2e6; --ko:#9e2418; --ko-bg:#fbe4df;
+  --focus:#c05a00; --data-bg:#eef3fb;
+  --font:Verdana,"Atkinson Hyperlegible",Arial,sans-serif;
+  --bw:2px;
+}
+:root[data-contrast="high"]{
+  --paper:#ffffff; --surface:#ffffff; --ink:#000000; --muted:#000000;
+  --pc:#002a80; --pc-band:#002a80; --pc-tint:#ffffff; --line:#000000;
+  --ok:#004d1a; --ok-bg:#ffffff; --ko:#8a0000; --ko-bg:#ffffff; --data-bg:#ffffff; --bw:3px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+    --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+    --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+  --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+  --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-contrast="high"]{
+    --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+    --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+    --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+  }
+}
+:root[data-theme="dark"][data-contrast="high"]{
+  --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+  --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+  --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+}
+
+html{font-size:var(--fs)}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.5;margin:0;overflow-wrap:break-word}
+*,*::before,*::after{box-sizing:border-box}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.band{height:12px;background:var(--pc-band)}
+header.top{background:var(--pc-tint);border-bottom:var(--bw) solid var(--pc)}
+header.top .wrap{padding-block:.6rem .7rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
+.subject{min-width:0}
+.subject b{display:block;color:var(--pc);font-size:1.15rem;letter-spacing:.06em;line-height:1.2}
+.subject span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.tool{min-height:48px;min-width:48px;padding:.2rem .6rem;font:inherit;font-size:.75rem;font-weight:bold;color:var(--pc);background:var(--surface);border:var(--bw) solid var(--pc);border-radius:10px;cursor:pointer}
+.tool[aria-pressed="true"]{outline:3px solid var(--pc);outline-offset:1px}
+
+main .wrap{padding-block:1.2rem 3rem;display:flex;flex-direction:column;gap:1rem}
+h1,h2{line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:1.4rem}
+h2{font-size:1.2rem}
+p{margin:0}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:1rem}
+.kicker{font-size:.8rem;font-weight:bold;color:var(--pc);letter-spacing:.05em;text-transform:uppercase}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3rem}
+
+.btn{min-height:56px;font:inherit;font-weight:bold;padding:.4rem 1.1rem;border-radius:12px;cursor:pointer;border:4px solid var(--pc);background:var(--pc-tint);color:var(--ink);text-align:center}
+.btn.ghost{background:var(--surface);color:var(--pc);border-width:var(--bw)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.7rem}
+.row .btn{flex:1 1 12rem}
+
+.progress{display:flex;flex-direction:column;gap:.35rem}
+.progress .lab{font-size:.8rem;font-weight:bold;color:var(--muted)}
+.bar{height:14px;border:2px solid var(--pc);border-radius:8px;overflow:hidden;background:var(--surface)}
+.bar i{display:block;height:100%;background:var(--pc-band)}
+
+.stem{font-size:1.05rem}
+.data{background:var(--data-bg);border:var(--bw) dashed var(--pc);border-radius:12px;padding:.7rem .9rem}
+.data .t{font-weight:bold;color:var(--pc);font-size:.85rem}
+.opts{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.opt{width:100%;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem .7rem;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:var(--bw) solid var(--line);border-radius:12px;padding:.5rem .8rem;cursor:pointer}
+.opt .L{grid-row:1 / span 2;width:2em;height:2em;display:grid;place-items:center;border:var(--bw) solid var(--pc);border-radius:8px;font-weight:bold;color:var(--pc)}
+.opt .txt{min-width:0;overflow-wrap:normal}
+.opt .mark{grid-column:2;font-size:.85rem;font-weight:bold}
+.opt[aria-pressed="true"]{border-width:4px;border-color:var(--pc);background:var(--pc-tint)}
+.opt[aria-pressed="true"] .L{border-width:4px;text-decoration:underline}
+.opt.good{border:4px solid var(--ok);background:var(--ok-bg)}
+.opt.bad{border:4px solid var(--ko);background:var(--ko-bg)}
+.opt.good .mark{color:var(--ok)} .opt.bad .mark{color:var(--ko)}
+.opt:disabled{cursor:default;opacity:1}
+.idk{align-self:flex-start;min-height:48px;font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}
+
+.fb{border-radius:12px;padding:.8rem 1rem;border:var(--bw) solid}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}
+.fb.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb .v{font-weight:bold;font-size:1.1rem}
+.fb.ok .v{color:var(--ok)} .fb.ko .v{color:var(--ko)}
+.fb .why{margin-top:.4rem}
+.step{display:block;margin-top:.25rem}
+sub,sup{font-size:.68em;line-height:0}
+.vec{display:inline-block;position:relative;padding-top:.35em;line-height:1}
+.vec::before{content:"";position:absolute;left:0;right:.15em;top:.05em;border-top:2px solid currentColor}
+.vec::after{content:"";position:absolute;right:0;top:-.12em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}
+.nw{white-space:nowrap}
+
+.total{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.total b{font-size:2.2rem;color:var(--pc);font-variant-numeric:tabular-nums}
+.parts{display:grid;gap:.7rem}
+.prt{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:center;border:var(--bw) solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--surface)}
+.prt .n{min-width:0;font-weight:bold}
+.prt .sc{font-weight:bold;font-variant-numeric:tabular-nums;color:var(--pc)}
+.prt .st{grid-column:1 / -1;font-size:.85rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.dots{letter-spacing:.12em;font-size:.95rem}
+.report{white-space:pre-wrap;font-family:var(--font);font-size:.8rem;line-height:1.45;background:var(--data-bg);border:2px solid var(--line);border-radius:12px;padding:.8rem;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;margin:0}
+.mail{overflow-wrap:anywhere;word-break:break-all;font-weight:bold;user-select:all;-webkit-user-select:all}
+.status{min-height:1.5em;font-weight:bold}
+details{border:var(--bw) solid var(--line);border-radius:12px;background:var(--surface)}
+summary{min-height:56px;padding:.7rem 1rem;cursor:pointer;font-weight:bold;color:var(--pc)}
+details .inner{padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.9rem}
+.rev{border-top:2px solid var(--line);padding-top:.7rem}
+.rev .h{font-weight:bold}
+.small{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+
+/* Dessins SVG (chronophotographies, vecteurs) partagés par toutes les apps */
+:root{--dz:#a8326e;--hl:#b85400;--floor:#5b6b86;--trail:#1f5fbf;--cone:#ffd35a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}}
+:root[data-theme="dark"]{--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}
+.t-ink{fill:var(--ink)} .t-muted{fill:var(--muted)} .t-pc{fill:var(--pc)} .t-hl{fill:var(--hl)} .t-ok{fill:var(--ok)} .t-ko{fill:var(--ko)} .t-dz{fill:var(--dz)}
+.s-ink{stroke:var(--ink);fill:none} .s-line{stroke:var(--line);fill:none} .s-floor{stroke:var(--floor);fill:none}
+.dz{stroke:var(--dz);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dzh{fill:var(--dz)}
+.pt{fill:var(--trail)} .pt2{fill:var(--hl)}
+.vecl{stroke:var(--hl);stroke-width:5;stroke-linecap:round;fill:none}
+.vech{fill:var(--hl)}
+.path{stroke:var(--trail);stroke-width:3;fill:none;stroke-dasharray:7 6}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:.3rem auto 0;font-family:var(--font)}
+
+/* Mémo animé : une scène SVG par notion, pilotée étape par étape ; légende en HTML (suit A+/A−) */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+@media (min-width:700px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tab{min-height:52px;font:inherit;font-size:.72rem;font-weight:bold;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:.3rem .5rem;text-align:left}
+.tab[aria-current="true"]{border:4px solid var(--pc);background:var(--pc-tint)}
+.stage{background:var(--surface);border:var(--bw) solid var(--line);border-radius:16px;padding:.3rem;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;font-family:var(--font)}
+.cap{border-left:8px solid var(--pc);background:var(--data-bg);border-radius:0 12px 12px 0;padding:.7rem .9rem;min-height:5.5em;font-size:1.05rem}
+.stepinfo{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.8rem;font-weight:bold;color:var(--muted)}
+.pips{display:flex;gap:.3rem;flex-wrap:wrap}
+.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--pc);display:block}
+.pips i.on{background:var(--pc)}
+.ctrls{display:grid;grid-template-columns:1fr 2fr;gap:.6rem}
+.ctrls .btn{min-height:60px}
+.replay{justify-self:start;min-height:48px;font:inherit;font-size:.8rem;font-weight:bold;padding:.2rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--pc);cursor:pointer}
+.qcard{border:4px solid var(--pc);border-radius:14px;padding:1rem;background:var(--surface);display:flex;flex-direction:column;gap:.8rem}
+/* SVG du mémo */
+.cart{fill:var(--pc-tint);stroke:var(--pc);stroke-width:3}
+.wheel{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.floorl{stroke:var(--floor);stroke-width:4}
+.tick{stroke:var(--floor);stroke-width:2}
+.spot{fill:var(--muted)}
+.cone{fill:var(--cone);opacity:.28}
+.head{fill:var(--muted)}
+.lane{stroke:var(--line);stroke-width:3}
+.runner{fill:var(--dz)}
+.mk{fill:var(--trail)}
+.badge{fill:var(--surface);stroke:var(--pc);stroke-width:2}
+.box{fill:var(--pc-tint);stroke:var(--pc);stroke-width:3}
+.arr{stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round}
+.arrh{fill:var(--ink)}
+.draw{transition:stroke-dashoffset 1.4s ease}
+.mv{transition:transform .9s cubic-bezier(.3,1.25,.5,1),opacity .55s ease}
+.instant .mv,.instant .draw{transition:none!important}
+@media (prefers-reduced-motion:reduce){.mv,.draw{transition:none!important}}
+.dz4{stroke:var(--dz);stroke-width:4;fill:none;stroke-linecap:round}
+.ringhl{fill:none;stroke:var(--hl);stroke-width:4}
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cone{opacity:.16}}
+:root[data-theme="dark"] .cone{opacity:.16}
+
+</style>
+<script>
+/* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
+(function(){
+  if(window.claude) return;
+  function save(o){
+    return new Promise(function(res,rej){
+      try{
+        var txt=(o&&o.data!=null)?String(o.data):"";
+        var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download=(o&&o.filename)||"bilan.txt"; a.style.display="none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url); a.remove();},15000);
+        res();
+      }catch(e){ rej({code:"failed"}); }
+    });
+  }
+  window.claude={use:function(name){
+    return name==="downloads" ? Promise.resolve({save:save}) : Promise.reject(new Error("indisponible"));
+  }};
+})();
+</script>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+<div class="subject"><b>PHYSIQUE-CHIMIE</b><span>2nde · Séance 4 · Mémo animé : décrire un mouvement</span></div>
+<div class="tools" role="group" aria-label="Affichage">
+<button class="tool" id="fsMinus" type="button" aria-label="Texte plus petit">A−</button>
+<button class="tool" id="fsPlus" type="button" aria-label="Texte plus grand">A+</button>
+<button class="tool" id="hc" type="button" aria-pressed="false">Contraste +</button>
+<button class="tool" id="theme" type="button">Thème : auto</button>
+</div></div></header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+(function(){
+"use strict";
+const MAIL="fontes.moreira@gmail.com";
+const STORE="memo-s4-mouvement-v1";
+const NS="http://www.w3.org/2000/svg";
+let RM=false;try{RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+let instant=false,pending=[];
+function clearPending(){const p=pending;pending=[];p.forEach(f=>{try{f();}catch(e){}});}
+function later(fn,ms){if(instant){fn();return;}const id=setTimeout(fn,ms);pending.push(()=>{clearTimeout(id);fn();});}
+function E(tag,a,p){const e=document.createElementNS(NS,tag);if(a)for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function TX(p,x,y,txt,o){o=o||{};const t=E("text",{x:x,y:y,"font-size":o.s||24,"text-anchor":o.a||"middle","font-weight":o.b?"bold":"normal",class:(o.c||"t-ink")+" mv"},p);t.textContent=txt;if(o.hide)t.style.opacity="0";return t;}
+function op(el,v,d){el.classList.add("mv");el.style.transitionDelay=instant?"0ms":(d||0)+"ms";el.style.opacity=String(v);}
+function anim(dur,fn,ez){if(instant){fn(1);return;}const t0=performance.now();let id,done=false;const f=t=>{const q=Math.min(1,(t-t0)/dur);fn(ez?ez(q):q);if(q<1)id=requestAnimationFrame(f);else done=true;};id=requestAnimationFrame(f);pending.push(()=>{cancelAnimationFrame(id);if(!done){done=true;fn(1);}});}
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const fr=(x,d)=>x.toFixed(d).replace(".",",");
+const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const SUBS="₀₁₂₃₄₅₆₇";
+function tr(el,x,y){el.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+")");}
+function arrow(p,cl){const g=E("g",{},p);g._l=E("line",{class:cl==="arr"?"arr":"vecl"},g);g._h=E("polygon",{class:cl==="arr"?"arrh":"vech"},g);g.style.visibility="hidden";return g;}
+function setArrow(g,x1,y1,x2,y2,hs){hs=hs||16;const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<hs*1.1){g.style.visibility="hidden";return;}g.style.visibility="visible";
+ const ux=dx/L,uy=dy/L,bx=x2-ux*hs,by=y2-uy*hs,w=hs*.55,f=v=>v.toFixed(1);
+ g._l.setAttribute("x1",f(x1));g._l.setAttribute("y1",f(y1));g._l.setAttribute("x2",f(bx+ux*2));g._l.setAttribute("y2",f(by+uy*2));
+ g._h.setAttribute("points",[x2,y2,bx+uy*w,by-ux*w,bx-uy*w,by+ux*w].map(f).join(" "));}
+function grow(g,x1,y1,x2,y2,dur,delay){later(()=>anim(dur,p=>setArrow(g,x1,y1,x1+(x2-x1)*p,y1+(y2-y1)*p),ease),delay||0);}
+function dancer(p){const g=E("g",{},p);
+ E("ellipse",{cx:0,cy:-34,rx:19,ry:6,class:"dzh",opacity:".55"},g);
+ E("line",{x1:0,y1:-34,x2:0,y2:-64,class:"dz"},g);E("circle",{cx:0,cy:-77,r:11,class:"dzh"},g);
+ E("line",{x1:0,y1:-58,x2:-22,y2:-84,class:"dz"},g);E("line",{x1:0,y1:-58,x2:22,y2:-84,class:"dz"},g);
+ g.lL=E("line",{x1:0,y1:-34,x2:-9,y2:0,class:"dz"},g);g.lR=E("line",{x1:0,y1:-34,x2:9,y2:0,class:"dz"},g);
+ g.hip=E("circle",{cx:0,cy:-32,r:7,class:"pt2"},g);g.hip.style.opacity="0";return g;}
+function legs(g,ph){const a=Math.sin(ph)*16;g.lL.setAttribute("x2",(-9+a).toFixed(1));g.lR.setAttribute("x2",(9-a).toFixed(1));}
+
+/* ================= SCÈNES ================= */
+const SC=[];
+
+/* ---------- Notion 1 : le référentiel ---------- */
+SC.push({title:"Notion 1 · Le référentiel",vb:"0 0 420 360",
+ caps:["Une danseuse reste <b>immobile</b> sur un chariot, et le chariot traverse la scène. Question : est-ce que la danseuse <b>bouge</b>&nbsp;?",
+  "Vue du <b>public</b> : le point orange (son bassin) avance d'un instant à l'autre. <b>Par rapport à la scène</b>, la danseuse est <b>en mouvement</b>. Sa trajectoire est un segment de droite.",
+  "On pose maintenant la caméra <b>sur le chariot</b> : ce sont le décor et le public qui défilent ! <b>Par rapport au chariot</b>, la danseuse est <b>immobile</b>.",
+  "Les deux réponses sont justes : le mouvement <b>dépend du référentiel</b>. Un <b>référentiel</b>, c'est un objet de référence (la scène, le chariot…) avec une horloge. Il faut <b>toujours le préciser</b>.",
+  "Défi : elle marche <b>vers l'arrière</b> sur le chariot, exactement aussi vite qu'il avance. Par rapport au chariot, elle bouge. Pour le public, elle fait du <b>surplace</b> : c'est l'astuce du moonwalk&nbsp;!"],
+ q:{stem:"Un passager est assis dans un train qui roule. Il est <b>immobile</b> dans le référentiel&nbsp;:",opts:["du quai (référentiel terrestre)","du train","du quai et du train à la fois"],a:1,
+  why:"Par rapport au train, sa position ne change pas : il est <b>immobile dans le référentiel du train</b>. Par rapport au quai, il se déplace avec le train."},
+ build(svg){const g={};this.g=g;
+  g.world=E("g",{},svg);
+  [-90,60,210,360,510].forEach(x=>{E("polygon",{points:`${x-7},52 ${x+7},52 ${x+48},256 ${x-48},256`,class:"cone"},g.world);E("rect",{x:x-13,y:36,width:26,height:18,rx:4,class:"spot"},g.world);});
+  E("line",{x1:-230,y1:256,x2:650,y2:256,class:"floorl"},g.world);
+  for(let j=-7;j<=15;j++){const x=50+40*j;E("line",{x1:x,y1:256,x2:x,y2:268,class:"tick"},g.world);if(j>=0&&j<=8&&j%2===0)TX(g.world,x,290,j+" m",{s:18,c:"t-muted"});}
+  for(let x=-180;x<=610;x+=48){E("circle",{cx:x,cy:322,r:12,class:"head"},g.world);E("ellipse",{cx:x,cy:351,rx:19,ry:13,class:"head"},g.world);}
+  g.dots=[];for(let i=0;i<7;i++){const c=E("circle",{cx:0,cy:190,r:7,class:"mk"},g.world);c.style.opacity="0";g.dots.push(c);}
+  g.cart=E("g",{},svg);
+  E("rect",{x:-58,y:222,width:116,height:20,rx:5,class:"cart"},g.cart);
+  E("circle",{cx:-36,cy:247,r:9,class:"wheel"},g.cart);E("circle",{cx:36,cy:247,r:9,class:"wheel"},g.cart);
+  g.dz=dancer(g.cart);
+  g.view=TX(svg,210,26,"",{s:20,b:1,c:"t-pc"});
+  g.note=TX(svg,210,112,"",{s:24,b:1,c:"t-hl"});
+  g.sum=E("g",{},svg);g.sum.style.opacity="0";
+  E("rect",{x:30,y:52,width:360,height:74,rx:12,class:"badge"},g.sum);
+  TX(g.sum,210,82,"scène : en mouvement ✓",{s:20,b:1,c:"t-ok"});TX(g.sum,210,113,"chariot : immobile ✓",{s:20,b:1,c:"t-ok"});
+ },
+ render(k){const g=this.g,X0=70,X1=350,xs=i=>X0+(X1-X0)*i/6;
+  g.view.textContent=k===2?"référentiel du chariot":"référentiel de la scène";
+  op(g.dz.hip,k>=1?1:0);op(g.sum,k===3?1:0);g.note.textContent="";
+  tr(g.world,0,0);tr(g.dz,0,222);legs(g.dz,0);g.dots.forEach(c=>c.style.opacity="0");
+  if(k===0)tr(g.cart,X0,0);
+  else if(k===1){tr(g.cart,X0,0);
+   later(()=>anim(3000,p=>{tr(g.cart,X0+(X1-X0)*p,0);g.dots.forEach((c,i)=>{if(p>=i/6-1e-6){c.setAttribute("cx",xs(i));c.style.opacity="1";}});if(p>=1)g.note.textContent="en mouvement →";}),400);}
+  else if(k===2){tr(g.cart,210,0);tr(g.world,140,0);
+   later(()=>anim(3000,p=>{tr(g.world,140-280*p,0);if(p>=1)g.note.textContent="immobile";}),400);}
+  else if(k===3){tr(g.cart,X1,0);g.dots.forEach((c,i)=>{c.setAttribute("cx",xs(i));c.style.opacity="1";});}
+  else if(k===4){tr(g.cart,160,0);tr(g.dz,50,222);
+   later(()=>anim(3600,p=>{const x=160+100*p;tr(g.cart,x,0);tr(g.dz,210-x,222);legs(g.dz,p*Math.PI*12);
+    g.dots.forEach((c,i)=>{if(p>=i/6-1e-6){c.setAttribute("cx",210);c.style.opacity="1";}});if(p>=1){legs(g.dz,0);g.note.textContent="surplace !";}}),400);}
+ }
+});
+
+/* ---------- Notion 2 : un point, une trajectoire ---------- */
+SC.push({title:"Notion 2 · Le point et la trajectoire",vb:"0 0 420 360",
+ caps:["Un <b>grand jeté</b> photographié toutes les 0,1 s : c'est une <b>chronophotographie</b>. Tout le corps bouge : bras, jambes, tête… Comment décrire ce mouvement simplement&nbsp;?",
+  "On choisit <b>un seul point</b> : le centre du bassin, en orange. On <b>modélise</b> la danseuse par ce point.",
+  "On efface le corps. Il reste les <b>positions successives</b> du point : M<sub>0</sub>, M<sub>1</sub>, …, M<sub>7</sub>. Entre deux positions, toujours la même durée : Δt = 0,1 s.",
+  "On relie les positions : on obtient la <b>trajectoire</b>. Ici, c'est une courbe : le mouvement est <b>curviligne</b>.",
+  "Ce que le modèle <b>perd</b> : les bras, les jambes, la rotation du corps. Ce qu'il <b>garde</b> : la position du point et sa trajectoire. C'est le prix à payer pour simplifier.",
+  "Les trois trajectoires à connaître : <b>rectiligne</b> (une droite), <b>circulaire</b> (un cercle) et <b>curviligne</b> (une courbe quelconque)."],
+ q:{stem:"Une danseuse traverse la scène en ligne droite. Si on la modélise par un point, quelle information <b>perd</b>-on&nbsp;?",opts:["sa trajectoire","sa position sur la scène","le mouvement de ses bras","sa vitesse"],a:2,
+  why:"Le point garde la position, la trajectoire et la vitesse du centre. Il <b>perd tout ce qui concerne le corps</b> : bras, jambes, rotation."},
+ build(svg){const g={};this.g=g;const N=8;
+  g.G1=E("g",{},svg);g.G2=E("g",{},svg);g.G2.style.opacity="0";
+  E("line",{x1:16,y1:314,x2:404,y2:314,class:"floorl"},g.G1);
+  g.P=[];for(let i=0;i<N;i++){const t=i/(N-1);g.P.push([50+320*t,268-520*t*(1-t)]);}
+  g.path=E("path",{d:"M50 268 Q210 8 370 268",class:"draw",style:"fill:none;stroke:var(--trail);stroke-width:4"},g.G1);
+  g.len=g.path.getTotalLength?g.path.getTotalLength():500;
+  g.B=g.P.map(([x,y],i)=>{const t=i/(N-1),a=(20+62*Math.sin(Math.PI*t))*Math.PI/180,b=E("g",{},g.G1),f=v=>v.toFixed(1);
+   E("line",{x1:x,y1:y,x2:x+3,y2:y-32,class:"dz4"},b);E("circle",{cx:x+4,cy:y-44,r:9,class:"dzh"},b);
+   E("line",{x1:x+3,y1:y-26,x2:x-20,y2:y-42,class:"dz4"},b);E("line",{x1:x+3,y1:y-26,x2:x+26,y2:y-40,class:"dz4"},b);
+   E("line",{x1:x,y1:y,x2:f(x+40*Math.sin(a)),y2:f(y+40*Math.cos(a)),class:"dz4"},b);E("line",{x1:x,y1:y,x2:f(x-40*Math.sin(a)),y2:f(y+40*Math.cos(a)),class:"dz4"},b);
+   b.style.opacity="0";return b;});
+  g.M=g.P.map(([x,y])=>{const c=E("circle",{cx:x,cy:y,r:7,class:"pt2"},g.G1);c.style.opacity="0";return c;});
+  g.L=g.P.map(([x,y],i)=>TX(g.G1,x,y+32,"M"+SUBS[i],{s:18,b:1,hide:1}));
+  g.l1=TX(g.G1,210,30,"",{s:19,b:1,c:"t-pc"});g.l2=TX(g.G1,210,58,"",{s:19,b:1,c:"t-ok"});
+  const row=(y,lab,sub,ex,draw)=>{const r=E("g",{},g.G2);draw(r);TX(r,215,y,lab,{s:24,b:1,a:"start",c:"t-pc"});TX(r,215,y+28,sub,{s:19,a:"start"});TX(r,215,y+54,ex,{s:18,a:"start",c:"t-muted"});r.style.opacity="0";return r;};
+  g.rows=[
+   row(58,"rectiligne","une droite","ex. : traversée",r=>{E("line",{x1:30,y1:72,x2:190,y2:72,class:"lane"},r);for(let i=0;i<6;i++)E("circle",{cx:30+32*i,cy:72,r:7,class:"mk"},r);}),
+   row(168,"circulaire","un cercle","ex. : main (pirouette)",r=>{E("circle",{cx:110,cy:188,r:48,class:"lane",style:"fill:none"},r);for(let i=0;i<8;i++){const a=i*Math.PI/4;E("circle",{cx:(110+48*Math.cos(a)).toFixed(1),cy:(188+48*Math.sin(a)).toFixed(1),r:7,class:"mk"},r);}}),
+   row(280,"curviligne","une courbe","ex. : grand jeté",r=>{E("path",{d:"M30 340 Q110 200 190 340",class:"lane",style:"fill:none"},r);for(let i=0;i<6;i++){const t=i/5,x=30+160*t,y=340-280*t*(1-t);E("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:7,class:"mk"},r);}})];
+ },
+ render(k){const g=this.g;op(g.G1,k<=4?1:0);op(g.G2,k===5?1:0);
+  if(k===0&&!instant)g.B.forEach(b=>{b.style.transition="none";b.style.opacity="0";b.getBoundingClientRect();b.style.transition="";});
+  g.B.forEach((b,i)=>op(b,k<=1?1:(k===4?.2:0),k===0&&!instant?200+i*280:0));
+  g.M.forEach((c,i)=>op(c,k>=1&&k<=4?1:0,k===1&&!instant?i*170:0));
+  g.L.forEach(t=>op(t,k>=2&&k<=4?1:0));
+  g.path.style.strokeDasharray=g.len;g.path.style.strokeDashoffset=k>=3?0:g.len;
+  g.l1.textContent=["chronophotographie · Δt = 0,1 s","le point suivi : le bassin","positions successives","trajectoire : une courbe","perdu : bras, jambes, rotation",""][k];
+  g.l1.setAttribute("class",(k===4?"t-ko":"t-pc")+" mv");g.l2.textContent=k===4?"gardé : position, trajectoire":"";
+  g.rows.forEach((r,i)=>op(r,k===5?1:0,k===5&&!instant?i*700:0));
+ }
+});
+
+/* ---------- Notion 3 : uniforme, accéléré, ralenti ---------- */
+SC.push({title:"Notion 3 · Uniforme, accéléré ou ralenti",vb:"0 0 420 380",
+ caps:["Trois danseuses A, B et C traversent la scène <b>en ligne droite</b>. On note leur position toutes les 0,5 s : la durée <b>Δt</b> entre deux points est toujours la même.",
+  "Danseuse A : les points sont <b>régulièrement espacés</b>. Elle parcourt la même distance pendant chaque Δt : sa vitesse est constante. Mouvement rectiligne <b>uniforme</b>.",
+  "Danseuse B : les écarts <b>grandissent</b>. Elle parcourt de plus en plus de distance pendant chaque Δt : mouvement rectiligne <b>accéléré</b>.",
+  "Danseuse C : les écarts <b>rétrécissent</b>. Mouvement rectiligne <b>ralenti</b> (on dit aussi décéléré).",
+  "Deux mots, deux informations. <b>Rectiligne</b> : la forme de la trajectoire. <b>Uniforme, accéléré, ralenti</b> : comment évolue la vitesse. Une pirouette peut être circulaire <b>et</b> uniforme."],
+ q:{stem:"Sur une chronophotographie, les points sont <b>alignés</b> et de plus en plus <b>rapprochés</b>. Le mouvement est&nbsp;:",opts:["rectiligne accéléré","rectiligne uniforme","rectiligne ralenti","circulaire ralenti"],a:2,
+  why:"Alignés → <b>rectiligne</b>. De plus en plus rapprochés → de moins en moins de distance pendant chaque Δt → <b>ralenti</b>."},
+ build(svg){const g={};this.g=g;
+  g.Y=[78,196,314];g.law=[t=>30+360*t,t=>30+120*t+240*t*t,t=>390-120*(1-t)-240*(1-t)*(1-t)];
+  g.T=["A","B","C"].map((n,j)=>{const y=g.Y[j],G=E("g",{},svg);
+   E("line",{x1:30,y1:y,x2:390,y2:y,class:"lane"},G);TX(G,2,y+8,n,{s:22,b:1,a:"start",c:"t-pc"});
+   const arcs=E("g",{},G);arcs.style.opacity="0";const mk=[];
+   for(let i=0;i<7;i++){const x=g.law[j](i/6);
+    if(i<6){const x2=g.law[j]((i+1)/6),h=Math.min(46,(x2-x)/2.2);E("path",{d:`M${(x+3).toFixed(1)} ${y-14} Q${((x+x2)/2).toFixed(1)} ${(y-14-2*h).toFixed(1)} ${(x2-3).toFixed(1)} ${y-14}`,style:"fill:none;stroke:var(--hl);stroke-width:3"},arcs);}
+    const c=E("circle",{cx:x.toFixed(1),cy:y,r:8,class:"mk"},G);c.style.opacity="0";mk.push(c);}
+   const run=E("circle",{cx:30,cy:y,r:13,class:"runner"},G);run.style.opacity="0";
+   const v=TX(G,210,y+46,["uniforme : écarts égaux","accéléré : écarts croissants","ralenti : écarts décroissants"][j],{s:19,b:1,c:"t-ok",hide:1});
+   return {mk,run,v,arcs};});
+ },
+ render(k){const g=this.g;
+  g.T.forEach((T,j)=>{
+   if(k===j+1&&!instant){T.mk.forEach(c=>c.style.opacity="0");op(T.v,0);T.run.setAttribute("cx",30);T.run.style.opacity="1";
+    later(()=>anim(3200,p=>{T.run.setAttribute("cx",g.law[j](p).toFixed(1));T.mk.forEach((c,i)=>{if(p>=i/6-1e-6)c.style.opacity="1";});if(p>=1){T.run.style.opacity="0";op(T.v,1);}}),300);}
+   else{const on=k>=j+1;T.mk.forEach(c=>c.style.opacity=on?"1":"0");T.run.style.opacity="0";op(T.v,on?1:0);}
+   op(T.arcs,k===4?1:0,k===4&&!instant?j*500:0);});
+ }
+});
+
+/* ---------- Notion 4 : vitesse et vecteur vitesse ---------- */
+SC.push({title:"Notion 4 · La vitesse et son vecteur",vb:"0 0 420 380",
+ caps:["<b>Vitesse moyenne</b> : v = d / Δt. Une danseuse parcourt d = 12 m en Δt = 4,0 s. Regarde le chronomètre et la distance.",
+  "D'où vient le <b>3,6</b>&nbsp;? À 3,0 m/s, elle parcourt 3 m en 1 s. En 1 h, c'est-à-dire 3 600 s, elle parcourrait 3 × 3 600 = 10 800 m = 10,8 km. Donc 3,0 m/s = <b>10,8 km/h</b>.",
+  "De m/s vers km/h : <b>× 3,6</b>. De km/h vers m/s : <b>÷ 3,6</b>. Pour contrôler : en km/h, le nombre est toujours <b>plus grand</b> qu'en m/s.",
+  "Le <b>vecteur vitesse</b> est une flèche. Au point M<sub>1</sub>, elle part de M<sub>1</sub>, suit la droite (M<sub>1</sub>M<sub>2</sub>), va dans le sens du mouvement, et sa longueur dépend de la valeur v.",
+  "Calcul au sommet, au point M<sub>3</sub> : v<sub>3</sub> ≈ M<sub>3</sub>M<sub>4</sub> / Δt = 0,30 m / 0,10 s = <b>3,0 m/s</b>. Avec l'échelle 1 cm pour 1 m/s, on trace une flèche de <b>3,0 cm</b>.",
+  "Tous les vecteurs vitesse du grand jeté : ils changent de <b>direction</b> et de <b>longueur</b>. Le plus court est au sommet, et il est horizontal. Si le vecteur ne changeait jamais, le mouvement serait rectiligne uniforme."],
+ q:{stem:"Une danseuse court à 5,0 m/s. En km/h, cela fait&nbsp;:",opts:["1,4 km/h","5,0 km/h","18 km/h","300 km/h"],a:2,
+  why:"De m/s vers km/h : × 3,6. 5,0 × 3,6 = <b>18 km/h</b>. 1,4 km/h est impossible : en km/h, le nombre doit être plus grand."},
+ build(svg){const g={};this.g=g;
+  g.G=[0,1,2,3,4,5].map(()=>{const x=E("g",{},svg);x.style.opacity="0";return x;});
+  /* G1 : v = d / Δt */
+  const G1=g.G[0],px=m=>40+340*m/12;
+  E("line",{x1:40,y1:150,x2:380,y2:150,class:"lane"},G1);
+  for(let m=0;m<=12;m++){E("line",{x1:px(m).toFixed(1),y1:150,x2:px(m).toFixed(1),y2:m%3?160:168,class:"tick"},G1);if(m%3===0)TX(G1,px(m),194,m===12?"12 m":String(m),{s:18,c:"t-muted"});}
+  g.run=E("circle",{cx:40,cy:150,r:13,class:"runner"},G1);
+  g.tt=TX(G1,40,70,"",{s:26,b:1,a:"start"});g.dd=TX(G1,380,70,"",{s:26,b:1,a:"end",c:"t-pc"});
+  TX(G1,40,100,"chronomètre",{s:18,a:"start",c:"t-muted"});TX(G1,380,100,"distance",{s:18,a:"end",c:"t-muted"});
+  g.f1=E("g",{},G1);TX(g.f1,56,264,"v =",{s:30,b:1,a:"start"});TX(g.f1,140,248,"d",{s:28,b:1});E("line",{x1:114,y1:258,x2:166,y2:258,class:"s-ink",style:"stroke-width:3"},g.f1);TX(g.f1,140,290,"Δt",{s:28,b:1});
+  TX(g.f1,200,234,"v : vitesse (m/s)",{s:18,a:"start"});TX(g.f1,200,262,"d : distance (m)",{s:18,a:"start"});TX(g.f1,200,290,"Δt : durée (s)",{s:18,a:"start"});
+  g.f2=E("g",{},G1);TX(g.f2,30,352,"v =",{s:26,b:1,a:"start"});TX(g.f2,132,336,"12 m",{s:24,b:1});E("line",{x1:92,y1:344,x2:172,y2:344,class:"s-ink",style:"stroke-width:3"},g.f2);TX(g.f2,132,372,"4,0 s",{s:24,b:1});
+  TX(g.f2,296,352,"= 3,0 m/s",{s:28,b:1,c:"t-ok"});
+  /* G2 : d'où vient 3,6 */
+  const G2=g.G[1];TX(G2,210,50,"À 3,0 m/s…",{s:24,b:1,c:"t-pc"});
+  TX(G2,40,124,"durée",{s:20,a:"start",c:"t-muted"});g.cs=TX(G2,380,124,"1 s",{s:32,b:1,a:"end"});
+  TX(G2,40,190,"distance",{s:20,a:"start",c:"t-muted"});g.cm=TX(G2,380,190,"3 m",{s:32,b:1,a:"end"});
+  g.ckm=TX(G2,380,240,"= 10,8 km",{s:26,b:1,a:"end",c:"t-pc",hide:1});
+  g.c1=TX(G2,210,306,"3,0 m/s = 10,8 km/h",{s:28,b:1,c:"t-ok",hide:1});
+  g.c2=TX(G2,210,350,"× 3 600 ÷ 1 000 = × 3,6",{s:22,b:1,c:"t-hl",hide:1});
+  /* G3 : les deux conversions */
+  const G3=g.G[2];TX(G3,210,50,"Les deux conversions",{s:24,b:1,c:"t-pc"});
+  E("rect",{x:20,y:120,width:130,height:80,rx:14,class:"box"},G3);TX(G3,85,171,"m/s",{s:30,b:1});
+  E("rect",{x:270,y:120,width:130,height:80,rx:14,class:"box"},G3);TX(G3,335,171,"km/h",{s:30,b:1});
+  setArrow(arrow(G3,"arr"),158,140,262,140);TX(G3,210,120,"× 3,6",{s:24,b:1,c:"t-pc"});
+  setArrow(arrow(G3,"arr"),262,182,158,182);TX(G3,210,218,"÷ 3,6",{s:24,b:1,c:"t-hl"});
+  g.e=[TX(G3,210,272,"36 km/h ÷ 3,6 = 10 m/s",{s:22,b:1,hide:1}),TX(G3,210,312,"2,0 m/s × 3,6 = 7,2 km/h",{s:22,b:1,hide:1}),TX(G3,210,356,"le nombre en km/h est plus grand",{s:18,b:1,c:"t-hl",hide:1})];
+  /* positions du grand jeté (Δt = 0,1 s) */
+  g.Q=[];for(let i=0;i<8;i++){const t=i/7;g.Q.push([40+340*t,300-388*t*(1-t)]);}
+  const pts=(G,hl)=>{E("path",{d:"M40 300 Q210 106 380 300",class:"path"},G);g.Q.forEach(([x,y],i)=>{E("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:7,class:hl.includes(i)?"pt2":"pt"},G);TX(G,x,y+30,"M"+SUBS[i],{s:18,b:1});});};
+  /* G4 : caractéristiques */
+  const G4=g.G[3];pts(G4,[1,2]);g.v4=arrow(G4);
+  g.d4=["origine : le point M₁","direction : la droite (M₁M₂)","sens : de M₁ vers M₂","longueur : selon la valeur v"].map((t,i)=>TX(G4,20,36+28*i,t,{s:19,a:"start",hide:1}));
+  /* G5 : calcul et échelle */
+  const G5=g.G[4];pts(G5,[3,4]);g.v5=arrow(G5);
+  const [x3,y3]=g.Q[3];g.tk=E("g",{},G5);g.tk.style.opacity="0";
+  [30,60].forEach(d=>E("line",{x1:x3+d,y1:y3-9,x2:x3+d,y2:y3+9,class:"s-ink",style:"stroke-width:3"},g.tk));TX(g.tk,x3+45,y3-20,"3,0 cm",{s:19,b:1,c:"t-hl"});
+  g.d5=[TX(G5,210,38,"v₃ ≈ M₃M₄ / Δt",{s:22,b:1,hide:1}),TX(G5,210,72,"= 0,30 m / 0,10 s = 3,0 m/s",{s:21,hide:1}),TX(G5,210,106,"échelle : 1 cm ↔ 1 m/s",{s:19,c:"t-muted",hide:1})];
+  /* G6 : tous les vecteurs */
+  const G6=g.G[5];pts(G6,[]);g.v6=[0,1,2,3,4,5,6].map(()=>arrow(G6));
+  g.d6=[TX(G6,210,40,"direction et longueur changent",{s:20,b:1,c:"t-pc",hide:1}),TX(G6,210,72,"sommet : flèche horizontale",{s:19,hide:1}),TX(G6,210,100,"et la plus courte",{s:19,hide:1})];
+ },
+ render(k){const g=this.g,D=d=>instant?0:d;g.G.forEach((G,i)=>op(G,i===k?1:0));
+  if(k===0){op(g.f1,0);op(g.f2,0);g.run.setAttribute("cx",40);g.tt.textContent="t = 0,0 s";g.dd.textContent="d = 0,0 m";
+   later(()=>anim(3200,p=>{g.run.setAttribute("cx",(40+340*p).toFixed(1));g.tt.textContent="t = "+fr(4*p,1)+" s";g.dd.textContent="d = "+fr(12*p,1)+" m";if(p>=1){op(g.f1,1);op(g.f2,1,D(1000));}}),500);}
+  if(k===1){g.cs.textContent="1 s";g.cm.textContent="3 m";[g.ckm,g.c1,g.c2].forEach(x=>op(x,0));
+   later(()=>anim(2800,p=>{const s=Math.round(Math.pow(3600,p));g.cs.textContent=sp(s)+" s";g.cm.textContent=sp(3*s)+" m";if(p>=1){op(g.ckm,1);op(g.c1,1,D(700));op(g.c2,1,D(1400));}},ease),500);}
+  if(k===2)g.e.forEach((x,i)=>op(x,1,D(300+800*i)));
+  if(k===3){const [a,b]=g.Q[1],[c,d]=g.Q[2];setArrow(g.v4,a,b,a,b);g.d4.forEach((x,i)=>op(x,1,D(i*900)));grow(g.v4,a,b,a+.9*(c-a),b+.9*(d-b),900,D(400));}
+  if(k===4){const [a,b]=g.Q[3];setArrow(g.v5,a,b,a,b);op(g.tk,0);g.d5.forEach((x,i)=>op(x,1,D(i*900)));grow(g.v5,a,b,a+90,b,1100,D(1900));op(g.tk,1,D(3100));}
+  if(k===5){g.v6.forEach((v,i)=>{const [a,b]=g.Q[i],[c,d]=g.Q[i+1];setArrow(v,a,b,a,b);grow(v,a,b,a+.85*(c-a),b+.85*(d-b),500,D(i*380));});g.d6.forEach((x,i)=>op(x,1,D(2800+i*600)));}
+ }
+});
+
+/* ================= ÉTAT ET AFFICHAGE ================= */
+const fresh=()=>({started:false,s:0,k:0,ans:{},t0:null,t1:null,end:false});
+let st=fresh(),ui={fs:24,hc:false,theme:"auto"};
+try{const r=localStorage.getItem(STORE);if(r){const o=JSON.parse(r);if(o.st)st=Object.assign(fresh(),o.st);if(o.ui)ui=Object.assign(ui,o.ui);}}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({st,ui}));}catch(e){}}
+const root=document.documentElement,hostTheme=root.getAttribute("data-theme");
+function applyUI(){root.style.setProperty("--fs",ui.fs+"px");
+ if(ui.hc)root.setAttribute("data-contrast","high");else root.removeAttribute("data-contrast");
+ if(ui.theme==="light"||ui.theme==="dark")root.setAttribute("data-theme",ui.theme);else{if(hostTheme)root.setAttribute("data-theme",hostTheme);else root.removeAttribute("data-theme");}
+ document.getElementById("hc").setAttribute("aria-pressed",ui.hc?"true":"false");
+ document.getElementById("theme").textContent="Thème : "+({auto:"auto",light:"clair",dark:"sombre"})[ui.theme];}
+document.getElementById("fsMinus").onclick=()=>{ui.fs=Math.max(18,ui.fs-2);applyUI();save();};
+document.getElementById("fsPlus").onclick=()=>{ui.fs=Math.min(40,ui.fs+2);applyUI();save();};
+document.getElementById("hc").onclick=()=>{ui.hc=!ui.hc;applyUI();save();};
+document.getElementById("theme").onclick=()=>{ui.theme=({auto:"light",light:"dark",dark:"auto"})[ui.theme];applyUI();save();};
+
+const app=document.getElementById("app");
+const LET=["A","B","C","D"];
+let svgEl=null;
+function setView(html){clearPending();app.innerHTML=html;window.scrollTo(0,0);const h=app.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
+function tabsHtml(){return `<nav class="tabs" aria-label="Les 4 notions">${SC.map((s,i)=>`<button class="tab" type="button" data-go="${i}" aria-current="${!st.end&&st.s===i?"true":"false"}">${st.ans[i]?(st.ans[i].ok?"✓ ":"✗ "):""}${s.title.replace(" · ","<br>")}</button>`).join("")}</nav>`;}
+
+function renderStart(){
+ const resume=st.started&&!st.end;
+ setView(`<h1>Mémo animé : décrire un mouvement</h1>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.6rem">
+  <p>Chaque notion est une <b>petite animation</b>, avec des danseuses. Tu avances <b>à ton rythme</b> avec le bouton « Étape suivante ».</p>
+  <ul class="list"><li>Tu peux revenir en arrière ou rejouer une étape.</li><li>À la fin de chaque notion : une question « À toi ! ».</li><li>Durée : 12 minutes environ.</li></ul>
+ </div></div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Les 4 notions</span>
+  <ol class="list">${SC.map(s=>`<li><b>${s.title.split(" · ")[1]}</b></li>`).join("")}</ol></div></div>
+ <div class="row"><button class="btn" id="go" type="button">${resume?"Reprendre":"Commencer"}</button></div>`);
+ document.getElementById("go").onclick=()=>{if(!st.started){st.started=true;st.t0=Date.now();}save();route();};
+}
+
+function renderScene(animate){
+ const i=st.s,S=SC[i],K=S.caps.length,k=Math.min(st.k,K-1),last=k===K-1,a=st.ans[i];
+ setView(`${tabsHtml()}
+ <span class="kicker">Notion ${i+1} sur 4</span>
+ <h1>${S.title.split(" · ")[1]}</h1>
+ <div class="stage"><svg id="svg" viewBox="${S.vb}" role="img" aria-label="${S.title}"></svg></div>
+ <div class="stepinfo"><span>Étape ${k+1} sur ${K}</span><span class="pips" aria-hidden="true">${S.caps.map((c,j)=>`<i class="${j<=k?"on":""}"></i>`).join("")}</span></div>
+ <div class="cap" id="cap" aria-live="polite">${S.caps[k]}</div>
+ <div class="ctrls">
+  <button class="btn ghost" id="prev" type="button" ${k===0?"disabled":""}>◀ Retour</button>
+  ${last?`<button class="btn" id="toq" type="button">${a?"Voir la question":"À toi ! ▼"}</button>`:`<button class="btn" id="next" type="button">Étape suivante ▶</button>`}
+ </div>
+ <button class="replay" id="replay" type="button">↺ Rejouer l'étape</button>
+ ${last?qHtml(i):""}`);
+ svgEl=document.getElementById("svg");S.build(svgEl);
+ instant=true;svgEl.classList.add("instant");
+ if(animate&&k>0&&!RM)S.render(k-1);else S.render(k);
+ svgEl.getBoundingClientRect();svgEl.classList.remove("instant");instant=false;
+ if(animate&&!RM)requestAnimationFrame(()=>requestAnimationFrame(()=>S.render(k)));
+ const nx=document.getElementById("next");if(nx)nx.onclick=()=>{st.k=k+1;save();renderScene(true);};
+ document.getElementById("prev").onclick=()=>{st.k=Math.max(0,k-1);save();renderScene(false);};
+ document.getElementById("replay").onclick=()=>renderScene(true);
+ const tq=document.getElementById("toq");if(tq)tq.onclick=()=>{const q=document.getElementById("qcard");if(q)q.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});};
+ app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{st.s=+b.dataset.go;st.k=0;st.end=false;save();renderScene(true);});
+ bindQ(i);
+}
+function qHtml(i){const q=SC[i].q,a=st.ans[i];
+ const opts=q.opts.map((o,j)=>{let cls="opt",mark="";if(a){if(j===q.a){cls+=" good";mark="✓ Bonne réponse";}else if(j===a.c){cls+=" bad";mark="✗ Ta réponse";}}
+  return `<li><button class="${cls}" type="button" data-q="${j}" ${a?"disabled":""}><span class="L" aria-hidden="true">${LET[j]}</span><span class="txt">${o}</span>${mark?`<span class="mark">${mark}</span>`:""}</button></li>`;}).join("");
+ const fb=a?`<div class="fb ${a.ok?"ok":"ko"}" role="status"><div class="v">${a.ok?"✓ Bravo, c'est compris !":"✗ Pas tout à fait. La bonne réponse est "+LET[q.a]+"."}</div><div class="why">${q.why}</div></div>`:"";
+ const nextLbl=i<SC.length-1?"Notion suivante →":"Voir mon bilan";
+ return `<section class="qcard" id="qcard"><span class="kicker">À toi !</span><p class="stem">${q.stem}</p><ul class="opts">${opts}</ul>${fb}
+  ${a?`<div class="row"><button class="btn" id="nextS" type="button">${nextLbl}</button></div>`:""}</section>`;}
+function bindQ(i){
+ app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const c=+b.dataset.q;st.ans[i]={c:c,ok:c===SC[i].q.a};save();
+  const qc=document.getElementById("qcard");qc.outerHTML=qHtml(i);bindQ(i);
+  const t=app.querySelector(`.tab[data-go="${i}"]`);if(t)t.innerHTML=(st.ans[i].ok?"✓ ":"✗ ")+SC[i].title.replace(" · ","<br>");
+  const f=document.querySelector("#qcard .fb");if(f)f.scrollIntoView({block:"nearest"});});
+ const n=document.getElementById("nextS");
+ if(n)n.onclick=()=>{if(i<SC.length-1){st.s=i+1;st.k=0;save();renderScene(true);}else{st.end=true;st.t1=st.t1||Date.now();save();route();}};
+}
+
+/* ---------- bilan ---------- */
+function fmtDate(t){const d=new Date(t),z=n=>String(n).padStart(2,"0");return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} à ${z(d.getHours())}h${z(d.getMinutes())}`;}
+function plain(h){const d=document.createElement("div");d.innerHTML=h.replace(/<sub>(.*?)<\/sub>/g,(m,x)=>x.split("").map(c=>SUBS[+c]||c).join(""));return d.textContent.replace(/\s+/g," ").trim();}
+function bilan(){const ok=SC.filter((s,i)=>st.ans[i]&&st.ans[i].ok).length;
+ const L=["MÉMO ANIMÉ — SÉANCE 4 — PHYSIQUE-CHIMIE 2nde","Décrire un mouvement","Élève : (écris ton prénom)","Fait le "+fmtDate(st.t1||Date.now())+(st.t0&&st.t1?" · durée : "+Math.max(1,Math.round((st.t1-st.t0)/60000))+" min":""),"","QUESTIONS « À TOI » : "+ok+"/4"];
+ SC.forEach((s,i)=>{const a=st.ans[i];L.push(s.title+" : "+(!a?"pas de réponse":(a.ok?"✓ "+LET[a.c]:"✗ "+LET[a.c]+" (attendu "+LET[s.q.a]+" : "+plain(s.q.opts[s.q.a])+")")));});
+ const miss=SC.filter((s,i)=>!(st.ans[i]&&st.ans[i].ok));
+ L.push("","À REVOIR");if(!miss.length)L.push("- Rien : les 4 notions sont comprises !");miss.forEach(s=>L.push("- "+s.title+" : rejoue l'animation"));
+ L.push("","CONSEIL",miss.length?"Rejoue l'animation de la notion ratée, puis fais les exercices de la séance 4.":"Passe maintenant aux exercices de la séance 4.");
+ return {txt:L.join("\n"),ok};}
+let dl=null;
+function renderEnd(){const b=bilan(),txt=b.txt,esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ const wa="https://wa.me/?text="+encodeURIComponent(txt);
+ const gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(MAIL)+"&su="+encodeURIComponent("Bilan mémo animé PC – séance 4")+"&body="+encodeURIComponent(txt);
+ setView(`${tabsHtml()}<span class="kicker">Bilan</span><h1>Bravo, tu as vu les 4 notions !</h1>
+ <div class="card"><div class="total"><b>${b.ok}/4</b><span>questions « À toi ! » réussies</span></div></div>
+ <div class="parts">${SC.map((s,i)=>{const a=st.ans[i];return `<div class="prt"><span class="n">${s.title}</span><span class="sc">${!a?"—":(a.ok?"✓":"✗")}</span><span class="st"><b>${!a?"pas encore fait":(a.ok?"compris":"à rejouer")}</b></span></div>`;}).join("")}</div>
+ <h2>Envoie ton bilan à Mr Moreira</h2>
+ <div class="row"><button class="btn" id="dl" type="button" hidden>Télécharger mon bilan</button><button class="btn" id="cp" type="button">Copier mon bilan</button>
+  <a class="btn ghost" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par WhatsApp</a>
+  <a class="btn ghost" href="${gm}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par Gmail</a></div>
+ <p class="status" id="msg" role="status" aria-live="polite"></p>
+ <p>Adresse de Mr Moreira :<br><span class="mail">${MAIL}</span></p>
+ <pre class="report" id="rep">${esc(txt)}</pre>
+ <details><summary>Tout recommencer</summary><div class="inner"><p>Tes réponses seront effacées.</p><div class="row"><button class="btn ghost" id="rs" type="button">Oui, recommencer</button></div></div></details>`);
+ const msg=document.getElementById("msg");
+ document.getElementById("cp").onclick=()=>{const fb=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("rep"));const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Le texte est sélectionné : appuie sur « Copier ».";};
+  try{navigator.clipboard.writeText(txt).then(()=>msg.textContent="✓ Bilan copié. Colle-le dans un message.",fb);}catch(e){fb();}};
+ const d=document.getElementById("dl");if(dl)d.hidden=false;
+ d.onclick=async()=>{if(!dl)return;try{await dl.save({filename:"bilan-memo-seance4.txt",data:txt});msg.textContent="✓ Bilan téléchargé.";}catch(e){const c=e&&e.code;msg.textContent=c==="declined"?"Téléchargement annulé.":"Le téléchargement ne marche pas ici : utilise « Copier » ou WhatsApp.";}};
+ app.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{st.s=+x.dataset.go;st.k=0;st.end=false;save();renderScene(true);});
+ document.getElementById("rs").onclick=()=>{st=fresh();save();route();};
+}
+function route(){if(!st.started)return renderStart();if(st.end)return renderEnd();renderScene(false);}
+applyUI();route();
+try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>{dl=d;const b=document.getElementById("dl");if(b&&dl)b.hidden=false;}).catch(()=>{});}catch(e){}
+})();
+
+</script>
+<footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>
