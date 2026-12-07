@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le trajet de l'amidon · Mission 7</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Mise en page : bandeau pétrole pleine largeur, barre d'onglets collante, colonne de lecture centrée.
+   Identité Enseignement scientifique = bleu pétrole (repris de la fiche « Météo ou climat ? »). */
+:root{
+  --fs:21px;
+  --bg:#f2f6f6; --surface:#ffffff; --surface-2:#e8f0f1; --ink:#11282e; --muted:#46616a; --line:#c6d5d8;
+  --band:#0c3c48; --band-ink:#eef6f7; --band-muted:#aacbd1; --band-line:#2b5c68;
+  --accent:#0a6a76; --accent-ink:#ffffff; --accent-soft:#d5ebee;
+  --ok:#17703d; --ok-soft:#ddf1e4; --bad:#ad2318; --bad-soft:#fbe2de;
+  --info:#1d5bb0; --info-soft:#e1ebf9; --warn:#9c4f05; --warn-soft:#fdead3;
+  --key:#17703d; --key-soft:#ddf1e4; --err:#ad2318; --err-soft:#fbe2de;
+  --easy:#17703d; --mid:#7d5a00; --hard:#ad2318;
+  --c1:#0a6a76; --c2:#c0531a; --c3:#5a48b5; --c4:#2d7a31; --c5:#8a6400; --c6:#6f777c;
+  --grid:#dbe5e7; --shade:rgba(10,106,118,.10);
+  --f-display:"Charter","Iowan Old Style","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d191c; --surface:#142429; --surface-2:#1b3036; --ink:#e5eff1; --muted:#a2b8bd; --line:#2c464d;
+  --band:#072a33; --band-ink:#e5f2f4; --band-muted:#8db4bc; --band-line:#1f4d58;
+  --accent:#55c1cc; --accent-ink:#04252b; --accent-soft:#143b42;
+  --ok:#62d495; --ok-soft:#153526; --bad:#ff8d82; --bad-soft:#3c1c19;
+  --info:#8fb9ff; --info-soft:#16273f; --warn:#f4a75b; --warn-soft:#382513;
+  --key:#62d495; --key-soft:#153526; --err:#ff8d82; --err-soft:#3c1c19;
+  --easy:#62d495; --mid:#f0c552; --hard:#ff8d82;
+  --c1:#55c1cc; --c2:#f2914f; --c3:#ab9eff; --c4:#7cc97f; --c5:#e3b64b; --c6:#a9b2b7;
+  --grid:#24393f; --shade:rgba(85,193,204,.13);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d191c; --surface:#142429; --surface-2:#1b3036; --ink:#e5eff1; --muted:#a2b8bd; --line:#2c464d;
+  --band:#072a33; --band-ink:#e5f2f4; --band-muted:#8db4bc; --band-line:#1f4d58;
+  --accent:#55c1cc; --accent-ink:#04252b; --accent-soft:#143b42;
+  --ok:#62d495; --ok-soft:#153526; --bad:#ff8d82; --bad-soft:#3c1c19;
+  --info:#8fb9ff; --info-soft:#16273f; --warn:#f4a75b; --warn-soft:#382513;
+  --key:#62d495; --key-soft:#153526; --err:#ff8d82; --err-soft:#3c1c19;
+  --easy:#62d495; --mid:#f0c552; --hard:#ff8d82;
+  --c1:#55c1cc; --c2:#f2914f; --c3:#ab9eff; --c4:#7cc97f; --c5:#e3b64b; --c6:#a9b2b7;
+  --grid:#24393f; --shade:rgba(85,193,204,.13);
+  color-scheme:dark;
+}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.5;margin:0}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.18;text-wrap:balance;margin:0}
+p{margin:0}
+sub,sup{line-height:0;font-size:.72em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:62rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html.proj .wrap{max-width:none}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- bandeau ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.band{background:var(--band);color:var(--band-ink)}
+.band .wrap{padding-block:1rem 1.1rem;display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:flex-end;justify-content:space-between}
+.band .titles{min-width:0;flex:1 1 20rem}
+.eyebrow{font-size:0.9rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--band-muted)}
+.band h1{font-size:clamp(1.5rem,4.2vw,2.15rem);font-weight:700;margin-top:.3rem}
+.band .sub{color:var(--band-muted);margin-top:.35rem;font-size:.9rem;max-width:40rem}
+.tools{display:flex;flex-wrap:wrap;gap:.45rem}
+.tbtn{min-height:48px;min-width:48px;padding:0 .75rem;border-radius:12px;border:1.5px solid var(--band-line);background:transparent;color:var(--band-ink);font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;justify-content:center;gap:.35rem}
+.tbtn[aria-pressed="true"]{background:var(--band-ink);color:var(--band);border-color:var(--band-ink)}
+.tbtn.strong{background:var(--band-ink);color:var(--band);border-color:var(--band-ink)}
+
+/* ---------- onglets collants ---------- */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:.5rem;align-items:center}
+.tab{flex:none;min-height:48px;padding:0 .9rem;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.tab[aria-current="page"]{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.tab .dot{font-size:0.9rem}
+
+main{padding-block:1.2rem 3rem}
+.view{display:grid;gap:1.1rem}
+.lead{color:var(--muted);max-width:44rem}
+.sec-title{font-size:1.45rem}
+.kicker{font-size:0.9rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+
+/* ---------- cartes / panneaux ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;display:grid;gap:.8rem;min-width:0}
+.panel h3{font-size:1.15rem}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.8rem}
+.card-btn{display:grid;gap:.35rem;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;min-height:48px;color:var(--ink)}
+.card-btn:hover{border-color:var(--accent)}
+.card-btn .t{font-family:var(--f-display);font-weight:700;font-size:1.05rem;line-height:1.2}
+.card-btn .m{color:var(--muted);font-size:0.9rem}
+.chip{display:inline-flex;align-items:center;gap:.3rem;font-size:0.9rem;font-weight:800;letter-spacing:.03em;padding:.2rem .55rem;border-radius:999px;background:var(--surface-2);color:var(--muted);width:fit-content;max-width:100%}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.mid{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- encadrés ---------- */
+.box{border-radius:12px;padding:.75rem .95rem;border:1.5px solid;display:grid;gap:.4rem}
+.box > .lab{font-size:0.9rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:.4rem}
+.box.info{background:var(--info-soft);border-color:var(--info)} .box.info>.lab{color:var(--info)}
+.box.warn{background:var(--warn-soft);border-color:var(--warn)} .box.warn>.lab{color:var(--warn)}
+.box.key{background:var(--key-soft);border-color:var(--key)} .box.key>.lab{color:var(--key)}
+.box.err{background:var(--err-soft);border-color:var(--err)} .box.err>.lab{color:var(--err)}
+.box ul{margin:0;padding-left:1.2rem;display:grid;gap:.25rem}
+
+/* ---------- boutons ---------- */
+.btn{min-height:48px;padding:0 1rem;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+
+/* ---------- options QCM / choix ---------- */
+.opts{display:grid;gap:.5rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;text-align:left;min-height:48px;padding:.65rem .85rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:.95rem;line-height:1.35}
+.opt .k{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:0.9rem;font-weight:800;color:var(--muted)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-checked="true"] .k{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt .tag{margin-left:auto;flex:none;font-weight:800;font-size:0.9rem}
+.opt.is-ok .tag{color:var(--ok)} .opt.is-bad .tag{color:var(--bad)}
+.opt[disabled]{cursor:default}
+
+.seg{display:inline-flex;flex-wrap:wrap;gap:.3rem}
+.seg button{min-height:48px;padding:0 .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:0.9rem;color:var(--ink)}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.seg button.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.seg button.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+
+.field{display:grid;gap:.3rem}
+.field label{font-weight:700;font-size:0.9rem}
+.inp{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);padding:.4rem .7rem;font-size:1rem;width:100%;max-width:16rem}
+.inp.wide{max-width:none}
+textarea.inp{min-height:7rem;max-width:none;line-height:1.45}
+.inp.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.inp.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.unit{color:var(--muted);font-weight:700}
+
+/* ---------- retour d'information ---------- */
+.fb{border-radius:12px;padding:.7rem .9rem;border:1.5px solid;display:grid;gap:.35rem}
+.fb .h{font-weight:800}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)} .fb.ok .h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)} .fb.bad .h{color:var(--bad)}
+.fb.neutral{background:var(--surface-2);border-color:var(--line)}
+.hints{display:grid;gap:.45rem}
+.hint{background:var(--surface-2);border-radius:10px;padding:.55rem .8rem;border-left:4px solid var(--mid);font-size:.92rem}
+.hint b{color:var(--mid)}
+.corr{background:var(--info-soft);border:1.5px solid var(--info);border-radius:12px;padding:.75rem .95rem;display:grid;gap:.4rem}
+.corr .h{font-weight:800;color:var(--info)}
+
+/* ---------- documents ---------- */
+.doc{border:1.5px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;min-width:0}
+.doc > .dh{background:var(--surface-2);padding:.45rem .8rem;font-weight:800;font-size:0.9rem;display:flex;flex-wrap:wrap;gap:.3rem .7rem;justify-content:space-between}
+.doc > .dh .sim{font-weight:700;color:var(--warn)}
+.doc > .db{padding:.7rem .8rem;display:grid;gap:.6rem;min-width:0}
+.tablewrap{overflow-x:auto;max-width:100%}
+table.t{border-collapse:collapse;font-size:0.9rem;font-variant-numeric:tabular-nums;width:100%}
+table.t td,table.t th{vertical-align:top}
+table.t th,table.t td{border:1px solid var(--line);padding:.35rem .6rem;text-align:left}
+table.t th{background:var(--surface-2);font-weight:800}
+table.t td.n{text-align:right}
+details.tbl > summary{cursor:pointer;font-weight:700;font-size:0.9rem;min-height:44px;display:flex;align-items:center;color:var(--accent)}
+
+/* ---------- graphiques ---------- */
+.chart{position:relative;width:100%;min-width:0;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg text{font-family:var(--f-body)}
+.readout{font-size:0.9rem;min-height:1.6em;color:var(--ink);font-variant-numeric:tabular-nums}
+.readout b{color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:0.9rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend svg{flex:none}
+
+/* ---------- niveaux ---------- */
+.lv{display:inline-flex;align-items:center;gap:.35rem;font-weight:800}
+.lv.easy{color:var(--easy)} .lv.mid{color:var(--mid)} .lv.hard{color:var(--hard)}
+
+/* ---------- bilan ---------- */
+.score-big{font-family:var(--f-display);font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--accent)}
+.overlay{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 1rem) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1rem) max(16px,env(safe-area-inset-left,0px))}
+.overlay .in{max-width:60rem;margin:0 auto;display:grid;gap:1rem;font-size:1.5rem}
+.overlay h2{font-size:2.2rem}
+.overlay .line{display:flex;justify-content:space-between;gap:1rem;border-bottom:2px solid var(--line);padding-block:.5rem;flex-wrap:wrap}
+.copyarea{width:100%;min-height:9rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.9rem}
+.toast{font-weight:700;color:var(--ok)}
+
+/* ---------- divers ---------- */
+.foot{color:var(--muted);font-size:0.9rem;padding-block:1.5rem}
+.eq{font-size:1.05rem;padding:.5rem .7rem;background:var(--surface-2);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.steps3 > div{background:var(--surface-2);border-radius:12px;padding:.65rem .8rem;display:grid;gap:.25rem;align-content:start}
+.steps3 .s{font-size:0.9rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:560px){.band .wrap{align-items:flex-start}.tools{width:100%}}
+.chartbox{display:grid;gap:.45rem;min-width:0}
+/* ---------- exercices : coefficients, ordre, critères ---------- */
+.coefs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;font-size:1.05rem}
+.coef{display:inline-flex;align-items:center;gap:.25rem;background:var(--surface-2);border-radius:12px;padding:.25rem}
+.coef button{min-width:48px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;font-size:1.1rem;color:var(--ink)}
+.coef output{min-width:1.6rem;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.coef .f{padding:0 .4rem;font-weight:700}
+.coef.is-ok{outline:2px solid var(--ok)} .coef.is-bad{outline:2px solid var(--bad)}
+.arrow{font-weight:800;color:var(--muted)}
+.order-list{display:grid;gap:.45rem}
+.order-item{display:flex;gap:.7rem;align-items:center;text-align:left;min-height:52px;padding:.55rem .8rem;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);color:var(--ink);font-size:.95rem}
+.order-item .n{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--muted);color:var(--muted)}
+.order-item[data-pos]{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.order-item[data-pos] .n{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.order-item.is-ok{border-color:var(--ok);background:var(--ok-soft)} .order-item.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.rows{display:grid;gap:.6rem}
+.rowq{display:grid;gap:.4rem;padding:.6rem .7rem;border-radius:12px;background:var(--surface-2)}
+.rowq .rt{font-size:.95rem}
+.pfb{font-size:0.9rem;font-weight:700}
+.pfb.ok{color:var(--ok)} .pfb.bad{color:var(--bad)}
+.part{display:grid;gap:.5rem;padding-top:.6rem;border-top:1px solid var(--line)}
+.part:first-child{border-top:0;padding-top:0}
+.part > .pl{font-weight:700}
+.crit{display:grid;gap:.4rem}
+.crit button{display:flex;gap:.6rem;align-items:flex-start;text-align:left;min-height:48px;padding:.5rem .75rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:.92rem}
+.crit button .bx{flex:none;width:1.4rem;height:1.4rem;border-radius:6px;border:2px solid var(--muted);display:grid;place-items:center;font-weight:800;font-size:0.9rem}
+.crit button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.crit button[aria-pressed="true"] .bx{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.lvtabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.lvtabs button{min-height:48px;padding:0 .9rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;font-size:0.9rem;color:var(--ink);display:inline-flex;gap:.4rem;align-items:center}
+.lvtabs button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sci{display:inline-flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.sci .inp{max-width:7rem}
+.sci .inp.e{max-width:4.2rem}
+
+.animctl{gap:.5rem}
+.animctl .btn{min-height:48px}
+.ul{margin:0;padding-left:1.3rem;display:grid;gap:.35rem}
+.muted{color:var(--muted)}
+.qhead{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center}
+.qtext{font-family:var(--f-body);font-weight:700;font-size:1rem;line-height:1.4}
+.comps{display:grid;gap:.7rem}
+.comp{display:grid;gap:.3rem}
+.linkbtn{background:none;border:0;padding:0;min-height:44px;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer}
+.tabsw{display:flex;gap:.5rem;align-items:center}
+.tabsl{display:flex;gap:.35rem;overflow-x:auto;padding-block:.45rem;scrollbar-width:thin;flex:1 1 auto;min-width:0}
+#tabx:empty{display:none}
+#tabx{flex:none}
+/* ---------- v2 : entraînement ---------- */
+.ctag{display:inline-block;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:.9rem;font-weight:700;vertical-align:middle}
+.card-btn.feature{border-color:var(--accent);background:var(--accent-soft)}
+.timer{display:inline-flex;align-items:center;gap:.3rem;border:1.5px solid var(--accent);border-radius:12px;padding:.15rem .25rem .15rem .6rem;background:var(--surface)}
+.timer .tt{font-weight:800;font-size:1rem;white-space:nowrap}
+.timer .tb{min-width:44px;min-height:44px;border:0;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:1rem}
+.timer.low{border-color:var(--warn)} .timer.low .tt{color:var(--warn)}
+.timer.over{border-color:var(--bad);background:var(--bad-soft)} .timer.over .tt{color:var(--bad)}
+.unlock{border-color:var(--accent);background:var(--accent-soft)}
+.dilat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;align-items:center}
+.dilat svg{width:100%;height:auto}
+.dsres{display:grid;gap:.2rem}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
+@media (max-width:560px){.dilat{grid-template-columns:1fr}.tabsw{flex-wrap:wrap}#tabx{width:100%}}
+.timelive{font-weight:800;color:var(--warn)}
+.lv.kq{color:var(--accent)}
+.wsep{border-top:1px solid var(--line);padding-top:1rem}
+.labsw{gap:.4rem}
+.labsw button{text-align:left}
+
+/* ---------- 5e EIST · Vitesses et mouvements ---------- */
+:root{--trk:#dfe9ea;--dot:#11282e;--rov:#c0531a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--trk:#1f353b;--dot:#e5eff1;--rov:#f2914f}}
+:root[data-theme="dark"]{--trk:#1f353b;--dot:#e5eff1;--rov:#f2914f}
+.figbox{min-width:0;width:100%}
+.figbox svg{display:block;width:100%;height:auto;overflow:visible}
+.figbox svg text{font-family:var(--f-body)}
+.cap{font-size:.9rem;color:var(--muted)}
+.stepper{display:flex;flex-wrap:wrap;gap:.4rem}
+.stepper button{min-height:48px;min-width:48px;padding:0 .8rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;font-size:.9rem;color:var(--ink);display:inline-flex;gap:.35rem;align-items:center}
+.stepper button[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.item-title{font-size:1.2rem}
+.locked{border-radius:12px;background:var(--surface-2);padding:1rem;font-weight:700;color:var(--muted);text-align:center}
+.gap{display:inline-block;min-width:4.5rem;border-bottom:3px dotted var(--accent);text-align:center;font-weight:800;color:var(--accent)}
+.recop{border:2px solid var(--key);border-radius:14px;background:var(--key-soft);padding:1rem 1.1rem;display:grid;gap:.6rem}
+.recop .lab{font-size:.9rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--key)}
+.recop p{font-size:1.05rem;line-height:1.6}
+.recop u{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:800}
+h4{font-size:1rem}
+.match{display:grid;gap:.45rem}
+.mrow{display:flex;gap:.6rem;align-items:center;text-align:left;min-height:54px;padding:.45rem .7rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:.95rem;width:100%}
+.mrow[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.mrow .me{font-size:1.5rem;flex:none;width:2rem;text-align:center}
+.mrow .mn{flex:1 1 auto;min-width:0}
+.mrow .mv{flex:none;min-width:5.2rem;text-align:center;border-radius:10px;padding:.25rem .5rem;border:2px dashed var(--muted);color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
+.mrow .mv.has{border-style:solid;border-color:var(--accent);color:var(--ink);background:var(--surface)}
+.mrow.is-ok{border-color:var(--ok);background:var(--ok-soft)} .mrow.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.mrow .tag{flex:none;font-weight:800;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chipb{min-height:48px;padding:0 .9rem;border-radius:999px;border:2px solid var(--accent);background:var(--surface);color:var(--ink);font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums}
+.tabs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.7rem}
+.tabs3 > div{display:grid;gap:.3rem}
+.tabs3 .tn{font-weight:800}
+.gauge{height:1.2rem;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1.5px solid var(--line)}
+.gauge i{display:block;height:100%;background:var(--rov);transition:width .15s linear}
+.pilot{display:flex;flex-wrap:wrap;gap:.5rem}
+.pilot .btn{min-width:8.5rem}
+
+/* ---------- 5e EIST · Mission 5 · Activité 6 · Les phases de la Lune ---------- */
+.opt3{display:grid;gap:.5rem}
+.opt3 > div{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+.lab3{font-weight:800;font-size:.9rem}
+.pilot .btn{min-height:52px;min-width:0}
+.doc > .db > *{min-width:0}
+.res{display:grid;gap:.35rem}
+.res .tablewrap{max-width:100%}
+.res table.t td.n,.corr table.t td.n,.panel table.t td.n{text-align:left}
+.mrow .mn,.mrow .mv,.rowq .rt{overflow-wrap:anywhere}
+.task{border-radius:12px;background:var(--surface-2);padding:.6rem .8rem;font-weight:700;font-size:.92rem;border:1.5px dashed var(--line)}
+.task.is-ok{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.chipb[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+/* simulateur : schéma et ciel côte à côte */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.7rem;align-items:start}
+.wkb{display:flex;flex-wrap:wrap;gap:.35rem}
+.field input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
+/* dessiner une Lune : deux moitiés à éclairer */
+.phg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.phr{display:grid;justify-items:center;align-content:start;gap:.4rem;padding:.65rem .5rem;border-radius:12px;background:var(--surface-2);border:2px solid transparent}
+.phr.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.phr.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.phr .tag{font-weight:800;font-size:.9rem}
+.phr.is-ok .tag{color:var(--ok)} .phr.is-bad .tag{color:var(--bad)}
+.pht{font-weight:800}
+.moon{display:flex;width:6.6rem;height:6.6rem;border-radius:50%;overflow:hidden;border:2.5px solid var(--ink);background:#2a2f36;flex:none}
+.moon.unset{border-style:dashed;border-color:var(--muted);background:var(--surface)}
+.mh{flex:1 1 50%;min-width:0;min-height:48px;border:0;margin:0;padding:0;background:#2a2f36;cursor:pointer;touch-action:manipulation}
+.mh.l{box-shadow:inset -1px 0 0 #6b7280}
+.moon.unset .mh{background:transparent}
+.mh[aria-pressed="true"]{background:#f6e7a1}
+.mh:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.phd{font-size:.9rem;text-align:center;min-height:2.6em;color:var(--muted);margin:0}
+.phz{min-height:48px;font-size:.9rem;padding:0 .7rem}
+.phz[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+/* bilan : tableau et bande des phases à recopier */
+.phtab td{vertical-align:middle}
+.phtab td svg{display:block;margin:0 auto .2rem}
+.phtab .pdt{display:block;font-size:.85rem;text-align:center;color:var(--muted)}
+.recop .lab2{font-weight:800;margin-top:.3rem}
+.phstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:.5rem;justify-items:center}
+.phstrip figure{margin:0;display:grid;justify-items:center;gap:.25rem}
+.phstrip figcaption{font-size:.9rem;font-weight:700;text-align:center}
+/* deux versions : guidée / exigeante (repris de bio.css) */
+.vers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.7rem}
+.vers .card-btn[aria-checked="true"]{border-color:var(--accent);border-width:2.5px;background:var(--accent-soft)}
+.vers .card-btn .t{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.vchip{min-height:48px;padding:0 .8rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:.9rem;white-space:nowrap}
+.pfb.mid{color:var(--warn)}
+.wc{font-size:.9rem}
+.grille{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.35rem}
+.grille li{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:.45rem .7rem;background:var(--surface);font-size:.92rem}
+.grille li.ok{border-color:var(--ok);background:var(--ok-soft)}
+.grille .gk{font-weight:800;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.grille .gt{font-weight:800;white-space:nowrap}
+.grille li.ok .gt{color:var(--ok)} .grille li.no .gt{color:var(--bad)}
+.grille .gs{grid-column:1/-1;justify-self:start}
+@media (max-width:560px){.grille li{grid-template-columns:1fr}.grille .gt{white-space:normal}}
+.redlist{display:grid;gap:.7rem}
+.red{border:1.5px solid var(--line);border-radius:12px;padding:.6rem .8rem;display:grid;gap:.25rem;background:var(--surface)}
+.red .rq{font-weight:800;font-size:.92rem}
+.red .rv{white-space:pre-wrap;overflow-wrap:anywhere}
+.part textarea.inp{min-height:9.5rem}
+@media (max-width:560px){.tabsw{flex-wrap:nowrap}#tabx{width:auto}.vchip .vl{display:none}.vchip{padding:0 .7rem;min-width:48px}}
+
+/* ---------- 5e EIST · Mission 7 · Activité 1 · Glucose et lumière (complète lune.css) ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.95rem;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{width:1rem;height:1rem;border-radius:50%;display:inline-block;flex:none}
+.legend i.ring{background:transparent;border:3px solid #2f9fd6}
+.legend i.hx{background:#f4c430;border:1.5px solid #8a6500;border-radius:0;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+[data-l][aria-pressed="true"],[data-a][aria-pressed="true"],[data-pre][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.eq span{display:inline-block;white-space:nowrap}
+.eq{white-space:normal;overflow-x:visible;font-size:1.2rem;font-weight:800;text-align:center;padding:.35rem;border-radius:8px;background:var(--accent-soft);font-variant-numeric:tabular-nums}
+.tpst{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.tpst li{border:1.5px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.9rem;color:var(--muted)}
+.tpst li.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.tpst li.done{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.tpst li.done::before{content:"✓ "}
+.lgrid2{display:grid;gap:.8rem;align-items:start}
+@media (min-width:760px){.lgrid2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.tpc{display:grid;gap:.5rem}
+.tpc p{margin:0}
+.prew{align-items:center}
+.mypara{font-size:1.05rem;line-height:1.6;border-left:4px solid var(--key);padding:.4rem .8rem;background:var(--key-soft);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mrow .mv{max-width:60%;min-width:6rem;white-space:normal;line-height:1.25;text-align:left}
+.chipb{white-space:normal;text-align:left;padding:.35rem .9rem}
+.rowq .seg button{white-space:normal;text-align:left;line-height:1.2;padding:.3rem .8rem}
+
+/* ---------- 5e EIST · Mission 7 · Activité 2 · Le trajet de l'amidon (complète lune.css et chloro.css) ---------- */
+.ana{display:grid;gap:.6rem}
+.anac{border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:var(--surface)}
+.anac .hl{margin:0 0 .3rem}
+.anb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem;align-items:center;margin:.3rem 0;font-size:.95rem}
+.anb .bt{grid-column:1 / -1;height:.9rem;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.anb .bt i{display:block;height:100%;background:var(--accent)}
+.anb .bq{text-align:right}
+.pinleg{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.25rem;font-size:.95rem}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff7d6;border:2px solid #8a6500;color:#3d2b00;margin-right:.3rem}
+[data-v][aria-pressed="true"],[data-o][aria-pressed="true"],[data-s][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sevt td,.sevt th{overflow-wrap:anywhere}
+@media (max-width:600px){.sevt th,.sevt td{padding:.3rem .35rem;font-size:.8rem;line-height:1.25}}
+
+</style>
+<script>
+/* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
+(function(){
+  if(window.claude) return;
+  function save(o){
+    return new Promise(function(res,rej){
+      try{
+        var txt=(o&&o.data!=null)?String(o.data):"";
+        var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download=(o&&o.filename)||"bilan.txt"; a.style.display="none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url); a.remove();},15000);
+        res();
+      }catch(e){ rej({code:"failed"}); }
+    });
+  }
+  window.claude={use:function(name){
+    return name==="downloads" ? Promise.resolve({save:save}) : Promise.reject(new Error("indisponible"));
+  }};
+})();
+</script>
+</head>
+<body>
+<header class="band"><div class="wrap"><div class="titles"><p class="eyebrow">5e EIST · Mission 7 · Nourrir les marsonautes · Activité 2</p><h1>Le trajet de l'amidon dans la plante</h1><p class="sub">Un plant de pomme de terre à l'eau iodée, trois pots dans la serre, deux sèves à analyser, un céleri dans l'eau colorée, le schéma des sèves à colorier et le voyage de l'amidon jusqu'au tubercule. Deux versions : guidée ou experte.</p></div>
+<div class="tools" role="toolbar" aria-label="Affichage"><button class="tbtn" id="fsMinus" type="button" aria-label="Réduire la taille du texte">A−</button><button class="tbtn" id="fsPlus" type="button" aria-label="Agrandir la taille du texte">A+</button><button class="tbtn" id="themeBtn" type="button">☾ Sombre</button><button class="tbtn" id="projBtn" type="button" aria-pressed="false">⛶ Projection</button></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabsw"><div id="tabs" class="tabsl"></div><div id="tabx"></div></div></nav>
+<main class="wrap" id="main"><p>Chargement…</p></main>
+<footer class="wrap foot">Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les animations et les TP virtuels sont des modèles simplifiés ; les données simulées sont signalées par ⚠. Lycée Français Vauban · EIST 5e.</footer>
+<noscript><p class="wrap">Cette application a besoin de JavaScript : ouvre le lien dans Safari (pas dans l'aperçu de Teams ou de Fichiers).</p></noscript>
+<script>
+/* ===== Socle commun : affichage, stockage, nombres, graphiques, bilan ===== */
+"use strict";
+const CT = Object.assign({
+  locale: "fr-FR", dec: ",", readHint: "Touche le graphique pour lire une valeur.", table: "Tableau de valeurs", light: "☀ Clair", dark: "☾ Sombre",
+  dlNo: "Le téléchargement n'est pas disponible ici : utilise « Copier » ou « Montrer au professeur ».", dlOk: "Fichier proposé à l'enregistrement.", dlDeclined: "Enregistrement annulé.",
+  dlBusy: "Une demande est déjà ouverte : réessaie dans un instant.", dlFail: "Téléchargement impossible ici : utilise « Copier ».", dlDone: "Fichier téléchargé.",
+  name: "Prénom ou numéro (facultatif, reste sur cet appareil)", bDl: "⬇ Télécharger (.txt)", bCp: "⧉ Copier", bMail: "✉ Envoyer par mail", bShow: "👁 Montrer au professeur",
+  cpSel: "Texte sélectionné : copie-le avec ⌘C / Ctrl+C ou « Copier » du menu.", cpOk: "Bilan copié : colle-le où ton professeur l'a demandé.", mailOk: "Ta messagerie devrait s'ouvrir avec le bilan.",
+  bilanTxt: "Texte du bilan", close: "Fermer", student: "eleve", subject: "Bilan ",
+  animRun: "▶ Lancer", animPause: "⏸ Pause", animResume: "▶ Reprendre", animReset: "↺ Recommencer"
+}, (typeof window !== "undefined" && window.CORE_T) || {});
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+try { document.documentElement.lang = (window.TP_LANG || "fr"); } catch (e) {}
+
+/* ---------- stockage de confort (l'app marche sans) ---------- */
+const Store = {
+  key: "es-th1",
+  load(def) { let o = {}; try { o = JSON.parse(localStorage.getItem(this.key) || "{}") || {}; } catch (e) { o = {}; } return Object.assign({}, def, o); },
+  save(obj) { try { localStorage.setItem(this.key, JSON.stringify(obj)); } catch (e) {} }
+};
+
+/* ---------- nombres à la française ---------- */
+const SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+const supStr = s => String(s).split("").map(c => SUP[c] || c).join("");
+function fmt(x, dec) {
+  if (x === null || x === undefined || Number.isNaN(x)) return "—";
+  let s = dec === undefined ? String(Math.round(x * 1e6) / 1e6) : Number(x).toFixed(dec);
+  let neg = s.startsWith("-"); if (neg) s = s.slice(1);
+  let [i, d] = s.split(".");
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (neg ? "−" : "") + i + (d ? CT.dec + d : "");
+}
+function fmtPow(p) { /* 2.21e7 -> "2,21 × 10⁷" */
+  if (p === 0) return "0";
+  const e = Math.floor(Math.log10(Math.abs(p))); const m = p / Math.pow(10, e);
+  const mr = Math.round(m * 100) / 100;
+  if (e >= -1 && e <= 3) return fmt(p, p < 10 ? 2 : 0);
+  return (mr === 1 ? "" : fmt(mr) + " × ") + "10" + supStr(e);
+}
+/* lit « 1 020 », « 1,02e5 », « 1,02 × 10^5 », « 1,02x10⁵ », « 10⁵ », « −3 », « +12,4 °C » */
+function parseNum(str) {
+  if (str === null || str === undefined) return NaN;
+  let s = String(str).trim();
+  const SUPR = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+  s = s.replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, g) => "10^" + g.split("").map(c => SUPR[c]).join(""));
+  s = s.replace(/[−–]/g, "-").replace(/[\s  ]/g, "").replace(/,/g, ".");
+  s = s.replace(/(°c|°|pa|hpa|bar|mbar|atm|mmhg|cm|mm|m|ans?|%|points?|pts?|\/an|°c\/siècle|°c\/an)+$/i, "");
+  let m = s.match(/^([+-]?\d*\.?\d+)(?:[x×*·]10\^?\(?([+-]?\d+)\)?)$/i);
+  if (m) return parseFloat(m[1]) * Math.pow(10, parseInt(m[2], 10));
+  m = s.match(/^([+-]?)10\^\(?([+-]?\d+)\)?$/);
+  if (m) return (m[1] === "-" ? -1 : 1) * Math.pow(10, parseInt(m[2], 10));
+  if (/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) return parseFloat(s);
+  return NaN;
+}
+const near = (v, target, tolAbs, tolRel) => Number.isFinite(v) && Math.abs(v - target) <= Math.max(tolAbs || 0, Math.abs(target) * (tolRel || 0));
+/* saisie tolérante : accents, casse, articles, pluriel, fautes de frappe */
+function normTxt(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[’'`]/g, " ").replace(/[^a-z0-9 ]+/g, " ").replace(/\b(le|la|les|l|un|une|des|du|de|d|au|aux|c|est|ce|sont)\b/g, " ").replace(/\s+/g, " ").trim(); }
+function lev(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function fuzzy(input, answers) {
+  const x = normTxt(input); if (!x) return { empty: true };
+  const sg = t => t.replace(/(s|x)\b/g, "");
+  for (const a of answers) {
+    const y = normTxt(a); if (!y) continue;
+    if (x === y || sg(x) === sg(y) || (" " + x + " ").includes(" " + y + " ")) return { ok: true, exact: x === y };
+    const tol = y.length <= 4 ? 0 : y.length <= 9 ? 1 : 2;
+    if (lev(sg(x), sg(y)) <= tol) return { ok: true, typo: true, ref: a };
+    const words = x.split(" "); const yl = y.split(" ").length;
+    for (let i = 0; i + yl <= words.length; i++) if (lev(sg(words.slice(i, i + yl).join(" ")), sg(y)) <= tol) return { ok: true, typo: true, ref: a };
+  }
+  return { ok: false };
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function shuffle(a, seed) { const r = a.slice(); let x = seed || (Math.random() * 1e9) | 0; for (let i = r.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) & 0x7fffffff; const j = x % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+/* ---------- affichage : taille, thème, projection ---------- */
+const Display = {
+  S: null, onChange: null,
+  init(S, save) {
+    this.S = S; this.save = save; this.apply();
+    $("#fsMinus").onclick = () => { S.fs = Math.max(20, (S.fs || 21) - 2); this.apply(); save(); };
+    $("#fsPlus").onclick = () => { S.fs = Math.min(35, (S.fs || 21) + 2); this.apply(); save(); };
+    $("#themeBtn").onclick = () => {
+      const dark = S.theme ? S.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      S.theme = dark ? "light" : "dark"; this.apply(); save();
+    };
+    $("#projBtn").onclick = () => { S.proj = !S.proj; this.apply(); save(); };
+    matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => this.apply());
+  },
+  apply() {
+    const S = this.S, r = document.documentElement;
+    const base = S.fs || 21; r.style.setProperty("--fs", Math.round(base * (S.proj ? 1.4 : 1)) + "px");
+    if (S.theme) r.setAttribute("data-theme", S.theme); else r.removeAttribute("data-theme");
+    r.classList.toggle("proj", !!S.proj);
+    const pb = $("#projBtn"); if (pb) pb.setAttribute("aria-pressed", S.proj ? "true" : "false");
+    const dark = S.theme ? S.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const tb = $("#themeBtn"); if (tb) tb.innerHTML = dark ? CT.light : CT.dark;
+    Charts.redrawAll();
+    if (this.onChange) this.onChange();
+  }
+};
+
+/* bouton à confirmation en deux temps (pas de confirm()) */
+function armButton(btn, label, confirmLabel, action) {
+  let t = null;
+  btn.onclick = () => {
+    if (!t) { btn.textContent = confirmLabel; btn.classList.add("warn"); t = setTimeout(() => { btn.textContent = label; btn.classList.remove("warn"); t = null; }, 4000); return; }
+    clearTimeout(t); t = null; btn.textContent = label; btn.classList.remove("warn"); action();
+  };
+}
+
+/* ======================= GRAPHIQUES (SVG redessiné à la largeur réelle) ======================= */
+const Charts = {
+  list: new Set(),
+  redrawAll() { this.list.forEach(c => { if (!document.body.contains(c.host)) this.list.delete(c); else c.draw(); }); }
+};
+let _rsT = null;
+window.addEventListener("resize", () => { clearTimeout(_rsT); _rsT = setTimeout(() => Charts.redrawAll(), 120); });
+
+const PAT = ["none", "dots", "diag", "cross", "horiz", "vert"];
+function patternOne(pid, color, p) {
+  let inner = "";
+  if (p === "dots") inner = `<circle cx="3" cy="3" r="1.3" style="fill:var(--surface)"/>`;
+  if (p === "diag") inner = `<path d="M-1,7 L7,-1" style="stroke:var(--surface);stroke-width:1.4"/>`;
+  if (p === "cross") inner = `<path d="M-1,7 L7,-1 M-1,-1 L7,7" style="stroke:var(--surface);stroke-width:1.1"/>`;
+  if (p === "horiz") inner = `<path d="M0,3 H6" style="stroke:var(--surface);stroke-width:1.4"/>`;
+  if (p === "vert") inner = `<path d="M3,0 V6" style="stroke:var(--surface);stroke-width:1.4"/>`;
+  return `<pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" style="fill:var(--${color})"/>${inner}</pattern>`;
+}
+function patDefs(id, colors) { return colors.map((c, i) => patternOne(`${id}-p${i}`, c, PAT[i % PAT.length])).join(""); }
+const DASH = i => (i % 4 === 1 ? "7 4" : i % 4 === 2 ? "2 4" : i % 4 === 3 ? "11 4 2 4" : "");
+function swatch(color, i, kind) {
+  if (kind === "line") return `<svg width="34" height="12" aria-hidden="true"><path d="M2 6 H32" style="stroke:var(--${color});stroke-width:3.2;fill:none;stroke-linecap:round" stroke-dasharray="${DASH(i)}"/></svg>`;
+  const pid = "sw" + Math.random().toString(36).slice(2, 8); const p = PAT[i % PAT.length];
+  const fill = p === "none" ? `var(--${color})` : `url(#${pid})`;
+  return `<svg width="20" height="20" aria-hidden="true">${p === "none" ? "" : `<defs>${patternOne(pid, color, p)}</defs>`}<rect x="1" y="1" width="18" height="18" rx="3" style="fill:${fill};stroke:var(--ink);stroke-width:.7"/></svg>`;
+}
+
+/* phase de l'eau */
+const PSAT = [[0.01, 611.657], [10, 1228], [20, 2339], [30, 4247], [40, 7385], [50, 12352], [60, 19946], [70, 31201], [80, 47414], [90, 70182], [100, 101418], [120, 198670], [140, 361540], [160, 618230], [180, 1002800], [200, 1554900], [220, 2319600], [240, 3346900], [260, 4692300], [280, 6416600], [300, 8587900], [320, 11284000], [340, 14594000], [360, 18666000], [374, 22064000]];
+const Water = {
+  Tt: 0.01, Pt: 611.657, Tc: 374, Pc: 2.2064e7,
+  psat(T) { if (T <= 0.01) return this.Pt; if (T >= 374) return this.Pc; for (let i = 1; i < PSAT.length; i++) { const [t1, p1] = PSAT[i]; const [t0, p0] = PSAT[i - 1]; if (T <= t1) { const f = (T - t0) / (t1 - t0); return Math.pow(10, Math.log10(p0) + f * (Math.log10(p1) - Math.log10(p0))); } } return this.Pc; },
+  tsat(P) { if (P <= this.Pt) return this.Tt; if (P >= this.Pc) return this.Tc; for (let i = 1; i < PSAT.length; i++) { const [t1, p1] = PSAT[i]; const [t0, p0] = PSAT[i - 1]; if (P <= p1) { const f = (Math.log10(P) - Math.log10(p0)) / (Math.log10(p1) - Math.log10(p0)); return t0 + f * (t1 - t0); } } return this.Tc; },
+  psub(T) { const K = T + 273.15; return Math.exp(9.550426 - 5723.265 / K + 3.53068 * Math.log(K) - 0.00728332 * K); },
+  tmelt(P) { return 0.01 - 7.4e-8 * (P - this.Pt); },
+  state(T, P) {
+    if (P >= this.Pc && T >= this.Tc) return "fluide supercritique";
+    if (P > this.Pt && T < this.tmelt(P)) return "solide (glace)";
+    if (P <= this.Pt && T < 0.01) return P > this.psub(T) ? "solide (glace)" : "gaz (vapeur)";
+    if (T >= this.Tc) return "gaz (vapeur)";
+    return P > this.psat(T) ? "liquide" : "gaz (vapeur)";
+  }
+};
+
+function mountChart(container, spec) {
+  container.innerHTML = "";
+  const id = "ch" + Math.random().toString(36).slice(2, 8);
+  const host = document.createElement("div"); host.className = "chart"; host.tabIndex = 0;
+  host.setAttribute("role", "img"); host.setAttribute("aria-label", spec.alt || spec.title || "Graphique");
+  const legend = document.createElement("div"); legend.className = "legend";
+  const readout = document.createElement("div"); readout.className = "readout"; readout.setAttribute("aria-live", "polite");
+  readout.innerHTML = spec.readHint || CT.readHint;
+  container.append(host);
+  if (spec.legend !== false && spec.type !== "phase" && (spec.series || spec.parts)) container.append(legend);
+  container.append(readout);
+  let tableEl = null; if (spec.table !== false) { tableEl = buildTable(spec); if (tableEl) container.append(tableEl); }
+
+  const ch = { host, spec, sel: null, draw: null };
+  const fsPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 20;
+
+  if (spec.type !== "phase" && legend.isConnected) {
+    const names = spec.type === "stack" ? spec.parts : spec.series.map(s => s.name);
+    const colors = spec.type === "stack" ? spec.colors : spec.series.map(s => s.color);
+    if (names.length > 1 || spec.type === "stack") legend.innerHTML = names.map((n, i) => `<span>${swatch(colors[i], i, spec.type === "line" ? "line" : "fill")}${esc(n)}</span>`).join("");
+    else legend.remove();
+  }
+
+  function axisText(x, y, txt, anchor, size, extra) { return `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:var(--ink);font-size:${size}px" ${extra || ""}>${esc(txt)}</text>`; }
+
+  ch.draw = function () {
+    const W = Math.max(260, host.clientWidth || container.clientWidth || 320);
+    const F = fsPx(); const tk = Math.max(15, F * 0.76), tt = Math.max(16, F * 0.82);
+    const H = spec.h ? spec.h * F : Math.round(Math.min(Math.max(W * 0.58, 15 * F), 24 * F));
+    let svg = "";
+    if (spec.type === "bar") svg = drawBar(W, H, F, tk, tt);
+    else if (spec.type === "line") svg = drawLine(W, H, F, tk, tt);
+    else if (spec.type === "stack") svg = drawStack(W, F, tk, tt);
+    else if (spec.type === "phase") svg = drawPhase(W, H, F, tk, tt);
+    host.innerHTML = svg;
+  };
+
+  /* --- barres groupées --- */
+  let geo = {};
+  function drawBar(W, H, F, tk, tt) {
+    const S = spec.series, cats = spec.categories;
+    const L = F * 3.3, R = F * 0.8, T = F * 0.9, B = F * 3.2 + (spec.rotate ? F * 1.2 : 0);
+    const pw = W - L - R, ph = H - T - B;
+    const yMax = spec.yMax, yStep = spec.yStep;
+    const y = v => T + ph - (v / yMax) * ph;
+    let g = "";
+    for (let v = 0; v <= yMax + 1e-9; v += yStep) { g += `<line x1="${L}" x2="${L + pw}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--grid)"/>` + axisText(L - 6, y(v) + tk * 0.35, fmt(v), "end", tk); }
+    const gw = pw / cats.length, bw = Math.min(gw * 0.7 / S.length, F * 3.2);
+    geo = { bars: [] };
+    cats.forEach((c, ci) => {
+      const gx = L + gw * ci + (gw - bw * S.length) / 2;
+      S.forEach((s, si) => {
+        const v = s.values[ci]; const x = gx + bw * si; const yy = y(Math.max(v, 0));
+        const sel = ch.sel && ch.sel[0] === ci && ch.sel[1] === si;
+        g += `<rect x="${x + 1}" y="${yy}" width="${bw - 2}" height="${Math.max(T + ph - yy, 0)}" rx="3" style="fill:var(--${s.color});${sel ? "stroke:var(--ink);stroke-width:3" : ""}"/>`;
+        const lbl = spec.valueLabel ? spec.valueLabel(v, ci, si) : fmt(v);
+        if (spec.showValues !== false) g += axisText(x + bw / 2, yy - 5, lbl, "middle", tk, `font-weight="700"`);
+        geo.bars.push({ ci, si, x, w: bw });
+      });
+      const cx = L + gw * ci + gw / 2;
+      if (spec.rotate) g += `<text transform="translate(${cx},${T + ph + 8}) rotate(35)" style="fill:var(--ink);font-size:${tk}px">${esc(c)}</text>`;
+      else g += axisText(cx, T + ph + tk * 1.35, c, "middle", tk, `font-weight="700"`);
+    });
+    g += `<line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+    g += axisText(L + pw / 2, H - F * 0.35, spec.xTitle || "", "middle", tt, `font-weight="700"`);
+    g += `<text transform="translate(${F * 0.95},${T + ph / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink);font-size:${tt}px;font-weight:700">${esc(spec.yTitle || "")}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+
+  /* --- courbes --- */
+  function drawLine(W, H, F, tk, tt) {
+    const S = spec.series;
+    const L = F * 3.6, R = F * 1.1, T = F * 0.9, B = F * 3.2;
+    const pw = W - L - R, ph = H - T - B;
+    const { xMin, xMax, yMin, yMax } = spec;
+    const X = v => L + (v - xMin) / (xMax - xMin) * pw, Y = v => T + ph - (v - yMin) / (yMax - yMin) * ph;
+    let g = "";
+    (spec.bands || []).forEach(b => { g += `<rect x="${X(b.x0)}" y="${T}" width="${X(b.x1) - X(b.x0)}" height="${ph}" style="fill:var(--shade)"/>` + (b.label ? axisText((X(b.x0) + X(b.x1)) / 2, T + tk * 1.1, b.label, "middle", tk * 0.92, `font-weight="700"`) : ""); });
+    const maxXt = Math.max(2, Math.floor(pw / (F * (spec.xTickW || 3.6))));
+    let xs = spec.xStep; while ((xMax - xMin) / xs > maxXt) xs *= 2;
+    for (let v = Math.ceil(xMin / xs) * xs; v <= xMax + 1e-9; v += xs) { g += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${T + ph}" style="stroke:var(--grid)"/>` + axisText(X(v), T + ph + tk * 1.35, spec.xFmt ? spec.xFmt(v) : fmt(v), "middle", tk); }
+    for (let v = Math.ceil(yMin / spec.yStep) * spec.yStep; v <= yMax + 1e-9; v += spec.yStep) { g += `<line x1="${L}" x2="${L + pw}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)${Math.abs(v) < 1e-9 && yMin < 0 ? ";stroke:var(--muted);stroke-width:1.4" : ""}"/>` + axisText(L - 6, Y(v) + tk * 0.35, spec.yFmt ? spec.yFmt(v) : fmt(v), "end", tk); }
+    (spec.hlines || []).forEach(hl => { g += `<line x1="${L}" x2="${L + pw}" y1="${Y(hl.y)}" y2="${Y(hl.y)}" style="stroke:var(--${hl.color || "muted"});stroke-width:2" stroke-dasharray="7 5"/>` + (hl.label ? axisText(L + 6, Y(hl.y) - 6, hl.label, "start", tk * 0.92, `font-weight="700"`) : ""); });
+    const cut = (ch.cut === undefined || ch.cut === null) ? Infinity : ch.cut;
+    (spec.marks || []).filter(m => m.x <= cut + 1e-9).forEach(m => { g += `<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${T + ph}" style="stroke:var(--${m.color || "muted"});stroke-width:1.6" stroke-dasharray="5 4"/>` + axisText(X(m.x) + (m.anchor === "end" ? -5 : 5), T + tk * (1.1 + (m.row || 0) * 1.15), m.label, m.anchor || "start", tk * 0.9, `font-weight="800"`); });
+    S.forEach((s, si) => {
+      let pts = s.pts.filter(p => p[0] <= cut);
+      if (cut !== Infinity) { const nx = s.pts.find(p => p[0] > cut), last = pts[pts.length - 1]; if (nx && last) pts = pts.concat([[cut, last[1] + (nx[1] - last[1]) * (cut - last[0]) / (nx[0] - last[0])]]); }
+      if (!pts.length) return;
+      const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ");
+      g += `<path d="${d}" style="fill:none;stroke:var(--${s.color});stroke-width:${s.w || 3};stroke-linejoin:round;stroke-linecap:round" stroke-dasharray="${s.dash !== undefined ? s.dash : DASH(si)}"/>`;
+      if (spec.markers) s.pts.filter(p => p[0] <= cut).forEach(p => { g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${F * 0.17}" style="fill:var(--${s.color})"/>`; });
+      if (cut !== Infinity) { const hp = pts[pts.length - 1]; g += `<circle cx="${X(hp[0])}" cy="${Y(hp[1])}" r="${F * 0.26}" style="fill:var(--${s.color});stroke:var(--surface);stroke-width:2"/>`; }
+    });
+    if (ch.sel !== null) {
+      const xv = ch.sel; g += `<line x1="${X(xv)}" x2="${X(xv)}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5" stroke-dasharray="3 3"/>`;
+      S.forEach(s => { const p = s.pts.find(q => q[0] === xv); if (p) g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${F * 0.3}" style="fill:var(--surface);stroke:var(--${s.color});stroke-width:3"/>`; });
+    }
+    g += `<line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+    g += axisText(L + pw / 2, H - F * 0.35, spec.xTitle || "", "middle", tt, `font-weight="700"`);
+    g += `<text transform="translate(${F * 0.95},${T + ph / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink);font-size:${tt}px;font-weight:700">${esc(spec.yTitle || "")}</text>`;
+    geo = { L, pw, X, xMin, xMax };
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+
+  /* --- barres empilées horizontales (cumul à 100 %) --- */
+  function drawStack(W, F, tk, tt) {
+    const rows = spec.rows, P = spec.parts;
+    const L = F * (spec.labelW || 5.6), R = F * 0.9, T = F * 0.5, rowH = F * 2.3, gap = F * 0.9, B = F * 3.1;
+    const pw = W - L - R; const H = T + rows.length * (rowH + gap) - gap + B;
+    const X = v => L + v / 100 * pw;
+    let g = `<defs>${patDefs(id, spec.colors)}</defs>`;
+    for (let v = 0; v <= 100; v += 20) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${T + rows.length * (rowH + gap) - gap}" style="stroke:var(--grid)"/>` + axisText(X(v), T + rows.length * (rowH + gap) - gap + tk * 1.35, fmt(v), "middle", tk);
+    geo = { segs: [] };
+    rows.forEach((r, ri) => {
+      const y0 = T + ri * (rowH + gap); let acc = 0;
+      g += axisText(L - 8, y0 + rowH / 2 - (r.sub ? tk * 0.2 : -tk * 0.35), r.label, "end", tk, `font-weight="700"`);
+      if (r.sub) g += axisText(L - 8, y0 + rowH / 2 + tk * 0.95, r.sub, "end", tk * 0.88);
+      r.values.forEach((v, pi) => {
+        if (v <= 0) return;
+        const x = X(acc), w = X(acc + v) - X(acc);
+        const sel = ch.sel && ch.sel[0] === ri && ch.sel[1] === pi;
+        const fill = PAT[pi % PAT.length] === "none" ? `var(--${spec.colors[pi]})` : `url(#${id}-p${pi})`;
+        g += `<rect x="${x}" y="${y0}" width="${w}" height="${rowH}" style="fill:${fill};stroke:var(--surface);stroke-width:1.5${sel ? ";stroke:var(--ink);stroke-width:3" : ""}"/>`;
+        const lbl = fmt(v) + " %";
+        if (w > tk * 3.4) g += `<rect x="${x + w / 2 - tk * 1.55}" y="${y0 + rowH / 2 - tk * 0.75}" width="${tk * 3.1}" height="${tk * 1.5}" rx="4" style="fill:var(--surface);opacity:.92"/>` + axisText(x + w / 2, y0 + rowH / 2 + tk * 0.36, lbl, "middle", tk * 0.92, `font-weight="800"`);
+        geo.segs.push({ ri, pi, x, w, y0, h: rowH });
+        acc += v;
+      });
+    });
+    g += axisText(L + pw / 2, H - F * 0.35, spec.xTitle || "Proportion (%)", "middle", tt, `font-weight="700"`);
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+
+  /* --- diagramme d'état de l'eau (pression en échelle logarithmique) --- */
+  function drawPhase(W, H, F, tk, tt) {
+    const L = F * 3.6, R = F * 1, T = F * 0.9, B = F * 3.2;
+    const pw = W - L - R, ph = H - T - B;
+    const tMin = spec.tMin ?? -150, tMax = spec.tMax ?? 500, lpMin = spec.lpMin ?? 1, lpMax = spec.lpMax ?? 8;
+    const X = t => L + (t - tMin) / (tMax - tMin) * pw;
+    const Y = p => T + ph - (Math.log10(p) - lpMin) / (lpMax - lpMin) * ph;
+    const clipY = y => Math.min(Math.max(y, T), T + ph);
+    let g = `<defs><clipPath id="${id}-c"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+    // zones colorées
+    let sub = "", sat = "";
+    for (let t = tMin; t <= 0.01; t += 2) sub += (sub ? "L" : "M") + X(t).toFixed(1) + "," + Y(Math.max(Water.psub(t), Math.pow(10, lpMin - 3))).toFixed(1) + " ";
+    sub += "L" + X(0.01) + "," + Y(Water.Pt);
+    for (let t = 0.01; t <= 374; t += 2) sat += (sat ? "L" : "M") + X(t).toFixed(1) + "," + Y(Water.psat(t)).toFixed(1) + " ";
+    sat += "L" + X(374) + "," + Y(Water.Pc);
+    const Ptop = Math.pow(10, lpMax);
+    const meltTop = X(Water.tmelt(Ptop));
+    g += `<g clip-path="url(#${id}-c)">`;
+    g += `<path d="${sub.replace("M", "M" + X(tMin) + "," + Y(Ptop) + " L")} L${meltTop},${Y(Ptop)} Z" style="fill:var(--info-soft)"/>`;
+    g += `<path d="M${X(0.01)},${Y(Water.Pt)} ${sat.replace("M", "L")} L${X(374)},${Y(Ptop)} L${meltTop},${Y(Ptop)} Z" style="fill:var(--ok-soft)"/>`;
+    g += `<path d="${sub} ${sat.replace("M", "L")} L${X(374)},${Y(Ptop)} L${X(tMax)},${Y(Ptop)} L${X(tMax)},${T + ph + 50} L${X(tMin)},${T + ph + 50} Z" style="fill:var(--warn-soft)"/>`;
+    g += `</g>`;
+    for (let e = lpMin; e <= lpMax; e++) g += `<line x1="${L}" x2="${L + pw}" y1="${Y(Math.pow(10, e))}" y2="${Y(Math.pow(10, e))}" style="stroke:var(--grid)"/>` + axisText(L - 6, Y(Math.pow(10, e)) + tk * 0.35, "10" + supStr(e), "end", tk);
+    let step = [10, 20, 50, 100, 200, 500].find(s => (tMax - tMin) / s <= pw / (F * 2.6)) || 500;
+    for (let t = Math.ceil(tMin / step) * step; t <= tMax; t += step) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${T + ph}" style="stroke:var(--grid)"/>` + axisText(X(t), T + ph + tk * 1.35, fmt(t), "middle", tk);
+    g += `<g clip-path="url(#${id}-c)"><path d="${sub}" style="fill:none;stroke:var(--info);stroke-width:2.5"/><path d="${sat}" style="fill:none;stroke:var(--c2);stroke-width:2.5"/><line x1="${X(0.01)}" y1="${Y(Water.Pt)}" x2="${meltTop}" y2="${Y(Ptop)}" style="stroke:var(--info);stroke-width:2.5"/></g>`;
+    g += `<circle cx="${X(0.01)}" cy="${Y(Water.Pt)}" r="${F * 0.24}" style="fill:var(--ink)"/>` + axisText(X(0.01) + F * 0.35, Y(Water.Pt) + tk * 1.25, "point triple", "start", tk * 0.88, `font-weight="700"`);
+    if (Water.Pc <= Ptop) g += `<circle cx="${X(374)}" cy="${Y(Water.Pc)}" r="${F * 0.24}" style="fill:var(--ink)"/>` + axisText(X(374), Y(Water.Pc) - F * 0.45, "point critique", "middle", tk * 0.88, `font-weight="700"`);
+    g += axisText(X(tMin) + F * 0.6, T + F * 1.4, "SOLIDE", "start", tt, `font-weight="800" letter-spacing=".08em"`);
+    const pl = Math.pow(10, lpMax - 0.5), tl = Math.min(Water.tsat(pl), tMax) / 2;
+    g += axisText(X(tl), Y(pl) + F * 0.4, "LIQUIDE", "middle", tt, `font-weight="800" letter-spacing=".08em"`);
+    g += axisText(X(tMin + 0.86 * (tMax - tMin)), Y(Math.pow(10, lpMin + 0.35)), "GAZ", "middle", tt, `font-weight="800" letter-spacing=".08em"`);
+    (spec.segments || []).forEach(s => {
+      const y = Y(s.P); g += `<line x1="${X(s.t0)}" x2="${X(s.t1)}" y1="${y}" y2="${y}" style="stroke:var(--${s.color || "c3"});stroke-width:${F * 0.32};stroke-linecap:round;opacity:.9"/>` + axisText(X(s.t0), y - F * 0.5, s.label, "start", tk, `font-weight="800"`);
+    });
+    (spec.points || []).forEach(p => { g += `<circle cx="${X(p.T)}" cy="${Y(p.P)}" r="${F * 0.3}" style="fill:var(--${p.color || "c3"});stroke:var(--surface);stroke-width:2"/>` + axisText(X(p.T) + F * 0.45, Y(p.P) - F * 0.35, p.label, "start", tk, `font-weight="800"`); });
+    if (ch.sel) { const [t, p] = ch.sel; g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.4" stroke-dasharray="4 3"/><line x1="${L}" x2="${L + pw}" y1="${Y(p)}" y2="${Y(p)}" style="stroke:var(--ink);stroke-width:1.4" stroke-dasharray="4 3"/><circle cx="${X(t)}" cy="${Y(p)}" r="${F * 0.3}" style="fill:var(--surface);stroke:var(--ink);stroke-width:3"/>`; }
+    g += `<line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+    g += axisText(L + pw / 2, H - F * 0.35, "Température (°C)", "middle", tt, `font-weight="700"`);
+    g += `<text transform="translate(${F * 0.95},${T + ph / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink);font-size:${tt}px;font-weight:700">Pression (Pa, échelle logarithmique)</text>`;
+    geo = { L, T, pw, ph, tMin, tMax, lpMin, lpMax };
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+
+  /* --- lecture au toucher --- */
+  function pick(evt) {
+    const svg = host.querySelector("svg"); if (!svg) return;
+    const r = svg.getBoundingClientRect(); const sx = (evt.clientX - r.left) * (svg.viewBox.baseVal.width / r.width); const sy = (evt.clientY - r.top) * (svg.viewBox.baseVal.height / r.height);
+    if (spec.type === "bar") { let best = null, bd = 1e9; geo.bars.forEach(b => { const d = Math.abs(sx - (b.x + b.w / 2)); if (d < bd) { bd = d; best = b; } }); if (best) setSel([best.ci, best.si]); }
+    else if (spec.type === "line") { const xv = geo.xMin + (sx - geo.L) / geo.pw * (geo.xMax - geo.xMin); setSel(nearestX(xv)); }
+    else if (spec.type === "stack") { const s = geo.segs.find(q => sx >= q.x && sx <= q.x + q.w && sy >= q.y0 - 4 && sy <= q.y0 + q.h + 4); if (s) setSel([s.ri, s.pi]); }
+    else if (spec.type === "phase") { const t = geo.tMin + (sx - geo.L) / geo.pw * (geo.tMax - geo.tMin); const lp = geo.lpMax - (sy - geo.T) / geo.ph * (geo.lpMax - geo.lpMin); if (t < geo.tMin || t > geo.tMax || lp < geo.lpMin || lp > geo.lpMax) return; setSel([t, Math.pow(10, lp)]); }
+  }
+  function allX() { const c = (ch.cut === undefined || ch.cut === null) ? Infinity : ch.cut; const s = new Set(); spec.series.forEach(se => se.pts.forEach(p => { if (p[0] <= c) s.add(p[0]); })); return Array.from(s).sort((a, b) => a - b); }
+  function nearestX(xv) { const xs = allX(); let b = xs[0]; xs.forEach(x => { if (Math.abs(x - xv) < Math.abs(b - xv)) b = x; }); return b; }
+  function setSel(v) { ch.sel = v; ch.draw(); readout.innerHTML = describe(); }
+  function describe() {
+    if (spec.type === "bar") { const [ci, si] = ch.sel; const s = spec.series[si]; const v = s.values[ci]; return `<b>${esc(spec.categories[ci])}</b>${spec.series.length > 1 ? " · " + esc(s.name) : ""} : ${spec.valueLabel ? spec.valueLabel(v, ci, si) : fmt(v)}${spec.unit ? " " + spec.unit : ""}`; }
+    if (spec.type === "line") { const xv = ch.sel; return `<b>${spec.xRead ? spec.xRead(xv) : fmt(xv)}</b> → ` + spec.series.map(s => { const p = s.pts.find(q => q[0] === xv); return p ? `${esc(s.name)} : ${spec.yRead ? spec.yRead(p[1]) : fmt(p[1])}` : null; }).filter(Boolean).join(" · "); }
+    if (spec.type === "stack") { const [ri, pi] = ch.sel; return `<b>${esc(spec.rows[ri].label)}</b> · ${esc(spec.parts[pi])} : ${fmt(spec.rows[ri].values[pi])} %`; }
+    if (spec.type === "phase") { const [t, p] = ch.sel; return `Point touché : <b>T ≈ ${fmt(Math.round(t))} °C</b> ; <b>P ≈ ${fmtPow(Number(p.toPrecision(2)))} Pa</b>${spec.readState ? ` → état de l'eau : <b>${Water.state(t, p)}</b>` : ""}`; }
+    return "";
+  }
+  host.addEventListener("pointerdown", e => { pick(e); });
+  host.addEventListener("pointermove", e => { if (e.buttons && e.pointerType === "mouse") pick(e); });
+  host.addEventListener("keydown", e => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return; e.preventDefault(); const dir = e.key === "ArrowRight" ? 1 : -1;
+    if (spec.type === "line") { const xs = allX(); let i = ch.sel === null ? 0 : xs.indexOf(ch.sel) + dir; i = Math.max(0, Math.min(xs.length - 1, i)); setSel(xs[i]); }
+    if (spec.type === "bar") { const n = spec.categories.length * spec.series.length; let k = ch.sel ? ch.sel[0] * spec.series.length + ch.sel[1] + dir : 0; k = (k + n) % n; setSel([Math.floor(k / spec.series.length), k % spec.series.length]); }
+    if (spec.type === "stack") { const flat = []; spec.rows.forEach((r, ri) => r.values.forEach((v, pi) => { if (v > 0) flat.push([ri, pi]); })); let k = ch.sel ? flat.findIndex(f => f[0] === ch.sel[0] && f[1] === ch.sel[1]) + dir : 0; k = (k + flat.length) % flat.length; setSel(flat[k]); }
+  });
+  if (spec.anim && spec.type === "line") {
+    const ctr = document.createElement("div"); ctr.className = "row animctl";
+    ctr.innerHTML = `<button class="btn" type="button" data-a="run"></button><button class="btn ghost" type="button" data-a="reset">${CT.animReset}</button>`;
+    container.insertBefore(ctr, readout);
+    const bRun = ctr.querySelector('[data-a="run"]');
+    ch.cut = spec.animStart === "empty" ? spec.xMin : null; ch.playing = false;
+    if (spec.animStart === "empty" && tableEl) { tableEl.hidden = true; }
+    const lab = () => { bRun.textContent = ch.playing ? CT.animPause : (ch.cut !== null && ch.cut > spec.xMin) ? CT.animResume : CT.animRun; };
+    const frame = ts => {
+      if (!ch.playing) return; if (!document.body.contains(host)) { ch.playing = false; return; }
+      const dt = ch.lt ? Math.min(100, ts - ch.lt) : 0; ch.lt = ts;
+      let c = (ch.cut === null ? spec.xMin : ch.cut) + (spec.xMax - spec.xMin) * dt / (spec.animDur || 6000);
+      if (c >= spec.xMax) { ch.cut = null; ch.playing = false; if (tableEl) tableEl.hidden = false; } else ch.cut = c;
+      ch.draw(); if (spec.onCut) spec.onCut(ch.cut === null ? spec.xMax : ch.cut, ch); lab();
+      if (ch.playing) ch.raf = requestAnimationFrame(frame);
+    };
+    ch.play = () => { if (ch.cut === null) ch.cut = spec.xMin; ch.playing = true; ch.lt = 0; ch.sel = null; lab(); ch.raf = requestAnimationFrame(frame); };
+    ch.pause = () => { ch.playing = false; cancelAnimationFrame(ch.raf); lab(); };
+    bRun.onclick = () => ch.playing ? ch.pause() : ch.play();
+    ctr.querySelector('[data-a="reset"]').onclick = () => { ch.pause(); ch.cut = spec.xMin; ch.sel = null; ch.draw(); if (spec.onCut) spec.onCut(spec.xMin, ch); ch.play(); };
+    lab(); if (spec.onCut) spec.onCut(ch.cut === null ? spec.xMax : ch.cut, ch);
+  }
+  ch.draw(); Charts.list.add(ch);
+  if (window.ResizeObserver) { let lw = 0; new ResizeObserver(() => { const w = host.clientWidth; if (Math.abs(w - lw) > 4) { lw = w; ch.draw(); } }).observe(host); }
+  return ch;
+}
+
+function buildTable(spec) {
+  let head = "", body = "";
+  if (spec.type === "bar") {
+    head = `<tr><th>${esc(spec.xTitle || "")}</th>${spec.series.map(s => `<th>${esc(s.name || spec.yTitle)}</th>`).join("")}</tr>`;
+    body = spec.categories.map((c, ci) => `<tr><td>${esc(c)}</td>${spec.series.map((s, si) => `<td class="n">${spec.valueLabel ? spec.valueLabel(s.values[ci], ci, si) : fmt(s.values[ci])}</td>`).join("")}</tr>`).join("");
+  } else if (spec.type === "line") {
+    const xs = new Set(); spec.series.forEach(s => s.pts.forEach(p => xs.add(p[0])));
+    const X = Array.from(xs).sort((a, b) => a - b);
+    head = `<tr><th>${esc(spec.xTitle || "")}</th>${spec.series.map(s => `<th>${esc(s.name)}</th>`).join("")}</tr>`;
+    body = X.map(x => `<tr><td class="n">${spec.xFmt ? spec.xFmt(x) : fmt(x)}</td>${spec.series.map(s => { const p = s.pts.find(q => q[0] === x); return `<td class="n">${p ? (spec.yFmt ? spec.yFmt(p[1]) : fmt(p[1])) : "—"}</td>`; }).join("")}</tr>`).join("");
+  } else if (spec.type === "stack") {
+    head = `<tr><th>Niveau</th>${spec.parts.map(p => `<th>${esc(p)} (%)</th>`).join("")}</tr>`;
+    body = spec.rows.map(r => `<tr><td>${esc(r.label)}${r.sub ? " (" + esc(r.sub) + ")" : ""}</td>${r.values.map(v => `<td class="n">${fmt(v)}</td>`).join("")}</tr>`).join("");
+  } else if (spec.type === "phase") {
+    if (spec.table === "none") return null;
+    head = `<tr><th>Repère</th><th>Température</th><th>Pression</th></tr>`;
+    body = `<tr><td>Point triple</td><td class="n">0,01 °C</td><td class="n">611 Pa</td></tr><tr><td>Ébullition sous 1 atm</td><td class="n">100 °C</td><td class="n">1,013 × 10⁵ Pa</td></tr><tr><td>Point critique</td><td class="n">374 °C</td><td class="n">2,21 × 10⁷ Pa</td></tr>`;
+  }
+  const d = document.createElement("details"); d.className = "tbl"; if (spec.tableOpen) d.open = true;
+  d.innerHTML = `<summary>${CT.table}${spec.type === "phase" ? " (repères)" : ""}</summary><div class="tablewrap"><table class="t"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  return d;
+}
+
+/* ======================= BILAN : télécharger / copier / mail / montrer ======================= */
+const inClaude = () => !!(window.claude && typeof window.claude.use === "function");
+const canMail = () => !/claude/i.test(location.hostname || "");
+let _dlP = null;
+function getDownloads() { if (!inClaude()) return Promise.resolve(null); if (!_dlP) _dlP = window.claude.use("downloads").catch(() => null); return _dlP; }
+setTimeout(() => { getDownloads(); }, 0);
+
+async function saveText(filename, text) {
+  if (inClaude()) {
+    const d = await getDownloads();
+    if (!d) return { ok: false, msg: CT.dlNo };
+    try { await d.save({ filename, data: text }); return { ok: true, msg: CT.dlOk }; }
+    catch (e) { const c = e && e.code; if (c === "declined") return { ok: false, msg: CT.dlDeclined }; if (c === "rate_limited") return { ok: false, msg: CT.dlBusy }; return { ok: false, msg: CT.dlFail }; }
+  }
+  try {
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" }); const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000); return { ok: true, msg: CT.dlDone };
+  } catch (e) { return { ok: false, msg: CT.dlFail }; }
+}
+
+function renderBilanTools(container, getText, getShow, appSlug) {
+  container.innerHTML = `
+    <div class="field"><label for="eleve">${CT.name}</label><input id="eleve" class="inp" autocomplete="off" maxlength="40"></div>
+    <div class="row">
+      <button class="btn" id="bDl" type="button">${CT.bDl}</button>
+      <button class="btn ghost" id="bCp" type="button">${CT.bCp}</button>
+      ${canMail() ? `<button class="btn ghost" id="bMail" type="button">${CT.bMail}</button>` : ""}
+      <button class="btn ghost" id="bShow" type="button">${CT.bShow}</button>
+    </div>
+    <p class="toast" id="bMsg" aria-live="polite"></p>
+    <textarea class="inp copyarea" id="bTxt" readonly hidden aria-label="${CT.bilanTxt}"></textarea>`;
+  const inp = $("#eleve", container);
+  try { inp.value = localStorage.getItem(Store.key + "-eleve") || ""; } catch (e) {}
+  inp.addEventListener("input", () => { try { localStorage.setItem(Store.key + "-eleve", inp.value); } catch (e) {} });
+  const msg = t => { $("#bMsg", container).textContent = t; };
+  $("#bDl", container).onclick = async () => { const r = await saveText(`bilan-${appSlug}-${(inp.value || CT.student).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9-]+/gi, "_")}.txt`, getText(inp.value)); msg(r.msg); };
+  $("#bCp", container).onclick = () => {
+    const txt = getText(inp.value); const ta = $("#bTxt", container);
+    const fallback = () => { ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); msg(CT.cpSel); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => msg(CT.cpOk), fallback); else fallback();
+  };
+  const bm = $("#bMail", container); if (bm) bm.onclick = () => { const txt = getText(inp.value); location.href = "mailto:?subject=" + encodeURIComponent(CT.subject + appSlug) + "&body=" + encodeURIComponent(txt); msg(CT.mailOk); };
+  $("#bShow", container).onclick = () => showOverlay(getShow(inp.value));
+}
+function showOverlay(html) {
+  const o = document.createElement("div"); o.className = "overlay"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+  o.innerHTML = `<div class="in">${html}<button class="btn" type="button" id="ovClose">${CT.close}</button></div>`;
+  document.body.appendChild(o); const c = $("#ovClose", o); c.focus();
+  const close = () => { o.remove(); document.removeEventListener("keydown", k); }; const k = e => { if (e.key === "Escape") close(); };
+  c.onclick = close; document.addEventListener("keydown", k);
+}
+const today = () => new Date().toLocaleDateString(CT.locale, { day: "numeric", month: "long", year: "numeric" });
+
+/* ===== Boîte à outils commune : typographie, SVG à la largeur réelle, commande d'animation ===== */
+const SIMUL = "Valeurs simulées";
+const NB = " ", NN = " ";
+const tbl = (head, rows) => `<div class="tablewrap"><table class="t"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+/* ---------- typographie française appliquée aux contenus ---------- */
+function nb(s) {
+  return String(s).replace(/ ([?!;])/g, NN + "$1").replace(/ :(?=[ <]|$)/g, NB + ":").replace(/« /g, "«" + NB).replace(/ »/g, NB + "»")
+    .replace(/(\d) (\d{3})(?!\d)/g, "$1" + NN + "$2").replace(/(\d) (%|°C|m|cm|mm|mL|L|W|km|km²|km³|Mt|t|kg|ans|min|fois|millions)(?![\wà-ÿ²³])/g, "$1" + NB + "$2");
+}
+function typo(o) { if (typeof o === "string") return nb(o); if (Array.isArray(o)) return o.map(typo); if (o && typeof o === "object") { Object.keys(o).forEach(k => { if (typeof o[k] !== "function") o[k] = typo(o[k]); }); } return o; }
+
+/* ---------- SVG redessiné à la largeur réelle (texte toujours lisible) ---------- */
+const fsPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 20;
+function liveSVG(host, draw) {
+  const o = { host, draw() { const W = Math.max(260, host.clientWidth || 320); host.innerHTML = draw(W, fsPx()); } };
+  o.draw(); Charts.list.add(o);
+  if (window.ResizeObserver) { let lw = host.clientWidth; new ResizeObserver(() => { const w = host.clientWidth; if (Math.abs(w - lw) > 4) { lw = w; o.draw(); } }).observe(host); }
+  return o;
+}
+const sT = (x, y, txt, a, size, extra) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a || "start"}" style="fill:var(--ink);font-size:${size.toFixed(1)}px" ${extra || ""}>${esc(txt)}</text>`;
+const TK = F => Math.max(15, F * 0.76);
+function arrow(x1, y1, x2, y2, w, color, op) {
+  const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(w * 1.1, 10), hw = Math.max(w * 0.95, 7);
+  const bx = x2 - Math.cos(a) * hl, by = y2 - Math.sin(a) * hl, nx = -Math.sin(a), ny = Math.cos(a);
+  return `<g style="opacity:${op || 1}"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" style="stroke:var(--${color});stroke-width:${Math.max(w, 1.5).toFixed(1)}"/><polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx + nx * hw).toFixed(1)},${(by + ny * hw).toFixed(1)} ${(bx - nx * hw).toFixed(1)},${(by - ny * hw).toFixed(1)}" style="fill:var(--${color})"/></g>`;
+}
+
+/* ---------- commande d'animation commune : Lancer / Pause / Recommencer ---------- */
+function animCtl(el, dur, onP) {
+  el.innerHTML = `<button class="btn" type="button" data-a="run"></button><button class="btn ghost" type="button" data-a="reset">${CT.animReset}</button>`;
+  const st = { p: 0, playing: false, lt: 0, raf: 0 }, b = el.querySelector('[data-a="run"]');
+  const lab = () => { b.textContent = st.playing ? CT.animPause : (st.p > 0 && st.p < 1) ? CT.animResume : CT.animRun; };
+  const frame = ts => {
+    if (!st.playing) return; if (!document.body.contains(el)) { st.playing = false; return; }
+    const dt = st.lt ? Math.min(100, ts - st.lt) : 0; st.lt = ts; st.p = Math.min(1, st.p + dt / dur);
+    if (st.p >= 1) st.playing = false; onP(st.p); lab(); if (st.playing) st.raf = requestAnimationFrame(frame);
+  };
+  st.play = () => { if (st.p >= 1) st.p = 0; st.playing = true; st.lt = 0; lab(); st.raf = requestAnimationFrame(frame); };
+  st.pause = () => { st.playing = false; cancelAnimationFrame(st.raf); lab(); };
+  st.set = p => { st.pause(); st.p = Math.max(0, Math.min(1, p)); onP(st.p); lab(); };
+  b.onclick = () => st.playing ? st.pause() : st.play();
+  el.querySelector('[data-a="reset"]').onclick = () => st.set(0);
+  lab(); onP(0); return st;
+}
+
+
+/* ===== 5e EIST · Mission 7 · Nourrir les marsonautes · Activité 2 · Le trajet de l'amidon dans la plante : animations et TP virtuels ===== */
+Store.key = "eist5-trajet-amidon-v1";
+const WID = {}, LIVE = {};
+const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
+const xst = () => S.x;
+const N1 = x => (+x).toFixed(1);
+const sX = (x, y, txt, a, size, extra) => { extra = extra || ""; const m = extra.match(/style="([^"]*)"/); return `<text x="${N1(x)}" y="${N1(y)}" text-anchor="${a || "start"}" style="fill:var(--ink);font-size:${N1(size)}px;${m ? m[1] : ""}" ${extra.replace(/style="[^"]*"/, "")}>${esc(txt)}</text>`; };
+const press = (el, key, cur) => $$(`[data-${key}]`, el).forEach(b => b.setAttribute("aria-pressed", b.dataset[key] === String(cur) ? "true" : "false"));
+function loopWhile(el, fn) { let lt = 0; const st = ts => { if (!document.body.contains(el)) return; const dt = lt ? Math.min(0.1, (ts - lt) / 1000) : 0; lt = ts; fn(dt, ts); requestAnimationFrame(st); }; requestAnimationFrame(st); }
+const hexa = (x, y, r, op) => { let p = ""; for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; p += `${N1(x + r * Math.cos(a))},${N1(y + r * Math.sin(a))} `; } return `<polygon points="${p}" style="fill:#f4c430;stroke:#8a6500;stroke-width:1.5;opacity:${op === undefined ? 1 : N1(op)}"/>`; };
+function mixC(a, b, k) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join(""); }
+const COL = { iode: "#e39a2d", bleu: "#1f1b4d", brute: "#2f6fd6", elab: "#d33a2c", gris: "#8a8f98", tub: "#c9a36a", sol: "#6b4f33" };
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+
+/* ---------- le plant de pomme de terre commun aux schémas (coordonnées 0-1, hauteur adaptée) ---------- */
+const PG = { ground: 0.58, top: 0.08,
+  leaves: [{ a: [0.5, 0.44], t: [0.16, 0.36] }, { a: [0.5, 0.31], t: [0.84, 0.21] }, { a: [0.5, 0.18], t: [0.25, 0.07] }],
+  roots: [[0.38, 0.84], [0.5, 0.9], [0.62, 0.85], [0.44, 0.8]],
+  tubers: [[0.22, 0.73], [0.78, 0.75]] };
+const plantH = (W, F) => Math.min(Math.max(W * 0.95, F * 15), F * 23);
+function leafPath(A, T, w) { const mx = (A[0] + T[0]) / 2, my = (A[1] + T[1]) / 2, dx = T[0] - A[0], dy = T[1] - A[1], L = Math.hypot(dx, dy), nx = -dy / L * w, ny = dx / L * w;
+  return `M${N1(A[0])},${N1(A[1])} Q${N1(mx + nx)},${N1(my + ny)} ${N1(T[0])},${N1(T[1])} Q${N1(mx - nx)},${N1(my - ny)} ${N1(A[0])},${N1(A[1])} Z`; }
+function drawPlant(W, H, F, o) {
+  o = o || {}; const P = (x, y) => [x * W, y * H], gy = PG.ground * H, sw = Math.max(6, F * (o.wide ? 1.1 : 0.45)), col = o.col || {};
+  let s = `<rect x="0" y="0" width="${W}" height="${N1(gy)}" rx="12" style="fill:${o.sky || "#d6ecfb"}"/><rect x="0" y="${N1(gy)}" width="${W}" height="${N1(H - gy)}" style="fill:${COL.sol}"/>`;
+  s += `<line x1="0" y1="${N1(gy)}" x2="${W}" y2="${N1(gy)}" style="stroke:#3d2b1a;stroke-width:2"/>`;
+  PG.roots.forEach(r => { const R = P(...r); s += `<path d="M${N1(W * 0.5)},${N1(gy)} Q${N1((W * 0.5 + R[0]) / 2)},${N1((gy + R[1]) / 2 + F * 0.3)} ${N1(R[0])},${N1(R[1])}" style="fill:none;stroke:#e9dcc0;stroke-width:3"/>`; for (let k = 1; k <= 3; k++) { const t = k / 4, x = W * 0.5 + (R[0] - W * 0.5) * t, y = gy + (R[1] - gy) * t; s += `<line x1="${N1(x)}" y1="${N1(y)}" x2="${N1(x + F * 0.35)}" y2="${N1(y + F * 0.25)}" style="stroke:#e9dcc0;stroke-width:1.4"/>`; } });
+  PG.tubers.forEach((t, i) => { const T = P(...t); s += `<path d="M${N1(W * 0.5)},${N1(gy + F * 0.4)} Q${N1((W * 0.5 + T[0]) / 2)},${N1(gy + F * 0.2)} ${N1(T[0])},${N1(T[1])}" style="fill:none;stroke:#d8c7a2;stroke-width:3"/><ellipse cx="${N1(T[0])}" cy="${N1(T[1])}" rx="${N1(W * 0.085)}" ry="${N1(H * 0.048)}" style="fill:${col.tubercule || COL.tub};stroke:#7a5a2e;stroke-width:2"/>`; });
+  s += `<line x1="${N1(W * 0.5)}" y1="${N1(gy + F * 0.5)}" x2="${N1(W * 0.5)}" y2="${N1(PG.top * H)}" style="stroke:${col.tige || "#3a7d33"};stroke-width:${N1(sw)};stroke-linecap:round"/>`;
+  PG.leaves.forEach((l, i) => { const A = P(...l.a), T = P(...l.t), w = Math.hypot(T[0] - A[0], T[1] - A[1]) * 0.28; s += `<path d="${leafPath(A, T, w)}" style="fill:${(i === 0 && col.feuille) || o.leaf || "#4caf50"};stroke:#245d27;stroke-width:2"/><line x1="${N1(A[0])}" y1="${N1(A[1])}" x2="${N1(T[0])}" y2="${N1(T[1])}" style="stroke:#245d27;stroke-width:1.3;opacity:.7"/>`; });
+  if (col.racine) s += `<circle cx="${N1(W * 0.44)}" cy="${N1(H * 0.8)}" r="${N1(F * 0.2)}" style="fill:${col.racine}"/>`;
+  return s;
+}
+
+/* ---------- partie 1 · étape 1 : l'eau iodée sur quatre organes ---------- */
+const ORG = [["feuille", "🍃 Feuille", 1, [0.31, 0.4]], ["tige", "🌿 Tige", 0, [0.5, 0.38]], ["racine", "〰 Racine", 0, [0.42, 0.79]], ["tubercule", "🥔 Tubercule", 1, [0.22, 0.73]]];
+WID.organes = el => {
+  const X = xst(); X.org = X.org || {}; const an = ORG.map(o => X.org[o[0]] ? 1 : 0);
+  el.innerHTML = `<p class="lead">${nb("Le plant a poussé au soleil. Touche un organe : une goutte d'eau iodée tombe dessus.")}</p>
+    <div class="row">${ORG.map((o, i) => `<button type="button" class="btn ghost" data-o="${i}">💧 ${o[1]}</button>`).join("")}</div><div class="figbox"></div><p class="readout" aria-live="polite"></p>`;
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const H = plantH(W, F), tk = TK(F) * 0.85; let s = drawPlant(W, H, F);
+    ORG.forEach((o, i) => { const a = an[i]; if (!a) return; const x = o[3][0] * W, y = o[3][1] * H, r = Math.max(F * 0.75, W * 0.035);
+      if (a < 0.4) { const yy = y - F * 3 + (a / 0.4) * F * 3; s += `<path d="M${N1(x)},${N1(yy - F * 0.5)} q${N1(F * 0.35)},${N1(F * 0.5)} 0,${N1(F * 0.65)} q${N1(-F * 0.35)},${N1(-F * 0.15)} 0,${N1(-F * 0.65)}" style="fill:${COL.iode}"/>`; }
+      else { const k = ease((a - 0.4) / 0.6); s += `<circle cx="${N1(x)}" cy="${N1(y)}" r="${N1(r)}" style="fill:${o[2] ? mixC(COL.iode, COL.bleu, k) : COL.iode};stroke:#fff;stroke-width:2"/>`; }
+      s += sX(x, y - r - F * 0.35, String(i + 1), "middle", tk, `font-weight="800" style="paint-order:stroke;stroke:#fff;stroke-width:4px"`); });
+    return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="${esc("Plant de pomme de terre : feuilles, tige, racines et tubercules sous terre. " + ORG.filter((o, i) => an[i] >= 1).map(o => `${o[0]} : ${o[2] ? "bleu-noir" : "jaune-orangé"}`).join(", "))}">${s}</svg>`;
+  });
+  const rd = () => { const done = ORG.filter((o, i) => an[i] >= 1); $(".readout", el).innerHTML = nb(done.length ? done.map(o => `${o[1]} : <b>${o[2] ? "bleu-noir" : "jaune-orangé"}</b>`).join(" · ") : "Aucun organe testé."); };
+  $$("[data-o]", el).forEach(b => b.onclick = () => { const i = +b.dataset.o; if (an[i] > 0 && an[i] < 1) return; an[i] = 0.001; X.org[ORG[i][0]] = 1; keep(); });
+  loopWhile(el, dt => { let ch = false; an.forEach((a, i) => { if (a > 0 && a < 1) { an[i] = Math.min(1, a + dt * 0.6); ch = true; if (an[i] >= 1) rd(); } }); if (ch) fig.draw(); });
+  rd();
+};
+
+/* ---------- partie 1 · étape 2 : trois pots dans la serre (valeurs simulées) ---------- */
+const LOTS = [["A", "feuilles à la lumière", [50, 70, 110, 180, 260, 360, 450]], ["B", "sans feuilles", [50, 48, 46, 45, 44, 42, 40]], ["C", "à l'obscurité", [50, 47, 44, 41, 38, 36, 34]]];
+const lotM = (L, w) => { const i = Math.min(5, Math.floor(w)), f = w - i; return L[2][i] + (L[2][Math.min(6, i + 1)] - L[2][i]) * f; };
+WID.lots = el => {
+  const X = xst(); X.lots = X.lots || {}; let wk = X.lots.end ? 6 : 0;
+  el.innerHTML = `<div class="row ctl"></div><div class="figbox pots"></div><div class="figbox bars"></div><p class="readout" aria-live="polite"></p><div class="tbl"></div>`;
+  const pots = liveSVG($(".pots", el), (W, F) => {
+    const H = Math.min(Math.max(W * 0.42, F * 9), F * 12), tk = TK(F) * 0.85, cw = W / 3; let s = "";
+    LOTS.forEach((L, i) => { const x0 = i * cw, cx = x0 + cw / 2, gy = H * 0.62, dark = i === 2, m = lotM(L, wk), g = wk / 6;
+      s += `<rect x="${N1(x0 + 3)}" y="0" width="${N1(cw - 6)}" height="${N1(gy)}" rx="10" style="fill:${dark ? "#18233a" : "#d6ecfb"}"/><rect x="${N1(x0 + 3)}" y="${N1(gy)}" width="${N1(cw - 6)}" height="${N1(H - gy - 3)}" style="fill:${COL.sol}"/>`;
+      const top = gy - H * (0.25 + 0.2 * (i === 1 ? g * 0.3 : g)); s += `<line x1="${N1(cx)}" y1="${N1(gy)}" x2="${N1(cx)}" y2="${N1(top)}" style="stroke:${dark ? "#c9cf8a" : "#3a7d33"};stroke-width:4;stroke-linecap:round"/>`;
+      if (i !== 1) [[-1, 0.55], [1, 0.3], [-1, 0.05]].forEach(([d, k]) => { const ay = top + (gy - top) * k, A = [cx, ay], T = [cx + d * cw * (0.18 + 0.1 * g), ay - H * 0.06]; s += `<path d="${leafPath(A, T, cw * 0.06)}" style="fill:${dark ? "#d9dba0" : "#4caf50"};stroke:#245d27;stroke-width:1.5"/>`; });
+      else [0.55, 0.3].forEach(k => { const ay = top + (gy - top) * k; s += `<circle cx="${N1(cx)}" cy="${N1(ay)}" r="3" style="fill:#7a5a2e"/>`; });
+      const r = Math.sqrt(m / 450) * cw * 0.22 + 4; s += `<ellipse cx="${N1(cx)}" cy="${N1(gy + (H - gy) * 0.5)}" rx="${N1(r)}" ry="${N1(r * 0.62)}" style="fill:${COL.tub};stroke:#7a5a2e;stroke-width:2"/>`;
+      s += sX(cx, F * 1.1, `Pot ${L[0]}`, "middle", tk, `font-weight="800" ${dark ? 'style="fill:#fff"' : ""}`);
+    });
+    return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="${esc(`Semaine ${Math.floor(wk)} : ` + LOTS.map(L => `pot ${L[0]} (${L[1]}) ${Math.round(lotM(L, wk))} g`).join(", "))}">${s}</svg>`;
+  });
+  const bars = liveSVG($(".bars", el), (W, F) => {
+    const tk = TK(F) * 0.85, H = F * 10.5, ml = F * 3.2, mb = F * 2.9, mt = F * 1.2, ph = H - mb - mt, pw = W - ml - F * 0.6, ymax = 500; let s = "";
+    for (let v = 0; v <= ymax; v += 100) { const y = mt + ph * (1 - v / ymax); s += `<line x1="${N1(ml)}" y1="${N1(y)}" x2="${N1(ml + pw)}" y2="${N1(y)}" style="stroke:var(--line);stroke-width:1"/>` + sX(ml - F * 0.3, y + tk * 0.35, String(v), "end", tk * 0.9); }
+    LOTS.forEach((L, i) => { const m = lotM(L, wk), bw = pw / 3 * 0.5, x = ml + pw * (i + 0.5) / 3 - bw / 2, y = mt + ph * (1 - m / ymax);
+      s += `<rect x="${N1(x)}" y="${N1(y)}" width="${N1(bw)}" height="${N1(mt + ph - y)}" style="fill:${["#3f8f3a", "#a0a0a0", "#3b4a6b"][i]}"/>` + sX(x + bw / 2, y - F * 0.3, `${Math.round(m)} g`, "middle", tk, 'font-weight="800"') + sX(x + bw / 2, mt + ph + tk * 1.2, `Pot ${L[0]}`, "middle", tk, 'font-weight="700"'); });
+    s += `<line x1="${N1(ml)}" y1="${N1(mt)}" x2="${N1(ml)}" y2="${N1(mt + ph)}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${N1(ml)}" y1="${N1(mt + ph)}" x2="${N1(ml + pw)}" y2="${N1(mt + ph)}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+    s += sX(ml + pw / 2, H - F * 0.4, "Masse des tubercules (g)", "middle", tk, 'font-weight="800"');
+    return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="${esc("Graphique en barres, masse des tubercules en grammes : " + LOTS.map(L => `pot ${L[0]} ${Math.round(lotM(L, wk))} g`).join(", "))}">${s}</svg>`;
+  });
+  const tb = () => { const n = Math.floor(wk + 1e-6); $(".tbl", el).innerHTML = tbl(["Semaine", "Pot A (g)", "Pot B (g)", "Pot C (g)"], [0, 1, 2, 3, 4, 5, 6].map(w => [String(w), ...LOTS.map(L => w <= n ? String(L[2][w]) : "…")])); $(".readout", el).innerHTML = nb(`Semaine <b>${Math.floor(wk)}</b> sur 6 · ⚠ ${SIMUL}`); };
+  const ctl = animCtl($(".ctl", el), 9000, p => { wk = p * 6; if (p >= 1 && !X.lots.end) { X.lots.end = 1; keep(); } pots.draw(); bars.draw(); tb(); });
+  if (X.lots.end) ctl.set(1);
+};
+
+/* ---------- partie 2 · étape 1 : deux prélèvements dans la tige ---------- */
+const SAMP = [{ id: "1", lab: "Prélèvement 1", where: "en bas de la tige", v: [["Eau", 90, "++"], ["Sels minéraux", 40, "+"], ["Matière organique (sucres)", 0, "0"]] },
+  { id: "2", lab: "Prélèvement 2", where: "sous une feuille", v: [["Eau", 55, "+"], ["Sels minéraux", 70, "++"], ["Matière organique (sucres)", 70, "++"]] }];
+WID.seves = el => {
+  const X = xst(); X.sv = X.sv || {}; let acc = 0;
+  el.innerHTML = `<p class="lead">${nb("Dans la tige, deux sortes de vaisseaux transportent un liquide. Observe le sens de circulation, puis prélève et analyse chaque liquide.")}</p>
+    <div class="row">${SAMP.map(s => `<button type="button" class="btn ghost" data-s="${s.id}">🧪 ${s.lab}</button>`).join("")}</div>
+    <div class="lgrid2"><div class="figbox"></div><div class="ana" aria-live="polite"></div></div>`;
+  const vx = [0.5 - 0.012, 0.5 + 0.012];
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const H = plantH(W, F), tk = TK(F) * 0.85, gy = PG.ground * H; let s = drawPlant(W, H, F, { wide: true });
+    const x1 = W * 0.5 - F * 0.3, x2 = W * 0.5 + F * 0.3, yTop = H * 0.3, yBot = gy + F * 0.4;
+    s += `<line x1="${N1(x1)}" y1="${N1(yBot)}" x2="${N1(x1)}" y2="${N1(yTop)}" style="stroke:#d9f0d4;stroke-width:3"/><line x1="${N1(x2)}" y1="${N1(yTop)}" x2="${N1(x2)}" y2="${N1(yBot)}" style="stroke:#d9f0d4;stroke-width:3"/>`;
+    for (let k = 0; k < 6; k++) { const t = (acc * 0.25 + k / 6) % 1; s += `<circle cx="${N1(x1)}" cy="${N1(yBot - (yBot - yTop) * t)}" r="${N1(F * 0.18)}" style="fill:#3d8be0"/>`; s += hexa(x2, yTop + (yBot - yTop) * ((t + 0.08) % 1), F * 0.2); }
+    const S1 = [x1, H * 0.52], S2 = [x2, H * 0.36];
+    [[S1, "1", -1], [S2, "2", 1]].forEach(([p, n, d]) => { const bx = p[0] + d * F * 2.4; s += `<line x1="${N1(p[0])}" y1="${N1(p[1])}" x2="${N1(bx)}" y2="${N1(p[1])}" style="stroke:var(--ink);stroke-width:2"/><circle cx="${N1(bx + d * F * 0.7)}" cy="${N1(p[1])}" r="${N1(F * 0.7)}" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/>` + sX(bx + d * F * 0.7, p[1] + tk * 0.35, n, "middle", tk, 'font-weight="800"'); });
+    return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="Plant de pomme de terre. Dans la tige, deux vaisseaux : dans le vaisseau 1, de l'eau monte des racines vers les feuilles ; dans le vaisseau 2, un liquide chargé de sucres descend des feuilles vers le tubercule et les racines.">${s}</svg>`;
+  });
+  const ana = () => { const box = $(".ana", el); const done = SAMP.filter(s => X.sv[s.id]);
+    box.innerHTML = done.length ? done.map(s => `<div class="anac"><p class="hl">🔬 ${s.lab} <span class="lead">(${s.where})</span></p>${s.v.map(([n, v, q]) => `<div class="anb"><span class="bn">${n}</span><b class="bq">${q}</b><span class="bt"><i style="width:${v}%"></i></span></div>`).join("")}</div>`).join("") : `<p class="lead">${nb("Les résultats d'analyse s'afficheront ici.")}</p>`; };
+  $$("[data-s]", el).forEach(b => b.onclick = () => { X.sv[b.dataset.s] = 1; keep(); ana(); });
+  loopWhile(el, dt => { acc += dt; fig.draw(); });
+  ana();
+};
+
+/* ---------- partie 2 · étape 2 : le céleri dans l'eau colorée ---------- */
+WID.celeri = el => {
+  const X = xst(); X.ce = X.ce || {}; let p = X.ce.end ? 1 : 0, cut = !!X.ce.cut;
+  el.innerHTML = `<div class="row ctl"></div><div class="row"><button type="button" class="btn ghost" data-cut>🔪 Couper la tige</button></div><div class="lgrid2"><div class="figbox"></div><div class="figbox coupe"></div></div><p class="readout" aria-live="polite"></p>`;
+  const VX = [-0.6, -0.3, 0, 0.3, 0.6];
+  const front = () => Math.min(1, p * 1.15);
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const H = Math.min(Math.max(W * 1.1, F * 15), F * 20), tk = TK(F) * 0.85, cx = W * 0.5, sw = Math.min(W * 0.16, F * 2.6), yG = H * 0.92, yW = H * 0.72, yT = H * 0.22, fr = front();
+    let s = `<rect x="0" y="0" width="${W}" height="${N1(H)}" rx="12" style="fill:var(--surface-2)"/>`;
+    const gx = cx - sw * 1.6; s += `<rect x="${N1(gx)}" y="${N1(yW)}" width="${N1(sw * 3.2)}" height="${N1(yG - yW)}" style="fill:#3d6fe0;opacity:.75"/><path d="M${N1(gx)},${N1(H * 0.62)} L${N1(gx)},${N1(yG)} L${N1(gx + sw * 3.2)},${N1(yG)} L${N1(gx + sw * 3.2)},${N1(H * 0.62)}" style="fill:none;stroke:var(--ink);stroke-width:2.5"/>`;
+    s += `<rect x="${N1(cx - sw / 2)}" y="${N1(yT)}" width="${N1(sw)}" height="${N1(yG - F * 0.6 - yT)}" rx="6" style="fill:#cfe8b0;stroke:#6f9a45;stroke-width:2"/>`;
+    const yb = yG - F * 0.6, yc = yb - (yb - yT) * fr;
+    VX.forEach(v => { const x = cx + v * sw * 0.42; s += `<line x1="${N1(x)}" y1="${N1(yb)}" x2="${N1(x)}" y2="${N1(yT)}" style="stroke:#9cc479;stroke-width:2"/>`; if (fr > 0) s += `<line x1="${N1(x)}" y1="${N1(yb)}" x2="${N1(x)}" y2="${N1(yc)}" style="stroke:#2346b8;stroke-width:3"/>`; });
+    const lc = fr >= 1 ? mixC("#5aa83c", "#3d6fe0", Math.min(0.35, (p * 1.15 - 1) / 0.15 * 0.35 + 0.1)) : "#5aa83c";
+    [[-1, 0.12], [1, 0.08], [0, 0.03]].forEach(([d, y]) => { const A = [cx, yT], T = [cx + d * W * 0.3, H * y]; s += `<path d="${leafPath(A, T, W * 0.06)}" style="fill:${lc};stroke:#2f6b23;stroke-width:2"/>`; });
+    const ym = yT + (yb - yT) * 0.5; if (cut) s += `<line x1="${N1(cx - sw)}" y1="${N1(ym)}" x2="${N1(cx + sw)}" y2="${N1(ym)}" style="stroke:var(--bad);stroke-width:3;stroke-dasharray:6 4"/>`;
+    s += sX(W - F * 0.5, F * 1.3, `t = ${Math.round(p * 24)} h`, "end", tk * 1.1, 'font-weight="800"');
+    return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="${esc(`Céleri dans un verre d'eau colorée en bleu, après ${Math.round(p * 24)} heures : ${fr <= 0 ? "la tige n'est pas colorée" : fr >= 1 ? "des lignes bleues montent jusqu'en haut de la tige et les nervures des feuilles bleuissent" : "des lignes bleues montent dans la tige, jusqu'à mi-hauteur environ"}.`)}">${s}</svg>`;
+  });
+  const coupe = liveSVG($(".coupe", el), (W, F) => {
+    const H = Math.min(W * 0.75, F * 11), tk = TK(F) * 0.85, cx = W / 2, cy = H * 0.48, R = Math.min(W * 0.36, H * 0.38); let s = `<rect x="0" y="0" width="${W}" height="${N1(H)}" rx="12" style="fill:var(--surface-2)"/>`;
+    if (!cut) return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="La tige n'est pas encore coupée.">${s}${sX(cx, cy, "Coupe : pas encore faite", "middle", tk)}</svg>`;
+    const blue = front() >= 0.5;
+    s += `<path d="M${N1(cx - R)},${N1(cy - R * 0.1)} Q${N1(cx)},${N1(cy - R * 0.55)} ${N1(cx + R)},${N1(cy - R * 0.1)} Q${N1(cx + R * 0.9)},${N1(cy + R * 0.75)} ${N1(cx)},${N1(cy + R * 0.8)} Q${N1(cx - R * 0.9)},${N1(cy + R * 0.75)} ${N1(cx - R)},${N1(cy - R * 0.1)} Z" style="fill:#dff0c8;stroke:#6f9a45;stroke-width:2.5"/>`;
+    for (let k = 0; k < 9; k++) { const a = Math.PI * (0.05 + 0.9 * k / 8), x = cx - Math.cos(a) * R * 0.8, y = cy + Math.sin(a) * R * 0.55 - R * 0.05; s += `<circle cx="${N1(x)}" cy="${N1(y)}" r="${N1(Math.max(4, R * 0.07))}" style="fill:${blue ? "#2346b8" : "#b7d79a"}"/>`; }
+    s += sX(cx, H - F * 0.4, "Coupe de la tige", "middle", tk, 'font-weight="800"');
+    return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="${esc(blue ? "Coupe transversale de la tige : neuf petits points bleus répartis près du bord." : "Coupe transversale de la tige : de petits points verts, pas encore colorés.")}">${s}</svg>`;
+  });
+  const rd = () => { $(".readout", el).innerHTML = nb(`${Math.round(p * 24)} h dans l'eau colorée${cut ? " · tige coupée" : ""}.`); };
+  const ctl = animCtl($(".ctl", el), 8000, q => { p = q; if (q >= 1 && !X.ce.end) { X.ce.end = 1; keep(); } fig.draw(); coupe.draw(); rd(); });
+  $("[data-cut]", el).onclick = () => { cut = true; if (X.ce.end) { X.ce.cut = 1; keep(); } coupe.draw(); fig.draw(); rd(); };
+  if (X.ce.end) ctl.set(1);
+};
+
+/* ---------- partie 3 · étape 1 : le schéma à compléter (les flèches prennent la couleur choisie par l'élève) ---------- */
+const ARR = [[[0.45, 0.82], [0.45, 0.62]], [[0.47, 0.45], [0.3, 0.405]], [[0.7, 0.245], [0.54, 0.29]], [[0.54, 0.62], [0.7, 0.71]], [[0.56, 0.64], [0.57, 0.84]]];
+const PINS = [["A", [0.75, 0.2], "stomate : petite ouverture de la feuille, zone d'échanges des gaz"], ["B", [0.22, 0.37], "chloroplaste : lieu de la photosynthèse"], ["C", [0.5, 0.9], "poils absorbants des racines"], ["D", [0.78, 0.75], "tubercule : organe de stockage"]];
+function arrowsSVG(W, H, F, cols) {
+  let s = ""; ARR.forEach((a, i) => { const A = [a[0][0] * W, a[0][1] * H], B = [a[1][0] * W, a[1][1] * H], c = cols[i], ang = Math.atan2(B[1] - A[1], B[0] - A[0]), hl = F * 0.75, hw = F * 0.5, bx = B[0] - Math.cos(ang) * hl, by = B[1] - Math.sin(ang) * hl, nx = -Math.sin(ang), ny = Math.cos(ang);
+    s += `<line x1="${N1(A[0])}" y1="${N1(A[1])}" x2="${N1(bx)}" y2="${N1(by)}" style="stroke:#fff;stroke-width:${N1(F * 0.42)};stroke-linecap:round"/><line x1="${N1(A[0])}" y1="${N1(A[1])}" x2="${N1(bx)}" y2="${N1(by)}" style="stroke:${c};stroke-width:${N1(F * 0.26)}"/><polygon points="${N1(B[0])},${N1(B[1])} ${N1(bx + nx * hw)},${N1(by + ny * hw)} ${N1(bx - nx * hw)},${N1(by - ny * hw)}" style="fill:${c};stroke:#fff;stroke-width:1.5"/>`;
+    const mx = (A[0] + B[0]) / 2 + (-Math.sin(ang)) * F * 0.9, my = (A[1] + B[1]) / 2 + Math.cos(ang) * F * 0.9; s += `<circle cx="${N1(mx)}" cy="${N1(my)}" r="${N1(F * 0.62)}" style="fill:var(--surface);stroke:${c};stroke-width:2.5"/>` + sX(mx, my + TK(F) * 0.3, String(i + 1), "middle", TK(F) * 0.85, 'font-weight="800"'); });
+  return s;
+}
+function pinsSVG(W, H, F) { return PINS.map(([l, p]) => { const x = p[0] * W, y = p[1] * H; return `<circle cx="${N1(x)}" cy="${N1(y)}" r="${N1(F * 0.58)}" style="fill:#fff7d6;stroke:#8a6500;stroke-width:2"/>` + sX(x, y + TK(F) * 0.3, l, "middle", TK(F) * 0.8, 'font-weight="800" style="fill:#3d2b00"'); }).join(""); }
+const PINLEG = () => `<ul class="pinleg">${PINS.map(([l, , t]) => `<li><b class="pin">${l}</b> ${nb(t)}</li>`).join("")}</ul>`;
+WID.schema = el => {
+  let sig = "";
+  const cur = () => { const st = IT().c1, v = st && st.v ? st.v[0] || {} : {}; return ARR.map((a, i) => v[i] === 0 ? COL.brute : v[i] === 1 ? COL.elab : COL.gris); };
+  el.innerHTML = `<p class="lead">${nb("Réponds à la première question : chaque flèche prend la couleur que tu choisis.")}</p><div class="figbox"></div>${PINLEG()}<div class="legend" aria-hidden="true"><span><i style="background:${COL.brute}"></i>sève brute</span><span><i style="background:${COL.elab}"></i>sève élaborée</span><span><i style="background:${COL.gris}"></i>pas encore choisi</span></div>`;
+  const fig = liveSVG($(".figbox", el), (W, F) => { const H = plantH(W, F), c = cur(); return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="${esc("Schéma du plant de pomme de terre avec cinq flèches numérotées. " + c.map((x, i) => `Flèche ${i + 1} : ${x === COL.brute ? "sève brute" : x === COL.elab ? "sève élaborée" : "pas encore choisie"}`).join(", "))}">${drawPlant(W, H, F)}${pinsSVG(W, H, F)}${arrowsSVG(W, H, F, c)}</svg>`; });
+  loopWhile(el, () => { const s = cur().join(); if (s !== sig) { sig = s; fig.draw(); } });
+};
+/* animation débloquée : les deux sèves en mouvement */
+WID.flux = el => {
+  let acc = 0;
+  el.innerHTML = `<div class="figbox"></div>${PINLEG()}<div class="legend" aria-hidden="true"><span><i style="background:${COL.brute}"></i>sève brute : eau + sels minéraux, des racines vers les feuilles</span><span><i style="background:${COL.elab}"></i>sève élaborée : eau, sels minéraux + matière organique, des feuilles vers le reste de la plante</span></div>`;
+  const RB = [[[0.38, 0.84], [0.5, 0.6], [0.5, 0.44], [0.3, 0.4]], [[0.62, 0.85], [0.5, 0.6], [0.5, 0.31], [0.7, 0.24]], [[0.5, 0.9], [0.5, 0.6], [0.5, 0.18], [0.33, 0.1]]];
+  const RE = [[[0.3, 0.4], [0.5, 0.45], [0.5, 0.62], [0.22, 0.73]], [[0.7, 0.24], [0.5, 0.31], [0.5, 0.64], [0.78, 0.75]], [[0.33, 0.1], [0.5, 0.18], [0.5, 0.64], [0.5, 0.88]], [[0.7, 0.24], [0.5, 0.31], [0.5, 0.1]]];
+  const at = (pts, t, W, H) => { const P = pts.map(p => [p[0] * W, p[1] * H]), L = []; let tot = 0; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); L.push(d); tot += d; } let d = t * tot; for (let i = 0; i < L.length; i++) { if (d <= L[i]) { const k = d / L[i]; return [P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k]; } d -= L[i]; } return P[P.length - 1]; };
+  const fig = liveSVG($(".figbox", el), (W, F) => { const H = plantH(W, F); let s = drawPlant(W, H, F) + pinsSVG(W, H, F);
+    [[RB, COL.brute, -1], [RE, COL.elab, 1]].forEach(([R, c, d]) => R.forEach((pts, j) => { const off = d * F * 0.22; for (let k = 0; k < 5; k++) { const t = (acc * 0.12 + k / 5 + j * 0.07) % 1, q = at(pts, t, W, H); s += c === COL.elab ? hexa(q[0] + off, q[1], F * 0.24) : `<circle cx="${N1(q[0] + off)}" cy="${N1(q[1])}" r="${N1(F * 0.22)}" style="fill:${c};stroke:#fff;stroke-width:1"/>`; } }));
+    s += arrowsSVG(W, H, F, ARROWA.map(a => a ? COL.elab : COL.brute));
+    return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="Animation : des gouttes bleues de sève brute montent des racines vers toutes les feuilles ; des sucres portés par la sève élaborée partent des feuilles vers la tige, les tubercules, les racines et le haut de la plante.">${s}</svg>`; });
+  loopWhile(el, dt => { acc += dt; fig.draw(); });
+};
+
+/* ---------- partie 3 · étape 2 (défi) : le voyage de l'amidon, de la feuille au tubercule ---------- */
+WID.voyage = el => {
+  const X = xst(); X.vo = X.vo || {}; const N = 8; let mode = "idle", t = 0;
+  el.innerHTML = `<div class="row"><button type="button" class="btn ghost" data-v="whole">🔗 Envoyer la chaîne entière</button><button type="button" class="btn ghost" data-v="cut">✂ Découper en sucres et envoyer</button><button type="button" class="btn ghost" data-v="idle">↺ Recommencer</button></div><div class="figbox"></div><p class="readout" aria-live="polite"></p>`;
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const H = Math.min(Math.max(W * 0.8, F * 14), F * 19), tk = TK(F) * 0.85, r = Math.min(F * 0.5, W * 0.03), gy = H * 0.64, vx = W * 0.66, vt = H * 0.2, vb = H * 0.78, tub = [vx, H * 0.86];
+    let s = `<rect x="0" y="0" width="${W}" height="${N1(gy)}" rx="12" style="fill:#d6ecfb"/><rect x="0" y="${N1(gy)}" width="${W}" height="${N1(H - gy)}" style="fill:${COL.sol}"/>`;
+    const lc = [W * 0.3, H * 0.2]; s += `<ellipse cx="${N1(lc[0])}" cy="${N1(lc[1])}" rx="${N1(W * 0.25)}" ry="${N1(H * 0.13)}" style="fill:#4caf50;stroke:#245d27;stroke-width:2"/>`;
+    s += `<path d="M${N1(lc[0] + W * 0.2)},${N1(vt)} L${N1(vx)},${N1(vt)} L${N1(vx)},${N1(vb)}" style="fill:none;stroke:#3a7d33;stroke-width:${N1(r * 3.4)};stroke-linejoin:round"/><path d="M${N1(lc[0] + W * 0.2)},${N1(vt)} L${N1(vx)},${N1(vt)} L${N1(vx)},${N1(vb)}" style="fill:none;stroke:#f6d7d3;stroke-width:${N1(r * 2.6)};stroke-linejoin:round"/>`;
+    s += `<ellipse cx="${N1(tub[0])}" cy="${N1(tub[1])}" rx="${N1(W * 0.2)}" ry="${N1(H * 0.09)}" style="fill:${COL.tub};stroke:#7a5a2e;stroke-width:2"/>`;
+    s += sX(lc[0], lc[1] - H * 0.15, "Feuille", "middle", tk, 'font-weight="800"') + sX(vx - r * 2.4, (vt + vb) / 2, "sève élaborée", "end", tk * 0.9, 'font-weight="700"') + sX(tub[0], tub[1] + H * 0.065, "Tubercule", "middle", tk, 'font-weight="800"');
+    const home = i => [lc[0] - W * 0.16 + i * W * 0.045, lc[1] + (i % 2 ? r * 0.9 : -r * 0.9)], slot = i => [tub[0] - W * 0.14 + i * W * 0.04, tub[1] - H * 0.045 + (i % 2 ? r * 0.8 : -r * 0.8)];
+    const ent = [lc[0] + W * 0.2, vt], path = [ent, [vx, vt], [vx, vb], [tub[0], tub[1] - H * 0.04]];
+    const along = (q, end) => { const P = [...path.slice(0, 3), end], L = []; let tot = 0; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); L.push(d); tot += d; } let d = q * tot; for (let i = 0; i < L.length; i++) { if (d <= L[i]) { const k = d / L[i]; return [P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k]; } d -= L[i]; } return end; };
+    let pos = Array.from({ length: N }, (_, i) => home(i)), link = 1, link2 = 0;
+    if (mode === "whole") { const k = ease(t / 1.6), dx = (ent[0] - (home(N - 1)[0] + r)) * k, sh = t > 1.6 ? Math.sin(t * 25) * r * 0.4 * Math.max(0, 1 - (t - 1.6) / 1.2) : 0; pos = pos.map(p => [p[0] + dx + sh, p[1]]); }
+    if (mode === "cut") { link = Math.max(0, 1 - t / 0.8); pos = pos.map((p, i) => { const sp = ease(t / 0.8), h = [p[0] + (i - N / 2) * r * 0.5 * sp, p[1] + (i % 2 ? 1 : -1) * r * 0.8 * sp], st = 1 + (N - 1 - i) * 0.4, q = (t - st) / 2.4; if (q <= 0) return h; if (q >= 1) return slot(N - 1 - i); const e = along(q, slot(N - 1 - i)); return q < 0.04 ? [h[0] + (e[0] - h[0]) * q / 0.04, h[1] + (e[1] - h[1]) * q / 0.04] : e; }); const tEnd = 1 + (N - 1) * 0.4 + 2.4; link2 = Math.max(0, Math.min(1, (t - tEnd) / 0.8)); }
+    if (link > 0.01) s += `<polyline points="${pos.map(p => `${N1(p[0])},${N1(p[1])}`).join(" ")}" style="fill:none;stroke:#8a6500;stroke-width:3;opacity:${N1(link)}"/>`;
+    if (link2 > 0.01) { const sl = Array.from({ length: N }, (_, i) => slot(i)); s += `<polyline points="${sl.map(p => `${N1(p[0])},${N1(p[1])}`).join(" ")}" style="fill:none;stroke:#8a6500;stroke-width:3;opacity:${N1(link2)}"/>`; }
+    pos.forEach(p => { s += hexa(p[0], p[1], r); });
+    return `<svg viewBox="0 0 ${W} ${N1(H)}" width="${W}" height="${N1(H)}" role="img" aria-label="${esc(mode === "whole" ? "La chaîne d'amidon avance jusqu'à l'entrée du vaisseau et reste bloquée." : mode === "cut" ? "La chaîne est découpée en glucoses, qui descendent un par un dans le vaisseau jusqu'au tubercule, où ils se rattachent en chaîne." : "Une chaîne de huit glucoses (l'amidon) dans la feuille ; un vaisseau descend jusqu'au tubercule.")}">${s}</svg>`;
+  });
+  const MSG = { idle: "Une chaîne d'amidon attend dans la feuille. Choisis un essai.", whole: "La chaîne avance… et reste coincée à l'entrée du vaisseau : elle ne passe pas.", cut: "Les petits sucres partent un par un dans la sève, descendent la tige et arrivent dans le tubercule…" };
+  const END = 1 + (N - 1) * 0.4 + 2.4 + 0.8;
+  $$("[data-v]", el).forEach(b => b.onclick = () => { mode = b.dataset.v; t = 0; if (mode !== "idle") { X.vo[mode] = 1; keep(); } press(el, "v", mode); $(".readout", el).innerHTML = nb(MSG[mode]); fig.draw(); });
+  loopWhile(el, dt => { if (mode === "idle") return; const was = t; t += dt; if (mode === "cut" && was < END && t >= END) $(".readout", el).innerHTML = nb("Arrivés dans le tubercule, les sucres se rattachent les uns aux autres : une nouvelle chaîne d'amidon, mise en réserve."); if (t < END + 0.2) fig.draw(); });
+  $(".readout", el).innerHTML = nb(MSG.idle);
+};
+
+/* ===== 5e EIST · Mission 7 · Nourrir les marsonautes · Activité 2 : contenus, d'après la fiche « Le trajet de l'amidon dans la plante » et le diaporama Mission 7 du professeur ===== */
+const PROBLEM = "Comment l'amidon fabriqué dans les feuilles arrive-t-il jusqu'au tubercule de pomme de terre ?";
+const gap = `<span class="gap">………</span>`;
+const PARA = ["la sève élaborée contient de la matière organique (des sucres), contrairement à la sève brute.", "la sève élaborée circule de la feuille vers le reste de la plante, dont le tubercule.", "l'amidon est de la matière organique, fabriquée dans les feuilles à la lumière.", "c'est la sève élaborée qui transporte l'amidon des feuilles jusqu'au tubercule de pomme de terre."];
+const LINK = ["J'observe (tableau des sèves) que…", "J'observe aussi (tableau des sèves) que…", "Or (activité 1)…", "Donc…"];
+const HOME = { slug: "trajet-amidon", short: "Le trajet de l'amidon dans la plante", last: "d1", lastG: "p4", lastK: 0, dur: "environ 55 minutes",
+  kicker: "Mission 7 · Nourrir les marsonautes · Phase 1 · Activité 2", title: "Des pommes de terre pour la base",
+  intro: "Dans la serre de la base, les marsonautes cultivent des pommes de terre. Tu as montré que les feuilles fabriquent de l'amidon à la lumière. Mais ce qu'on mange, c'est le tubercule, caché sous la terre, dans le noir ! Comment l'amidon arrive-t-il jusque-là ?",
+  lab: "Le problème à résoudre", goal: "Consigne de la fiche : nomme la sève qui transporte l'amidon vers le tubercule de pomme de terre et justifie ta réponse, puis complète le schéma du trajet des deux sèves.",
+  fact: "Une pomme de terre de 150 g contient environ 25 g d'amidon. Tout ce sucre a été fabriqué par les feuilles, puis a voyagé dans la plante jusqu'au tubercule.",
+  parts: "Les quatre étapes de l'enquête", recop: "Fiche mémo à recopier dans le cahier",
+  txt: "ACTIVITÉ 2 · LE TRAJET DE L'AMIDON DANS LA PLANTE\n5e EIST · Mission 7 · Nourrir les marsonautes",
+  comps: { lire: "Extraire des informations d'un document", mod: "Observer, manipuler", exp: "Comprendre une expérience", conn: "Mobiliser ses connaissances", sch: "Compléter un schéma", rais: "Raisonner, argumenter" },
+  gk: { vois: "J'observe que", sais: "Or", deduis: "Donc" },
+  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je manipule, puis je choisis et je relie des étiquettes pour construire mon raisonnement." },
+    l: { icon: "🚀", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes documents et manipulations, mais j'écris mes réponses et je rédige seul mon raisonnement." } },
+  extraTitle: "Mon raisonnement",
+  extra: () => `MON RAISONNEMENT\n${myPara() || "— (pas encore construit)"}\n`,
+  extraHTML: () => { const t = myPara(); return t ? `<p class="mypara">${esc(t)}</p>` : `<p class="locked">Ton raisonnement apparaîtra ici quand tu l'auras construit à la partie 4.</p>`; } };
+function myPara() {
+  const st = IT().d1; if (!st || !st.v) return "";
+  if (EXP()) { const k = ITEMS.d1.it.parts.findIndex(p => p.t === "redac"); return k >= 0 ? String(st.v[k] || "").trim() : ""; }
+  const m = st.v[0] || {}; if ([0, 1, 2, 3].some(i => m[i] === undefined)) return "";
+  return [0, 1, 2, 3].map(i => `${LINK[i].replace("…", "")} ${PARA[m[i]]}`).join(" ").replace(/\bque ([aàâeéèêiîoôuy])/gi, "qu'$1");
+}
+
+const SEVES = `<div class="tablewrap"><table class="t sevt"><thead><tr><th>Nom</th><th>Sève brute</th><th>Sève élaborée</th></tr></thead><tbody>
+  <tr><td>Composition</td><td>Eau ++<br>Sels minéraux +</td><td>Eau +<br>Sels minéraux ++<br>Matière organique</td></tr>
+  <tr><td>Sens de circulation</td><td>Racine → feuille</td><td>Feuille → reste de la plante</td></tr>
+  <tr><td>Organe où elle est formée</td><td>Racine</td><td>Feuille</td></tr></tbody></table></div>`;
+const DOC1 = { title: "Document · Tableau de comparaison des deux types de sève", html: SEVES };
+const DOCP = { title: "Rappel de l'activité 1", html: `<p>À la lumière, la feuille fabrique du <b>glucose</b> (photosynthèse), stocké sous forme d'<b>amidon</b>. L'<b>eau iodée</b> devient <b>bleu-noir</b> en présence d'amidon.</p>` };
+const DOCS = { title: "Rappel · Ce que tu as découvert", html: `<ul class="ul"><li><b>Partie 1</b> : le tubercule, sous terre, est plein d'amidon ; sans feuilles éclairées, il ne grossit pas.</li><li><b>Partie 2</b> : tableau ci-dessous, et le céleri : l'eau colorée monte dans des vaisseaux.</li><li><b>Activité 1</b> : l'amidon est de la matière organique fabriquée dans les feuilles à la lumière.</li></ul>${SEVES}` };
+const BIL = ["Le <u>tubercule</u> de pomme de terre, sous terre et à l'obscurité, ne fait pas la photosynthèse : son <u>amidon</u> est fabriqué dans les <u>feuilles</u>, puis transporté.",
+  "Dans la plante, deux sèves circulent dans des <u>vaisseaux</u> (de petits tubes).",
+  "La <u>sève brute</u> (eau et sels minéraux puisés dans le sol par les racines) <u>monte</u> des racines vers les feuilles.",
+  "La <u>sève élaborée</u> (eau, sels minéraux et <u>matière organique</u>) part des feuilles vers le reste de la plante : tige, racines, tubercules.",
+  "Bilan : dans la feuille, la plante capte le <u>dioxyde de carbone</u>, le transforme en <u>amidon</u>, qui <u>descend</u> vers les <u>racines</u> par la sève « <u>descendante</u> » appelée <u>sève élaborée</u>. Elle est composée d'eau et de sels minéraux mais aussi de matière organique.",
+  "Schéma : flèches bleues = sève brute (vers le haut) · flèches rouges = sève élaborée (depuis les feuilles)."];
+const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("");
+const tOr = { t: "task", c: "mod", label: "Teste les quatre organes à l'eau iodée.", okMsg: "Les quatre organes sont testés.", done: () => { const n = Object.keys(xst().org || {}).length; return { ok: n >= 4, msg: `${n}/4 organes testés.` }; } };
+const tLo = { t: "task", c: "mod", label: "Lance la culture jusqu'à la 6e semaine.", okMsg: "La culture est terminée.", done: () => { const ok = !!(xst().lots && xst().lots.end); return { ok, msg: ok ? "La culture est terminée." : "Culture pas encore terminée (6 semaines)." }; } };
+const tSv = { t: "task", c: "mod", label: "Analyse les deux prélèvements.", okMsg: "Les deux prélèvements sont analysés.", done: () => { const n = Object.keys(xst().sv || {}).length; return { ok: n >= 2, msg: `${n}/2 prélèvements analysés.` }; } };
+const tCe = { t: "task", c: "mod", label: "Laisse le céleri 24 h dans l'eau colorée, puis coupe sa tige.", okMsg: "Expérience terminée.", done: () => { const c = xst().ce || {}, n = (c.end ? 1 : 0) + (c.cut ? 1 : 0); return { ok: n === 2, msg: `${n}/2 : ${c.end ? "24 h écoulées ✓" : "24 h pas encore écoulées"} · ${c.cut ? "tige coupée ✓" : "tige pas encore coupée"}.` }; } };
+const tVo = { t: "task", c: "mod", label: "Fais voyager l'amidon : essaie d'abord la chaîne entière, puis découpe-la.", okMsg: "Les deux essais sont faits.", done: () => { const v = xst().vo || {}, n = (v.whole ? 1 : 0) + (v.cut ? 1 : 0); return { ok: n === 2, msg: `${n}/2 essais faits.` }; } };
+const ARROWS = ["Flèche 1 : des racines vers la tige", "Flèche 2 : de la tige vers la feuille", "Flèche 3 : de la feuille vers la tige", "Flèche 4 : de la tige vers le tubercule", "Flèche 5 : de la tige vers les racines"];
+const ARROWA = [0, 0, 1, 1, 1];
+const rArrows = { t: "rows", c: "sch", label: "Quelle sève circule le long de chaque flèche ? Ton choix colore le schéma.", choices: ["sève brute", "sève élaborée"], rows: ARROWS.map((t, i) => ({ txt: t, a: ARROWA[i] })) };
+
+const GROUPS = [
+{ id: "p1", n: 1, icon: "🥔", tab: "Le tubercule", title: "D'où vient l'amidon du tubercule ?", sub: "Test à l'eau iodée et culture en serre · environ 15 minutes.",
+  items: [
+  { id: "a1", lvl: "easy", title: "Où trouve-t-on de l'amidon ?", docs: [DOCP],
+    widget: { title: "Labo virtuel · Un plant de pomme de terre et de l'eau iodée", w: "organes", sim: "Modèle simplifié" },
+    parts: [ tOr,
+      { t: "rows", c: "exp", label: "Quelle couleur prend l'eau iodée sur chaque organe ?", choices: ["jaune-orangé", "bleu-noir"], rows: [{ txt: "🍃 la feuille éclairée", a: 1 }, { txt: "🌿 la tige", a: 0 }, { txt: "〰 la racine", a: 0 }, { txt: "🥔 le tubercule", a: 1 }] },
+      { t: "choice", c: "rais", label: "Le tubercule est sous terre, dans le noir, et il n'est pas vert. Peut-il réaliser la photosynthèse ?", o: ["Non : il ne reçoit pas de lumière et n'a pas de chlorophylle", "Oui, grâce à la chaleur du sol", "Oui, comme toutes les parties de la plante"], a: 0 },
+      { t: "choice", c: "rais", label: "D'où vient alors l'amidon du tubercule ?", o: ["Il est fabriqué dans les feuilles, puis transporté jusqu'au tubercule", "Il est absorbé dans le sol par les racines", "Il est fabriqué par le tubercule à partir de l'eau du sol"], a: 0 }],
+    hints: ["Touche chaque organe : une goutte d'eau iodée tombe dessus.", "Bleu-noir = amidon (activité 1). La photosynthèse a besoin de lumière et de chlorophylle.", "Feuille et tubercule : bleu-noir ; tige et racine : jaune-orangé. Le tubercule ne fait pas la photosynthèse : son amidon vient des feuilles."],
+    corr: "La feuille éclairée et le tubercule deviennent bleu-noir : ils contiennent de l'amidon. La tige et la racine restent jaune-orangé. Le tubercule, sous terre et sans chlorophylle, ne peut pas faire la photosynthèse : son amidon a été fabriqué dans les feuilles, puis transporté jusqu'à lui." },
+  { id: "a2", lvl: "mid", title: "Trois pots dans la serre",
+    pre: { label: "Avant de lancer la culture : sans feuilles, les tubercules peuvent-ils grossir ?", o: ["Oui, les racines suffisent", "Non, il faut des feuilles", "Je ne sais pas"], a: 1 },
+    intro: `<div class="box info"><p class="lab">ℹ Le protocole</p><p>${nb("Trois jeunes plants identiques, chacun avec un petit tubercule de 50 g. Pot A : feuilles à la lumière. Pot B : on coupe les feuilles chaque semaine, à la lumière. Pot C : plante entière, à l'obscurité. On pèse les tubercules pendant 6 semaines.")}</p></div>`,
+    widget: { title: "Serre virtuelle · Masse des tubercules pendant 6 semaines", w: "lots", sim: SIMUL },
+    parts: [ tLo,
+      { t: "rows", c: "exp", label: "Au bout de 6 semaines, les tubercules ont-ils grossi ?", choices: ["oui", "non"], rows: [{ txt: "Pot A : feuilles à la lumière", a: 0 }, { txt: "Pot B : sans feuilles", a: 1 }, { txt: "Pot C : à l'obscurité", a: 1 }] },
+      { t: "num", c: "lire", label: "De combien de grammes la masse des tubercules du pot A a-t-elle augmenté en 6 semaines ?", unit: "g", ans: 400, err: [[v => v === 450, "450 g, c'est la masse finale. Retire la masse de départ (50 g)."]] },
+      { t: "choice", c: "exp", label: "Pourquoi compare-t-on les pots A et B ?", o: ["Seule la présence des feuilles change entre les deux", "Le pot B reçoit moins d'eau", "Les plants ne sont pas de la même espèce"], a: 0 },
+      { t: "choice", c: "rais", label: "Que montrent les trois pots ?", o: ["La matière des tubercules vient des feuilles éclairées", "Les tubercules grossissent mieux à l'obscurité", "Les feuilles empêchent les tubercules de grossir"], a: 0 }],
+    hints: ["Lance la culture et regarde les barres et le tableau.", "Calcul : masse finale − masse de départ. Entre A et B, une seule chose change.", "A : oui ; B et C : non · 450 − 50 = 400 g · seule différence A/B : les feuilles · la matière des tubercules vient des feuilles éclairées."],
+    corr: "Seuls les tubercules du pot A grossissent : de 50 g à 450 g, soit 400 g de plus. Sans feuilles (B) ou sans lumière (C), ils ne grossissent pas. Entre A et B, seule la présence des feuilles change. La matière des tubercules est donc fabriquée par les feuilles éclairées (photosynthèse), puis transportée." }] },
+
+{ id: "p2", n: 2, icon: "💧", tab: "Deux sèves", title: "Les transporteurs de la plante", sub: "Tableau des sèves, prélèvements et céleri · environ 15 minutes.",
+  items: [
+  { id: "b1", lvl: "easy", title: "Sève brute et sève élaborée", docs: [DOC1],
+    widget: { title: "Labo virtuel · Deux prélèvements dans la tige", w: "seves", sim: "Modèle simplifié" },
+    parts: [ tSv,
+      { t: "rows", c: "lire", label: "D'après le tableau, quelle sève…", choices: ["sève brute", "sève élaborée"], rows: [{ txt: "contient de la matière organique ?", a: 1 }, { txt: "est formée dans la racine ?", a: 0 }, { txt: "monte de la racine vers la feuille ?", a: 0 }] },
+      { t: "rows", c: "mod", label: "D'après l'analyse, chaque prélèvement correspond à la…", choices: ["sève brute", "sève élaborée"], rows: [{ txt: "Prélèvement 1 : sans matière organique", a: 0 }, { txt: "Prélèvement 2 : avec de la matière organique", a: 1 }] },
+      { t: "choice", c: "rais", label: "Question de la fiche : quelle sève transporte l'amidon vers le tubercule de pomme de terre ?", o: ["La sève élaborée", "La sève brute", "Les deux sèves"], a: 0 },
+      { t: "multi", c: "rais", label: "Justifie : coche les deux bonnes raisons.", o: ["Elle contient de la matière organique (des sucres)", "Elle va de la feuille vers le reste de la plante", "Elle contient de l'eau", "Elle est formée dans la racine"], a: [0, 1] }],
+    hints: ["Analyse les deux prélèvements, puis lis le tableau ligne par ligne.", "L'amidon est de la matière organique fabriquée dans les feuilles : quelle sève en contient, et d'où part-elle ?", "Matière organique : élaborée · racine : brute · monte : brute · prélèvement 1 : brute, 2 : élaborée · sève élaborée : matière organique + de la feuille vers le reste de la plante."],
+    corr: "La sève brute (eau et sels minéraux) est formée dans la racine et monte vers les feuilles. La sève élaborée contient en plus de la matière organique ; elle part de la feuille vers le reste de la plante. C'est donc la sève élaborée qui transporte l'amidon vers le tubercule : elle contient de la matière organique et elle va de la feuille vers le reste de la plante. Les deux sèves contiennent de l'eau : ce n'est pas une raison." },
+  { id: "b2", lvl: "mid", title: "Le céleri dans l'eau colorée",
+    intro: `<div class="box info"><p class="lab">ℹ L'expérience</p><p>${nb("On place une branche de céleri dans un verre d'eau colorée en bleu, pendant 24 heures. Puis on coupe la tige en travers.")}</p></div>`,
+    widget: { title: "TP virtuel · Céleri et eau colorée", w: "celeri", sim: "Modèle simplifié" },
+    parts: [ tCe,
+      { t: "choice", c: "exp", label: "Dans quel sens l'eau colorée circule-t-elle ?", o: ["Du bas de la tige vers les feuilles", "Des feuilles vers le bas de la tige", "Elle reste dans le verre"], a: 0 },
+      { t: "choice", c: "exp", label: "Sur la coupe, que sont les petits points bleus ?", o: ["Des vaisseaux : de petits tubes où circule la sève", "Des taches de moisissure", "Des graines"], a: 0 },
+      { t: "choice", c: "rais", label: "Quelle sève suit le même trajet que l'eau colorée ?", o: ["La sève brute : eau et sels minéraux qui montent vers les feuilles", "La sève élaborée", "Aucune sève"], a: 0 }],
+    hints: ["Lance les 24 h, puis touche « Couper la tige ».", "Où est le bleu après 2 h ? après 24 h ? Les points sont alignés sur tout le pourtour de la tige.", "Du bas vers les feuilles · des vaisseaux · la sève brute, qui monte."],
+    corr: "L'eau colorée monte du bas de la tige jusqu'aux feuilles. Sur la coupe, elle apparaît en petits points bleus : ce sont les vaisseaux, de petits tubes où circule la sève. L'eau colorée suit le trajet de la sève brute (eau et sels minéraux), qui monte vers les feuilles." }] },
+
+{ id: "p3", n: 3, icon: "🗺", tab: "Le schéma", title: "Le trajet des deux sèves", sub: "Schéma à compléter, puis le voyage de l'amidon · environ 15 minutes.",
+  items: [
+  { id: "c1", lvl: "mid", title: "Le schéma du trajet des sèves", docs: [DOC1],
+    widget: { title: "Schéma · Le plant de pomme de terre", w: "schema" },
+    unlock: { title: "Animation · Les deux sèves en mouvement", w: "flux", sim: "Modèle simplifié" },
+    parts: [ rArrows,
+      { t: "match", c: "sch", label: "Complète les légendes : relie chaque substance à son trajet.", ask: "Choisis le trajet de", rows: [{ e: "💧", txt: "l'eau et les sels minéraux", v: "entrent par les poils absorbants des racines" }, { e: "⚪", txt: "le dioxyde de carbone (CO₂)", v: "entre dans la feuille par les stomates" }, { e: "◯", txt: "le dioxygène (O₂)", v: "sort de la feuille par les stomates" }, { e: "⬡", txt: "la matière organique", v: "est fabriquée dans les chloroplastes de la feuille" }] }],
+    hints: ["La sève brute vient des racines ; la sève élaborée part des feuilles.", "Les flèches qui sortent d'une feuille portent la sève élaborée. Les stomates sont les petites ouvertures de la feuille.", "1 et 2 : sève brute · 3, 4 et 5 : sève élaborée · eau : poils absorbants · CO₂ : entre par les stomates · O₂ : sort par les stomates · matière organique : chloroplastes."],
+    corr: "La sève brute monte des racines vers les feuilles (flèches 1 et 2, en bleu). La sève élaborée part des feuilles vers le reste de la plante : la tige, le tubercule et les racines (flèches 3, 4 et 5, en rouge). L'eau et les sels minéraux entrent par les poils absorbants ; le CO₂ entre et l'O₂ sort par les stomates ; la matière organique est fabriquée dans les chloroplastes. Recopie ce schéma avec deux couleurs." },
+  { id: "c2", lvl: "hard", title: "Défi · Le voyage de l'amidon",
+    intro: `<div class="box warn"><p class="lab">⚠ Un détail qui compte</p><p>${nb("L'amidon ne se dissout pas dans l'eau (comme la farine dans l'eau froide). Le glucose, lui, se dissout. Or la sève est faite surtout d'eau…")}</p></div>`,
+    widget: { title: "Animation · Faire passer l'amidon de la feuille au tubercule", w: "voyage", sim: "Modèle simplifié" },
+    parts: [ tVo,
+      { t: "match", c: "rais", label: "Remets le voyage dans l'ordre.", ask: "Choisis l'étape", rows: [{ e: "1", txt: "Étape 1", v: "Dans la feuille, à la lumière, la photosynthèse fabrique du glucose." }, { e: "2", txt: "Étape 2", v: "Les glucoses sont stockés en amidon dans la feuille." }, { e: "3", txt: "Étape 3", v: "L'amidon est découpé en petits sucres, qui se dissolvent dans la sève." }, { e: "4", txt: "Étape 4", v: "La sève élaborée descend par la tige jusqu'au tubercule." }, { e: "5", txt: "Étape 5", v: "Dans le tubercule, les sucres sont de nouveau assemblés en amidon : une réserve." }] },
+      { t: "choice", c: "rais", label: "Pourquoi l'amidon doit-il être découpé avant de voyager ?", o: ["La chaîne d'amidon ne se dissout pas dans l'eau de la sève ; les petits sucres, si", "Pour aller plus vite que la sève brute", "Parce que le tubercule ne contient que du glucose"], a: 0 }],
+    hints: ["Essaie « Chaîne entière », puis « Découper en sucres ».", "La chaîne entière reste bloquée : il faut la couper. Que se passe-t-il à l'arrivée dans le tubercule ?", "Photosynthèse → amidon dans la feuille → découpé en sucres → descend dans la sève élaborée → redevient amidon dans le tubercule · la chaîne ne se dissout pas."],
+    corr: "Dans la feuille, la photosynthèse fabrique du glucose, stocké en amidon. Pour voyager, l'amidon est découpé en petits sucres qui se dissolvent dans la sève élaborée. Celle-ci descend par la tige jusqu'au tubercule, où les sucres sont de nouveau assemblés en amidon : c'est une réserve. En classe, on dit simplement que la sève élaborée transporte l'amidon." }] },
+
+{ id: "p4", n: 4, icon: "✍", tab: "Conclure", title: "Répondre au problème", sub: "Le raisonnement, puis le bilan · environ 10 minutes.",
+  items: [
+  { id: "d1", lvl: "hard", title: "Mon raisonnement et le bilan", recop: true, docs: [DOCS],
+    intro: `<div class="box key"><p class="lab">✔ Point méthode · Nommer et justifier</p><p>${nb("<b>J'observe que</b> : je cite le tableau. <b>Or</b> : je rappelle ce que je sais (activité 1). <b>Donc</b> : je nomme la sève qui répond au problème.")}</p></div>`,
+    parts: [
+      { t: "match", c: "rais", label: "Construis ton raisonnement : place chaque morceau de phrase après le bon début.", ask: "Choisis la suite de", rows: LINK.map((l, i) => ({ e: String(i + 1), txt: l, v: PARA[i] })) },
+      { t: "rows", c: "conn", label: "Complète le bilan de la fiche.", rows: [{ txt: "Dans la feuille, la plante capte le ………", o: ["dioxyde de carbone", "dioxygène", "glucose"], a: 0 }, { txt: "… le transforme en ………", o: ["eau", "amidon", "sels minéraux"], a: 1 }, { txt: "… qui ……… vers les racines…", o: ["monte", "descend"], a: 1 }, { txt: "… vers les ………", o: ["feuilles", "racines"], a: 1 }, { txt: "… par la sève « ……… »", o: ["montante", "descendante"], a: 1 }, { txt: "… appelée ………", o: ["sève brute", "sève élaborée"], a: 1 }] }],
+    hints: ["Commence par le tableau (j'observe), puis l'activité 1 (or), puis la conclusion (donc).", "Le tableau donne la composition et le sens de circulation de chaque sève.", "1 : matière organique · 2 : de la feuille vers le reste de la plante · or : amidon = matière organique des feuilles · donc : sève élaborée. Bilan : dioxyde de carbone, amidon, descend, racines, descendante, sève élaborée."],
+    corr: "J'observe (tableau) que la sève élaborée contient de la matière organique, contrairement à la sève brute. J'observe aussi qu'elle circule de la feuille vers le reste de la plante, dont le tubercule. Or l'amidon est de la matière organique fabriquée dans les feuilles à la lumière. Donc c'est la sève élaborée qui transporte l'amidon des feuilles jusqu'au tubercule. Bilan : dans la feuille, la plante capte le dioxyde de carbone, le transforme en amidon, qui descend vers les racines par la sève « descendante » appelée sève élaborée. Elle est composée d'eau et de sels minéraux mais aussi de matière organique. Recopie la fiche mémo et le schéma dans ton cahier." }] }
+];
+const RAPPEL = { id: "r0", lvl: "easy", title: "Échauffement",
+  parts: [
+    { t: "choice", c: "conn", label: "Activité 1 : à la lumière, la feuille fabrique du…", o: ["glucose", "dioxyde de carbone", "sel"], a: 0 },
+    { t: "choice", c: "conn", label: "L'eau iodée devient bleu-noir en présence…", o: ["d'amidon", "de glucose", "d'eau"], a: 0 },
+    { t: "choice", c: "conn", label: "Pour la photosynthèse, l'eau et les sels minéraux arrivent…", o: ["des racines", "de l'air", "des fleurs"], a: 0 }],
+  hints: ["Pense à la plante à la lumière de l'activité 1.", "Le test des trois tubes.", "Glucose · amidon · des racines."],
+  corr: "À la lumière, la feuille fabrique du glucose, stocké sous forme d'amidon. L'eau iodée devient bleu-noir en présence d'amidon. L'eau et les sels minéraux arrivent des racines." };
+
+/* ===== VERSION EXPERTE : mêmes documents et manipulations, réponses écrites et raisonnement rédigé ===== */
+const EXPERT = {
+r0: { parts: [
+    { t: "word", c: "conn", label: `Activité 1 : à la lumière, la feuille fabrique du ${gap}.`, ans: ["glucose", "sucre"] },
+    { t: "word", c: "conn", label: `L'eau iodée devient bleu-noir en présence d'${gap}.`, ans: ["amidon"], err: [[["glucose"], "Avec le glucose, l'eau iodée reste jaune-orangé (tube 3 de l'activité 1)."]] },
+    { t: "word", c: "conn", label: `Pour la photosynthèse, l'eau et les sels minéraux arrivent des ${gap}.`, ans: ["racines", "racine"] }],
+  hints: ["Pense à la plante à la lumière de l'activité 1.", "Le test des trois tubes.", "glucose · amidon · racines."] },
+a1: { parts: [ tOr,
+    { t: "rows", c: "exp", label: "Quelle couleur prend l'eau iodée sur chaque organe ?", choices: ["jaune-orangé", "bleu-noir"], rows: [{ txt: "🍃 la feuille éclairée", a: 1 }, { txt: "🌿 la tige", a: 0 }, { txt: "〰 la racine", a: 0 }, { txt: "🥔 le tubercule", a: 1 }] },
+    { t: "redac", c: "rais", min: 20, label: "Explique d'où vient l'amidon du tubercule.",
+      crit: [{ g: "vois", lab: "Le tubercule contient de l'amidon (bleu-noir)", re: [/bleu|amidon/] }, { g: "sais", lab: "Il est sous terre, sans lumière (ni chlorophylle)", re: [/sous terre|obscurit|noir|lumiere|chlorophyl|pas vert/] },
+        { g: "sais", lab: "Il ne peut pas faire la photosynthèse", re: [/photosynth/] }, { g: "deduis", lab: "L'amidon est fabriqué dans les feuilles puis transporté", re: [/feuille/, /transport|amen|descend|voyag|achemin|arrive|vient|envoy|circul/] }],
+      model: "Le tubercule devient bleu-noir : il contient de l'amidon. Or il est sous terre, sans lumière et sans chlorophylle : il ne peut pas faire la photosynthèse. Son amidon est donc fabriqué dans les feuilles, puis transporté jusqu'à lui." }],
+  hints: ["Touche chaque organe : une goutte d'eau iodée tombe dessus.", "De quoi la photosynthèse a-t-elle besoin ? Le tubercule en dispose-t-il ?", "Feuille et tubercule : bleu-noir. Pas de lumière sous terre → pas de photosynthèse → l'amidon vient des feuilles."] },
+a2: { parts: [ tLo,
+    { t: "num", c: "lire", label: "De combien de grammes la masse des tubercules du pot A a-t-elle augmenté en 6 semaines ?", unit: "g", ans: 400, err: [[v => v === 450, "450 g, c'est la masse finale. Retire la masse de départ (50 g)."]] },
+    { t: "redac", c: "rais", min: 25, label: "Compare les trois pots et conclus : d'où vient la matière des tubercules ?",
+      crit: [{ g: "vois", lab: "Pot A : les tubercules grossissent (+ 400 g)", re: [/\ba\b|pot a|feuilles a la lumiere|lumiere avec/, /grossi|augment|400|450|plus lourd/] }, { g: "vois", lab: "Pots B et C : ils ne grossissent pas", re: [/\bb\b|sans feuille|pot b|\bc\b|obscurit/, /pas|ne grossi|diminu|baisse|perd|moins|reste/] },
+        { g: "sais", lab: "Seule différence A/B : les feuilles ; A/C : la lumière", re: [/seul|difference|change|compar/] }, { g: "deduis", lab: "La matière vient des feuilles éclairées (photosynthèse)", re: [/feuille/, /lumiere|eclair|photosynth/] }],
+      model: "Seuls les tubercules du pot A grossissent : ils gagnent 400 g. Sans feuilles (pot B) ou à l'obscurité (pot C), ils ne grossissent pas. Entre A et B, seule la présence des feuilles change ; entre A et C, seule la lumière change. La matière des tubercules vient donc des feuilles éclairées, grâce à la photosynthèse." }],
+  hints: ["Lance la culture et regarde les barres et le tableau.", "Compare A et B (une seule différence), puis A et C.", "A : + 400 g ; B et C : rien. Feuilles + lumière nécessaires → la matière vient des feuilles éclairées."] },
+b1: { parts: [ tSv,
+    { t: "word", c: "lire", label: `D'après le tableau, la sève qui contient de la matière organique s'appelle la sève ${gap}.`, ans: ["élaborée", "elaboree", "sève élaborée"], err: [[["brute", "sève brute"], "La sève brute ne contient que de l'eau et des sels minéraux."]] },
+    { t: "redac", c: "rais", min: 22, label: "Question de la fiche : nomme la sève qui transporte l'amidon vers le tubercule de pomme de terre, et justifie ta réponse.",
+      crit: [{ g: "deduis", lab: "C'est la sève élaborée", re: [/elabor/] }, { g: "vois", lab: "Elle contient de la matière organique (sucres)", re: [/organique|sucre|glucose|amidon/] },
+        { g: "vois", lab: "Elle va de la feuille vers le reste de la plante (le tubercule)", re: [/feuille/, /reste|tubercule|racine|descend|vers|part/] }],
+      model: "C'est la sève élaborée qui transporte l'amidon vers le tubercule, car elle contient de la matière organique (des sucres) et elle va de la feuille, où l'amidon est fabriqué, vers le reste de la plante, dont le tubercule." }],
+  hints: ["Analyse les deux prélèvements, puis lis le tableau ligne par ligne.", "L'amidon est de la matière organique fabriquée dans les feuilles : quelle sève en contient, et d'où part-elle ?", "Sève élaborée : matière organique + de la feuille vers le reste de la plante."] },
+b2: { parts: [ tCe,
+    { t: "redac", c: "exp", min: 22, label: "Décris le résultat de l'expérience et explique quelle sève elle met en évidence.",
+      crit: [{ g: "vois", lab: "L'eau colorée monte du bas vers les feuilles", re: [/mont|haut|feuille|remonte/] }, { g: "vois", lab: "Elle circule dans des vaisseaux (points bleus sur la coupe)", re: [/vaisseau|tube|point|canal|conduit/] },
+        { g: "deduis", lab: "C'est le trajet de la sève brute", re: [/brute/] }],
+      model: "L'eau colorée monte du bas de la tige jusqu'aux feuilles. Sur la coupe, elle forme des points bleus : elle circule dans des vaisseaux. L'expérience met en évidence le trajet de la sève brute, qui monte vers les feuilles." }],
+  hints: ["Lance les 24 h, puis touche « Couper la tige ».", "Où est le bleu après 24 h ? Que sont les points sur la coupe ?", "Monte vers les feuilles · dans des vaisseaux · sève brute."] },
+c1: { parts: [ rArrows,
+    { t: "word", c: "sch", label: `L'eau et les sels minéraux entrent par les ${gap} des racines.`, ans: ["poils absorbants", "poils absorbant", "poil absorbant"] },
+    { t: "word", c: "sch", label: `Le dioxyde de carbone entre dans la feuille par les ${gap}.`, ans: ["stomates", "stomate"] },
+    { t: "word", c: "sch", label: `La matière organique est fabriquée dans les ${gap} de la feuille.`, ans: ["chloroplastes", "chloroplaste"] }],
+  hints: ["La sève brute vient des racines ; la sève élaborée part des feuilles.", "Les mots sont sur le schéma de ta fiche : petites ouvertures de la feuille, poils des racines, lieu de la photosynthèse.", "1 et 2 : brute · 3, 4 et 5 : élaborée · poils absorbants · stomates · chloroplastes."] },
+c2: { parts: [ tVo,
+    { t: "redac", c: "rais", min: 30, label: "Raconte le voyage de l'amidon, de la feuille jusqu'au tubercule.",
+      crit: [{ g: "vois", lab: "Fabriqué dans la feuille (photosynthèse, glucose, amidon)", re: [/feuille/, /photosynth|glucose|fabriqu/] }, { g: "sais", lab: "Découpé en petits sucres qui se dissolvent", re: [/decoup|coupe|dissou|petits? sucres?|petits? morceaux/] },
+        { g: "vois", lab: "Transporté par la sève élaborée, par la tige", re: [/elabor/] }, { g: "deduis", lab: "Redevient amidon dans le tubercule (réserve)", re: [/tubercule/, /amidon|reserve|stock|assembl/] }],
+      model: "Dans la feuille, la photosynthèse fabrique du glucose, stocké en amidon. L'amidon ne se dissout pas : il est découpé en petits sucres, qui se dissolvent dans la sève élaborée. Elle descend par la tige jusqu'au tubercule, où les sucres sont de nouveau assemblés en amidon, en réserve." }],
+  hints: ["Essaie « Chaîne entière », puis « Découper en sucres ».", "Cite les lieux (feuille, tige, tubercule) et les transformations (assemblé, découpé, réassemblé).", "Feuille : glucose → amidon · découpé en sucres · sève élaborée · tubercule : amidon (réserve)."] },
+d1: { parts: [
+    { t: "redac", c: "rais", min: 35, label: "Réponds au problème dans un raisonnement rédigé : j'observe que…, or…, donc…",
+      crit: [{ g: "vois", lab: "La sève élaborée contient de la matière organique", re: [/elabor/, /organique|sucre/] }, { g: "vois", lab: "Elle va de la feuille vers le reste de la plante", re: [/feuille/, /reste|tubercule|racine|descend/] },
+        { g: "sais", lab: "L'amidon est de la matière organique fabriquée dans les feuilles", re: [/amidon/, /fabriqu|produi|photosynth|organique/] }, { g: "deduis", lab: "Conclusion : la sève élaborée transporte l'amidon jusqu'au tubercule", re: [/donc|conclu|deduis|en deduire/, /elabor/] }],
+      model: "J'observe (tableau) que la sève élaborée contient de la matière organique, contrairement à la sève brute. J'observe aussi qu'elle circule de la feuille vers le reste de la plante, dont le tubercule. Or l'amidon est de la matière organique fabriquée dans les feuilles à la lumière. Donc c'est la sève élaborée qui transporte l'amidon des feuilles jusqu'au tubercule." },
+    { t: "word", c: "conn", label: `Bilan : dans la feuille, la plante capte le ${gap}, …`, ans: ["dioxyde de carbone", "CO2", "CO₂", "gaz carbonique"] },
+    { t: "word", c: "conn", label: `… le transforme en ${gap}, qui descend vers les racines…`, ans: ["amidon"] },
+    { t: "word", c: "conn", label: `… par la sève « descendante » appelée sève ${gap}.`, ans: ["élaborée", "elaboree"] }],
+  hints: ["Commence par le tableau (j'observe), puis l'activité 1 (or), puis la conclusion (donc).", "Le tableau donne la composition et le sens de circulation de chaque sève.", "Matière organique + de la feuille vers le reste · or amidon = matière organique des feuilles · donc sève élaborée. Bilan : dioxyde de carbone, amidon, élaborée."] }
+};
+[RAPPEL, ...GROUPS.flatMap(g => g.items)].forEach(it => { if (EXPERT[it.id]) it.L = EXPERT[it.id]; });
+const RESUME = `Le problème : ${PROBLEM}\n${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
+typo(GROUPS); typo(RAPPEL);
+
+/* ===== Moteur « parcours à étapes, deux versions » (dérivé de bio.js) · navigation, questions, correction, bilan =====
+   Données attendues : HOME (avec HOME.vers ; HOME.howL facultatif : consignes de la version exigeante dans le mode d'emploi), GROUPS, RAPPEL, RESUME, bilanHTML, EXPERT (blocs de la version exigeante), WID. */
+const LV = { easy: ["🟢 Facile", "easy", "🟢"], mid: ["🟡 Moyen", "mid", "🟡"], hard: ["🔴 Défi", "hard", "🔴"] };
+const COMPS = HOME.comps;
+const SIGN = "Mr Moreira, Vauban Luxembourg";
+const ITEMS = {};
+GROUPS.forEach(g => g.items.forEach((it, i) => { ITEMS[it.id] = { it, g, i, label: `Partie ${g.n} (${g.tab}) · étape ${i + 1} · ${it.title}` }; }));
+ITEMS.r0 = { it: RAPPEL, g: null, i: 0, label: "Accueil · " + RAPPEL.title };
+
+/* ---------- état ---------- */
+const DEF = { fs: 21, theme: null, proj: false, it: {}, itL: {}, mode: "g", view: "accueil", step: {}, x: {} };
+let S = Store.load(DEF);
+["it", "itL", "step", "x"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
+/* ---------- deux versions dans le même fichier : guidée (g) ou exigeante (l) ---------- */
+{ const q = new URLSearchParams(location.search).get("version"); if (q === HOME.vers.l.q || q === "lycee" || q === "experte") S.mode = "l"; else if (q === HOME.vers.g.q || q === "guidee") S.mode = "g"; else if (S.mode !== "l") S.mode = "g"; }
+const EXP = () => S.mode === "l";
+const IT = () => EXP() ? S.itL : S.it;
+const ALLIT = [RAPPEL, ...GROUPS.flatMap(g => g.items)];
+ALLIT.forEach(it => { it.G = { parts: it.parts, hints: it.hints, pre: it.pre, intro: it.intro, corr: it.corr }; });
+function applyMode() { ALLIT.forEach(it => Object.assign(it, it.G, EXP() && it.L ? it.L : {})); document.documentElement.classList.toggle("exp", EXP()); }
+applyMode();
+const VX = () => HOME.vers[EXP() ? "l" : "g"], VNAME = () => VX().name;
+const save = () => Store.save(S);
+const scorable = p => p.t !== "text";
+function itState(id) { if (!IT()[id]) IT()[id] = { v: {}, hints: 0, crit: {} }; return IT()[id]; }
+const pw = p => p.t === "redac" ? p.crit.length : 1;
+const itemMax = it => it.parts.filter(scorable).reduce((n, p) => n + pw(p), 0);
+const rpts = r => r ? (r.pts !== undefined ? r.pts : r.ok ? 1 : 0) : 0;
+const corrShown = st => !!(st && st.first && (st.lastOk || (st.tries || 0) >= 2));
+function status(it) { const st = IT()[it.id]; if (!st || !st.first) return ["", "à faire"]; if (!itemMax(it)) return ["✓", "rédigé"]; return st.first.pts === st.first.max ? ["✓", "réussi au premier essai"] : ["◐", st.first.pts + "/" + st.first.max + " au premier essai"]; }
+
+/* ---------- vérification ---------- */
+const stripUnit = s => String(s === undefined || s === null ? "" : s).replace(/[\s  ]*[a-zA-Zéèµ°%²³₂][\sa-zA-Zéèµ°%²³₂.\/  ]*$/, "");
+const nzT = s => String(s === undefined || s === null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/Œ/g, "Oe").replace(/[’`]/g, "'").replace(/\s+/g, " ").trim();
+const nWords = s => (String(s || "").match(/[A-Za-zÀ-ÿ0-9]+/g) || []).length;
+const critHit = (c, T) => { const n = T.toLowerCase(); return [].concat(c.re).every(x => typeof x === "function" ? x(T, n) : x.test(n)); };
+const GK = Object.assign({ vois: "Je vois", sais: "Je sais", deduis: "J'en déduis" }, HOME.gk || {});
+function checkPart(p, val, self) {
+  if (p.t === "phase") { const v = val || {}; if (p.rows.some((r, i) => v[i] === undefined)) return { ok: false, empty: true, msg: "Dessine chaque Lune (touche « Rien d'éclairé » si aucune partie éclairée n'est visible)." }; const bad = p.rows.filter((r, i) => v[i] !== r.a).length; return bad ? { ok: false, msg: `✗ ${bad} Lune(s) à corriger (marquées ✗).` } : { ok: true, msg: "✓ Toutes les Lunes sont justes." }; }
+  if (p.t === "redac") {
+    const T = nzT(val), min = p.min || 12;
+    if (!T) return { ok: false, empty: true, pts: 0, msg: "Réponse rédigée manquante." };
+    if (nWords(val) < min) return { ok: false, empty: true, pts: 0, msg: `Réponse rédigée trop courte : écris au moins ${min} mots, en phrases complètes.` };
+    const auto = p.crit.map(c => critHit(c, T)), hits = auto.map((h, i) => h || !!(self && self[i])), n = hits.filter(Boolean).length;
+    const cats = Object.keys(GK).filter(g => p.crit.some(c => c.g === g)).map(g => `${GK[g].toLowerCase()} ${p.crit.filter((c, i) => c.g === g && hits[i]).length}/${p.crit.filter(c => c.g === g).length}`).join(" · ");
+    return { ok: n === hits.length, pts: n, hits, auto, msg: n === hits.length ? `✓ ${n}/${n} éléments attendus repérés dans ta réponse.` : `◐ ${n}/${hits.length} éléments attendus repérés (${cats}).` };
+  }
+  if (p.t === "list") {
+    const n = nzT(val).toLowerCase(); if (!n) return { ok: false, empty: true, msg: "Réponse manquante." };
+    const found = p.need.filter(x => x.re.test(n)).length, extra = (p.bad || []).filter(x => x.re.test(n)).length;
+    if (found === p.need.length && !extra) return { ok: true, msg: `✓ Juste : ${found} élément(s) attendu(s), aucun en trop.` };
+    return { ok: false, msg: "✗ Pas encore : " + [`${found}/${p.need.length} élément(s) attendu(s) repéré(s)`, extra ? `${extra} élément(s) cité(s) à tort` : ""].filter(Boolean).join(" · ") + "." };
+  }
+  if (p.t === "word") {
+    const r = fuzzy(val, p.ans); if (r.empty) return { ok: false, empty: true, msg: "Réponse manquante." };
+    if (r.ok) return { ok: true, msg: (r.typo || (p.spell && normTxt(val) !== normTxt(p.ans[0]))) ? `✓ Juste. Orthographe exacte : « ${p.ans[0]} ».` : "✓ Juste." };
+    for (const [alts, m] of (p.err || [])) if (fuzzy(val, alts).ok) return { ok: false, msg: "✗ Faux. " + m };
+    return { ok: false, msg: "✗ Pas encore : réfléchis encore, puis utilise un coup de pouce si besoin." };
+  }
+  if (p.t === "num") {
+    if (val === undefined || String(val).trim() === "") return { ok: false, empty: true, msg: "Réponse manquante." };
+    let v = parseNum(val); if (!Number.isFinite(v)) v = parseNum(stripUnit(val));
+    if (!Number.isFinite(v)) { const wv = ({ deux: 2, quatre: 4, huit: 8 })[normTxt(val)]; if (wv !== undefined) v = wv; }
+    if (!Number.isFinite(v)) return { ok: false, msg: "✗ Écris un nombre (la virgule est acceptée)." };
+    const A = [].concat(typeof p.ans === "function" ? p.ans() : p.ans);
+    if (A.some(a => near(v, a, p.tol || 0, 0))) return { ok: true, msg: "✓ Juste." };
+    for (const [f, m] of (p.err || [])) if (f(v)) return { ok: false, msg: "✗ Faux. " + m };
+    return { ok: false, msg: "✗ Pas encore : vérifie ta lecture ou ton calcul." };
+  }
+  if (p.t === "choice") { if (val === undefined || val === null) return { ok: false, empty: true, msg: "Choisis une réponse." }; return val === p.a ? { ok: true, msg: "✓ Juste." } : { ok: false, msg: "✗ Faux. " + ((p.no && p.no[val]) || "Ce n'est pas la bonne proposition.") }; }
+  if (p.t === "multi") { const s = (val || []).slice().sort().join(","); if (!s) return { ok: false, empty: true, msg: "Choisis au moins une réponse." }; return s === p.a.slice().sort().join(",") ? { ok: true, msg: "✓ Juste." } : { ok: false, msg: "✗ Pas encore : il y a " + p.a.length + " bonnes réponses." }; }
+  if (p.t === "match") { const v = val || {}; if (p.rows.some((r, i) => v[i] === undefined)) return { ok: false, empty: true, msg: "Complète chaque ligne." }; const bad = p.rows.filter((r, i) => v[i] !== i).length; return bad ? { ok: false, msg: `✗ ${bad} étiquette(s) mal placée(s) (marquées ✗).` } : { ok: true, msg: "✓ Tout est bien relié." }; }
+  if (p.t === "rows") { const v = val || {}; if (p.rows.some((r, i) => v[i] === undefined)) return { ok: false, empty: true, msg: "Réponds à chaque ligne." }; const bad = p.rows.filter((r, i) => v[i] !== r.a).length; return bad ? { ok: false, msg: `✗ ${bad} ligne(s) à corriger (marquées ✗).` } : { ok: true, msg: "✓ Toutes les lignes sont justes." }; }
+  if (p.t === "order") { const v = val || []; if (v.length < p.keys.length) return { ok: false, empty: true, msg: "Place toutes les images." }; const bad = v.filter((x, i) => x !== i).length; return bad ? { ok: false, msg: `✗ ${bad} image(s) mal placée(s) (marquées ✗).` } : { ok: true, msg: "✓ Ordre juste." }; }
+  if (p.t === "shot") {
+    if (val === undefined || val === null) return { ok: false, empty: true, msg: "Photo manquante." };
+    const w = SHOTWIN[p.ph]; if (val >= w[0] && val <= w[1]) return { ok: true, msg: "✓ Bonne photo." };
+    const other = Object.entries(SHOTWIN).find(([k, x]) => k !== p.ph && val >= x[0] && val <= x[1]);
+    const NM = { pro: "la prophase : les chromosomes sont visibles, mais pas encore alignés", meta: "la métaphase : les chromosomes sont alignés au milieu", ana: "l'anaphase : les bâtonnets sont en train de s'écarter", telo: "la télophase : les bâtonnets sont déjà arrivés aux pôles" };
+    if (other) return { ok: false, msg: "✗ Faux. Ta photo montre " + NM[other[0]] + "." };
+    return { ok: false, msg: val < 0.3 ? "✗ Trop tôt : les chromosomes ne sont pas encore bien visibles." : val > 0.8 ? "✗ Trop tard : la cellule est déjà en train de se couper en deux." : "✗ Presque : ta photo est prise entre deux étapes. Avance ou recule un peu." };
+  }
+  if (p.t === "task") { const r = p.done(); return r.ok ? { ok: true, msg: "✓ " + p.okMsg } : { ok: false, empty: true, msg: "Termine d'abord la manipulation." }; }
+  if (p.t === "loop") { const v = val || []; if (v.length < p.items.length) return { ok: false, empty: true, msg: "Place toutes les étiquettes." }; const bad = v.filter((x, i) => x !== i).length; return bad ? { ok: false, msg: `✗ ${bad} étiquette(s) mal placée(s) (marquées ✗).` } : { ok: true, msg: "✓ Boucle juste." }; }
+  return { ok: true, msg: "" };
+}
+function order(key, n) { const base = Array.from({ length: n }, (_, i) => i); let h = 7; for (const c of key) h = (h * 31 + c.charCodeAt(0)) & 0x7fffffff; let r = shuffle(base, h); if (r.every((x, i) => x === i)) r = r.reverse(); return r; }
+
+/* ---------- documents ---------- */
+function docHTML(d) {
+  return `<figure class="doc" style="margin:0"><figcaption class="dh"><span>${d.title}</span>${d.sim ? `<span class="sim">⚠ ${d.sim}</span>` : ""}</figcaption><div class="db">${d.html || ""}${d.w ? `<div data-w="${d.w}"></div>` : ""}${d.fig ? `<div class="figbox" data-fig="${d.fig}"></div>` : ""}${d.cap ? `<p class="cap">${d.cap}</p>` : ""}</div></figure>`;
+}
+function mountFigs(root) { $$("[data-w]", root).forEach(el => { if (el.dataset.mounted) return; el.dataset.mounted = "1"; WID[el.dataset.w](el); }); }
+
+/* ---------- navigation ---------- */
+const VIEWS = ["accueil", ...GROUPS.map(g => g.id), "bilan"];
+const grp = id => GROUPS.find(g => g.id === id);
+function gScore(g) { let pts = 0, max = 0, done = 0; g.items.forEach(it => { const st = IT()[it.id]; max += itemMax(it); if (st && st.first) { pts += st.first.pts; done++; } }); return { pts, max, done, n: g.items.length }; }
+function tabs() {
+  $("#tabs").innerHTML = VIEWS.map(v => {
+    if (v === "accueil") return `<button class="tab" type="button" data-v="accueil">Accueil</button>`;
+    if (v === "bilan") return `<button class="tab" type="button" data-v="bilan">Bilan</button>`;
+    const g = grp(v), sc = gScore(g);
+    return `<button class="tab" type="button" data-v="${v}">${g.icon} ${g.n} · ${g.tab}<span class="dot" aria-label="${sc.done} étape(s) faite(s) sur ${sc.n}">${sc.done}/${sc.n}</span></button>`;
+  }).join("");
+  $$("#tabs .tab").forEach(b => { b.onclick = () => go(b.dataset.v); if (b.dataset.v === S.view) b.setAttribute("aria-current", "page"); });
+  const tx = $("#tabx"); if (tx) { tx.innerHTML = `<button type="button" class="vchip" aria-label="${VNAME()} : changer de version">${VX().icon}<span class="vl"> ${VX().short}</span></button>`; tx.firstChild.onclick = () => { go("accueil"); const n = $("#vers"); if (n) { n.scrollIntoView({ block: "center" }); const b = $("[aria-checked='true']", n); if (b) b.focus(); } }; }
+}
+function setMode(m) { if (m === S.mode) return; S.mode = m; save(); applyMode(); go("accueil", true); const b = $(`#vers [data-mode="${m}"]`); if (b) b.focus(); }
+function go(v, noScroll) {
+  if (!VIEWS.includes(v)) v = "accueil";
+  S.view = v; save(); tabs();
+  if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) {} }
+  const m = $("#main");
+  if (v === "accueil") renderHome(m); else if (v === "bilan") renderBilan(m); else renderGroup(m, grp(v));
+  if (!noScroll) window.scrollTo(0, 0);
+  const cur = $("#tabs [aria-current]"); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+/* ---------- accueil ---------- */
+function renderHome(m) {
+  m.innerHTML = `<section class="view">
+    <div class="panel"><p class="kicker">${HOME.kicker}</p><h2 class="sec-title">${HOME.title}</h2>
+      <p>${nb(HOME.intro)}</p>
+      <div class="box info"><p class="lab">ℹ ${HOME.lab}</p><p><b>${nb(PROBLEM)}</b></p><p>${nb(HOME.goal)}</p></div>
+      <div class="box warn"><p class="lab">⚠ Le savais-tu ?</p><p>${nb(HOME.fact)}</p></div></div>
+    <div class="panel" id="vers"><p class="kicker">Choisis ta version</p>
+      <div class="vers" role="radiogroup" aria-label="Version de l'activité">
+        <button class="card-btn" type="button" role="radio" aria-checked="${!EXP()}" data-mode="g"><span class="t">${HOME.vers.g.icon} ${HOME.vers.g.name} ${!EXP() ? `<span class="chip ok">✓ choisie</span>` : ""}</span><span class="m">${HOME.vers.g.desc}</span></button>
+        <button class="card-btn" type="button" role="radio" aria-checked="${EXP()}" data-mode="l"><span class="t">${HOME.vers.l.icon} ${HOME.vers.l.name} ${EXP() ? `<span class="chip ok">✓ choisie</span>` : ""}</span><span class="m">${HOME.vers.l.desc}</span></button>
+      </div>
+      <p class="lead">Tu peux changer de version à tout moment : tes manipulations sont conservées, et chaque version garde ses réponses et son score.</p></div>
+    <article class="panel itemroot" id="item"></article>
+    <div><p class="kicker">${HOME.parts}</p><div class="grid-cards" style="margin-top:.5rem">${GROUPS.map(g => { const sc = gScore(g); return `<button class="card-btn" type="button" data-go="${g.id}"><span class="kicker">Partie ${g.n}</span><span class="t">${g.icon} ${g.title}</span><span class="m">${g.sub}</span><span class="row" style="gap:.3rem"><span class="chip ${sc.done === sc.n ? "ok" : sc.done ? "mid" : ""}">${sc.done}/${sc.n} étapes</span>${g.items.map(it => `<span aria-hidden="true">${LV[it.lvl][2]}</span>`).join("")}</span></button>`; }).join("")}</div></div>
+    <div class="panel"><p class="kicker">Mode d'emploi</p>
+      <ul class="ul">
+        <li>Fais les parties <b>dans l'ordre</b>, de 1 à ${GROUPS.length}${HOME.dur ? " : " + HOME.dur : ""}.</li>
+        <li>Chaque étape contient une <b>manipulation</b> ou une <b>animation</b> : réalise-la avant de répondre.</li>
+        ${EXP() ? (HOME.howL || `<li>Rédige en phrases complètes, avec la méthode <b>je vois → je sais → j'en déduis</b>. Touche <b>Vérifier</b> : l'application repère les éléments attendus dans ta réponse (un point par élément). Seul le premier essai compte, puis tu complètes librement.</li>
+        <li>Le repérage est automatique (mots-clés) : ton professeur lit tes réponses rédigées dans ton bilan.</li>`) : `<li>Touche <b>Vérifier</b> : la correction est immédiate. Seul le premier essai compte, puis tu corriges librement.</li>`}
+        <li>Bloqué ? Trois <b>coups de pouce</b> s'affichent un par un.</li>
+        <li>À la fin, l'onglet <b>Bilan</b> affiche le bilan de l'activité et te permet de télécharger ton résultat.</li>
+      </ul></div>
+  </section>`;
+  $$("[data-go]", m).forEach(b => b.onclick = () => go(b.dataset.go));
+  $$("[data-mode]", m).forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  renderItem(RAPPEL, $("#item"));
+}
+
+/* ---------- vue d'un atelier ---------- */
+function indDone(ind) { return ind.items.every(id => { const st = IT()[id]; return st && st.first && (st.lastOk || !itemMax(ITEMS[id].it)); }); }
+function renderGroup(m, g) {
+  const k = Math.max(0, Math.min(g.items.length - 1, S.step[g.id] || 0)), it = g.items[k], gi = GROUPS.indexOf(g);
+  m.innerHTML = `<section class="view"><div><p class="kicker">Partie ${g.n} · ${VNAME()}</p><h2 class="sec-title">${g.icon} ${g.title}</h2><p class="lead">${g.sub}</p></div>
+    ${(g.inds || []).length ? `<div class="panel"><p class="kicker">Indicateurs de réussite</p><ul class="inds">${g.inds.map((d, i) => { const ok = indDone(d); return `<li class="${ok ? "done" : ""}"><span class="bx" aria-hidden="true">${ok ? "✓" : ""}</span><span><b>${i + 1}.</b> ${d.t} <span class="st">${ok ? "✓ fait" : "à faire · étape" + (d.items.length > 1 ? "s " : " ") + d.items.map(id => ITEMS[id].i + 1).join(" et ")}</span></span></li>`; }).join("")}</ul></div>` : ""}
+    <div class="stepper" role="group" aria-label="Étapes">${g.items.map((x, i) => { const s = status(x); return `<button type="button" data-s="${i}" ${i === k ? 'aria-current="step"' : ""} aria-label="Étape ${i + 1}, ${LV[x.lvl][0].split(" ")[1]}, ${s[1]}">${i + 1} <span aria-hidden="true">${LV[x.lvl][2]}</span>${s[0] ? `<span aria-hidden="true">${s[0]}</span>` : ""}</button>`; }).join("")}</div>
+    <article class="panel itemroot" id="item"></article>
+    <div class="row" id="navx"></div></section>`;
+  $$(".stepper button", m).forEach(b => b.onclick = () => { S.step[g.id] = +b.dataset.s; save(); renderGroup(m, g); window.scrollTo(0, 0); });
+  renderItem(it, $("#item"));
+  const nx = $("#navx"), nextG = GROUPS[gi + 1];
+  nx.innerHTML = `${k > 0 ? `<button class="btn ghost" type="button" data-p>← Étape ${k}</button>` : ""}${k < g.items.length - 1 ? `<button class="btn" type="button" data-n>Étape ${k + 2} →</button>` : nextG ? `<button class="btn" type="button" data-c>${nextG.icon} Partie ${nextG.n} →</button>` : `<button class="btn" type="button" data-b>Voir mon bilan →</button>`}`;
+  const st = d => { S.step[g.id] = k + d; save(); renderGroup(m, g); window.scrollTo(0, 0); };
+  const a = $("[data-p]", nx); if (a) a.onclick = () => st(-1);
+  const b = $("[data-n]", nx); if (b) b.onclick = () => st(1);
+  const c = $("[data-c]", nx); if (c) c.onclick = () => go(nextG.id);
+  const d = $("[data-b]", nx); if (d) d.onclick = () => go("bilan");
+}
+function refreshChrome(it) {
+  tabs(); const g = ITEMS[it.id].g; if (!g) return;
+  $$(".stepper button").forEach((b, i) => { const x = g.items[i], s = status(x); b.innerHTML = `${i + 1} <span aria-hidden="true">${LV[x.lvl][2]}</span>${s[0] ? `<span aria-hidden="true">${s[0]}</span>` : ""}`; b.setAttribute("aria-label", `Étape ${i + 1}, ${LV[x.lvl][0].split(" ")[1]}, ${s[1]}`); });
+  if (0) $$(".inds li").forEach((li, i) => { const d = g.inds[i], ok = indDone(d); li.classList.toggle("done", ok); $(".bx", li).textContent = ok ? "✓" : ""; $(".st", li).textContent = ok ? "✓ fait" : "à faire · étape" + (d.items.length > 1 ? "s " : " ") + d.items.map(id => ITEMS[id].i + 1).join(" et "); });
+}
+
+/* ---------- une étape ---------- */
+let CUR = null;
+function refreshTasks() { if (!CUR || !document.body.contains(CUR.root)) return; CUR.it.parts.forEach((p, k) => { if (p.t === "task") { const n = $(`.part[data-k="${k}"] [data-task]`, CUR.root); if (n) n.innerHTML = p.done().msg; } }); }
+function renderItem(it, root) {
+  CUR = { it, root };
+  const id = it.id, st = itState(id), lvl = LV[it.lvl], locked = it.pre && st.pre === undefined;
+  root.innerHTML = `<p class="lv ${lvl[1]}">${lvl[0]}</p><h3 class="item-title">${it.title}</h3>${it.intro ? `<p>${it.intro}</p>` : ""}${(it.docs || []).map(docHTML).join("")}
+    ${it.pre ? `<div class="hypo" id="hypo"></div>` : ""}
+    ${it.live ? `<figure class="doc" style="margin:0"><figcaption class="dh"><span>${it.liveTitle}</span></figcaption><div class="db"><div class="figbox" id="livefig"></div></div></figure>` : ""}
+    ${it.widget ? `<figure class="doc" style="margin:0"><figcaption class="dh"><span>${it.widget.title}</span>${it.widget.sim ? `<span class="sim">⚠ ${it.widget.sim}</span>` : ""}</figcaption><div class="db" id="wz">${locked ? `<p class="locked">🔒 Donne d'abord ton hypothèse : la manipulation se débloque ensuite.</p>` : ""}</div></figure>` : ""}
+    <div class="parts ${it.parts.every(p => p.t === "shot") ? "grid4" : ""}" style="display:grid;gap:.9rem" ${locked ? "hidden" : ""}>${it.parts.map((p, k) => `<div class="part" data-k="${k}"></div>`).join("")}</div>
+    <div class="row acts" ${locked ? "hidden" : ""}></div><div class="gfb" aria-live="polite"></div>
+    <div class="hints hz"></div><div class="after" style="display:grid;gap:.9rem"></div><div class="unl"></div>`;
+  mountFigs(root);
+  if (it.pre) paintPre(it, root);
+  if (it.widget && !locked) WID[it.widget.w]($("#wz", root));
+  if (it.live) root._live = liveSVG($("#livefig", root), (W, F) => LIVE[it.live](W, F, IT()[id].v));
+  it.parts.forEach((p, k) => renderPart(it, k, root));
+  paintActions(it, root);
+}
+function paintPre(it, root) {
+  const st = IT()[it.id], h = $("#hypo", root), fixed = !!st.first, shown = corrShown(st), pre = it.pre, good = pre.num ? st.pre === pre.n : st.pre === pre.a;
+  const tail = shown && st.pre !== undefined ? `<p class="pfb ${good ? "ok" : ""}">${good ? (pre.yes || "✓ Tu avais raison : ton hypothèse est confirmée.") : (pre.nope || "↻ Tu as révisé ton hypothèse de départ : c'est ainsi que l'on progresse.")}</p>` : fixed ? `<p class="lead">Hypothèse enregistrée.</p>` : st.pre === undefined ? "" : `<p class="lead">Hypothèse enregistrée : tu peux encore la changer avant de vérifier.</p>`;
+  const done = was => { save(); if (was) renderItem(it, root); else paintPre(it, root); };
+  if (pre.num) {
+    h.innerHTML = `<p class="hl" id="preL">🤔 ${pre.label} <span class="ctag">non noté</span></p><div class="row"><input class="inp" id="preN" inputmode="numeric" autocomplete="off" aria-labelledby="preL" value="${st.pre === undefined ? "" : st.pre}" ${fixed ? "disabled" : ""}><span class="unit">${pre.unit || ""}</span>${fixed ? "" : `<button type="button" class="btn" data-preok>Enregistrer mon hypothèse</button>`}</div><p class="pfb bad" id="preE" aria-live="polite"></p>${tail}`;
+    const ok = $("[data-preok]", h), inp = $("#preN", h);
+    const reg = () => { const v = parseNum(inp.value); if (!Number.isFinite(v) || v < 1 || v !== Math.round(v)) { $("#preE", h).textContent = "Écris un nombre entier."; return; } const was = st.pre === undefined; st.pre = v; done(was); const n = $(was ? ".parts textarea, .parts input, #wz button" : "[data-preok]", root); if (n) n.focus(); };
+    if (ok) { ok.onclick = reg; inp.addEventListener("keydown", ev => { if (ev.key === "Enter") reg(); }); }
+    return;
+  }
+  h.innerHTML = `<p class="hl">🤔 ${pre.label} <span class="ctag">non noté</span></p><div class="opts" role="radiogroup">${pre.o.map((o, j) => `<button type="button" class="opt" role="radio" aria-checked="${st.pre === j}" data-h="${j}" ${fixed ? "disabled" : ""}><span class="k">${"ABCD"[j]}</span><span>${o}</span></button>`).join("")}</div>${tail}`;
+  $$("[data-h]", h).forEach(b => b.onclick = () => { const was = st.pre === undefined; st.pre = +b.dataset.h; done(was); const n = $(`[data-h="${st.pre}"]`, root); if (n) n.focus(); });
+}
+function renderPart(it, k, root) {
+  const id = it.id, p = it.parts[k], st = IT()[id], box = $(`.part[data-k="${k}"]`, root), v = st.v[k], pid = `${id}-p${k}`;
+  const checked = !!st.checked; const r = checked && scorable(p) ? checkPart(p, v, st.self && st.self[k]) : null;
+  let h = `<p class="pl" id="${pid}-l"><span class="muted">${k + 1}.</span> ${p.label} <span class="ctag">${COMPS[p.c || "conn"]}</span></p>${p.th ? `<div class="th" style="max-width:12rem;border-radius:10px;overflow:hidden;background:var(--surface-2)">${thumb(TAUREF[p.th])}</div>` : ""}`;
+  const okc = r ? (r.ok ? "is-ok" : "is-bad") : "";
+  if (p.t === "num") h += `<div class="row"><input id="${pid}" class="inp ${okc}" inputmode="decimal" autocomplete="off" aria-labelledby="${pid}-l" value="${esc(v || "")}"><span class="unit">${p.unit || ""}</span></div>`;
+  if (p.t === "word") h += `<div class="row"><input id="${pid}" class="inp wide ${okc}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="${pid}-l" value="${esc(v || "")}" style="max-width:22rem"></div>`;
+  if (p.t === "choice") h += `<div class="opts" role="radiogroup" aria-labelledby="${pid}-l">${p.o.map((o, j) => { let cls = "", t = ""; if (checked && v === j) { cls = j === p.a ? "is-ok" : "is-bad"; t = j === p.a ? "✓ Juste" : "✗ Faux"; } return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === j}" data-j="${j}"><span class="k">${"ABCD"[j]}</span><span>${o}</span>${t ? `<span class="tag">${t}</span>` : ""}</button>`; }).join("")}</div>`;
+  if (p.t === "multi") h += `<div class="opts" role="group" aria-labelledby="${pid}-l">${p.o.map((o, j) => { const on = (v || []).includes(j); return `<button type="button" class="opt" aria-pressed="${on}" aria-checked="${on}" data-j="${j}"><span class="k" style="border-radius:6px">${on ? "✓" : ""}</span><span>${o}</span></button>`; }).join("")}</div>`;
+  if (p.t === "match") {
+    const cur = v || {}, used = Object.values(cur), ord = order(id + k, p.rows.length); let sel = box._sel; if (sel === undefined || cur[sel] !== undefined) sel = p.rows.findIndex((r, i) => cur[i] === undefined);
+    box._sel = sel;
+    h += `<div class="match">${p.rows.map((r, i) => { const has = cur[i] !== undefined, cls = checked && has ? (cur[i] === i ? "is-ok" : "is-bad") : ""; return `<button type="button" class="mrow ${cls}" data-mi="${i}" aria-pressed="${sel === i}"><span class="me" aria-hidden="true">${r.e}</span><span class="mn">${r.txt}</span><span class="mv ${has ? "has" : ""}">${has ? p.rows[cur[i]].v : "?"}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}</div>
+      <p class="lead">${sel >= 0 ? `${p.ask || "Choisis l'étiquette de"} : <b>${p.rows[sel].txt}</b>` : "Touche une ligne pour changer son étiquette."}</p><div class="chips">${ord.filter(j => !used.includes(j)).map(j => `<button type="button" class="chipb" data-mj="${j}">${p.rows[j].v}</button>`).join("")}</div>`;
+  }
+  if (p.t === "rows") h += `<div class="rows">${p.rows.map((row, i) => { const cur = (v || {})[i]; return `<div class="rowq"><span class="rt">${row.txt}</span><div class="seg" role="group" aria-label="${esc(row.txt)}">${(row.o || p.choices).map((c, j) => { const cls = checked && cur === j ? (j === row.a ? "is-ok" : "is-bad") : ""; return `<button type="button" class="${cls}" aria-pressed="${cur === j}" data-i="${i}" data-j="${j}">${cls === "is-ok" ? "✓ " : cls === "is-bad" ? "✗ " : ""}${c}</button>`; }).join("")}</div></div>`; }).join("")}</div>`;
+  if (p.t === "order") {
+    const ord = order(id + k, p.keys.length), chosen = v || [];
+    h += `<div class="order-list pics">${ord.map(j => { const pos = chosen.indexOf(j); const cls = checked && pos >= 0 ? (pos === j ? "is-ok" : "is-bad") : ""; return `<button type="button" class="order-item ${cls}" data-j="${j}" ${pos >= 0 ? `data-pos="${pos + 1}"` : ""} aria-label="${esc(p.alts[j])}${pos >= 0 ? ", placée en position " + (pos + 1) : ""}"><span class="n">${pos >= 0 ? pos + 1 : ""}</span><span class="th">${thumb(TAUREF[p.keys[j]])}</span>${cls ? `<span class="tag" style="margin-left:auto;font-weight:800">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}</div><div class="row"><button type="button" class="btn ghost" data-clear>Effacer l'ordre</button><span class="lead">Touche une image placée pour la retirer.</span></div>`;
+  }
+  if (p.t === "shot") {
+    const has = v !== undefined && v !== null;
+    h += `<div class="shot"><div class="frame ${has ? "has" : ""} ${okc}">${has ? thumb(v) : "Pas encore de photo"}</div><div class="row"><button type="button" class="btn" data-shot aria-label="${has ? "Refaire la photo" : "Prendre la photo"}">📸 ${has ? "Refaire" : "Photo"}</button></div></div>`;
+  }
+  if (p.t === "loop") {
+    const chosen = v || [], ord = order(id + k, p.items.length), solved = checked && r && r.ok;
+    h += `<div class="loopd"><span class="lhead" aria-hidden="true">▶</span><div class="lslot fixed"><span class="n">1</span><span>${p.start}</span></div>${p.items.map((_, i) => { const j = chosen[i], cls = checked && j !== undefined ? (j === i ? "is-ok" : "is-bad") : ""; return `<div class="larr" aria-hidden="true">↓</div><button type="button" class="lslot ${j !== undefined ? "filled" : ""} ${cls}" data-slot="${i}" ${j === undefined ? "disabled" : ""} aria-label="Case ${i + 2} : ${j !== undefined ? esc(p.items[j]) + ". Toucher pour retirer." : "vide"}"><span class="n">${i + 2}</span><span>${j !== undefined ? p.items[j] : `<span class="muted">…</span>`}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}<p class="lret">↺ ${solved ? p.back + " : retour à la case 1." : "puis retour à la case 1 : la boucle est bouclée."}</p></div>
+      <div class="bank">${ord.filter(j => !chosen.includes(j)).map(j => `<button type="button" class="order-item" data-j="${j}"><span class="n">+</span><span>${p.items[j]}</span></button>`).join("")}</div><p class="lead">Touche une étiquette pour la placer dans la première case libre. Touche une case remplie pour la vider.</p>`;
+  }
+  if (p.t === "task") h += `<p class="task ${okc}" data-task>${p.done().msg}</p>`;
+  if (p.t === "phase") h += `<div class="phg">${p.rows.map((row, i) => { const cur = (v || {})[i], has = cur !== undefined, L = has && (cur & 2), R = has && (cur & 1), cls = checked && has ? (cur === row.a ? "is-ok" : "is-bad") : ""; return `<div class="phr ${cls}" role="group" aria-label="${esc(row.txt)}"><p class="pht">${row.txt}</p><div class="moon ${has ? "" : "unset"}"><button type="button" class="mh l" data-i="${i}" data-b="2" aria-pressed="${!!L}" aria-label="${esc(row.txt)} : moitié gauche, ${L ? "éclairée" : "sombre"}"></button><button type="button" class="mh r" data-i="${i}" data-b="1" aria-pressed="${!!R}" aria-label="${esc(row.txt)} : moitié droite, ${R ? "éclairée" : "sombre"}"></button></div><p class="phd">${has ? PH_TXT[cur] : "Pas encore dessinée"}</p><button type="button" class="btn ghost phz" data-i="${i}" data-b="0" aria-pressed="${has && cur === 0}">🌑 Rien d'éclairé</button>${cls ? `<p class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</p>` : ""}</div>`; }).join("")}</div><p class="lead">Touche une moitié pour l'éclairer ou l'assombrir.</p>`;
+  if (p.t === "list") h += `<div class="row"><input id="${pid}" class="inp wide ${okc}" autocomplete="off" autocapitalize="off" aria-labelledby="${pid}-l" value="${esc(v || "")}" placeholder="${esc(p.ph || "élément 1, élément 2, …")}" style="max-width:none;flex:1 1 16rem"></div><p class="lead">Écris seulement les éléments présents, séparés par des virgules.</p>`;
+  if (p.t === "redac") h += `<textarea id="${pid}" class="inp" aria-labelledby="${pid}-l" placeholder="Rédige ta réponse ici, en phrases complètes…">${esc(v || "")}</textarea><p class="lead wc" data-wc></p>`;
+  if (p.t === "text") h += `<textarea id="${pid}" class="inp" aria-labelledby="${pid}-l" placeholder="Rédige ta réponse ici, en phrases complètes…">${esc(v || "")}</textarea><p class="lead">Après validation : réponse modèle et grille d'auto-évaluation.</p>`;
+  const shownC = corrShown(st);
+  let grid = "";
+  if (p.t === "redac" && r && r.hits) grid = `<ul class="grille">${p.crit.map((c, i) => { const hit = r.hits[i], mine = hit && !r.auto[i]; return `<li class="${hit ? "ok" : "no"}"><span class="gk">${GK[c.g]}</span><span class="gl">${c.lab}</span><span class="gt">${mine ? "✓ validé par toi" : hit ? "✓ repéré" : "✗ non repéré"}</span>${!hit && shownC ? `<button type="button" class="btn ghost gs" data-self="${i}">Ma réponse le contient</button>` : ""}</li>`; }).join("")}</ul>`;
+  h += `<div class="pfbw" aria-live="polite">${r ? `<p class="pfb ${r.ok ? "ok" : p.t === "redac" && !r.empty ? "mid" : "bad"}">${r.msg}</p>` : ""}${grid}</div>`;
+  if (p.t === "redac" && shownC) h += `<div class="box info"><p class="lab">ℹ Réponse modèle</p><p>${p.model}</p></div><p class="lead">Le repérage est automatique (mots-clés) et peut se tromper. Compare ta réponse à la réponse modèle : si un élément marqué ✗ figure bien dans ta réponse, valide-le toi-même. Ton professeur lit ta réponse dans ton bilan.</p>`;
+  box.innerHTML = h;
+  const setV = (val, rerender) => { st.v[k] = val; save(); if (rerender) renderPart(it, k, root); if (root._live) root._live.draw(); };
+  const clear = () => { $$(".is-ok,.is-bad", box).forEach(x => x.classList.remove("is-ok", "is-bad")); const f = $(".pfbw", box); if (f) f.innerHTML = ""; };
+  const refocus = sel => { const n = box.querySelector(sel); if (n) n.focus(); };
+  if (p.t === "redac") { const wc = $("[data-wc]", box), ta = box.querySelector("textarea"), up = () => { const n = nWords(ta.value), min = p.min || 12; wc.textContent = `${n} mot(s) · au moins ${min} mots attendus.`; }; up(); ta.addEventListener("input", up);
+    $$("[data-self]", box).forEach(b => b.onclick = () => { const i = +b.dataset.self; st.self = st.self || {}; st.self[k] = st.self[k] || {}; st.self[k][i] = true; const e = evalItem(it, st); st.lastPts = e.pts; st.lastOk = e.pts === itemMax(it); save(); renderPart(it, k, root); paintActions(it, root); refreshChrome(it); const n = $(`.part[data-k="${k}"] [data-self], .part[data-k="${k}"] textarea`, root); if (n) n.focus(); }); }
+  if (["num", "text", "word", "list", "redac"].includes(p.t)) { const inp = box.querySelector("input,textarea"); inp.addEventListener("input", () => { setV(inp.value, false); clear(); }); if (p.t !== "text" && p.t !== "redac") inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { const b = $(".acts [data-check]", root); if (b) b.click(); } }); }
+  if (p.t === "choice") $$(".opt", box).forEach(b => b.onclick = () => { setV(+b.dataset.j, true); refocus(`.opt[data-j="${b.dataset.j}"]`); });
+  if (p.t === "multi") $$(".opt", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); const j = +b.dataset.j; const i = cur.indexOf(j); if (i >= 0) cur.splice(i, 1); else cur.push(j); setV(cur, true); refocus(`[data-j="${j}"]`); });
+  if (p.t === "match") {
+    $$("[data-mi]", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}); const i = +b.dataset.mi; delete cur[i]; box._sel = i; setV(cur, true); refocus(`[data-mi="${i}"]`); });
+    $$("[data-mj]", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}); const i = box._sel; if (i === undefined || i < 0) return; cur[i] = +b.dataset.mj; box._sel = undefined; setV(cur, true); refocus(".chipb") || refocus(".mrow"); });
+  }
+  if (p.t === "phase") $$("[data-b]", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}), i = +b.dataset.i, bit = +b.dataset.b; cur[i] = bit ? ((cur[i] || 0) ^ bit) : 0; setV(cur, true); refocus(`[data-i="${i}"][data-b="${bit}"]`); });
+  if (p.t === "rows") $$(".seg button", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}); cur[+b.dataset.i] = +b.dataset.j; setV(cur, true); refocus(`[data-i="${b.dataset.i}"][data-j="${b.dataset.j}"]`); });
+  if (p.t === "order") { $$(".order-item", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); const j = +b.dataset.j; const i = cur.indexOf(j); if (i >= 0) cur.splice(i, 1); else cur.push(j); setV(cur, true); refocus(`[data-j="${j}"]`); }); box.querySelector("[data-clear]").onclick = () => setV([], true); }
+  if (p.t === "shot") box.querySelector("[data-shot]").onclick = () => { setV(CELL.tau, true); refocus("[data-shot]"); };
+  if (p.t === "loop") {
+    $$(".bank [data-j]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); cur.push(+b.dataset.j); setV(cur, true); refocus(".bank [data-j]") || refocus(`[data-slot="${cur.length - 1}"]`); });
+    $$("[data-slot]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); cur.splice(+b.dataset.slot, 1); setV(cur, true); refocus(".bank [data-j]"); });
+  }
+}
+
+function evalItem(it, st) { const res = it.parts.map((p, k) => scorable(p) ? checkPart(p, st.v[k], st.self && st.self[k]) : null); return { res, pts: res.reduce((n, r) => n + rpts(r), 0) }; }
+function recopHTML() { return `<div class="recop"><p class="lab">✔ ${HOME.recop}</p>${bilanHTML()}</div>`; }
+
+function paintActions(it, root) {
+  const id = it.id, st = IT()[id]; const acts = $(".acts", root), gfb = $(".gfb", root), hints = $(".hz", root), after = $(".after", root);
+  const max = itemMax(it), hasText = it.parts.some(p => p.t === "text"), shown = corrShown(st);
+  acts.innerHTML = `<button class="btn" type="button" data-check>${max ? "Vérifier" : "Valider ma réponse"}</button>
+    ${st.hints < 3 && !(shown && st.lastOk) ? `<button class="btn ghost" type="button" data-hint>💡 Coup de pouce ${st.hints + 1}/3</button>` : ""}
+    <button class="btn ghost" type="button" data-reset>↺ Recommencer</button>`;
+  hints.innerHTML = it.hints.slice(0, st.hints).map((h, i) => `<p class="hint"><b>Coup de pouce ${i + 1}/3</b> · ${h}</p>`).join("");
+  if (st.first) {
+    const f = st.first;
+    gfb.innerHTML = max ? (st.lastOk ? `<div class="fb ok"><p class="h">✓ Tout est juste${f.pts === f.max ? (st.tries === 1 ? " du premier coup !" : ".") : " (après correction)."}</p><p>Score retenu (premier essai) : ${f.pts}/${f.max}${f.hints ? ` · ${f.hints} coup(s) de pouce avant le premier essai` : ""}.</p></div>`
+      : `<div class="fb bad"><p class="h">✗ ${st.lastPts}/${max} ${it.parts.some(p => pw(p) > 1) ? "point(s)" : "réponse(s) juste(s)"}.</p><p>${shown ? (it.parts.some(p => p.t === "redac") ? "Le corrigé et les réponses modèles sont affichés : complète tes réponses, puis vérifie à nouveau." : "Le corrigé est affiché ci-dessous : corrige les réponses marquées ✗, puis vérifie à nouveau.") : "Corrige les réponses marquées ✗, puis vérifie à nouveau. Le corrigé s'affichera au deuxième essai." + (it.recop ? " Le bilan à recopier est déjà débloqué : il est ci-dessous et dans l'onglet Bilan." : "")} (Score retenu : ${f.pts}/${f.max}, premier essai.)</p></div>`) : `<div class="fb ok"><p class="h">✓ Réponse enregistrée.</p><p>Compare-la à la réponse modèle, puis coche la grille.</p></div>`;
+  } else gfb.innerHTML = "";
+  let a = "";
+  if (shown && it.corr) a += `<div class="corr"><p class="h">Corrigé</p><p>${it.corr}</p>${it.corrx || ""}</div>`;
+  if (0) a += `<div class="panel" style="background:var(--surface-2)"><p class="kicker">Réponse rédigée · auto-évaluation</p><div class="box info"><p class="lab">ℹ Réponse modèle</p><p>${it.model}</p></div><p><b>Coche ce que ta réponse contient :</b></p><div class="crit">${it.crit.map((c, i) => `<button type="button" aria-pressed="${!!st.crit[i]}" data-ci="${i}"><span class="bx">${st.crit[i] ? "✓" : ""}</span><span>${c}</span></button>`).join("")}</div><p class="lead">Auto-évaluation : ${Object.values(st.crit).filter(Boolean).length}/${it.crit.length} critères.</p></div>`;
+  if (st.first && it.recop) a += recopHTML();
+  after.innerHTML = a;
+  const unl = $(".unl", root), ustate = !it.unlock ? "" : (shown && st.lastOk) ? "open" : st.first ? "locked" : "";
+  if (unl.dataset.state !== ustate) {
+    unl.dataset.state = ustate;
+    unl.innerHTML = ustate === "open" ? `<figure class="doc unlock" style="margin:0"><figcaption class="dh"><span>${it.unlock.title}</span>${it.unlock.sim ? `<span class="sim">⚠ ${it.unlock.sim}</span>` : ""}</figcaption><div class="db unlockz"></div></figure>` : ustate === "locked" ? `<p class="locked">🔒 Une simulation se débloque quand toutes les réponses sont justes.</p>` : "";
+    if (ustate === "open") WID[it.unlock.w]($(".unlockz", unl));
+  }
+  $("[data-check]", acts).onclick = () => {
+    const { res, pts } = evalItem(it, st);
+    const empty = res.some(r => r && r.empty);
+    const textEmpty = it.parts.some((p, k) => p.t === "text" && !String(st.v[k] || "").trim());
+    if ((empty || textEmpty) && !st.first) { const why = [...new Set(res.filter(r => r && r.empty && /courte|manipulation/.test(r.msg)).map(r => r.msg))].join(" ");
+      gfb.innerHTML = `<div class="fb neutral"><p class="h">Complète toutes les questions avant de vérifier.</p><p>${why ? why + " " : ""}Le premier essai n'est compté que lorsque tout est rempli.</p></div>`; gfb.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+    st.checked = true; st.lastPts = pts; st.lastOk = pts === max; st.tries = (st.tries || 0) + 1;
+    if (!st.first) st.first = { pts, max, hints: st.hints, parts: res.map(r => r ? !!r.ok : null), pp: res.map(r => r ? rpts(r) : null), txt: it.parts.map((p, k) => p.t === "redac" ? String(st.v[k] || "").trim() : null) };
+    save();
+    it.parts.forEach((p, k) => renderPart(it, k, root)); if (it.pre) paintPre(it, root); paintActions(it, root); refreshChrome(it);
+    const g = $(".gfb", root); if (g && g.scrollIntoView) g.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  const hb = $("[data-hint]", acts); if (hb) hb.onclick = () => { st.hints = Math.min(3, st.hints + 1); save(); paintActions(it, root); const hs = $$(".hz .hint", root); const last = hs[hs.length - 1]; if (last) last.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+  armButton($("[data-reset]", acts), "↺ Recommencer", "Effacer mes réponses ?", () => { const keep = st.first; IT()[id] = { v: {}, hints: 0, crit: {}, pre: st.pre, first: keep, tries: keep ? st.tries : 0, lastOk: false }; save(); renderItem(it, root); refreshChrome(it); });
+  $$(".crit button", after).forEach(b => b.onclick = () => { const i = +b.dataset.ci; st.crit[i] = !st.crit[i]; save(); paintActions(it, root); const nb2 = $(`.after [data-ci="${i}"]`, root); if (nb2) nb2.focus(); });
+}
+
+/* ---------- bilan ---------- */
+function compStats() { const out = {}; Object.keys(COMPS).forEach(k => out[k] = { ok: 0, n: 0 }); Object.values(ITEMS).forEach(({ it }) => { const st = IT()[it.id]; if (!st || !st.first) return; it.parts.forEach((p, k) => { if (!scorable(p)) return; const c = p.c || "conn", w = pw(p); out[c].n += w; out[c].ok += st.first.pp ? (st.first.pp[k] || 0) : st.first.parts[k] ? w : 0; }); }); return out; }
+function missedParts() { const out = []; Object.values(ITEMS).forEach(({ it, label }) => { const st = IT()[it.id]; if (!st || !st.first) return; st.first.parts.forEach((ok, k) => { if (ok === false) out.push(`${label} · question ${k + 1}${it.parts[k] && it.parts[k].t === "redac" && st.first.pp ? ` (réponse rédigée : ${st.first.pp[k]}/${pw(it.parts[k])} éléments repérés)` : ""}`); }); }); return out; }
+const plain = x => String(x).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+function writtenParts() { const out = []; Object.values(ITEMS).forEach(({ it, label }) => { const st = IT()[it.id]; it.parts.forEach((p, k) => { if (p.t !== "redac" && p.t !== "list") return; const v = st && st.v[k] ? String(st.v[k]).trim() : "", f = st && st.first && st.first.txt ? st.first.txt[k] : null; out.push({ label, q: plain(p.label), v, v1: f && f !== v ? f : "", score: p.t === "redac" && st && st.first && st.first.pp ? `${st.first.pp[k]}/${pw(p)} éléments repérés au premier essai` : "" }); }); }); return out; }
+function rScore() { const st = IT().r0; return { pts: st && st.first ? st.first.pts : 0, max: itemMax(RAPPEL), done: st && st.first ? 1 : 0, n: 1 }; }
+function totals() { const r = rScore(); let pts = r.pts, max = r.max, done = r.done, n = 1; GROUPS.forEach(g => { const s = gScore(g); pts += s.pts; max += s.max; done += s.done; n += s.n; }); return { pts, max, done, n }; }
+const gName = g => `Partie ${g.n} · ${g.title}`;
+const recopReady = () => { const st = IT()[HOME.last]; return !!(st && st.first); };
+/* verrou du bilan : seule la dernière étape compte (pas les autres étapes, pas l'autre version) ; il saute dès sa première vérification */
+function lockMsg() {
+  const L = ITEMS[HOME.last], where = `la dernière étape (partie ${GROUPS.length}, étape ${L.i + 1} · ${L.it.title})`;
+  return `🔒 Le bilan se débloque dès que tu as vérifié ${where} une fois. Les autres étapes ne sont pas obligatoires pour l'obtenir.`;
+}
+function bilanText(name) {
+  const T = totals(), cs = compStats(), ms = missedParts(), r = rScore(), clean = x => String(x).replace(/\u00a0|\u202f/g, " ");
+  let t = `${HOME.txt}\n\nRÉSUMÉ DE L'ACTIVITÉ\n${RESUME}\n\nBILAN DE L'ÉLÈVE\nÉlève : ${name || "—"}\nDate : ${today()}\nVersion : ${EXP() ? HOME.vers.l.short.toLowerCase() + " (réponses rédigées ; repérage automatique des éléments attendus, à relire par le professeur)" : HOME.vers.g.short.toLowerCase()}\n\nPoints au premier essai\n- Accueil · ${RAPPEL.title} : ${r.done ? r.pts + "/" + r.max : "—"}\n`;
+  GROUPS.forEach(g => { const s = gScore(g); t += `- ${gName(g)} : ${s.done ? s.pts + "/" + s.max : "—"} (${s.done}/${s.n} étapes faites)\n`; g.items.forEach((it, i) => { const st = IT()[it.id]; t += `    étape ${i + 1} ${LV[it.lvl][2]} ${it.title} : ${st && st.first ? st.first.pts + "/" + st.first.max + (st.first.hints ? ` (${st.first.hints} coup(s) de pouce)` : "") : "—"}\n`; }); });
+  t += `Total : ${T.pts}/${T.max} (${T.done}/${T.n} étapes faites)\n\nBilan par compétence (premier essai)\n`; Object.entries(COMPS).forEach(([k, lab]) => { const c = cs[k]; t += `- ${lab} : ${c.n ? c.ok + "/" + c.n : "—"}\n`; });
+  t += `\nQuestions ratées au premier essai (${ms.length})\n${ms.length ? ms.map(x => "- " + x).join("\n") : "- aucune"}\n`;
+  if (EXP()) { const w = writtenParts(); t += `\nMES RÉPONSES RÉDIGÉES (${w.filter(x => x.v).length}/${w.length})\n` + w.map(x => `\n${x.label}\nQuestion : ${x.q}\n${x.v1 ? "Réponse au premier essai : " + x.v1 + "\nRéponse finale : " : "Réponse : "}${x.v || "—"}${x.score ? "\n(" + x.score + ")" : ""}\n`).join(""); }
+  return clean(t + "\n" + HOME.extra() + `\n${SIGN}\n`);
+}
+function renderBilan(m) {
+  const T = totals(), cs = compStats(), ms = missedParts(), r = rScore();
+  m.innerHTML = `<section class="view"><div><p class="kicker">Bilan</p><h2 class="sec-title">Mon bilan de l'activité</h2><p class="lead"><b>${VNAME()}</b> · points comptés au premier essai. ${T.done}/${T.n} étapes faites.</p></div>
+    <div class="panel"><h3>${HOME.recop}</h3>${recopReady() ? recopHTML() : `<p class="locked">${lockMsg()}</p><div class="row"><button class="btn" type="button" id="goD2">🧩 Aller à la dernière étape</button></div>`}</div>
+    <div class="panel"><h3>${HOME.extraTitle || "Mes tableaux"}</h3>${HOME.extraHTML()}</div>
+    <div class="panel"><p class="score-big">${T.pts}/${T.max}</p><div class="bar" aria-hidden="true"><i style="width:${T.max ? T.pts / T.max * 100 : 0}%"></i></div></div>
+    <div class="panel"><h3>Par partie</h3><div class="tablewrap"><table class="t"><thead><tr><th>Partie</th><th>Étapes faites</th><th>Points (premier essai)</th></tr></thead><tbody><tr><td>Accueil · ${RAPPEL.title}</td><td class="n">${r.done}/1</td><td class="n">${r.done ? r.pts + "/" + r.max : "—"}</td></tr>${GROUPS.map(g => { const s = gScore(g); return `<tr><td>${g.icon} ${gName(g)}</td><td class="n">${s.done}/${s.n}</td><td class="n">${s.done ? s.pts + "/" + s.max : "—"}</td></tr>`; }).join("")}</tbody></table></div></div>
+    <div class="panel"><h3>Par compétence</h3><div class="comps">${Object.entries(COMPS).map(([k, lab]) => { const c = cs[k]; const q = c.n ? c.ok / c.n : 0; return `<div class="comp"><div class="row" style="justify-content:space-between"><span>${lab}</span><b class="num">${c.n ? c.ok + "/" + c.n : "—"}</b></div><div class="bar" aria-hidden="true"><i style="width:${q * 100}%"></i></div></div>`; }).join("")}</div></div>
+    <div class="panel"><h3>Questions ratées au premier essai</h3>${ms.length ? `<ul class="ul">${ms.map(x => `<li>${x}</li>`).join("")}</ul>` : "<p>Aucune pour l'instant.</p>"}</div>
+    ${EXP() ? `<div class="panel"><h3>Mes réponses rédigées</h3><p class="lead">Ton professeur les lit dans ton bilan : le repérage automatique ne remplace pas sa lecture.</p><div class="redlist">${writtenParts().map(x => `<div class="red"><p class="rq">${esc(x.label)}</p><p class="lead">${esc(x.q)}</p>${x.v1 ? `<p class="lead">Premier essai</p><p class="rv">${esc(x.v1)}</p><p class="lead">Réponse finale</p>` : ""}<p class="rv">${x.v ? esc(x.v) : "—"}</p>${x.score ? `<p class="lead">${x.score}</p>` : ""}</div>`).join("")}</div></div>` : ""}
+    <div class="panel"><h3>Transmettre mon bilan</h3><p class="lead">Le fichier contient le résumé de l'activité (avec le bilan), tes tableaux, tes points par partie et par compétence${EXP() ? ", tes réponses rédigées" : ""} et les questions ratées au premier essai.</p><div id="bt"></div></div>
+    <div class="panel"><h3>Recommencer</h3><p class="lead">Efface toutes les réponses (des deux versions) et toutes les manipulations de cette activité sur cet appareil.</p><div class="row"><button class="btn ghost" type="button" id="reset">Tout effacer</button></div></div></section>`;
+  const gd = $("#goD2"); if (gd) gd.onclick = () => { S.step[HOME.lastG] = HOME.lastK; save(); go(HOME.lastG); };
+  renderBilanTools($("#bt"), bilanText, name => `<p class="kicker">Bilan à montrer au professeur</p><h2>${esc(name || "Élève")}</h2><p>${HOME.short} · ${VNAME()} · ${today()}</p>${GROUPS.map(g => { const s = gScore(g); return `<div class="line"><span>${g.icon} ${gName(g)}</span><b class="num">${s.done ? s.pts + "/" + s.max : "—"} <span style="font-weight:400">(${s.done}/${s.n} étapes)</span></b></div>`; }).join("")}<div class="line"><span><b>Total (premier essai)</b></span><b class="num">${T.pts}/${T.max}</b></div><div class="line"><span>Questions ratées au premier essai</span><b class="num">${ms.length}</b></div><div class="line"><span>Bilan de l'activité</span><b>${recopReady() ? "✓ débloqué" : "pas encore"}</b></div>`, HOME.slug);
+  armButton($("#reset"), "Tout effacer", "Confirmer l'effacement ?", () => { S.it = {}; S.itL = {}; S.step = {}; S.x = {}; save(); go("accueil"); });
+}
+
+/* ---------- démarrage ---------- */
+Display.init(S, save);
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== S.view && VIEWS.includes(h)) go(h); });
+go(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (S.view || "accueil"), true);
+
+</script>
+<footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>

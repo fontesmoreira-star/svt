@@ -1,0 +1,13 @@
+/* ---------- 5e EIST · Mission 7 · Activité 2 · Le trajet de l'amidon (complète lune.css et chloro.css) ---------- */
+.ana{display:grid;gap:.6rem}
+.anac{border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:var(--surface)}
+.anac .hl{margin:0 0 .3rem}
+.anb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem;align-items:center;margin:.3rem 0;font-size:.95rem}
+.anb .bt{grid-column:1 / -1;height:.9rem;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.anb .bt i{display:block;height:100%;background:var(--accent)}
+.anb .bq{text-align:right}
+.pinleg{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.25rem;font-size:.95rem}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff7d6;border:2px solid #8a6500;color:#3d2b00;margin-right:.3rem}
+[data-v][aria-pressed="true"],[data-o][aria-pressed="true"],[data-s][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sevt td,.sevt th{overflow-wrap:anywhere}
+@media (max-width:600px){.sevt th,.sevt td{padding:.3rem .35rem;font-size:.8rem;line-height:1.25}}
