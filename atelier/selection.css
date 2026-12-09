@@ -1,0 +1,35 @@
+/* ---------- 2nde SVT · Chapitre 3 · Activité 5 · La sélection naturelle ---------- */
+.simw{color:var(--warn);font-weight:700}
+.readout{margin:0;font-size:.95rem;min-height:1.5em}
+.mleg{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.9rem;color:var(--muted);margin:.2rem 0}
+.mleg span{display:inline-flex;align-items:center;gap:.35rem}
+.sq{display:inline-block;width:1rem;height:1rem;border-radius:4px;vertical-align:-.15rem;margin-right:.3rem;flex:none}
+.mleg .sq{margin-right:0}
+.task{border-radius:12px;background:var(--surface-2);padding:.6rem .8rem;font-weight:700;font-size:.92rem;border:1.5px dashed var(--line)}
+.task.is-ok{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.doc .ul{margin:0}
+.figbox{width:100%;touch-action:manipulation}
+.figbox svg{display:block}
+.fit table.t{table-layout:fixed}
+.fit table.t td,.fit table.t th{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;padding:.35rem .45rem}
+@media (max-width:560px){.fit table.t{font-size:.82rem}}
+.db .seg{display:flex}
+.db .seg button{flex:1 1 auto;padding:0 .6rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+details.tbl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+/* simulateur */
+.pg-top{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;background:#20343a;color:#e9f4f5;border-radius:10px;padding:.45rem .8rem}
+/* jeu de survie */
+.fnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem}
+.fcard{border:1.5px solid var(--line);border-radius:12px;padding:.5rem .6rem;background:var(--surface);display:grid;gap:.3rem}
+.fcard .kicker{margin:0}
+.fseg .seg{display:flex;flex-wrap:nowrap;width:100%}
+.fseg .seg button{flex:1 1 0;min-width:0;padding:0 .3rem;font-size:.86rem;min-height:48px;line-height:1.1}
+.evb{min-height:3.2rem}
+.evc{display:flex;gap:.7rem;align-items:center;border-radius:12px;padding:.5rem .8rem;background:var(--surface-2);border:1.5px solid var(--line)}
+.evc.ok{border-color:var(--ok);background:var(--ok-soft)}
+.evc.bad{border-color:var(--bad);background:var(--bad-soft)}
+.evi{font-size:2rem;line-height:1}
+.jeu-g .seg{display:flex;flex-wrap:wrap}
+.jeu-g .seg button{flex:1 1 22%;min-width:5.5rem}
+.mleg svg{display:inline-block;vertical-align:middle}
