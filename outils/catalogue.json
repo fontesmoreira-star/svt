@@ -667,6 +667,12 @@
          "tag": "Activité 5 · jeu de simulation",
          "titre": "La sélection naturelle : survivre un million d'années",
          "desc": "Jeu de survie : trois fondateurs d'une espèce imaginaire (pelage, silhouette, pattes, cou) face à un million d'années d'événements tirés au hasard, journal et courbes des allèles. Vague de froid à la loupe (compter, calculer des fréquences), puis la phalène du bouleau de 1848 à 2000 : oiseaux prédateurs, écorces noircies puis éclaircies. Comparaison jeu/réalité et définition de la sélection naturelle. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "drepanocytose-paludisme.html",
+         "tag": "Activité 5.1 · logiciel et simulation",
+         "titre": "La sélection naturelle chez l'être humain : drépanocytose et paludisme",
+         "desc": "Comparateur de séquences inspiré de Geniegen2 (chaînes β et allèles HbA / HbS : une substitution, GAG → GTG, Glu → Val), globules rouges qui se déforment en faucille quand le dioxygène baisse (trois génotypes), carte de l'Afrique comparant paludisme et allèle HbS, simulateur de sélection sur 100 générations avec ou sans paludisme. Deux versions : guidée ou exigeante."
         }
        ]
       },
@@ -1071,6 +1077,12 @@
          "tag": "En classe · Activité 5 · jeu de simulation",
          "titre": "La sélection naturelle : survivre un million d'années",
          "desc": "Jeu de survie : trois fondateurs d'une espèce imaginaire (pelage, silhouette, pattes, cou) face à un million d'années d'événements tirés au hasard, journal et courbes des allèles. Vague de froid à la loupe (compter, calculer des fréquences), puis la phalène du bouleau de 1848 à 2000 : oiseaux prédateurs, écorces noircies puis éclaircies. Comparaison jeu/réalité et définition de la sélection naturelle. Deux versions : guidée ou exigeante."
+        },
+        {
+         "chemin": "2nde/theme-1/forces-evolutives/drepanocytose-paludisme.html",
+         "tag": "En classe · Activité 5.1 · logiciel et simulation",
+         "titre": "La sélection naturelle chez l'être humain : drépanocytose et paludisme",
+         "desc": "Comparateur de séquences inspiré de Geniegen2 (chaînes β et allèles HbA / HbS : une substitution, GAG → GTG, Glu → Val), globules rouges qui se déforment en faucille quand le dioxygène baisse (trois génotypes), carte de l'Afrique comparant paludisme et allèle HbS, simulateur de sélection sur 100 générations avec ou sans paludisme. Deux versions : guidée ou exigeante."
         }
        ]
       }
