@@ -1,0 +1,1765 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le cycle de vie de la mouche · Mission 7</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Mise en page : bandeau pétrole pleine largeur, barre d'onglets collante, colonne de lecture centrée.
+   Identité Enseignement scientifique = bleu pétrole (repris de la fiche « Météo ou climat ? »). */
+:root{
+  --fs:21px;
+  --bg:#f2f6f6; --surface:#ffffff; --surface-2:#e8f0f1; --ink:#11282e; --muted:#46616a; --line:#c6d5d8;
+  --band:#0c3c48; --band-ink:#eef6f7; --band-muted:#aacbd1; --band-line:#2b5c68;
+  --accent:#0a6a76; --accent-ink:#ffffff; --accent-soft:#d5ebee;
+  --ok:#17703d; --ok-soft:#ddf1e4; --bad:#ad2318; --bad-soft:#fbe2de;
+  --info:#1d5bb0; --info-soft:#e1ebf9; --warn:#9c4f05; --warn-soft:#fdead3;
+  --key:#17703d; --key-soft:#ddf1e4; --err:#ad2318; --err-soft:#fbe2de;
+  --easy:#17703d; --mid:#7d5a00; --hard:#ad2318;
+  --c1:#0a6a76; --c2:#c0531a; --c3:#5a48b5; --c4:#2d7a31; --c5:#8a6400; --c6:#6f777c;
+  --grid:#dbe5e7; --shade:rgba(10,106,118,.10);
+  --f-display:"Charter","Iowan Old Style","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d191c; --surface:#142429; --surface-2:#1b3036; --ink:#e5eff1; --muted:#a2b8bd; --line:#2c464d;
+  --band:#072a33; --band-ink:#e5f2f4; --band-muted:#8db4bc; --band-line:#1f4d58;
+  --accent:#55c1cc; --accent-ink:#04252b; --accent-soft:#143b42;
+  --ok:#62d495; --ok-soft:#153526; --bad:#ff8d82; --bad-soft:#3c1c19;
+  --info:#8fb9ff; --info-soft:#16273f; --warn:#f4a75b; --warn-soft:#382513;
+  --key:#62d495; --key-soft:#153526; --err:#ff8d82; --err-soft:#3c1c19;
+  --easy:#62d495; --mid:#f0c552; --hard:#ff8d82;
+  --c1:#55c1cc; --c2:#f2914f; --c3:#ab9eff; --c4:#7cc97f; --c5:#e3b64b; --c6:#a9b2b7;
+  --grid:#24393f; --shade:rgba(85,193,204,.13);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d191c; --surface:#142429; --surface-2:#1b3036; --ink:#e5eff1; --muted:#a2b8bd; --line:#2c464d;
+  --band:#072a33; --band-ink:#e5f2f4; --band-muted:#8db4bc; --band-line:#1f4d58;
+  --accent:#55c1cc; --accent-ink:#04252b; --accent-soft:#143b42;
+  --ok:#62d495; --ok-soft:#153526; --bad:#ff8d82; --bad-soft:#3c1c19;
+  --info:#8fb9ff; --info-soft:#16273f; --warn:#f4a75b; --warn-soft:#382513;
+  --key:#62d495; --key-soft:#153526; --err:#ff8d82; --err-soft:#3c1c19;
+  --easy:#62d495; --mid:#f0c552; --hard:#ff8d82;
+  --c1:#55c1cc; --c2:#f2914f; --c3:#ab9eff; --c4:#7cc97f; --c5:#e3b64b; --c6:#a9b2b7;
+  --grid:#24393f; --shade:rgba(85,193,204,.13);
+  color-scheme:dark;
+}
+html{font-size:var(--fs);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.5;margin:0}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.18;text-wrap:balance;margin:0}
+p{margin:0}
+sub,sup{line-height:0;font-size:.72em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:62rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+html.proj .wrap{max-width:none}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- bandeau ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.band{background:var(--band);color:var(--band-ink)}
+.band .wrap{padding-block:1rem 1.1rem;display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:flex-end;justify-content:space-between}
+.band .titles{min-width:0;flex:1 1 20rem}
+.eyebrow{font-size:0.9rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--band-muted)}
+.band h1{font-size:clamp(1.5rem,4.2vw,2.15rem);font-weight:700;margin-top:.3rem}
+.band .sub{color:var(--band-muted);margin-top:.35rem;font-size:.9rem;max-width:40rem}
+.tools{display:flex;flex-wrap:wrap;gap:.45rem}
+.tbtn{min-height:48px;min-width:48px;padding:0 .75rem;border-radius:12px;border:1.5px solid var(--band-line);background:transparent;color:var(--band-ink);font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;justify-content:center;gap:.35rem}
+.tbtn[aria-pressed="true"]{background:var(--band-ink);color:var(--band);border-color:var(--band-ink)}
+.tbtn.strong{background:var(--band-ink);color:var(--band);border-color:var(--band-ink)}
+
+/* ---------- onglets collants ---------- */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:.5rem;align-items:center}
+.tab{flex:none;min-height:48px;padding:0 .9rem;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.tab[aria-current="page"]{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.tab .dot{font-size:0.9rem}
+
+main{padding-block:1.2rem 3rem}
+.view{display:grid;gap:1.1rem}
+.lead{color:var(--muted);max-width:44rem}
+.sec-title{font-size:1.45rem}
+.kicker{font-size:0.9rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+
+/* ---------- cartes / panneaux ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;display:grid;gap:.8rem;min-width:0}
+.panel h3{font-size:1.15rem}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.8rem}
+.card-btn{display:grid;gap:.35rem;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;min-height:48px;color:var(--ink)}
+.card-btn:hover{border-color:var(--accent)}
+.card-btn .t{font-family:var(--f-display);font-weight:700;font-size:1.05rem;line-height:1.2}
+.card-btn .m{color:var(--muted);font-size:0.9rem}
+.chip{display:inline-flex;align-items:center;gap:.3rem;font-size:0.9rem;font-weight:800;letter-spacing:.03em;padding:.2rem .55rem;border-radius:999px;background:var(--surface-2);color:var(--muted);width:fit-content;max-width:100%}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.mid{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- encadrés ---------- */
+.box{border-radius:12px;padding:.75rem .95rem;border:1.5px solid;display:grid;gap:.4rem}
+.box > .lab{font-size:0.9rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:.4rem}
+.box.info{background:var(--info-soft);border-color:var(--info)} .box.info>.lab{color:var(--info)}
+.box.warn{background:var(--warn-soft);border-color:var(--warn)} .box.warn>.lab{color:var(--warn)}
+.box.key{background:var(--key-soft);border-color:var(--key)} .box.key>.lab{color:var(--key)}
+.box.err{background:var(--err-soft);border-color:var(--err)} .box.err>.lab{color:var(--err)}
+.box ul{margin:0;padding-left:1.2rem;display:grid;gap:.25rem}
+
+/* ---------- boutons ---------- */
+.btn{min-height:48px;padding:0 1rem;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+
+/* ---------- options QCM / choix ---------- */
+.opts{display:grid;gap:.5rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;text-align:left;min-height:48px;padding:.65rem .85rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:.95rem;line-height:1.35}
+.opt .k{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:0.9rem;font-weight:800;color:var(--muted)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-checked="true"] .k{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt .tag{margin-left:auto;flex:none;font-weight:800;font-size:0.9rem}
+.opt.is-ok .tag{color:var(--ok)} .opt.is-bad .tag{color:var(--bad)}
+.opt[disabled]{cursor:default}
+
+.seg{display:inline-flex;flex-wrap:wrap;gap:.3rem}
+.seg button{min-height:48px;padding:0 .8rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:0.9rem;color:var(--ink)}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.seg button.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.seg button.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+
+.field{display:grid;gap:.3rem}
+.field label{font-weight:700;font-size:0.9rem}
+.inp{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);padding:.4rem .7rem;font-size:1rem;width:100%;max-width:16rem}
+.inp.wide{max-width:none}
+textarea.inp{min-height:7rem;max-width:none;line-height:1.45}
+.inp.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.inp.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.unit{color:var(--muted);font-weight:700}
+
+/* ---------- retour d'information ---------- */
+.fb{border-radius:12px;padding:.7rem .9rem;border:1.5px solid;display:grid;gap:.35rem}
+.fb .h{font-weight:800}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)} .fb.ok .h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)} .fb.bad .h{color:var(--bad)}
+.fb.neutral{background:var(--surface-2);border-color:var(--line)}
+.hints{display:grid;gap:.45rem}
+.hint{background:var(--surface-2);border-radius:10px;padding:.55rem .8rem;border-left:4px solid var(--mid);font-size:.92rem}
+.hint b{color:var(--mid)}
+.corr{background:var(--info-soft);border:1.5px solid var(--info);border-radius:12px;padding:.75rem .95rem;display:grid;gap:.4rem}
+.corr .h{font-weight:800;color:var(--info)}
+
+/* ---------- documents ---------- */
+.doc{border:1.5px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;min-width:0}
+.doc > .dh{background:var(--surface-2);padding:.45rem .8rem;font-weight:800;font-size:0.9rem;display:flex;flex-wrap:wrap;gap:.3rem .7rem;justify-content:space-between}
+.doc > .dh .sim{font-weight:700;color:var(--warn)}
+.doc > .db{padding:.7rem .8rem;display:grid;gap:.6rem;min-width:0}
+.tablewrap{overflow-x:auto;max-width:100%}
+table.t{border-collapse:collapse;font-size:0.9rem;font-variant-numeric:tabular-nums;width:100%}
+table.t td,table.t th{vertical-align:top}
+table.t th,table.t td{border:1px solid var(--line);padding:.35rem .6rem;text-align:left}
+table.t th{background:var(--surface-2);font-weight:800}
+table.t td.n{text-align:right}
+details.tbl > summary{cursor:pointer;font-weight:700;font-size:0.9rem;min-height:44px;display:flex;align-items:center;color:var(--accent)}
+
+/* ---------- graphiques ---------- */
+.chart{position:relative;width:100%;min-width:0;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg text{font-family:var(--f-body)}
+.readout{font-size:0.9rem;min-height:1.6em;color:var(--ink);font-variant-numeric:tabular-nums}
+.readout b{color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:0.9rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend svg{flex:none}
+
+/* ---------- niveaux ---------- */
+.lv{display:inline-flex;align-items:center;gap:.35rem;font-weight:800}
+.lv.easy{color:var(--easy)} .lv.mid{color:var(--mid)} .lv.hard{color:var(--hard)}
+
+/* ---------- bilan ---------- */
+.score-big{font-family:var(--f-display);font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--accent)}
+.overlay{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 1rem) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1rem) max(16px,env(safe-area-inset-left,0px))}
+.overlay .in{max-width:60rem;margin:0 auto;display:grid;gap:1rem;font-size:1.5rem}
+.overlay h2{font-size:2.2rem}
+.overlay .line{display:flex;justify-content:space-between;gap:1rem;border-bottom:2px solid var(--line);padding-block:.5rem;flex-wrap:wrap}
+.copyarea{width:100%;min-height:9rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.9rem}
+.toast{font-weight:700;color:var(--ok)}
+
+/* ---------- divers ---------- */
+.foot{color:var(--muted);font-size:0.9rem;padding-block:1.5rem}
+.eq{font-size:1.05rem;padding:.5rem .7rem;background:var(--surface-2);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.steps3 > div{background:var(--surface-2);border-radius:12px;padding:.65rem .8rem;display:grid;gap:.25rem;align-content:start}
+.steps3 .s{font-size:0.9rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:560px){.band .wrap{align-items:flex-start}.tools{width:100%}}
+.chartbox{display:grid;gap:.45rem;min-width:0}
+/* ---------- exercices : coefficients, ordre, critères ---------- */
+.coefs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;font-size:1.05rem}
+.coef{display:inline-flex;align-items:center;gap:.25rem;background:var(--surface-2);border-radius:12px;padding:.25rem}
+.coef button{min-width:48px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;font-size:1.1rem;color:var(--ink)}
+.coef output{min-width:1.6rem;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.coef .f{padding:0 .4rem;font-weight:700}
+.coef.is-ok{outline:2px solid var(--ok)} .coef.is-bad{outline:2px solid var(--bad)}
+.arrow{font-weight:800;color:var(--muted)}
+.order-list{display:grid;gap:.45rem}
+.order-item{display:flex;gap:.7rem;align-items:center;text-align:left;min-height:52px;padding:.55rem .8rem;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);color:var(--ink);font-size:.95rem}
+.order-item .n{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--muted);color:var(--muted)}
+.order-item[data-pos]{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.order-item[data-pos] .n{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.order-item.is-ok{border-color:var(--ok);background:var(--ok-soft)} .order-item.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.rows{display:grid;gap:.6rem}
+.rowq{display:grid;gap:.4rem;padding:.6rem .7rem;border-radius:12px;background:var(--surface-2)}
+.rowq .rt{font-size:.95rem}
+.pfb{font-size:0.9rem;font-weight:700}
+.pfb.ok{color:var(--ok)} .pfb.bad{color:var(--bad)}
+.part{display:grid;gap:.5rem;padding-top:.6rem;border-top:1px solid var(--line)}
+.part:first-child{border-top:0;padding-top:0}
+.part > .pl{font-weight:700}
+.crit{display:grid;gap:.4rem}
+.crit button{display:flex;gap:.6rem;align-items:flex-start;text-align:left;min-height:48px;padding:.5rem .75rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:.92rem}
+.crit button .bx{flex:none;width:1.4rem;height:1.4rem;border-radius:6px;border:2px solid var(--muted);display:grid;place-items:center;font-weight:800;font-size:0.9rem}
+.crit button[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft)}
+.crit button[aria-pressed="true"] .bx{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.lvtabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.lvtabs button{min-height:48px;padding:0 .9rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;font-size:0.9rem;color:var(--ink);display:inline-flex;gap:.4rem;align-items:center}
+.lvtabs button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sci{display:inline-flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.sci .inp{max-width:7rem}
+.sci .inp.e{max-width:4.2rem}
+
+.animctl{gap:.5rem}
+.animctl .btn{min-height:48px}
+.ul{margin:0;padding-left:1.3rem;display:grid;gap:.35rem}
+.muted{color:var(--muted)}
+.qhead{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center}
+.qtext{font-family:var(--f-body);font-weight:700;font-size:1rem;line-height:1.4}
+.comps{display:grid;gap:.7rem}
+.comp{display:grid;gap:.3rem}
+.linkbtn{background:none;border:0;padding:0;min-height:44px;color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer}
+.tabsw{display:flex;gap:.5rem;align-items:center}
+.tabsl{display:flex;gap:.35rem;overflow-x:auto;padding-block:.45rem;scrollbar-width:thin;flex:1 1 auto;min-width:0}
+#tabx:empty{display:none}
+#tabx{flex:none}
+/* ---------- v2 : entraînement ---------- */
+.ctag{display:inline-block;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:.9rem;font-weight:700;vertical-align:middle}
+.card-btn.feature{border-color:var(--accent);background:var(--accent-soft)}
+.timer{display:inline-flex;align-items:center;gap:.3rem;border:1.5px solid var(--accent);border-radius:12px;padding:.15rem .25rem .15rem .6rem;background:var(--surface)}
+.timer .tt{font-weight:800;font-size:1rem;white-space:nowrap}
+.timer .tb{min-width:44px;min-height:44px;border:0;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:1rem}
+.timer.low{border-color:var(--warn)} .timer.low .tt{color:var(--warn)}
+.timer.over{border-color:var(--bad);background:var(--bad-soft)} .timer.over .tt{color:var(--bad)}
+.unlock{border-color:var(--accent);background:var(--accent-soft)}
+.dilat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;align-items:center}
+.dilat svg{width:100%;height:auto}
+.dsres{display:grid;gap:.2rem}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
+@media (max-width:560px){.dilat{grid-template-columns:1fr}.tabsw{flex-wrap:wrap}#tabx{width:100%}}
+.timelive{font-weight:800;color:var(--warn)}
+.lv.kq{color:var(--accent)}
+.wsep{border-top:1px solid var(--line);padding-top:1rem}
+.labsw{gap:.4rem}
+.labsw button{text-align:left}
+
+/* ---------- 5e EIST · Vitesses et mouvements ---------- */
+:root{--trk:#dfe9ea;--dot:#11282e;--rov:#c0531a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--trk:#1f353b;--dot:#e5eff1;--rov:#f2914f}}
+:root[data-theme="dark"]{--trk:#1f353b;--dot:#e5eff1;--rov:#f2914f}
+.figbox{min-width:0;width:100%}
+.figbox svg{display:block;width:100%;height:auto;overflow:visible}
+.figbox svg text{font-family:var(--f-body)}
+.cap{font-size:.9rem;color:var(--muted)}
+.stepper{display:flex;flex-wrap:wrap;gap:.4rem}
+.stepper button{min-height:48px;min-width:48px;padding:0 .8rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;font-size:.9rem;color:var(--ink);display:inline-flex;gap:.35rem;align-items:center}
+.stepper button[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.item-title{font-size:1.2rem}
+.locked{border-radius:12px;background:var(--surface-2);padding:1rem;font-weight:700;color:var(--muted);text-align:center}
+.gap{display:inline-block;min-width:4.5rem;border-bottom:3px dotted var(--accent);text-align:center;font-weight:800;color:var(--accent)}
+.recop{border:2px solid var(--key);border-radius:14px;background:var(--key-soft);padding:1rem 1.1rem;display:grid;gap:.6rem}
+.recop .lab{font-size:.9rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--key)}
+.recop p{font-size:1.05rem;line-height:1.6}
+.recop u{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:800}
+h4{font-size:1rem}
+.match{display:grid;gap:.45rem}
+.mrow{display:flex;gap:.6rem;align-items:center;text-align:left;min-height:54px;padding:.45rem .7rem;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:.95rem;width:100%}
+.mrow[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.mrow .me{font-size:1.5rem;flex:none;width:2rem;text-align:center}
+.mrow .mn{flex:1 1 auto;min-width:0}
+.mrow .mv{flex:none;min-width:5.2rem;text-align:center;border-radius:10px;padding:.25rem .5rem;border:2px dashed var(--muted);color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
+.mrow .mv.has{border-style:solid;border-color:var(--accent);color:var(--ink);background:var(--surface)}
+.mrow.is-ok{border-color:var(--ok);background:var(--ok-soft)} .mrow.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.mrow .tag{flex:none;font-weight:800;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chipb{min-height:48px;padding:0 .9rem;border-radius:999px;border:2px solid var(--accent);background:var(--surface);color:var(--ink);font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums}
+.tabs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.7rem}
+.tabs3 > div{display:grid;gap:.3rem}
+.tabs3 .tn{font-weight:800}
+.gauge{height:1.2rem;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1.5px solid var(--line)}
+.gauge i{display:block;height:100%;background:var(--rov);transition:width .15s linear}
+.pilot{display:flex;flex-wrap:wrap;gap:.5rem}
+.pilot .btn{min-width:8.5rem}
+
+/* ---------- 5e EIST · Mission 5 · Activité 6 · Les phases de la Lune ---------- */
+.opt3{display:grid;gap:.5rem}
+.opt3 > div{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+.lab3{font-weight:800;font-size:.9rem}
+.pilot .btn{min-height:52px;min-width:0}
+.doc > .db > *{min-width:0}
+.res{display:grid;gap:.35rem}
+.res .tablewrap{max-width:100%}
+.res table.t td.n,.corr table.t td.n,.panel table.t td.n{text-align:left}
+.mrow .mn,.mrow .mv,.rowq .rt{overflow-wrap:anywhere}
+.task{border-radius:12px;background:var(--surface-2);padding:.6rem .8rem;font-weight:700;font-size:.92rem;border:1.5px dashed var(--line)}
+.task.is-ok{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.chipb[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+/* simulateur : schéma et ciel côte à côte */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.7rem;align-items:start}
+.wkb{display:flex;flex-wrap:wrap;gap:.35rem}
+.field input[type=range]{width:100%;min-height:48px;accent-color:var(--accent)}
+/* dessiner une Lune : deux moitiés à éclairer */
+.phg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.phr{display:grid;justify-items:center;align-content:start;gap:.4rem;padding:.65rem .5rem;border-radius:12px;background:var(--surface-2);border:2px solid transparent}
+.phr.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.phr.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.phr .tag{font-weight:800;font-size:.9rem}
+.phr.is-ok .tag{color:var(--ok)} .phr.is-bad .tag{color:var(--bad)}
+.pht{font-weight:800}
+.moon{display:flex;width:6.6rem;height:6.6rem;border-radius:50%;overflow:hidden;border:2.5px solid var(--ink);background:#2a2f36;flex:none}
+.moon.unset{border-style:dashed;border-color:var(--muted);background:var(--surface)}
+.mh{flex:1 1 50%;min-width:0;min-height:48px;border:0;margin:0;padding:0;background:#2a2f36;cursor:pointer;touch-action:manipulation}
+.mh.l{box-shadow:inset -1px 0 0 #6b7280}
+.moon.unset .mh{background:transparent}
+.mh[aria-pressed="true"]{background:#f6e7a1}
+.mh:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.phd{font-size:.9rem;text-align:center;min-height:2.6em;color:var(--muted);margin:0}
+.phz{min-height:48px;font-size:.9rem;padding:0 .7rem}
+.phz[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+/* bilan : tableau et bande des phases à recopier */
+.phtab td{vertical-align:middle}
+.phtab td svg{display:block;margin:0 auto .2rem}
+.phtab .pdt{display:block;font-size:.85rem;text-align:center;color:var(--muted)}
+.recop .lab2{font-weight:800;margin-top:.3rem}
+.phstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:.5rem;justify-items:center}
+.phstrip figure{margin:0;display:grid;justify-items:center;gap:.25rem}
+.phstrip figcaption{font-size:.9rem;font-weight:700;text-align:center}
+/* deux versions : guidée / exigeante (repris de bio.css) */
+.vers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.7rem}
+.vers .card-btn[aria-checked="true"]{border-color:var(--accent);border-width:2.5px;background:var(--accent-soft)}
+.vers .card-btn .t{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.vchip{min-height:48px;padding:0 .8rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:.9rem;white-space:nowrap}
+.pfb.mid{color:var(--warn)}
+.wc{font-size:.9rem}
+.grille{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.35rem}
+.grille li{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:.45rem .7rem;background:var(--surface);font-size:.92rem}
+.grille li.ok{border-color:var(--ok);background:var(--ok-soft)}
+.grille .gk{font-weight:800;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.grille .gt{font-weight:800;white-space:nowrap}
+.grille li.ok .gt{color:var(--ok)} .grille li.no .gt{color:var(--bad)}
+.grille .gs{grid-column:1/-1;justify-self:start}
+@media (max-width:560px){.grille li{grid-template-columns:1fr}.grille .gt{white-space:normal}}
+.redlist{display:grid;gap:.7rem}
+.red{border:1.5px solid var(--line);border-radius:12px;padding:.6rem .8rem;display:grid;gap:.25rem;background:var(--surface)}
+.red .rq{font-weight:800;font-size:.92rem}
+.red .rv{white-space:pre-wrap;overflow-wrap:anywhere}
+.part textarea.inp{min-height:9.5rem}
+@media (max-width:560px){.tabsw{flex-wrap:nowrap}#tabx{width:auto}.vchip .vl{display:none}.vchip{padding:0 .7rem;min-width:48px}}
+
+/* ---------- 5e EIST · Mission 7 · Activité 1 · Glucose et lumière (complète lune.css) ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.95rem;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{width:1rem;height:1rem;border-radius:50%;display:inline-block;flex:none}
+.legend i.ring{background:transparent;border:3px solid #2f9fd6}
+.legend i.hx{background:#f4c430;border:1.5px solid #8a6500;border-radius:0;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+[data-l][aria-pressed="true"],[data-a][aria-pressed="true"],[data-pre][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.eq span{display:inline-block;white-space:nowrap}
+.eq{white-space:normal;overflow-x:visible;font-size:1.2rem;font-weight:800;text-align:center;padding:.35rem;border-radius:8px;background:var(--accent-soft);font-variant-numeric:tabular-nums}
+.tpst{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.tpst li{border:1.5px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.9rem;color:var(--muted)}
+.tpst li.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.tpst li.done{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.tpst li.done::before{content:"✓ "}
+.lgrid2{display:grid;gap:.8rem;align-items:start}
+@media (min-width:760px){.lgrid2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.tpc{display:grid;gap:.5rem}
+.tpc p{margin:0}
+.prew{align-items:center}
+.mypara{font-size:1.05rem;line-height:1.6;border-left:4px solid var(--key);padding:.4rem .8rem;background:var(--key-soft);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mrow .mv{max-width:60%;min-width:6rem;white-space:normal;line-height:1.25;text-align:left}
+.chipb{white-space:normal;text-align:left;padding:.35rem .9rem}
+.rowq .seg button{white-space:normal;text-align:left;line-height:1.2;padding:.3rem .8rem}
+
+/* ---------- 5e EIST · Mission 7 · Activité 2 · Le trajet de l'amidon (complète lune.css et chloro.css) ---------- */
+.ana{display:grid;gap:.6rem}
+.anac{border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:var(--surface)}
+.anac .hl{margin:0 0 .3rem}
+.anb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem;align-items:center;margin:.3rem 0;font-size:.95rem}
+.anb .bt{grid-column:1 / -1;height:.9rem;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.anb .bt i{display:block;height:100%;background:var(--accent)}
+.anb .bq{text-align:right}
+.pinleg{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.25rem;font-size:.95rem}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff7d6;border:2px solid #8a6500;color:#3d2b00;margin-right:.3rem}
+[data-v][aria-pressed="true"],[data-o][aria-pressed="true"],[data-s][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.sevt td,.sevt th{overflow-wrap:anywhere}
+@media (max-width:600px){.sevt th,.sevt td{padding:.3rem .35rem;font-size:.8rem;line-height:1.25}}
+
+/* ---------- 5e EIST · Mission 7 · Activité 3 · La reproduction des plantes (complète lune.css, chloro.css et seve.css) ---------- */
+.cards5{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr))}
+.c5{border:1.5px solid var(--line);border-radius:10px;padding:.5rem;background:var(--surface);display:grid;gap:.35rem;align-content:start}
+.c5h{margin:0;font-weight:800;line-height:1.25}
+.c5t{margin:0;font-size:.9rem;line-height:1.35}
+.loupe{display:grid;gap:.4rem;align-content:start}
+.loupe .anac p{margin:.2rem 0}
+.harv{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.harv p{margin:.25rem 0}
+.tubs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.tubs i{display:inline-block;border-radius:50%;border:2px solid #7a5a2e}
+.boxes4{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));margin-bottom:.5rem}
+.boxes4 .hl{margin:0 0 .25rem}
+.cond{display:flex;flex-wrap:wrap;gap:.25rem .6rem;margin:0;font-size:.92rem}
+[data-org][aria-pressed="true"],[data-f][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.potlab{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;text-align:center;font-weight:800;margin-top:.4rem}
+
+/* ---------- 5e EIST · Mission 7 · Activité 4 · Le cycle de vie de la mouche (complète lune.css, chloro.css, seve.css et rvg.css) ---------- */
+/* schéma en boucle (type « loop », repris de retro.css) */
+.loopd{position:relative;display:grid;gap:.2rem;padding-left:2.4rem}
+.loopd::before{content:"";position:absolute;left:.75rem;top:1.5rem;bottom:1.5rem;width:1.2rem;border:3px solid var(--accent);border-right:0;border-radius:16px 0 0 16px}
+.loopd .lhead{position:absolute;left:1.5rem;top:.78rem;color:var(--accent);font-size:1rem;line-height:1.45rem;font-weight:800}
+.lslot{min-height:52px;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);padding:.55rem .8rem;display:flex;gap:.6rem;align-items:center;text-align:left;color:var(--ink);font-size:.95rem;width:100%}
+.lslot.fixed{border-style:solid;border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.lslot.filled{border-style:solid;border-color:var(--accent)}
+.lslot.is-ok{border-color:var(--ok);background:var(--ok-soft)} .lslot.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.lslot .n{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--muted);color:var(--muted);font-size:.9rem}
+.lslot .tag{margin-left:auto;font-weight:800;flex:none}
+.larr{text-align:center;font-weight:800;color:var(--accent);line-height:1.1}
+.lret{font-weight:700;color:var(--accent);font-size:.92rem;padding:.2rem 0 0}
+.bank{display:grid;gap:.45rem;margin-top:.5rem}
+.bank .order-item{border-style:solid}
+.cards4{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+@media (min-width:700px){.cards4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.cards4 .c5h{font-size:.92rem}}
+.cards4 .btn{width:100%}
+.arcleg{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));font-weight:700}
+.arcleg li{display:flex;align-items:center;gap:.35rem}
+.arcleg i{display:inline-block;width:1.4rem;height:.45rem;border-radius:4px;flex:none}
+.journal{margin-top:.6rem}
+.journal .hl{font-weight:800;margin:0 0 .3rem}
+.journal td:first-child,.journal th:first-child{white-space:nowrap;width:1%}
+@media (max-width:600px){.journal th,.journal td{padding:.3rem .35rem;font-size:.85rem;line-height:1.3}}
+.jres{margin-top:.6rem}
+[data-lp][aria-pressed="true"],[data-fm][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+</style>
+<script>
+/* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
+(function(){
+  if(window.claude) return;
+  function save(o){
+    return new Promise(function(res,rej){
+      try{
+        var txt=(o&&o.data!=null)?String(o.data):"";
+        var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download=(o&&o.filename)||"bilan.txt"; a.style.display="none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url); a.remove();},15000);
+        res();
+      }catch(e){ rej({code:"failed"}); }
+    });
+  }
+  window.claude={use:function(name){
+    return name==="downloads" ? Promise.resolve({save:save}) : Promise.reject(new Error("indisponible"));
+  }};
+})();
+</script>
+</head>
+<body>
+<header class="band"><div class="wrap"><div class="titles"><p class="eyebrow">5e EIST · Mission 7 · Nourrir les marsonautes · Activité 4</p><h1>Comment la mouche se reproduit-elle et se développe-t-elle ?</h1><p class="sub">Les quatre stades à la loupe, le cycle de la fiche à compléter, deux semaines dans l'élevage de la base, l'expérience de Redi et la fécondation dans l'eau ou dans l'air. Deux versions : guidée ou experte.</p></div>
+<div class="tools" role="toolbar" aria-label="Affichage"><button class="tbtn" id="fsMinus" type="button" aria-label="Réduire la taille du texte">A−</button><button class="tbtn" id="fsPlus" type="button" aria-label="Agrandir la taille du texte">A+</button><button class="tbtn" id="themeBtn" type="button">☾ Sombre</button><button class="tbtn" id="projBtn" type="button" aria-pressed="false">⛶ Projection</button></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabsw"><div id="tabs" class="tabsl"></div><div id="tabx"></div></div></nav>
+<main class="wrap" id="main"><p>Chargement…</p></main>
+<footer class="wrap foot">Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les animations et les TP virtuels sont des modèles simplifiés ; les données simulées sont signalées par ⚠. Lycée Français Vauban · EIST 5e.</footer>
+<noscript><p class="wrap">Cette application a besoin de JavaScript : ouvre le lien dans Safari (pas dans l'aperçu de Teams ou de Fichiers).</p></noscript>
+<script>
+/* ===== Socle commun : affichage, stockage, nombres, graphiques, bilan ===== */
+"use strict";
+const CT = Object.assign({
+  locale: "fr-FR", dec: ",", readHint: "Touche le graphique pour lire une valeur.", table: "Tableau de valeurs", light: "☀ Clair", dark: "☾ Sombre",
+  dlNo: "Le téléchargement n'est pas disponible ici : utilise « Copier » ou « Montrer au professeur ».", dlOk: "Fichier proposé à l'enregistrement.", dlDeclined: "Enregistrement annulé.",
+  dlBusy: "Une demande est déjà ouverte : réessaie dans un instant.", dlFail: "Téléchargement impossible ici : utilise « Copier ».", dlDone: "Fichier téléchargé.",
+  name: "Prénom ou numéro (facultatif, reste sur cet appareil)", bDl: "⬇ Télécharger (.txt)", bCp: "⧉ Copier", bMail: "✉ Envoyer par mail", bShow: "👁 Montrer au professeur",
+  cpSel: "Texte sélectionné : copie-le avec ⌘C / Ctrl+C ou « Copier » du menu.", cpOk: "Bilan copié : colle-le où ton professeur l'a demandé.", mailOk: "Ta messagerie devrait s'ouvrir avec le bilan.",
+  bilanTxt: "Texte du bilan", close: "Fermer", student: "eleve", subject: "Bilan ",
+  animRun: "▶ Lancer", animPause: "⏸ Pause", animResume: "▶ Reprendre", animReset: "↺ Recommencer"
+}, (typeof window !== "undefined" && window.CORE_T) || {});
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+try { document.documentElement.lang = (window.TP_LANG || "fr"); } catch (e) {}
+
+/* ---------- stockage de confort (l'app marche sans) ---------- */
+const Store = {
+  key: "es-th1",
+  load(def) { let o = {}; try { o = JSON.parse(localStorage.getItem(this.key) || "{}") || {}; } catch (e) { o = {}; } return Object.assign({}, def, o); },
+  save(obj) { try { localStorage.setItem(this.key, JSON.stringify(obj)); } catch (e) {} }
+};
+
+/* ---------- nombres à la française ---------- */
+const SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+const supStr = s => String(s).split("").map(c => SUP[c] || c).join("");
+function fmt(x, dec) {
+  if (x === null || x === undefined || Number.isNaN(x)) return "—";
+  let s = dec === undefined ? String(Math.round(x * 1e6) / 1e6) : Number(x).toFixed(dec);
+  let neg = s.startsWith("-"); if (neg) s = s.slice(1);
+  let [i, d] = s.split(".");
+  i = i.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (neg ? "−" : "") + i + (d ? CT.dec + d : "");
+}
+function fmtPow(p) { /* 2.21e7 -> "2,21 × 10⁷" */
+  if (p === 0) return "0";
+  const e = Math.floor(Math.log10(Math.abs(p))); const m = p / Math.pow(10, e);
+  const mr = Math.round(m * 100) / 100;
+  if (e >= -1 && e <= 3) return fmt(p, p < 10 ? 2 : 0);
+  return (mr === 1 ? "" : fmt(mr) + " × ") + "10" + supStr(e);
+}
+/* lit « 1 020 », « 1,02e5 », « 1,02 × 10^5 », « 1,02x10⁵ », « 10⁵ », « −3 », « +12,4 °C » */
+function parseNum(str) {
+  if (str === null || str === undefined) return NaN;
+  let s = String(str).trim();
+  const SUPR = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+  s = s.replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, g) => "10^" + g.split("").map(c => SUPR[c]).join(""));
+  s = s.replace(/[−–]/g, "-").replace(/[\s  ]/g, "").replace(/,/g, ".");
+  s = s.replace(/(°c|°|pa|hpa|bar|mbar|atm|mmhg|cm|mm|m|ans?|%|points?|pts?|\/an|°c\/siècle|°c\/an)+$/i, "");
+  let m = s.match(/^([+-]?\d*\.?\d+)(?:[x×*·]10\^?\(?([+-]?\d+)\)?)$/i);
+  if (m) return parseFloat(m[1]) * Math.pow(10, parseInt(m[2], 10));
+  m = s.match(/^([+-]?)10\^\(?([+-]?\d+)\)?$/);
+  if (m) return (m[1] === "-" ? -1 : 1) * Math.pow(10, parseInt(m[2], 10));
+  if (/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) return parseFloat(s);
+  return NaN;
+}
+const near = (v, target, tolAbs, tolRel) => Number.isFinite(v) && Math.abs(v - target) <= Math.max(tolAbs || 0, Math.abs(target) * (tolRel || 0));
+/* saisie tolérante : accents, casse, articles, pluriel, fautes de frappe */
+function normTxt(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[’'`]/g, " ").replace(/[^a-z0-9 ]+/g, " ").replace(/\b(le|la|les|l|un|une|des|du|de|d|au|aux|c|est|ce|sont)\b/g, " ").replace(/\s+/g, " ").trim(); }
+function lev(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function fuzzy(input, answers) {
+  const x = normTxt(input); if (!x) return { empty: true };
+  const sg = t => t.replace(/(s|x)\b/g, "");
+  for (const a of answers) {
+    const y = normTxt(a); if (!y) continue;
+    if (x === y || sg(x) === sg(y) || (" " + x + " ").includes(" " + y + " ")) return { ok: true, exact: x === y };
+    const tol = y.length <= 4 ? 0 : y.length <= 9 ? 1 : 2;
+    if (lev(sg(x), sg(y)) <= tol) return { ok: true, typo: true, ref: a };
+    const words = x.split(" "); const yl = y.split(" ").length;
+    for (let i = 0; i + yl <= words.length; i++) if (lev(sg(words.slice(i, i + yl).join(" ")), sg(y)) <= tol) return { ok: true, typo: true, ref: a };
+  }
+  return { ok: false };
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function shuffle(a, seed) { const r = a.slice(); let x = seed || (Math.random() * 1e9) | 0; for (let i = r.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) & 0x7fffffff; const j = x % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+/* ---------- affichage : taille, thème, projection ---------- */
+const Display = {
+  S: null, onChange: null,
+  init(S, save) {
+    this.S = S; this.save = save; this.apply();
+    $("#fsMinus").onclick = () => { S.fs = Math.max(20, (S.fs || 21) - 2); this.apply(); save(); };
+    $("#fsPlus").onclick = () => { S.fs = Math.min(35, (S.fs || 21) + 2); this.apply(); save(); };
+    $("#themeBtn").onclick = () => {
+      const dark = S.theme ? S.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      S.theme = dark ? "light" : "dark"; this.apply(); save();
+    };
+    $("#projBtn").onclick = () => { S.proj = !S.proj; this.apply(); save(); };
+    matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => this.apply());
+  },
+  apply() {
+    const S = this.S, r = document.documentElement;
+    const base = S.fs || 21; r.style.setProperty("--fs", Math.round(base * (S.proj ? 1.4 : 1)) + "px");
+    if (S.theme) r.setAttribute("data-theme", S.theme); else r.removeAttribute("data-theme");
+    r.classList.toggle("proj", !!S.proj);
+    const pb = $("#projBtn"); if (pb) pb.setAttribute("aria-pressed", S.proj ? "true" : "false");
+    const dark = S.theme ? S.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const tb = $("#themeBtn"); if (tb) tb.innerHTML = dark ? CT.light : CT.dark;
+    Charts.redrawAll();
+    if (this.onChange) this.onChange();
+  }
+};
+
+/* bouton à confirmation en deux temps (pas de confirm()) */
+function armButton(btn, label, confirmLabel, action) {
+  let t = null;
+  btn.onclick = () => {
+    if (!t) { btn.textContent = confirmLabel; btn.classList.add("warn"); t = setTimeout(() => { btn.textContent = label; btn.classList.remove("warn"); t = null; }, 4000); return; }
+    clearTimeout(t); t = null; btn.textContent = label; btn.classList.remove("warn"); action();
+  };
+}
+
+/* ======================= GRAPHIQUES (SVG redessiné à la largeur réelle) ======================= */
+const Charts = {
+  list: new Set(),
+  redrawAll() { this.list.forEach(c => { if (!document.body.contains(c.host)) this.list.delete(c); else c.draw(); }); }
+};
+let _rsT = null;
+window.addEventListener("resize", () => { clearTimeout(_rsT); _rsT = setTimeout(() => Charts.redrawAll(), 120); });
+
+const PAT = ["none", "dots", "diag", "cross", "horiz", "vert"];
+function patternOne(pid, color, p) {
+  let inner = "";
+  if (p === "dots") inner = `<circle cx="3" cy="3" r="1.3" style="fill:var(--surface)"/>`;
+  if (p === "diag") inner = `<path d="M-1,7 L7,-1" style="stroke:var(--surface);stroke-width:1.4"/>`;
+  if (p === "cross") inner = `<path d="M-1,7 L7,-1 M-1,-1 L7,7" style="stroke:var(--surface);stroke-width:1.1"/>`;
+  if (p === "horiz") inner = `<path d="M0,3 H6" style="stroke:var(--surface);stroke-width:1.4"/>`;
+  if (p === "vert") inner = `<path d="M3,0 V6" style="stroke:var(--surface);stroke-width:1.4"/>`;
+  return `<pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" style="fill:var(--${color})"/>${inner}</pattern>`;
+}
+function patDefs(id, colors) { return colors.map((c, i) => patternOne(`${id}-p${i}`, c, PAT[i % PAT.length])).join(""); }
+const DASH = i => (i % 4 === 1 ? "7 4" : i % 4 === 2 ? "2 4" : i % 4 === 3 ? "11 4 2 4" : "");
+function swatch(color, i, kind) {
+  if (kind === "line") return `<svg width="34" height="12" aria-hidden="true"><path d="M2 6 H32" style="stroke:var(--${color});stroke-width:3.2;fill:none;stroke-linecap:round" stroke-dasharray="${DASH(i)}"/></svg>`;
+  const pid = "sw" + Math.random().toString(36).slice(2, 8); const p = PAT[i % PAT.length];
+  const fill = p === "none" ? `var(--${color})` : `url(#${pid})`;
+  return `<svg width="20" height="20" aria-hidden="true">${p === "none" ? "" : `<defs>${patternOne(pid, color, p)}</defs>`}<rect x="1" y="1" width="18" height="18" rx="3" style="fill:${fill};stroke:var(--ink);stroke-width:.7"/></svg>`;
+}
+
+/* phase de l'eau */
+const PSAT = [[0.01, 611.657], [10, 1228], [20, 2339], [30, 4247], [40, 7385], [50, 12352], [60, 19946], [70, 31201], [80, 47414], [90, 70182], [100, 101418], [120, 198670], [140, 361540], [160, 618230], [180, 1002800], [200, 1554900], [220, 2319600], [240, 3346900], [260, 4692300], [280, 6416600], [300, 8587900], [320, 11284000], [340, 14594000], [360, 18666000], [374, 22064000]];
+const Water = {
+  Tt: 0.01, Pt: 611.657, Tc: 374, Pc: 2.2064e7,
+  psat(T) { if (T <= 0.01) return this.Pt; if (T >= 374) return this.Pc; for (let i = 1; i < PSAT.length; i++) { const [t1, p1] = PSAT[i]; const [t0, p0] = PSAT[i - 1]; if (T <= t1) { const f = (T - t0) / (t1 - t0); return Math.pow(10, Math.log10(p0) + f * (Math.log10(p1) - Math.log10(p0))); } } return this.Pc; },
+  tsat(P) { if (P <= this.Pt) return this.Tt; if (P >= this.Pc) return this.Tc; for (let i = 1; i < PSAT.length; i++) { const [t1, p1] = PSAT[i]; const [t0, p0] = PSAT[i - 1]; if (P <= p1) { const f = (Math.log10(P) - Math.log10(p0)) / (Math.log10(p1) - Math.log10(p0)); return t0 + f * (t1 - t0); } } return this.Tc; },
+  psub(T) { const K = T + 273.15; return Math.exp(9.550426 - 5723.265 / K + 3.53068 * Math.log(K) - 0.00728332 * K); },
+  tmelt(P) { return 0.01 - 7.4e-8 * (P - this.Pt); },
+  state(T, P) {
+    if (P >= this.Pc && T >= this.Tc) return "fluide supercritique";
+    if (P > this.Pt && T < this.tmelt(P)) return "solide (glace)";
+    if (P <= this.Pt && T < 0.01) return P > this.psub(T) ? "solide (glace)" : "gaz (vapeur)";
+    if (T >= this.Tc) return "gaz (vapeur)";
+    return P > this.psat(T) ? "liquide" : "gaz (vapeur)";
+  }
+};
+
+function mountChart(container, spec) {
+  container.innerHTML = "";
+  const id = "ch" + Math.random().toString(36).slice(2, 8);
+  const host = document.createElement("div"); host.className = "chart"; host.tabIndex = 0;
+  host.setAttribute("role", "img"); host.setAttribute("aria-label", spec.alt || spec.title || "Graphique");
+  const legend = document.createElement("div"); legend.className = "legend";
+  const readout = document.createElement("div"); readout.className = "readout"; readout.setAttribute("aria-live", "polite");
+  readout.innerHTML = spec.readHint || CT.readHint;
+  container.append(host);
+  if (spec.legend !== false && spec.type !== "phase" && (spec.series || spec.parts)) container.append(legend);
+  container.append(readout);
+  let tableEl = null; if (spec.table !== false) { tableEl = buildTable(spec); if (tableEl) container.append(tableEl); }
+
+  const ch = { host, spec, sel: null, draw: null };
+  const fsPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 20;
+
+  if (spec.type !== "phase" && legend.isConnected) {
+    const names = spec.type === "stack" ? spec.parts : spec.series.map(s => s.name);
+    const colors = spec.type === "stack" ? spec.colors : spec.series.map(s => s.color);
+    if (names.length > 1 || spec.type === "stack") legend.innerHTML = names.map((n, i) => `<span>${swatch(colors[i], i, spec.type === "line" ? "line" : "fill")}${esc(n)}</span>`).join("");
+    else legend.remove();
+  }
+
+  function axisText(x, y, txt, anchor, size, extra) { return `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:var(--ink);font-size:${size}px" ${extra || ""}>${esc(txt)}</text>`; }
+
+  ch.draw = function () {
+    const W = Math.max(260, host.clientWidth || container.clientWidth || 320);
+    const F = fsPx(); const tk = Math.max(15, F * 0.76), tt = Math.max(16, F * 0.82);
+    const H = spec.h ? spec.h * F : Math.round(Math.min(Math.max(W * 0.58, 15 * F), 24 * F));
+    let svg = "";
+    if (spec.type === "bar") svg = drawBar(W, H, F, tk, tt);
+    else if (spec.type === "line") svg = drawLine(W, H, F, tk, tt);
+    else if (spec.type === "stack") svg = drawStack(W, F, tk, tt);
+    else if (spec.type === "phase") svg = drawPhase(W, H, F, tk, tt);
+    host.innerHTML = svg;
+  };
+
+  /* --- barres groupées --- */
+  let geo = {};
+  function drawBar(W, H, F, tk, tt) {
+    const S = spec.series, cats = spec.categories;
+    const L = F * 3.3, R = F * 0.8, T = F * 0.9, B = F * 3.2 + (spec.rotate ? F * 1.2 : 0);
+    const pw = W - L - R, ph = H - T - B;
+    const yMax = spec.yMax, yStep = spec.yStep;
+    const y = v => T + ph - (v / yMax) * ph;
+    let g = "";
+    for (let v = 0; v <= yMax + 1e-9; v += yStep) { g += `<line x1="${L}" x2="${L + pw}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--grid)"/>` + axisText(L - 6, y(v) + tk * 0.35, fmt(v), "end", tk); }
+    const gw = pw / cats.length, bw = Math.min(gw * 0.7 / S.length, F * 3.2);
+    geo = { bars: [] };
+    cats.forEach((c, ci) => {
+      const gx = L + gw * ci + (gw - bw * S.length) / 2;
+      S.forEach((s, si) => {
+        const v = s.values[ci]; const x = gx + bw * si; const yy = y(Math.max(v, 0));
+        const sel = ch.sel && ch.sel[0] === ci && ch.sel[1] === si;
+        g += `<rect x="${x + 1}" y="${yy}" width="${bw - 2}" height="${Math.max(T + ph - yy, 0)}" rx="3" style="fill:var(--${s.color});${sel ? "stroke:var(--ink);stroke-width:3" : ""}"/>`;
+        const lbl = spec.valueLabel ? spec.valueLabel(v, ci, si) : fmt(v);
+        if (spec.showValues !== false) g += axisText(x + bw / 2, yy - 5, lbl, "middle", tk, `font-weight="700"`);
+        geo.bars.push({ ci, si, x, w: bw });
+      });
+      const cx = L + gw * ci + gw / 2;
+      if (spec.rotate) g += `<text transform="translate(${cx},${T + ph + 8}) rotate(35)" style="fill:var(--ink);font-size:${tk}px">${esc(c)}</text>`;
+      else g += axisText(cx, T + ph + tk * 1.35, c, "middle", tk, `font-weight="700"`);
+    });
+    g += `<line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+    g += axisText(L + pw / 2, H - F * 0.35, spec.xTitle || "", "middle", tt, `font-weight="700"`);
+    g += `<text transform="translate(${F * 0.95},${T + ph / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink);font-size:${tt}px;font-weight:700">${esc(spec.yTitle || "")}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+
+  /* --- courbes --- */
+  function drawLine(W, H, F, tk, tt) {
+    const S = spec.series;
+    const L = F * 3.6, R = F * 1.1, T = F * 0.9, B = F * 3.2;
+    const pw = W - L - R, ph = H - T - B;
+    const { xMin, xMax, yMin, yMax } = spec;
+    const X = v => L + (v - xMin) / (xMax - xMin) * pw, Y = v => T + ph - (v - yMin) / (yMax - yMin) * ph;
+    let g = "";
+    (spec.bands || []).forEach(b => { g += `<rect x="${X(b.x0)}" y="${T}" width="${X(b.x1) - X(b.x0)}" height="${ph}" style="fill:var(--shade)"/>` + (b.label ? axisText((X(b.x0) + X(b.x1)) / 2, T + tk * 1.1, b.label, "middle", tk * 0.92, `font-weight="700"`) : ""); });
+    const maxXt = Math.max(2, Math.floor(pw / (F * (spec.xTickW || 3.6))));
+    let xs = spec.xStep; while ((xMax - xMin) / xs > maxXt) xs *= 2;
+    for (let v = Math.ceil(xMin / xs) * xs; v <= xMax + 1e-9; v += xs) { g += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${T + ph}" style="stroke:var(--grid)"/>` + axisText(X(v), T + ph + tk * 1.35, spec.xFmt ? spec.xFmt(v) : fmt(v), "middle", tk); }
+    for (let v = Math.ceil(yMin / spec.yStep) * spec.yStep; v <= yMax + 1e-9; v += spec.yStep) { g += `<line x1="${L}" x2="${L + pw}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)${Math.abs(v) < 1e-9 && yMin < 0 ? ";stroke:var(--muted);stroke-width:1.4" : ""}"/>` + axisText(L - 6, Y(v) + tk * 0.35, spec.yFmt ? spec.yFmt(v) : fmt(v), "end", tk); }
+    (spec.hlines || []).forEach(hl => { g += `<line x1="${L}" x2="${L + pw}" y1="${Y(hl.y)}" y2="${Y(hl.y)}" style="stroke:var(--${hl.color || "muted"});stroke-width:2" stroke-dasharray="7 5"/>` + (hl.label ? axisText(L + 6, Y(hl.y) - 6, hl.label, "start", tk * 0.92, `font-weight="700"`) : ""); });
+    const cut = (ch.cut === undefined || ch.cut === null) ? Infinity : ch.cut;
+    (spec.marks || []).filter(m => m.x <= cut + 1e-9).forEach(m => { g += `<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${T + ph}" style="stroke:var(--${m.color || "muted"});stroke-width:1.6" stroke-dasharray="5 4"/>` + axisText(X(m.x) + (m.anchor === "end" ? -5 : 5), T + tk * (1.1 + (m.row || 0) * 1.15), m.label, m.anchor || "start", tk * 0.9, `font-weight="800"`); });
+    S.forEach((s, si) => {
+      let pts = s.pts.filter(p => p[0] <= cut);
+      if (cut !== Infinity) { const nx = s.pts.find(p => p[0] > cut), last = pts[pts.length - 1]; if (nx && last) pts = pts.concat([[cut, last[1] + (nx[1] - last[1]) * (cut - last[0]) / (nx[0] - last[0])]]); }
+      if (!pts.length) return;
+      const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ");
+      g += `<path d="${d}" style="fill:none;stroke:var(--${s.color});stroke-width:${s.w || 3};stroke-linejoin:round;stroke-linecap:round" stroke-dasharray="${s.dash !== undefined ? s.dash : DASH(si)}"/>`;
+      if (spec.markers) s.pts.filter(p => p[0] <= cut).forEach(p => { g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${F * 0.17}" style="fill:var(--${s.color})"/>`; });
+      if (cut !== Infinity) { const hp = pts[pts.length - 1]; g += `<circle cx="${X(hp[0])}" cy="${Y(hp[1])}" r="${F * 0.26}" style="fill:var(--${s.color});stroke:var(--surface);stroke-width:2"/>`; }
+    });
+    if (ch.sel !== null) {
+      const xv = ch.sel; g += `<line x1="${X(xv)}" x2="${X(xv)}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5" stroke-dasharray="3 3"/>`;
+      S.forEach(s => { const p = s.pts.find(q => q[0] === xv); if (p) g += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${F * 0.3}" style="fill:var(--surface);stroke:var(--${s.color});stroke-width:3"/>`; });
+    }
+    g += `<line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+    g += axisText(L + pw / 2, H - F * 0.35, spec.xTitle || "", "middle", tt, `font-weight="700"`);
+    g += `<text transform="translate(${F * 0.95},${T + ph / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink);font-size:${tt}px;font-weight:700">${esc(spec.yTitle || "")}</text>`;
+    geo = { L, pw, X, xMin, xMax };
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+
+  /* --- barres empilées horizontales (cumul à 100 %) --- */
+  function drawStack(W, F, tk, tt) {
+    const rows = spec.rows, P = spec.parts;
+    const L = F * (spec.labelW || 5.6), R = F * 0.9, T = F * 0.5, rowH = F * 2.3, gap = F * 0.9, B = F * 3.1;
+    const pw = W - L - R; const H = T + rows.length * (rowH + gap) - gap + B;
+    const X = v => L + v / 100 * pw;
+    let g = `<defs>${patDefs(id, spec.colors)}</defs>`;
+    for (let v = 0; v <= 100; v += 20) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${T + rows.length * (rowH + gap) - gap}" style="stroke:var(--grid)"/>` + axisText(X(v), T + rows.length * (rowH + gap) - gap + tk * 1.35, fmt(v), "middle", tk);
+    geo = { segs: [] };
+    rows.forEach((r, ri) => {
+      const y0 = T + ri * (rowH + gap); let acc = 0;
+      g += axisText(L - 8, y0 + rowH / 2 - (r.sub ? tk * 0.2 : -tk * 0.35), r.label, "end", tk, `font-weight="700"`);
+      if (r.sub) g += axisText(L - 8, y0 + rowH / 2 + tk * 0.95, r.sub, "end", tk * 0.88);
+      r.values.forEach((v, pi) => {
+        if (v <= 0) return;
+        const x = X(acc), w = X(acc + v) - X(acc);
+        const sel = ch.sel && ch.sel[0] === ri && ch.sel[1] === pi;
+        const fill = PAT[pi % PAT.length] === "none" ? `var(--${spec.colors[pi]})` : `url(#${id}-p${pi})`;
+        g += `<rect x="${x}" y="${y0}" width="${w}" height="${rowH}" style="fill:${fill};stroke:var(--surface);stroke-width:1.5${sel ? ";stroke:var(--ink);stroke-width:3" : ""}"/>`;
+        const lbl = fmt(v) + " %";
+        if (w > tk * 3.4) g += `<rect x="${x + w / 2 - tk * 1.55}" y="${y0 + rowH / 2 - tk * 0.75}" width="${tk * 3.1}" height="${tk * 1.5}" rx="4" style="fill:var(--surface);opacity:.92"/>` + axisText(x + w / 2, y0 + rowH / 2 + tk * 0.36, lbl, "middle", tk * 0.92, `font-weight="800"`);
+        geo.segs.push({ ri, pi, x, w, y0, h: rowH });
+        acc += v;
+      });
+    });
+    g += axisText(L + pw / 2, H - F * 0.35, spec.xTitle || "Proportion (%)", "middle", tt, `font-weight="700"`);
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+
+  /* --- diagramme d'état de l'eau (pression en échelle logarithmique) --- */
+  function drawPhase(W, H, F, tk, tt) {
+    const L = F * 3.6, R = F * 1, T = F * 0.9, B = F * 3.2;
+    const pw = W - L - R, ph = H - T - B;
+    const tMin = spec.tMin ?? -150, tMax = spec.tMax ?? 500, lpMin = spec.lpMin ?? 1, lpMax = spec.lpMax ?? 8;
+    const X = t => L + (t - tMin) / (tMax - tMin) * pw;
+    const Y = p => T + ph - (Math.log10(p) - lpMin) / (lpMax - lpMin) * ph;
+    const clipY = y => Math.min(Math.max(y, T), T + ph);
+    let g = `<defs><clipPath id="${id}-c"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+    // zones colorées
+    let sub = "", sat = "";
+    for (let t = tMin; t <= 0.01; t += 2) sub += (sub ? "L" : "M") + X(t).toFixed(1) + "," + Y(Math.max(Water.psub(t), Math.pow(10, lpMin - 3))).toFixed(1) + " ";
+    sub += "L" + X(0.01) + "," + Y(Water.Pt);
+    for (let t = 0.01; t <= 374; t += 2) sat += (sat ? "L" : "M") + X(t).toFixed(1) + "," + Y(Water.psat(t)).toFixed(1) + " ";
+    sat += "L" + X(374) + "," + Y(Water.Pc);
+    const Ptop = Math.pow(10, lpMax);
+    const meltTop = X(Water.tmelt(Ptop));
+    g += `<g clip-path="url(#${id}-c)">`;
+    g += `<path d="${sub.replace("M", "M" + X(tMin) + "," + Y(Ptop) + " L")} L${meltTop},${Y(Ptop)} Z" style="fill:var(--info-soft)"/>`;
+    g += `<path d="M${X(0.01)},${Y(Water.Pt)} ${sat.replace("M", "L")} L${X(374)},${Y(Ptop)} L${meltTop},${Y(Ptop)} Z" style="fill:var(--ok-soft)"/>`;
+    g += `<path d="${sub} ${sat.replace("M", "L")} L${X(374)},${Y(Ptop)} L${X(tMax)},${Y(Ptop)} L${X(tMax)},${T + ph + 50} L${X(tMin)},${T + ph + 50} Z" style="fill:var(--warn-soft)"/>`;
+    g += `</g>`;
+    for (let e = lpMin; e <= lpMax; e++) g += `<line x1="${L}" x2="${L + pw}" y1="${Y(Math.pow(10, e))}" y2="${Y(Math.pow(10, e))}" style="stroke:var(--grid)"/>` + axisText(L - 6, Y(Math.pow(10, e)) + tk * 0.35, "10" + supStr(e), "end", tk);
+    let step = [10, 20, 50, 100, 200, 500].find(s => (tMax - tMin) / s <= pw / (F * 2.6)) || 500;
+    for (let t = Math.ceil(tMin / step) * step; t <= tMax; t += step) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${T + ph}" style="stroke:var(--grid)"/>` + axisText(X(t), T + ph + tk * 1.35, fmt(t), "middle", tk);
+    g += `<g clip-path="url(#${id}-c)"><path d="${sub}" style="fill:none;stroke:var(--info);stroke-width:2.5"/><path d="${sat}" style="fill:none;stroke:var(--c2);stroke-width:2.5"/><line x1="${X(0.01)}" y1="${Y(Water.Pt)}" x2="${meltTop}" y2="${Y(Ptop)}" style="stroke:var(--info);stroke-width:2.5"/></g>`;
+    g += `<circle cx="${X(0.01)}" cy="${Y(Water.Pt)}" r="${F * 0.24}" style="fill:var(--ink)"/>` + axisText(X(0.01) + F * 0.35, Y(Water.Pt) + tk * 1.25, "point triple", "start", tk * 0.88, `font-weight="700"`);
+    if (Water.Pc <= Ptop) g += `<circle cx="${X(374)}" cy="${Y(Water.Pc)}" r="${F * 0.24}" style="fill:var(--ink)"/>` + axisText(X(374), Y(Water.Pc) - F * 0.45, "point critique", "middle", tk * 0.88, `font-weight="700"`);
+    g += axisText(X(tMin) + F * 0.6, T + F * 1.4, "SOLIDE", "start", tt, `font-weight="800" letter-spacing=".08em"`);
+    const pl = Math.pow(10, lpMax - 0.5), tl = Math.min(Water.tsat(pl), tMax) / 2;
+    g += axisText(X(tl), Y(pl) + F * 0.4, "LIQUIDE", "middle", tt, `font-weight="800" letter-spacing=".08em"`);
+    g += axisText(X(tMin + 0.86 * (tMax - tMin)), Y(Math.pow(10, lpMin + 0.35)), "GAZ", "middle", tt, `font-weight="800" letter-spacing=".08em"`);
+    (spec.segments || []).forEach(s => {
+      const y = Y(s.P); g += `<line x1="${X(s.t0)}" x2="${X(s.t1)}" y1="${y}" y2="${y}" style="stroke:var(--${s.color || "c3"});stroke-width:${F * 0.32};stroke-linecap:round;opacity:.9"/>` + axisText(X(s.t0), y - F * 0.5, s.label, "start", tk, `font-weight="800"`);
+    });
+    (spec.points || []).forEach(p => { g += `<circle cx="${X(p.T)}" cy="${Y(p.P)}" r="${F * 0.3}" style="fill:var(--${p.color || "c3"});stroke:var(--surface);stroke-width:2"/>` + axisText(X(p.T) + F * 0.45, Y(p.P) - F * 0.35, p.label, "start", tk, `font-weight="800"`); });
+    if (ch.sel) { const [t, p] = ch.sel; g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.4" stroke-dasharray="4 3"/><line x1="${L}" x2="${L + pw}" y1="${Y(p)}" y2="${Y(p)}" style="stroke:var(--ink);stroke-width:1.4" stroke-dasharray="4 3"/><circle cx="${X(t)}" cy="${Y(p)}" r="${F * 0.3}" style="fill:var(--surface);stroke:var(--ink);stroke-width:3"/>`; }
+    g += `<line x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+    g += axisText(L + pw / 2, H - F * 0.35, "Température (°C)", "middle", tt, `font-weight="700"`);
+    g += `<text transform="translate(${F * 0.95},${T + ph / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--ink);font-size:${tt}px;font-weight:700">Pression (Pa, échelle logarithmique)</text>`;
+    geo = { L, T, pw, ph, tMin, tMax, lpMin, lpMax };
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+  }
+
+  /* --- lecture au toucher --- */
+  function pick(evt) {
+    const svg = host.querySelector("svg"); if (!svg) return;
+    const r = svg.getBoundingClientRect(); const sx = (evt.clientX - r.left) * (svg.viewBox.baseVal.width / r.width); const sy = (evt.clientY - r.top) * (svg.viewBox.baseVal.height / r.height);
+    if (spec.type === "bar") { let best = null, bd = 1e9; geo.bars.forEach(b => { const d = Math.abs(sx - (b.x + b.w / 2)); if (d < bd) { bd = d; best = b; } }); if (best) setSel([best.ci, best.si]); }
+    else if (spec.type === "line") { const xv = geo.xMin + (sx - geo.L) / geo.pw * (geo.xMax - geo.xMin); setSel(nearestX(xv)); }
+    else if (spec.type === "stack") { const s = geo.segs.find(q => sx >= q.x && sx <= q.x + q.w && sy >= q.y0 - 4 && sy <= q.y0 + q.h + 4); if (s) setSel([s.ri, s.pi]); }
+    else if (spec.type === "phase") { const t = geo.tMin + (sx - geo.L) / geo.pw * (geo.tMax - geo.tMin); const lp = geo.lpMax - (sy - geo.T) / geo.ph * (geo.lpMax - geo.lpMin); if (t < geo.tMin || t > geo.tMax || lp < geo.lpMin || lp > geo.lpMax) return; setSel([t, Math.pow(10, lp)]); }
+  }
+  function allX() { const c = (ch.cut === undefined || ch.cut === null) ? Infinity : ch.cut; const s = new Set(); spec.series.forEach(se => se.pts.forEach(p => { if (p[0] <= c) s.add(p[0]); })); return Array.from(s).sort((a, b) => a - b); }
+  function nearestX(xv) { const xs = allX(); let b = xs[0]; xs.forEach(x => { if (Math.abs(x - xv) < Math.abs(b - xv)) b = x; }); return b; }
+  function setSel(v) { ch.sel = v; ch.draw(); readout.innerHTML = describe(); }
+  function describe() {
+    if (spec.type === "bar") { const [ci, si] = ch.sel; const s = spec.series[si]; const v = s.values[ci]; return `<b>${esc(spec.categories[ci])}</b>${spec.series.length > 1 ? " · " + esc(s.name) : ""} : ${spec.valueLabel ? spec.valueLabel(v, ci, si) : fmt(v)}${spec.unit ? " " + spec.unit : ""}`; }
+    if (spec.type === "line") { const xv = ch.sel; return `<b>${spec.xRead ? spec.xRead(xv) : fmt(xv)}</b> → ` + spec.series.map(s => { const p = s.pts.find(q => q[0] === xv); return p ? `${esc(s.name)} : ${spec.yRead ? spec.yRead(p[1]) : fmt(p[1])}` : null; }).filter(Boolean).join(" · "); }
+    if (spec.type === "stack") { const [ri, pi] = ch.sel; return `<b>${esc(spec.rows[ri].label)}</b> · ${esc(spec.parts[pi])} : ${fmt(spec.rows[ri].values[pi])} %`; }
+    if (spec.type === "phase") { const [t, p] = ch.sel; return `Point touché : <b>T ≈ ${fmt(Math.round(t))} °C</b> ; <b>P ≈ ${fmtPow(Number(p.toPrecision(2)))} Pa</b>${spec.readState ? ` → état de l'eau : <b>${Water.state(t, p)}</b>` : ""}`; }
+    return "";
+  }
+  host.addEventListener("pointerdown", e => { pick(e); });
+  host.addEventListener("pointermove", e => { if (e.buttons && e.pointerType === "mouse") pick(e); });
+  host.addEventListener("keydown", e => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return; e.preventDefault(); const dir = e.key === "ArrowRight" ? 1 : -1;
+    if (spec.type === "line") { const xs = allX(); let i = ch.sel === null ? 0 : xs.indexOf(ch.sel) + dir; i = Math.max(0, Math.min(xs.length - 1, i)); setSel(xs[i]); }
+    if (spec.type === "bar") { const n = spec.categories.length * spec.series.length; let k = ch.sel ? ch.sel[0] * spec.series.length + ch.sel[1] + dir : 0; k = (k + n) % n; setSel([Math.floor(k / spec.series.length), k % spec.series.length]); }
+    if (spec.type === "stack") { const flat = []; spec.rows.forEach((r, ri) => r.values.forEach((v, pi) => { if (v > 0) flat.push([ri, pi]); })); let k = ch.sel ? flat.findIndex(f => f[0] === ch.sel[0] && f[1] === ch.sel[1]) + dir : 0; k = (k + flat.length) % flat.length; setSel(flat[k]); }
+  });
+  if (spec.anim && spec.type === "line") {
+    const ctr = document.createElement("div"); ctr.className = "row animctl";
+    ctr.innerHTML = `<button class="btn" type="button" data-a="run"></button><button class="btn ghost" type="button" data-a="reset">${CT.animReset}</button>`;
+    container.insertBefore(ctr, readout);
+    const bRun = ctr.querySelector('[data-a="run"]');
+    ch.cut = spec.animStart === "empty" ? spec.xMin : null; ch.playing = false;
+    if (spec.animStart === "empty" && tableEl) { tableEl.hidden = true; }
+    const lab = () => { bRun.textContent = ch.playing ? CT.animPause : (ch.cut !== null && ch.cut > spec.xMin) ? CT.animResume : CT.animRun; };
+    const frame = ts => {
+      if (!ch.playing) return; if (!document.body.contains(host)) { ch.playing = false; return; }
+      const dt = ch.lt ? Math.min(100, ts - ch.lt) : 0; ch.lt = ts;
+      let c = (ch.cut === null ? spec.xMin : ch.cut) + (spec.xMax - spec.xMin) * dt / (spec.animDur || 6000);
+      if (c >= spec.xMax) { ch.cut = null; ch.playing = false; if (tableEl) tableEl.hidden = false; } else ch.cut = c;
+      ch.draw(); if (spec.onCut) spec.onCut(ch.cut === null ? spec.xMax : ch.cut, ch); lab();
+      if (ch.playing) ch.raf = requestAnimationFrame(frame);
+    };
+    ch.play = () => { if (ch.cut === null) ch.cut = spec.xMin; ch.playing = true; ch.lt = 0; ch.sel = null; lab(); ch.raf = requestAnimationFrame(frame); };
+    ch.pause = () => { ch.playing = false; cancelAnimationFrame(ch.raf); lab(); };
+    bRun.onclick = () => ch.playing ? ch.pause() : ch.play();
+    ctr.querySelector('[data-a="reset"]').onclick = () => { ch.pause(); ch.cut = spec.xMin; ch.sel = null; ch.draw(); if (spec.onCut) spec.onCut(spec.xMin, ch); ch.play(); };
+    lab(); if (spec.onCut) spec.onCut(ch.cut === null ? spec.xMax : ch.cut, ch);
+  }
+  ch.draw(); Charts.list.add(ch);
+  if (window.ResizeObserver) { let lw = 0; new ResizeObserver(() => { const w = host.clientWidth; if (Math.abs(w - lw) > 4) { lw = w; ch.draw(); } }).observe(host); }
+  return ch;
+}
+
+function buildTable(spec) {
+  let head = "", body = "";
+  if (spec.type === "bar") {
+    head = `<tr><th>${esc(spec.xTitle || "")}</th>${spec.series.map(s => `<th>${esc(s.name || spec.yTitle)}</th>`).join("")}</tr>`;
+    body = spec.categories.map((c, ci) => `<tr><td>${esc(c)}</td>${spec.series.map((s, si) => `<td class="n">${spec.valueLabel ? spec.valueLabel(s.values[ci], ci, si) : fmt(s.values[ci])}</td>`).join("")}</tr>`).join("");
+  } else if (spec.type === "line") {
+    const xs = new Set(); spec.series.forEach(s => s.pts.forEach(p => xs.add(p[0])));
+    const X = Array.from(xs).sort((a, b) => a - b);
+    head = `<tr><th>${esc(spec.xTitle || "")}</th>${spec.series.map(s => `<th>${esc(s.name)}</th>`).join("")}</tr>`;
+    body = X.map(x => `<tr><td class="n">${spec.xFmt ? spec.xFmt(x) : fmt(x)}</td>${spec.series.map(s => { const p = s.pts.find(q => q[0] === x); return `<td class="n">${p ? (spec.yFmt ? spec.yFmt(p[1]) : fmt(p[1])) : "—"}</td>`; }).join("")}</tr>`).join("");
+  } else if (spec.type === "stack") {
+    head = `<tr><th>Niveau</th>${spec.parts.map(p => `<th>${esc(p)} (%)</th>`).join("")}</tr>`;
+    body = spec.rows.map(r => `<tr><td>${esc(r.label)}${r.sub ? " (" + esc(r.sub) + ")" : ""}</td>${r.values.map(v => `<td class="n">${fmt(v)}</td>`).join("")}</tr>`).join("");
+  } else if (spec.type === "phase") {
+    if (spec.table === "none") return null;
+    head = `<tr><th>Repère</th><th>Température</th><th>Pression</th></tr>`;
+    body = `<tr><td>Point triple</td><td class="n">0,01 °C</td><td class="n">611 Pa</td></tr><tr><td>Ébullition sous 1 atm</td><td class="n">100 °C</td><td class="n">1,013 × 10⁵ Pa</td></tr><tr><td>Point critique</td><td class="n">374 °C</td><td class="n">2,21 × 10⁷ Pa</td></tr>`;
+  }
+  const d = document.createElement("details"); d.className = "tbl"; if (spec.tableOpen) d.open = true;
+  d.innerHTML = `<summary>${CT.table}${spec.type === "phase" ? " (repères)" : ""}</summary><div class="tablewrap"><table class="t"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  return d;
+}
+
+/* ======================= BILAN : télécharger / copier / mail / montrer ======================= */
+const inClaude = () => !!(window.claude && typeof window.claude.use === "function");
+const canMail = () => !/claude/i.test(location.hostname || "");
+let _dlP = null;
+function getDownloads() { if (!inClaude()) return Promise.resolve(null); if (!_dlP) _dlP = window.claude.use("downloads").catch(() => null); return _dlP; }
+setTimeout(() => { getDownloads(); }, 0);
+
+async function saveText(filename, text) {
+  if (inClaude()) {
+    const d = await getDownloads();
+    if (!d) return { ok: false, msg: CT.dlNo };
+    try { await d.save({ filename, data: text }); return { ok: true, msg: CT.dlOk }; }
+    catch (e) { const c = e && e.code; if (c === "declined") return { ok: false, msg: CT.dlDeclined }; if (c === "rate_limited") return { ok: false, msg: CT.dlBusy }; return { ok: false, msg: CT.dlFail }; }
+  }
+  try {
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" }); const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000); return { ok: true, msg: CT.dlDone };
+  } catch (e) { return { ok: false, msg: CT.dlFail }; }
+}
+
+function renderBilanTools(container, getText, getShow, appSlug) {
+  container.innerHTML = `
+    <div class="field"><label for="eleve">${CT.name}</label><input id="eleve" class="inp" autocomplete="off" maxlength="40"></div>
+    <div class="row">
+      <button class="btn" id="bDl" type="button">${CT.bDl}</button>
+      <button class="btn ghost" id="bCp" type="button">${CT.bCp}</button>
+      ${canMail() ? `<button class="btn ghost" id="bMail" type="button">${CT.bMail}</button>` : ""}
+      <button class="btn ghost" id="bShow" type="button">${CT.bShow}</button>
+    </div>
+    <p class="toast" id="bMsg" aria-live="polite"></p>
+    <textarea class="inp copyarea" id="bTxt" readonly hidden aria-label="${CT.bilanTxt}"></textarea>`;
+  const inp = $("#eleve", container);
+  try { inp.value = localStorage.getItem(Store.key + "-eleve") || ""; } catch (e) {}
+  inp.addEventListener("input", () => { try { localStorage.setItem(Store.key + "-eleve", inp.value); } catch (e) {} });
+  const msg = t => { $("#bMsg", container).textContent = t; };
+  $("#bDl", container).onclick = async () => { const r = await saveText(`bilan-${appSlug}-${(inp.value || CT.student).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9-]+/gi, "_")}.txt`, getText(inp.value)); msg(r.msg); };
+  $("#bCp", container).onclick = () => {
+    const txt = getText(inp.value); const ta = $("#bTxt", container);
+    const fallback = () => { ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); msg(CT.cpSel); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => msg(CT.cpOk), fallback); else fallback();
+  };
+  const bm = $("#bMail", container); if (bm) bm.onclick = () => { const txt = getText(inp.value); location.href = "mailto:?subject=" + encodeURIComponent(CT.subject + appSlug) + "&body=" + encodeURIComponent(txt); msg(CT.mailOk); };
+  $("#bShow", container).onclick = () => showOverlay(getShow(inp.value));
+}
+function showOverlay(html) {
+  const o = document.createElement("div"); o.className = "overlay"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+  o.innerHTML = `<div class="in">${html}<button class="btn" type="button" id="ovClose">${CT.close}</button></div>`;
+  document.body.appendChild(o); const c = $("#ovClose", o); c.focus();
+  const close = () => { o.remove(); document.removeEventListener("keydown", k); }; const k = e => { if (e.key === "Escape") close(); };
+  c.onclick = close; document.addEventListener("keydown", k);
+}
+const today = () => new Date().toLocaleDateString(CT.locale, { day: "numeric", month: "long", year: "numeric" });
+
+/* ===== Boîte à outils commune : typographie, SVG à la largeur réelle, commande d'animation ===== */
+const SIMUL = "Valeurs simulées";
+const NB = " ", NN = " ";
+const tbl = (head, rows) => `<div class="tablewrap"><table class="t"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+/* ---------- typographie française appliquée aux contenus ---------- */
+function nb(s) {
+  return String(s).replace(/ ([?!;])/g, NN + "$1").replace(/ :(?=[ <]|$)/g, NB + ":").replace(/« /g, "«" + NB).replace(/ »/g, NB + "»")
+    .replace(/(\d) (\d{3})(?!\d)/g, "$1" + NN + "$2").replace(/(\d) (%|°C|m|cm|mm|mL|L|W|km|km²|km³|Mt|t|kg|ans|min|fois|millions)(?![\wà-ÿ²³])/g, "$1" + NB + "$2");
+}
+function typo(o) { if (typeof o === "string") return nb(o); if (Array.isArray(o)) return o.map(typo); if (o && typeof o === "object") { Object.keys(o).forEach(k => { if (typeof o[k] !== "function") o[k] = typo(o[k]); }); } return o; }
+
+/* ---------- SVG redessiné à la largeur réelle (texte toujours lisible) ---------- */
+const fsPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 20;
+function liveSVG(host, draw) {
+  const o = { host, draw() { const W = Math.max(260, host.clientWidth || 320); host.innerHTML = draw(W, fsPx()); } };
+  o.draw(); Charts.list.add(o);
+  if (window.ResizeObserver) { let lw = host.clientWidth; new ResizeObserver(() => { const w = host.clientWidth; if (Math.abs(w - lw) > 4) { lw = w; o.draw(); } }).observe(host); }
+  return o;
+}
+const sT = (x, y, txt, a, size, extra) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a || "start"}" style="fill:var(--ink);font-size:${size.toFixed(1)}px" ${extra || ""}>${esc(txt)}</text>`;
+const TK = F => Math.max(15, F * 0.76);
+function arrow(x1, y1, x2, y2, w, color, op) {
+  const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.max(w * 1.1, 10), hw = Math.max(w * 0.95, 7);
+  const bx = x2 - Math.cos(a) * hl, by = y2 - Math.sin(a) * hl, nx = -Math.sin(a), ny = Math.cos(a);
+  return `<g style="opacity:${op || 1}"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" style="stroke:var(--${color});stroke-width:${Math.max(w, 1.5).toFixed(1)}"/><polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${(bx + nx * hw).toFixed(1)},${(by + ny * hw).toFixed(1)} ${(bx - nx * hw).toFixed(1)},${(by - ny * hw).toFixed(1)}" style="fill:var(--${color})"/></g>`;
+}
+
+/* ---------- commande d'animation commune : Lancer / Pause / Recommencer ---------- */
+function animCtl(el, dur, onP) {
+  el.innerHTML = `<button class="btn" type="button" data-a="run"></button><button class="btn ghost" type="button" data-a="reset">${CT.animReset}</button>`;
+  const st = { p: 0, playing: false, lt: 0, raf: 0 }, b = el.querySelector('[data-a="run"]');
+  const lab = () => { b.textContent = st.playing ? CT.animPause : (st.p > 0 && st.p < 1) ? CT.animResume : CT.animRun; };
+  const frame = ts => {
+    if (!st.playing) return; if (!document.body.contains(el)) { st.playing = false; return; }
+    const dt = st.lt ? Math.min(100, ts - st.lt) : 0; st.lt = ts; st.p = Math.min(1, st.p + dt / dur);
+    if (st.p >= 1) st.playing = false; onP(st.p); lab(); if (st.playing) st.raf = requestAnimationFrame(frame);
+  };
+  st.play = () => { if (st.p >= 1) st.p = 0; st.playing = true; st.lt = 0; lab(); st.raf = requestAnimationFrame(frame); };
+  st.pause = () => { st.playing = false; cancelAnimationFrame(st.raf); lab(); };
+  st.set = p => { st.pause(); st.p = Math.max(0, Math.min(1, p)); onP(st.p); lab(); };
+  b.onclick = () => st.playing ? st.pause() : st.play();
+  el.querySelector('[data-a="reset"]').onclick = () => st.set(0);
+  lab(); onP(0); return st;
+}
+
+
+/* ===== 5e EIST · Mission 7 · Nourrir les marsonautes · Activité 4 · Le cycle de vie de la mouche : animations et TP virtuels ===== */
+Store.key = "eist5-cycle-mouche-v1";
+const WID = {}, LIVE = {};
+const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
+const xst = () => S.x;
+const N1 = x => (+x).toFixed(1);
+const cl = (x, a, b) => Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x));
+const ease = t => { t = cl(t); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const sX = (x, y, txt, a, size, extra) => { extra = extra || ""; const m = extra.match(/style="([^"]*)"/); return `<text x="${N1(x)}" y="${N1(y)}" text-anchor="${a || "start"}" style="fill:#1b2126;font-size:${N1(size)}px;${m ? m[1] : ""}" ${extra.replace(/style="[^"]*"/, "")}>${esc(txt)}</text>`; };
+const halo = "paint-order:stroke;stroke:#fff;stroke-width:4px";
+function loopWhile(el, fn) { let lt = 0; const st = ts => { if (!document.body.contains(el)) return; const dt = lt ? Math.min(0.1, (ts - lt) / 1000) : 0; lt = ts; fn(dt, ts); requestAnimationFrame(st); }; requestAnimationFrame(st); }
+function mixC(a, b, k) { k = cl(k); const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join(""); }
+const svgWrap = (W, H, label, inner) => `<svg viewBox="0 0 ${N1(W)} ${N1(H)}" width="${N1(W)}" height="${N1(H)}" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+const COL = { rep: "#d33a2c", met: "#7b4bb7", ni: "#8a8f98", egg: "#fffdf3", larva: "#f3ead2", pupa: "#b0602a", pupaD: "#5a2c10", food: "#c99b5c", meat: "#c0392b", meatR: "#6b4a32", ovule: "#f6c3cf", sperm: "#2a3a8f" };
+
+/* ---------- les quatre stades, dessinés (unités locales, centrés sur 0,0) ---------- */
+/* mouche adulte vue de dessus, tête vers le haut : longueur 60 unités */
+function sFly(x, y, len, rot, o) {
+  o = o || {}; const s = len / 60, w = o.wing === undefined ? 1 : o.wing;
+  let g = "";
+  [-1, 1].forEach(d => { [-14, 0, 14].forEach((yy, i) => { const tx = d * (24 + (i === 1 ? 4 : 0)), ty = yy * 1.3 + (i === 0 ? -6 : i === 2 ? 8 : 0); g += `<path d="M${d * 7},${yy * 0.45 - 2} L${d * 16},${N1(ty * 0.6)} L${tx},${N1(ty)}" style="fill:none;stroke:#1d1f22;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>`; }); });
+  [-1, 1].forEach(d => { g += `<ellipse cx="${d * 13}" cy="12" rx="10" ry="25" transform="rotate(${d * (18 + 14 * (1 - w))} ${d * 5} -4)" style="fill:#dce8f3;fill-opacity:.72;stroke:#6f8396;stroke-width:1.4"/>`; });
+  g += `<ellipse cx="0" cy="17" rx="11" ry="16" style="fill:#3b3f46;stroke:#16181b;stroke-width:1.5"/>` + [10, 17, 24].map(yy => `<path d="M-9,${yy} Q0,${yy + 3} 9,${yy}" style="fill:none;stroke:#8d939b;stroke-width:1.6"/>`).join("");
+  g += `<ellipse cx="0" cy="-4" rx="11.5" ry="10" style="fill:#575d66;stroke:#16181b;stroke-width:1.5"/><line x1="-4" y1="-12" x2="-4" y2="4" style="stroke:#2a2d31;stroke-width:2"/><line x1="4" y1="-12" x2="4" y2="4" style="stroke:#2a2d31;stroke-width:2"/>`;
+  g += `<ellipse cx="0" cy="-19" rx="10" ry="7" style="fill:#2b2e33;stroke:#16181b;stroke-width:1.2"/><ellipse cx="-6.5" cy="-20" rx="5.5" ry="6.5" style="fill:#b3261e;stroke:#5b120e;stroke-width:1"/><ellipse cx="6.5" cy="-20" rx="5.5" ry="6.5" style="fill:#b3261e;stroke:#5b120e;stroke-width:1"/>`;
+  return `<g transform="translate(${N1(x)} ${N1(y)}) rotate(${N1(rot || 0)}) scale(${(+s).toFixed(3)})" style="opacity:${N1(o.op === undefined ? 1 : o.op)}">${g}</g>`;
+}
+/* larve (asticot) : tête pointue à gauche, longueur 100 unités */
+function sLarva(x, y, len, rot, o) {
+  o = o || {}; const s = len / 100, k = o.bend || 0;
+  let g = `<path d="M-50,0 Q-44,-9 -22,${N1(-12 + k * 4)} L32,${N1(-15 + k * 2)} Q50,-14 50,0 Q50,14 32,${N1(15 + k * 2)} L-22,${N1(12 + k * 4)} Q-44,9 -50,0 Z" style="fill:${o.col || COL.larva};stroke:#a58f62;stroke-width:2.4"/>`;
+  [-30, -16, -2, 12, 26, 38].forEach(xx => { g += `<path d="M${xx},-12 Q${xx + 3},0 ${xx},12" style="fill:none;stroke:#c2ad80;stroke-width:1.8"/>`; });
+  g += `<path d="M-50,0 l-5,-2 M-50,0 l-5,2" style="stroke:#222;stroke-width:2.2;stroke-linecap:round"/><circle cx="46" cy="-4" r="2.6" style="fill:#5b4a2e"/><circle cx="46" cy="4" r="2.6" style="fill:#5b4a2e"/>`;
+  return `<g transform="translate(${N1(x)} ${N1(y)}) rotate(${N1(rot || 0)}) scale(${(+s).toFixed(3)})" style="opacity:${N1(o.op === undefined ? 1 : o.op)}">${g}</g>`;
+}
+/* pupe (tonnelet brun) : longueur 100 unités ; o.empty : enveloppe vide après la sortie de l'adulte */
+function sPupa(x, y, len, rot, o) {
+  o = o || {}; const s = len / 100, c = o.col || COL.pupa;
+  let g = o.empty
+    ? `<path d="M38,-16 Q-50,-30 -50,0 Q-50,30 38,16" style="fill:${c};fill-opacity:.35;stroke:#7a4a26;stroke-width:2.4;stroke-dasharray:6 4"/>`
+    : `<ellipse cx="0" cy="0" rx="50" ry="23" style="fill:${c};stroke:#3d1d08;stroke-width:2.4"/><ellipse cx="-8" cy="-9" rx="28" ry="6" style="fill:#fff;opacity:.18"/>` + [-30, -14, 2, 18, 33].map(xx => `<path d="M${xx},-21 Q${xx + 4},0 ${xx},21" style="fill:none;stroke:#3d1d08;stroke-opacity:.45;stroke-width:1.8"/>`).join("");
+  return `<g transform="translate(${N1(x)} ${N1(y)}) rotate(${N1(rot || 0)}) scale(${(+s).toFixed(3)})" style="opacity:${N1(o.op === undefined ? 1 : o.op)}">${g}</g>`;
+}
+/* un œuf : longueur 100 unités (environ 1 mm en vrai) */
+function sEgg(x, y, len, rot, o) {
+  o = o || {}; const s = len / 100;
+  return `<g transform="translate(${N1(x)} ${N1(y)}) rotate(${N1(rot || 0)}) scale(${(+s).toFixed(3)})" style="opacity:${N1(o.op === undefined ? 1 : o.op)}"><path d="M-50,0 Q-48,-20 0,-19 Q48,-20 50,0 Q48,16 0,15 Q-48,16 -50,0 Z" style="fill:${o.col || COL.egg};stroke:#9f977c;stroke-width:4"/><path d="M-30,-8 Q0,-14 30,-8" style="fill:none;stroke:#fff;stroke-width:5;opacity:.8"/></g>`;
+}
+function eggPile(x, y, len) { const P = [[-0.5, 0.15, 20], [0, 0, -10], [0.5, 0.15, 15], [-0.25, -0.35, 5], [0.28, -0.35, -25], [0, 0.42, 0]]; return P.map(([dx, dy, r]) => sEgg(x + dx * len, y + dy * len, len, r)).join(""); }
+const STAGE = { egg: (x, y, L) => eggPile(x, y, L * 0.33), larva: (x, y, L) => sLarva(x, y, L, -8), pupa: (x, y, L) => sPupa(x, y, L * 0.72, 0), adult: (x, y, L) => sFly(x, y, L * 0.78, 0) };
+
+/* ---------- partie 1 · étape 1 : la planche des quatre stades, à la loupe ---------- */
+const PL = [["A", "pupa", "≈ 7 mm", "Petit tonnelet brun et dur. Il ne bouge pas et ne mange pas. On le trouve dans un coin sec de l'élevage."],
+  ["B", "adult", "≈ 7 mm", "Six pattes, deux ailes transparentes, deux gros yeux rouges. Elle vole et se pose sur la nourriture."],
+  ["C", "egg", "≈ 1 mm chacun", "Petits grains blancs et allongés, déposés en tas sur la nourriture. Ils ne bougent pas."],
+  ["D", "larva", "jusqu'à 12 mm", "Ver blanc et mou, sans pattes, sans ailes et sans yeux visibles. Il rampe dans la nourriture et mange sans arrêt."]];
+WID.planche = el => {
+  const X = xst(); X.lp = X.lp || {}; let cur = -1;
+  el.innerHTML = `<p class="lead">${nb("Quatre « photographies » prises dans l'élevage de mouches de la base. Touche 🔍 sous chaque image pour l'observer à la loupe.")}</p>
+    <div class="cards4">${PL.map((p, i) => `<div class="c5"><p class="c5h"><b class="pin">${p[0]}</b> Image ${p[0]}</p><div class="figbox" data-c="${i}"></div><p class="c5t">Taille réelle : ${nb(p[2])}</p><button type="button" class="btn ghost" data-lp="${i}">🔍 Loupe</button></div>`).join("")}</div>
+    <div class="loupe" aria-live="polite"></div><p class="cap">⚠ Les dessins ne sont pas à la même échelle.</p>`;
+  PL.forEach((p, i) => liveSVG($(`[data-c="${i}"]`, el), (W, F) => { const H = Math.min(W * 0.7, F * 7), L = Math.min(W * 0.62, H * 1.25);
+    return svgWrap(W, H, `Image ${p[0]} : ${p[3]}`, `<rect x="0" y="0" width="${N1(W)}" height="${N1(H)}" rx="10" style="fill:${p[1] === "egg" || p[1] === "larva" ? "#d9b98a" : "#e9eef2"}"/>` + STAGE[p[1]](W / 2, H / 2, L)); }));
+  const lp = () => { const n = Object.keys(X.lp).length; $(".loupe", el).innerHTML = (cur < 0 ? `<p class="lead">${nb("La fiche de la loupe s'affichera ici.")}</p>` : `<div class="anac"><p class="hl">🔍 Image ${PL[cur][0]} à la loupe</p><p>${nb(PL[cur][3])}</p></div>`) + `<p class="lead">${nb(`Images observées : ${n}/4`)}</p>`;
+    $$("[data-lp]", el).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.lp === cur))); };
+  $$("[data-lp]", el).forEach(b => b.onclick = () => { cur = +b.dataset.lp; X.lp[cur] = 1; keep(); lp(); });
+  lp();
+};
+
+/* ---------- partie 1 · étape 2 : le cycle de la fiche, qui se dessine avec les réponses de l'élève ---------- */
+const CYK = ["egg", "larva", "pupa"], CYN = ["Œufs", "Larve (asticot)", "Pupe"];
+const ARC = [{ c: COL.rep, t: "Reproduction" }, { c: COL.met, t: "Métamorphose" }, { c: COL.ni, t: "Ni l'une ni l'autre" }];
+WID.cycle = el => {
+  let sig = "";
+  el.innerHTML = `<p class="lead">${nb("Le cycle de la fiche. Les cases de couleur se remplissent avec tes réponses ci-dessous, et chaque flèche prend la couleur que tu choisis.")}</p><div class="figbox"></div><ul class="arcleg" aria-live="polite"></ul>`;
+  const read = () => { const st = IT().a2 || { v: {} }; return { lp: st.v[0] || [], rw: st.v[1] || {} }; };
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const r = read(), tk = TK(F) * 1.05, bw = Math.min(W * 0.37, F * 9.5), bh = Math.min(Math.max(bw * 0.78, F * 5.4), F * 7), g = F * 1.1, H = bh * 3 + g * 2, pad = 3;
+    const B = [[W / 2, bh / 2 + pad], [W - bw / 2 - pad, H / 2], [W / 2, H - bh / 2 - pad], [bw / 2 + pad, H / 2]], CL = ["#e5f2e0", "#fde7cf", "#d9e9fb", "#efe0f7"], SL = ["#3f8a3a", "#d0802a", "#2f6fd6", "#8a4cb8"];
+    let s = `<defs>${[...ARC, { c: "#5f6670" }].map((a, i) => `<marker id="mch-a${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" style="fill:${a.c}"/></marker>`).join("")}</defs>`;
+    /* flèches dans le sens des aiguilles d'une montre */
+    const E = [[[B[0][0] + bw / 2, B[0][1]], [B[1][0], B[0][1]], [B[1][0], B[1][1] - bh / 2]], [[B[1][0], B[1][1] + bh / 2], [B[1][0], B[2][1]], [B[2][0] + bw / 2, B[2][1]]],
+      [[B[2][0] - bw / 2, B[2][1]], [B[3][0], B[2][1]], [B[3][0], B[3][1] + bh / 2]], [[B[3][0], B[3][1] - bh / 2], [B[3][0], B[0][1]], [B[0][0] - bw / 2, B[0][1]]]];
+    E.forEach((e, i) => { const ch = r.rw[i], a = ch === undefined ? 3 : ch, col = ch === undefined ? "#5f6670" : ARC[ch].c, m = [0.25 * e[0][0] + 0.5 * e[1][0] + 0.25 * e[2][0], 0.25 * e[0][1] + 0.5 * e[1][1] + 0.25 * e[2][1]];
+      s += `<path d="M${N1(e[0][0])},${N1(e[0][1])} Q${N1(e[1][0])},${N1(e[1][1])} ${N1(e[2][0])},${N1(e[2][1])}" style="fill:none;stroke:${col};stroke-width:${ch === undefined ? 3 : 5};${ch === 2 ? "stroke-dasharray:7 5" : ""}" marker-end="url(#mch-a${a})"/>`;
+      s += `<circle cx="${N1(m[0])}" cy="${N1(m[1])}" r="${N1(tk * 0.85)}" style="fill:#fff;stroke:${col};stroke-width:2.5"/>` + sX(m[0], m[1] + tk * 0.36, String(i + 1), "middle", tk, `font-weight="800"`); });
+    /* les quatre cases */
+    B.forEach((b, i) => { const k = i === 0 ? "adult" : CYK[r.lp[i - 1]], nm = i === 0 ? "Mouches adultes" : k ? CYN[r.lp[i - 1]] : "?";
+      s += `<rect x="${N1(b[0] - bw / 2)}" y="${N1(b[1] - bh / 2)}" width="${N1(bw)}" height="${N1(bh)}" rx="12" style="fill:${CL[i]};stroke:${SL[i]};stroke-width:${k ? 2.5 : 2};${k ? "" : "stroke-dasharray:6 4"}"/>`;
+      s += sX(b[0] - bw / 2 + tk * 0.5, b[1] - bh / 2 + tk * 1.15, String(i + 1), "start", tk * 0.9, `font-weight="800" style="fill:${SL[i]}"`);
+      if (k) { const L = Math.min(bw * 0.55, bh * 0.75); s += i === 0 ? sFly(b[0] - L * 0.22, b[1] - tk * 0.4, L * 0.55, -20) + sFly(b[0] + L * 0.3, b[1] - tk * 0.3, L * 0.6, 15) : STAGE[k](b[0], b[1] - tk * 0.5, L); }
+      s += sX(b[0], b[1] + bh / 2 - tk * 0.45, nm, "middle", k ? tk * 0.92 : tk * 1.4, `font-weight="800" style="${halo}"`); });
+    return svgWrap(W, H, "Cycle de vie de la mouche en quatre cases : 1 mouches adultes, " + [1, 2, 3].map(i => `${i + 1} ${r.lp[i - 1] !== undefined ? CYN[r.lp[i - 1]] : "case vide"}`).join(", ") + ". " + [0, 1, 2, 3].map(i => `Flèche ${i + 1} : ${r.rw[i] === undefined ? "pas encore choisie" : ARC[r.rw[i]].t}`).join(", "), s);
+  });
+  const leg = () => { const r = read(); $(".arcleg", el).innerHTML = [0, 1, 2, 3].map(i => { const ch = r.rw[i]; return `<li><b class="pin">${i + 1}</b> ${ch === undefined ? `<span class="muted">${nb("flèche pas encore choisie")}</span>` : `<i style="background:${ARC[ch].c}"></i>${ARC[ch].t}`}</li>`; }).join(""); };
+  loopWhile(el, () => { const s = JSON.stringify(read()); if (s !== sig) { sig = s; fig.draw(); leg(); } });
+};
+
+/* ---------- partie 2 · étape 1 : deux semaines dans l'élevage de la base ---------- */
+const NL = 8, DAYS = 14;
+const JOUR = [[0, "Jour 0", "Un mâle et une femelle s'accouplent sur la nourriture. Puis la femelle pond un tas de petits grains blancs."],
+  [1, "Jour 1", "Des petits vers blancs sortent des grains. Ils rampent dans la nourriture et mangent."],
+  [6, "Jour 6", "Les vers ont beaucoup grossi. Ils quittent la nourriture et s'immobilisent dans le coin sec. Ils deviennent des tonnelets bruns."],
+  [11, "Jour 11", "Des mouches sortent des tonnelets, qui restent vides. Elles déplient leurs ailes et s'envolent."]];
+const larvaMM = d => d < 1 ? 0 : 2 + 10 * ease((d - 1) / 5);
+WID.elevage = el => {
+  const X = xst(); X.el = X.el || { max: 0 }; let d = 0;
+  el.innerHTML = `<div class="row ctl"></div><div class="figbox"></div><p class="readout" aria-live="polite"></p><div class="journal"></div>`;
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const H = Math.min(Math.max(W * 0.62, F * 12), F * 17), tk = TK(F) * 1.05, fy = H * 0.86, fx = W * 0.36, frx = W * 0.2, L = Math.max(F * 1.8, W * 0.085);
+    let s = `<rect x="0" y="0" width="${N1(W)}" height="${N1(H)}" rx="12" style="fill:#eef3f6;stroke:#9aa7b3;stroke-width:2"/>`;
+    for (let x = 14; x < W; x += 14) s += `<line x1="${N1(x)}" y1="0" x2="${N1(x)}" y2="${N1(H)}" style="stroke:#9aa7b3;stroke-opacity:.18"/>`;
+    s += `<rect x="0" y="${N1(fy)}" width="${N1(W)}" height="${N1(H - fy)}" style="fill:#cdbf9f"/><rect x="${N1(W * 0.7)}" y="${N1(fy - H * 0.02)}" width="${N1(W * 0.3)}" height="${N1(H * 0.16)}" rx="6" style="fill:#a88f68"/>`;
+    s += `<ellipse cx="${N1(fx)}" cy="${N1(fy - H * 0.02)}" rx="${N1(frx)}" ry="${N1(H * 0.07)}" style="fill:${COL.food};stroke:#7d5a2c;stroke-width:2"/>`;
+    s += sX(fx, fy + tk * 1.2, "nourriture humide", "middle", tk * 0.85, `style="${halo}"`) + sX(W * 0.85, fy + tk * 1.2, "coin sec", "middle", tk * 0.85, `style="${halo}"`);
+    const EP = i => [fx + (i - (NL - 1) / 2) * frx * 0.2, fy - H * 0.035 + (i % 2) * H * 0.025], PP = i => [W * 0.745 + (i % 4) * W * 0.07 + (Math.floor(i / 4) ? W * 0.035 : 0), fy + H * 0.025 - Math.floor(i / 4) * H * 0.06];
+    for (let i = 0; i < NL; i++) {
+      const e = EP(i), p = PP(i);
+      if (d >= 0.15 + i * 0.05 && d < 1 + i * 0.03) s += sEgg(e[0], e[1], L * 0.32, (i * 37) % 60 - 30);
+      else if (d >= 1 + i * 0.03 && d < 6) { const g = 0.2 + 0.8 * ease((d - 1) / 5), x = e[0] + Math.sin(d * 2.6 + i * 1.7) * frx * 0.18; s += sLarva(x, e[1] + Math.cos(d * 3 + i) * H * 0.008, L * g, (i % 2 ? 180 : 0) + Math.sin(d * 5 + i) * 12); }
+      else if (d >= 6 && d < 6.7) { const t = ease((d - 6) / 0.7); s += sLarva(lerp(e[0], p[0], t), lerp(e[1], p[1], t), L, Math.sin(d * 18 + i) * 10); }
+      else if (d >= 6.7) { const out = d >= 11 + i * 0.1; s += sPupa(p[0], p[1], L * 0.5 * (out ? 1 : 1 - 0.15 * ease((d - 6.7) / 0.5)), 0, { col: mixC(COL.pupa, COL.pupaD, (d - 6.7) / 1.5), empty: out });
+        if (out) { const t = d - 11 - i * 0.1, tg = [W * (0.12 + 0.08 * i), H * (0.16 + 0.09 * (i % 3))], k = ease((t - 0.4) / 1.2), x = lerp(p[0], tg[0], k) + Math.sin(d * 4 + i) * W * 0.02 * k, y = lerp(p[1] - L * 0.3, tg[1], k) + Math.cos(d * 5 + i) * H * 0.02 * k;
+          s += sFly(x, y, L * 0.7, k > 0 ? -60 + 40 * Math.sin(d * 3 + i) : 90, { wing: cl(t / 0.4) }); } }
+    }
+    /* les deux parents */
+    const pa = d < 0.8 ? [[fx - frx * 0.55, fy - H * 0.1], [fx - frx * 0.45, fy - H * 0.13]] : [[W * 0.2 + Math.sin(d * 1.3) * W * 0.12, H * 0.3 + Math.cos(d * 1.9) * H * 0.1], [W * 0.5 + Math.sin(d * 1.1 + 2) * W * 0.12, H * 0.25 + Math.cos(d * 1.6 + 1) * H * 0.1]];
+    s += sFly(pa[0][0], pa[0][1], L * 0.7, d < 0.8 ? 70 : 30 * Math.sin(d * 2)) + sFly(pa[1][0], pa[1][1], L * 0.66, d < 0.8 ? 70 : -30 * Math.sin(d * 2.3));
+    s += sX(F * 0.6, F * 1.4, `📅 Jour ${Math.floor(d + 1e-6)}`, "start", tk * 1.1, `font-weight="800" style="${halo}"`);
+    return svgWrap(W, H, `Élevage de mouches, jour ${Math.floor(d)} : ${JOUR.filter(j => d >= j[0]).pop()[2]}`, s);
+  });
+  const jr = () => { const m = X.el.max; $(".journal", el).innerHTML = `<p class="hl">📓 Journal d'élevage</p>` + tbl(["Jour", "Ce que j'observe"], JOUR.map(j => [String(j[0]), m >= j[0] ? nb(j[2]) : `<span class="muted">${nb("pas encore observé")}</span>`])); };
+  animCtl($(".ctl", el), 22000, p => { d = p * DAYS; if (d > X.el.max + 0.2 || p >= 1) { const was = Math.floor(X.el.max); X.el.max = Math.max(X.el.max, d); if (Math.floor(X.el.max) !== was || p >= 1) { keep(); jr(); } } fig.draw();
+    const mm = larvaMM(d); $(".readout", el).innerHTML = nb(`<b>Jour ${Math.floor(d + 1e-6)}</b> · ${d >= 1 && d < 6.7 ? `taille des plus grosses larves : <b>${Math.round(mm)} mm</b>` : JOUR.filter(j => d >= j[0]).pop()[2]}`); });
+  jr();
+};
+
+/* ---------- partie 2 · étape 2 : l'expérience de Redi (Florence, 1668) ---------- */
+const JAR = [{ n: 1, t: "ouvert", s: "ouvert", r: "Les mouches se posent sur la viande et y pondent. Au jour 7, la viande grouille d'asticots." },
+  { n: 2, t: "fermé par un couvercle", s: "fermé", r: "Les mouches ne peuvent pas entrer et ne touchent pas la viande. Au jour 7, la viande est pourrie, mais il n'y a aucun asticot." },
+  { n: 3, t: "couvert d'une gaze", s: "gaze", r: "L'air passe à travers la gaze, mais pas les mouches. Elles pondent sur la gaze. Au jour 7, la viande est pourrie ; des asticots se trouvent sur la gaze, aucun dans la viande." }];
+WID.redi = el => {
+  const X = xst(); X.rd = X.rd || {}; let d = X.rd.end ? 7 : 0;
+  el.innerHTML = `<div class="row ctl"></div><div class="figbox"></div><p class="readout" aria-live="polite"></p><div class="jres"></div>`;
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const H = Math.min(Math.max(W * 0.64, F * 13), F * 17), tk = TK(F) * 1.05, by = H * 0.78, jw = Math.min(W / 3 * 0.74, F * 7.5), jh = Math.min(H * 0.42, jw * 1.4), L = Math.max(F * 1.3, jw * 0.2), rot = cl(d / 6);
+    let s = `<rect x="0" y="0" width="${N1(W)}" height="${N1(H)}" rx="12" style="fill:#f4efe4"/><rect x="0" y="${N1(by)}" width="${N1(W)}" height="${N1(H - by)}" style="fill:#c9b48f"/>`;
+    JAR.forEach((J, j) => {
+      const cx = W * (j + 0.5) / 3, top = by - jh, mx = cx, my = by - jh * 0.14;
+      s += `<path d="M${N1(cx - jw / 2)},${N1(top)} L${N1(cx - jw / 2)},${N1(by - 10)} Q${N1(cx - jw / 2)},${N1(by)} ${N1(cx - jw / 2 + 10)},${N1(by)} L${N1(cx + jw / 2 - 10)},${N1(by)} Q${N1(cx + jw / 2)},${N1(by)} ${N1(cx + jw / 2)},${N1(by - 10)} L${N1(cx + jw / 2)},${N1(top)}" style="fill:#d7ecf7;fill-opacity:.45;stroke:#6f9ab3;stroke-width:2.5"/>`;
+      s += `<path d="M${N1(mx - jw * 0.32)},${N1(my + jh * 0.06)} Q${N1(mx - jw * 0.36)},${N1(my - jh * 0.12)} ${N1(mx - jw * 0.05)},${N1(my - jh * 0.1)} Q${N1(mx + jw * 0.35)},${N1(my - jh * 0.13)} ${N1(mx + jw * 0.32)},${N1(my + jh * 0.06)} Z" style="fill:${mixC(COL.meat, COL.meatR, rot)};stroke:#4a2318;stroke-width:1.8"/>`;
+      if (rot > 0.4) s += [-1, 0, 1].map(k => `<path d="M${N1(mx + k * jw * 0.15)},${N1(my - jh * 0.16)} q4,-8 0,-14 q-4,-6 0,-12" style="fill:none;stroke:#7f8a3a;stroke-width:1.6;opacity:${N1((rot - 0.4) * 1.6)}"/>`).join("");
+      if (j === 1) s += `<rect x="${N1(cx - jw / 2 - 5)}" y="${N1(top - 9)}" width="${N1(jw + 10)}" height="11" rx="3" style="fill:#7c8791;stroke:#4a525a;stroke-width:1.5"/>`;
+      if (j === 2) { s += `<rect x="${N1(cx - jw / 2 - 4)}" y="${N1(top - 5)}" width="${N1(jw + 8)}" height="7" style="fill:#fff;fill-opacity:.85;stroke:#b9b9b9;stroke-width:1"/>`; for (let x = cx - jw / 2; x < cx + jw / 2; x += 6) s += `<line x1="${N1(x)}" y1="${N1(top - 5)}" x2="${N1(x)}" y2="${N1(top + 2)}" style="stroke:#c8c8c8;stroke-width:1"/>`; }
+      /* œufs et asticots */
+      const surf = j === 2 ? [cx, top - 6] : [mx, my - jh * 0.1];
+      if (j !== 1 && d >= 1) for (let i = 0; i < 5; i++) { const ex = surf[0] + (i - 2) * jw * 0.12, ey = surf[1] + (j === 2 ? 0 : (i % 2) * 4);
+        if (d < 2.2) s += sEgg(ex, ey, L * 0.4, (i * 40) % 70 - 35); else { const g = 0.3 + 0.7 * ease((d - 2.2) / 4); s += sLarva(ex + Math.sin(d * 3 + i) * jw * 0.04, ey - (j === 2 ? L * 0.1 : 0), L * g, (i % 2 ? 180 : 0) + Math.sin(d * 6 + i) * 14); } }
+      /* mouches */
+      const land = d > 0.4 && d < 1.6, lx = j === 1 ? cx + jw * 0.1 : surf[0] - jw * 0.1, ly = j === 1 ? top - 9 - L * 0.25 : surf[1] - L * 0.3;
+      const fyy = y => Math.max(L * 0.7, y);
+      s += land ? sFly(lx, ly, L * 0.9, 20) : sFly(cx + Math.sin(d * 2.2 + j * 2) * jw * 0.45, fyy(top - L * 1.1 + Math.cos(d * 2.9 + j) * L * 0.4), L * 0.9, 25 * Math.sin(d * 3 + j));
+      s += sFly(cx + Math.sin(d * 1.7 + j * 4) * jw * 0.55, fyy(top - L * 2.3 + Math.cos(d * 2.3 + j * 3) * L * 0.4), L * 0.85, -20 * Math.sin(d * 2.5 + j));
+      s += sX(cx, by + tk * 1.25, `Bocal ${J.n}`, "middle", tk, `font-weight="800" style="${halo}"`) + sX(cx, by + tk * 2.35, J.s, "middle", tk * 0.85, `style="${halo}"`);
+    });
+    s += sX(F * 0.6, F * 1.4, `📅 Jour ${Math.floor(d + 1e-6)}`, "start", tk * 1.1, `font-weight="800" style="${halo}"`);
+    return svgWrap(W, H, `Trois bocaux avec un morceau de viande, jour ${Math.floor(d)}. Bocal 1 ouvert, bocal 2 fermé par un couvercle, bocal 3 couvert d'une gaze.`, s);
+  });
+  const res = () => { $(".jres", el).innerHTML = X.rd.end ? `<div class="anac"><p class="hl">🔍 Au jour 7, à la loupe</p><ul class="ul">${JAR.map(J => `<li><b>Bocal ${J.n} (${J.t})</b> : ${nb(J.r)}</li>`).join("")}</ul></div>` : `<p class="lead">${nb("Les résultats à la loupe s'afficheront au jour 7.")}</p>`; };
+  animCtl($(".ctl", el), 14000, p => { d = p * 7; if (p >= 1 && !X.rd.end) { X.rd.end = 1; keep(); res(); } fig.draw();
+    $(".readout", el).innerHTML = nb(`<b>Jour ${Math.floor(d + 1e-6)}</b> · ${d < 0.4 ? "Trois bocaux, trois morceaux de viande fraîche, dans une pièce pleine de mouches." : d < 1.6 ? "Des mouches s'approchent des trois bocaux." : d < 6.9 ? "Les jours passent : la viande se décompose dans les trois bocaux." : "Fin de l'expérience : observe chaque bocal."}`); });
+  if (X.rd.end) { d = 7; fig.draw(); }
+  res();
+};
+
+/* ---------- partie 3 · étape 1 : se reproduire dans l'eau ou dans l'air ---------- */
+const FM = [["eau", "🌊 Oursins : cellules libérées dans l'eau"], ["air", "🌬 Mouches : cellules libérées dans l'air"], ["acc", "🪰 Mouches : accouplement"]];
+const FTXT = { eau: ["Le mâle et la femelle libèrent leurs cellules reproductrices dans l'eau.", "Les spermatozoïdes nagent dans l'eau jusqu'aux ovules : chaque ovule fécondé devient une cellule-œuf."],
+  air: ["Et si les mouches libéraient leurs cellules reproductrices dans l'air, comme les oursins dans l'eau ?", "Dans l'air, les spermatozoïdes ne peuvent pas nager : ils se dessèchent et s'arrêtent, les ovules aussi. Aucune cellule-œuf."],
+  acc: ["Le mâle se pose sur le dos de la femelle : c'est l'accouplement. Il dépose ses spermatozoïdes dans le corps de la femelle.", "Les spermatozoïdes rejoignent les ovules à l'intérieur de la femelle : cellules-œufs. Puis la femelle pond ses œufs sur la nourriture."] };
+const OVP = [[0.36, 0.38], [0.5, 0.3], [0.64, 0.38], [0.42, 0.55], [0.58, 0.55]];
+function sperm(x, y, a, r, col, live, ph) { const c = Math.cos(a), s = Math.sin(a), tl = r * 5; let p = `M${N1(x)},${N1(y)}`; for (let i = 1; i <= 6; i++) { const q = i / 6, w = live ? Math.sin(ph + q * 7) * r * 0.9 : 0; p += ` L${N1(x - c * tl * q - s * w)},${N1(y - s * tl * q + c * w)}`; }
+  return `<path d="${p}" style="fill:none;stroke:${col};stroke-width:1.5"/><ellipse cx="${N1(x)}" cy="${N1(y)}" rx="${N1(r * 1.2)}" ry="${N1(r * 0.8)}" transform="rotate(${N1(a * 180 / Math.PI)} ${N1(x)} ${N1(y)})" style="fill:${col}"/>`; }
+function urchin(x, y, r, col) { let s = ""; for (let i = 0; i < 18; i++) { const a = Math.PI + i * Math.PI / 17; s += `<line x1="${N1(x)}" y1="${N1(y)}" x2="${N1(x + Math.cos(a) * r * 1.7)}" y2="${N1(y + Math.sin(a) * r * 1.7)}" style="stroke:${col};stroke-width:2"/>`; } return s + `<ellipse cx="${N1(x)}" cy="${N1(y)}" rx="${N1(r)}" ry="${N1(r * 0.7)}" style="fill:${col};stroke:#2b1a3a;stroke-width:1.5"/>`; }
+WID.fecond = el => {
+  const X = xst(); X.fe = X.fe || {}; let mode = null, t = 0, ph = 0;
+  el.innerHTML = `<p class="lead">${nb("Compare trois situations. Touche un bouton pour lancer l'animation.")}</p><div class="row">${FM.map(f => `<button type="button" class="btn ghost" data-fm="${f[0]}">${f[1]}</button>`).join("")}</div><div class="figbox"></div><p class="readout" aria-live="polite"></p><p class="lead tried"></p>`;
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const H = Math.min(Math.max(W * 0.62, F * 12), F * 16), tk = TK(F) * 1.05, gy = H * 0.84, R = Math.max(F * 0.42, W * 0.022), sr = Math.max(2.2, R * 0.28);
+    if (!mode) return svgWrap(W, H, "Choisis une situation", `<rect x="0" y="0" width="${N1(W)}" height="${N1(H)}" rx="12" style="fill:#eef1f4"/>` + sX(W / 2, H / 2, "Choisis une situation ci-dessus.", "middle", tk, `font-weight="700"`));
+    let s = "";
+    if (mode === "eau" || mode === "air") {
+      const wet = mode === "eau", fp = [W * 0.17, gy - H * 0.06], mp = [W * 0.83, gy - H * 0.06];
+      s += `<rect x="0" y="0" width="${N1(W)}" height="${N1(H)}" rx="12" style="fill:${wet ? "#cfe6f5" : "#f5ecd9"}"/><rect x="0" y="${N1(gy)}" width="${N1(W)}" height="${N1(H - gy)}" style="fill:${wet ? "#e2d3a8" : "#c9b48f"}"/>`;
+      if (wet) { for (let i = 0; i < 6; i++) s += `<path d="M${N1(W * (0.08 + i * 0.16))},${N1(H * 0.1)} q${N1(W * 0.03)},-6 ${N1(W * 0.06)},0" style="fill:none;stroke:#8fc1e0;stroke-width:2"/>`; s += urchin(fp[0], fp[1], R * 2.6, "#7a4c9e") + urchin(mp[0], mp[1], R * 2.6, "#5a6fa8"); }
+      else s += sFly(fp[0], fp[1] - R, R * 6, 90) + sFly(mp[0], mp[1] - R, R * 6, -90);
+      s += sX(fp[0], gy + tk * 1.2, "femelle", "middle", tk * 0.85, `font-weight="700" style="${halo}"`) + sX(mp[0], gy + tk * 1.2, "mâle", "middle", tk * 0.85, `font-weight="700" style="${halo}"`);
+      const ov = OVP.map((o, i) => { const k = ease(t / 0.3), tx = W * o[0], ty = wet ? H * o[1] : gy - R * (0.9 + (i % 2) * 0.2) , x = lerp(fp[0], wet ? tx : W * (0.24 + i * 0.05), k), y = lerp(fp[1] - R * 2, ty, k); return [x, y]; });
+      const fert = wet ? ease((t - 0.7) / 0.12) : 0, dry = wet ? 0 : ease((t - 0.35) / 0.25);
+      ov.forEach(([x, y]) => { s += `<circle cx="${N1(x)}" cy="${N1(y)}" r="${N1(R * (1 - 0.35 * dry))}" style="fill:${dry ? mixC(COL.ovule, "#b39a74", dry) : COL.ovule};stroke:#a0506a;stroke-width:1.5"/>`; if (fert) s += `<circle cx="${N1(x)}" cy="${N1(y)}" r="${N1(R * 1.35)}" style="fill:none;stroke:#2e8b57;stroke-width:2.5;opacity:${N1(fert)}"/>`; });
+      for (let i = 0; i < 15; i++) { const k0 = ease((t - 0.1 - (i % 5) * 0.02) / 0.2); if (k0 <= 0) continue; const o = ov[i % 5];
+        if (wet) { const k = ease((t - 0.2 - (i % 4) * 0.03) / 0.5), sx = lerp(mp[0], mp[0] - W * 0.12, k0) , sy = lerp(mp[1] - R * 2, H * (0.25 + (i % 5) * 0.1), k0), ang = (i / 15) * 1.2 - 0.6, rr = R * (1.3 + (i % 3) * 0.3), tx = o[0] + Math.cos(ang + Math.PI * 0.1) * rr, ty = o[1] + Math.sin(ang) * rr;
+          if (t >= 0.7 && i % 3) continue;
+          const x = lerp(sx, tx, k), y = lerp(sy, ty, k); s += sperm(x, y, Math.atan2(ty - sy, tx - sx), sr, COL.sperm, t < 0.72, ph + i); }
+        else { const x = lerp(mp[0], W * (0.5 + (i % 5) * 0.06) - W * 0.06 * (i % 3), k0), fall = ease((t - 0.3 - (i % 4) * 0.03) / 0.3), y = lerp(lerp(mp[1] - R * 2, H * (0.3 + (i % 5) * 0.08), k0), gy - sr - (i % 3) * 2, fall); s += sperm(x, y, Math.PI * (1 + 0.2 * Math.sin(i)), sr, mixC("#2a3a8f", "#b8a98a", dry), dry < 0.6, ph + i); }
+      }
+      if (fert > 0.5) s += sX(W / 2, H * 0.16, "cellules-œufs", "middle", tk, `font-weight="800" style="fill:#2e8b57;${halo}"`);
+      if (!wet && dry > 0.5) s += sX(W / 2, H * 0.16, "cellules desséchées : pas de fécondation", "middle", tk * 0.9, `font-weight="800" style="fill:#a24a1e;${halo}"`);
+      if (!wet) s += sX(W - F * 0.5, F * 1.3, "⚠ expérience imaginée", "end", tk * 0.8, `style="${halo}"`);
+    } else {
+      const fx = W * 0.3, fy = gy - H * 0.12, k = ease(t / 0.22), L = Math.max(F * 4, W * 0.17);
+      s += `<rect x="0" y="0" width="${N1(W)}" height="${N1(H)}" rx="12" style="fill:#f5ecd9"/><rect x="0" y="${N1(gy)}" width="${N1(W)}" height="${N1(H - gy)}" style="fill:#c9b48f"/><ellipse cx="${N1(fx)}" cy="${N1(gy)}" rx="${N1(W * 0.2)}" ry="${N1(H * 0.04)}" style="fill:${COL.food};stroke:#7d5a2c;stroke-width:2"/>`;
+      s += sFly(fx, fy, L, 90) + sFly(lerp(W * 0.06, fx - L * 0.28, k), lerp(H * 0.12, fy - L * 0.3, k), L * 0.85, lerp(150, 75, k));
+      if (t > 0.86) s += sX(fx - L * 0.55, gy + tk * 1.3, "œufs pondus", "middle", tk * 0.85, `font-weight="800" style="${halo}"`);
+      if (t > 0.86) for (let i = 0; i < 5; i++) s += sEgg(fx - L * 0.75 + i * L * 0.1, gy - H * 0.01 + (i % 2) * 4, L * 0.2, (i * 40) % 60 - 30, { op: ease((t - 0.86 - i * 0.02) / 0.08) });
+      s += sX(fx + L * 0.5, fy + L * 0.62, "femelle", "start", tk * 0.85, `font-weight="700" style="${halo}"`) + sX(fx - L * 0.3, fy - L * 0.55, "mâle", "end", tk * 0.85, `font-weight="700" style="${halo}"`);
+      /* loupe : dans le ventre de la femelle */
+      const ix = W * 0.74, iy = H * 0.42, ir = Math.min(W * 0.22, H * 0.36), zo = ease((t - 0.2) / 0.1);
+      if (zo > 0) {
+        s += `<g style="opacity:${N1(zo)}"><line x1="${N1(fx + L * 0.2)}" y1="${N1(fy)}" x2="${N1(ix - ir)}" y2="${N1(iy)}" style="stroke:#6b6b6b;stroke-width:1.5;stroke-dasharray:5 4"/><circle cx="${N1(ix)}" cy="${N1(iy)}" r="${N1(ir)}" style="fill:#fbf3e6;stroke:#6b6b6b;stroke-width:3"/>`;
+        s += `<ellipse cx="${N1(ix)}" cy="${N1(iy)}" rx="${N1(ir * 0.82)}" ry="${N1(ir * 0.5)}" style="fill:#e6d3c4;stroke:#7a5c48;stroke-width:2"/>`;
+        const OV = [[0.15, -0.2], [0.4, 0.05], [0.15, 0.25], [0.55, -0.2], [0.6, 0.25]].map(([a, b]) => [ix + a * ir * 0.9 - ir * 0.15, iy + b * ir]), fz = ease((t - 0.62) / 0.12), gone = 0;
+        OV.forEach(([x, y]) => { s += `<circle cx="${N1(x)}" cy="${N1(y)}" r="${N1(R * 0.95)}" style="fill:${COL.ovule};stroke:#a0506a;stroke-width:1.5;opacity:${N1(1 - gone)}"/>`; if (fz) s += `<circle cx="${N1(x)}" cy="${N1(y)}" r="${N1(R * 1.3)}" style="fill:none;stroke:#2e8b57;stroke-width:2.5;opacity:${N1(fz * (1 - gone))}"/>`; });
+        for (let i = 0; i < 10; i++) { const k2 = ease((t - 0.3 - (i % 5) * 0.025) / 0.3); if (k2 <= 0 || (t > 0.66 && i % 2) || t > 0.76) continue; const o = OV[i % 5], sx = ix - ir * 0.8, sy = iy + (i % 3 - 1) * ir * 0.1, tx = o[0] - R * 1.2, ty = o[1] + (i < 5 ? -1 : 1) * R * 0.5; s += sperm(lerp(sx, tx, k2), lerp(sy, ty, k2), Math.atan2(ty - sy, tx - sx), sr, COL.sperm, t < 0.66, ph + i); }
+        s += sX(ix, iy - ir - tk * 0.4, "🔍 dans la femelle", "middle", tk * 0.82, `font-weight="800" style="${halo}"`);
+        if (fz > 0.5) s += sX(ix, iy + ir * 0.78, "cellules-œufs", "middle", tk * 0.85, `font-weight="800" style="fill:#2e8b57;${halo}"`);
+        s += `</g>`; }
+    }
+    return svgWrap(W, H, `${FM.find(f => f[0] === mode)[1]} : ${FTXT[mode][t < 1 ? 0 : 1]}`, s);
+  });
+  const rd = () => { $(".readout", el).innerHTML = mode ? nb(FTXT[mode][t >= 1 ? 1 : 0]) : ""; $(".tried", el).innerHTML = nb(`Situations observées jusqu'au bout : ${Object.keys(X.fe).length}/3`); $$("[data-fm]", el).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fm === mode))); };
+  $$("[data-fm]", el).forEach(b => b.onclick = () => { mode = b.dataset.fm; t = 0; rd(); fig.draw(); });
+  loopWhile(el, dt => { if (!mode) return; ph += dt * 9; if (t < 1) { t = Math.min(1, t + dt / 7); if (t >= 1) { X.fe[mode] = 1; keep(); rd(); } fig.draw(); } else if (mode !== "acc") fig.draw(); });
+  rd();
+};
+
+/* ===== 5e EIST · Mission 7 · Nourrir les marsonautes · Activité 4 : contenus, d'après la fiche « Le cycle de vie d'une mouche (rappel 6e) », le diaporama Mission 7 du professeur et la fiche d'automatismes n° 22 ===== */
+const PROBLEM = "Comment la mouche, un animal qui vit dans l'air, se reproduit-elle et se développe-t-elle ?";
+const gap = `<span class="gap">………</span>`;
+const HOME = { slug: "cycle-mouche", short: "Le cycle de vie de la mouche", last: "d1", lastG: "p3", lastK: 1, dur: "environ 45 minutes",
+  kicker: "Mission 7 · Nourrir les marsonautes · Phase 2 · Activité 4", title: "L'élevage de mouches de la base",
+  intro: "Phase 2 de la mission : augmenter l'élevage. Dans la base, les marsonautes élèvent des mouches : leurs larves, riches en protéines, nourrissent les poules et les poissons. Pour que l'élevage ne s'arrête jamais, il faut bien connaître la vie d'une mouche. Mais attention : sur Mars, les mouches vivent dans l'air, pas dans l'eau comme les oursins et les poissons.",
+  lab: "Le problème à résoudre", goal: "Consigne de la fiche : place les termes larve, pupe, œufs dans les rectangles de couleur, replace les images dans l'ordre sur le cycle de vie de la mouche, puis indique où se déroulent la reproduction et la métamorphose.",
+  fact: "Sur Terre, on élève déjà des mouches (la mouche soldat noire) : leurs larves servent à nourrir les poules et les poissons d'élevage.",
+  parts: "Les trois étapes de l'enquête", recop: "Fiche mémo à recopier dans le cahier",
+  txt: "ACTIVITÉ 4 · LE CYCLE DE VIE DE LA MOUCHE\n5e EIST · Mission 7 · Nourrir les marsonautes",
+  comps: { lire: "Extraire des informations d'un document", mod: "Observer, manipuler", exp: "Comprendre une expérience", conn: "Mobiliser ses connaissances", sch: "Compléter un schéma", rais: "Raisonner, argumenter" },
+  gk: { vois: "J'observe que", sais: "Or", deduis: "Donc" },
+  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "J'observe, je manipule, puis je choisis et je place des étiquettes." },
+    l: { icon: "🚀", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes images et manipulations, mais j'écris mes réponses et je rédige seul mes explications." } },
+  extraTitle: "Mes observations",
+  extra: () => `MES OBSERVATIONS\n${myObs()}\n`,
+  extraHTML: () => `<p class="mypara">${esc(myObs())}</p>` };
+function myObs() {
+  const X = S.x || {}, out = [];
+  out.push(`Images observées à la loupe : ${Object.keys(X.lp || {}).length}/4.`);
+  out.push(X.el && X.el.max >= DAYS ? "Élevage : 14 jours observés (ponte au jour 0, larves du jour 1 au jour 6, pupes du jour 6 au jour 11, nouvelles mouches au jour 11)." : `Élevage : ${X.el ? Math.floor(X.el.max) : 0} jour(s) observé(s) sur 14.`);
+  out.push(X.rd && X.rd.end ? "Expérience de Redi : asticots seulement dans la viande du bocal ouvert." : "Expérience de Redi : pas encore terminée.");
+  out.push(`Situations de fécondation observées : ${Object.keys(X.fe || {}).length}/3.`);
+  return out.join("\n");
+}
+
+const DOCSZ = { title: "Rappel de 6e · Les mots à placer", html: `<p>${nb("Les quatre stades de la vie d'une mouche : <b>œufs</b>, <b>larve</b> (on l'appelle aussi asticot), <b>pupe</b>, <b>adulte</b>.")}</p>` };
+const DOCJ = { title: "Document · Durée de chaque stade", html: tbl(["Stade", "Durée"], [["Œuf", "1 jour"], ["Larve (asticot)", "5 jours"], ["Pupe", "5 jours"], ["Adulte", "environ 20 jours"]]) };
+const DOCR = { title: "Document · Une vieille croyance", html: `<p>${nb("Pendant des siècles, on pensait que les asticots naissaient tout seuls de la viande pourrie. En 1668, à Florence, le savant italien <b>Francesco Redi</b> réalise une expérience pour le vérifier : il place de la viande dans trois bocaux.")}</p>` };
+const DOCE = { title: "Rappel · La fécondation externe (activité précédente)", html: `<p>${nb("Quand la fécondation se fait dans l'eau, on parle de <b>fécondation externe</b>. Elle a lieu en milieu aquatique exclusivement. Il n'y a donc pas d'accouplement.")}</p>` };
+const DOCB = { title: "Rappel · Ce que tu as découvert", html: `<ul class="ul"><li>${nb("<b>Partie 1</b> : le cycle de la mouche : adultes → œufs → larve → pupe → adultes. La reproduction a lieu chez les adultes ; la métamorphose transforme la larve en adulte, dans la pupe.")}</li><li>${nb("<b>Partie 2</b> : en 11 jours, l'œuf devient une mouche adulte ; les asticots viennent des œufs pondus par les mouches, pas de la viande.")}</li><li>${nb("<b>Partie 3</b> : dans l'air, les cellules reproductrices se dessèchent ; chez la mouche, après l'accouplement, la fécondation a lieu dans le corps de la femelle.")}</li></ul>` };
+const BIL = ["Le cycle de vie de la mouche comporte quatre stades : <u>œufs</u> → <u>larve</u> (asticot) → <u>pupe</u> → <u>mouche adulte</u>, puis le cycle recommence.",
+  "La <u>reproduction</u> a lieu chez les adultes : après l'<u>accouplement</u>, la fécondation a lieu dans le corps de la femelle : c'est une fécondation <u>interne</u>. La femelle pond ensuite ses œufs.",
+  "La <u>métamorphose</u> a lieu dans la <u>pupe</u> : la larve, qui ne ressemble pas du tout à l'adulte, se transforme en mouche adulte.",
+  "Les asticots ne naissent pas de la viande : ils sortent des <u>œufs</u> pondus par les mouches (expérience de Redi, 1668).",
+  "En milieu aérien, les cellules reproductrices se dessécheraient : grâce à l'accouplement et à la fécondation interne, la mouche se reproduit hors de l'eau."];
+const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("");
+
+const tLp = { t: "task", c: "mod", label: "Observe les quatre images à la loupe.", okMsg: "Les quatre images sont observées.", done: () => { const n = Object.keys(xst().lp || {}).length; return { ok: n >= 4, msg: `${n}/4 images observées.` }; } };
+const tEl = { t: "task", c: "mod", label: "Observe l'élevage pendant 14 jours.", okMsg: "Les 14 jours sont observés.", done: () => { const m = (xst().el && xst().el.max) || 0, ok = m >= DAYS - 0.01; return { ok, msg: ok ? "Les 14 jours sont observés." : `${Math.floor(m)}/14 jours observés.` }; } };
+const tRd = { t: "task", c: "mod", label: "Lance l'expérience jusqu'au jour 7.", okMsg: "L'expérience est terminée.", done: () => { const ok = !!(xst().rd && xst().rd.end); return { ok, msg: ok ? "L'expérience est terminée (jour 7)." : "Expérience pas encore terminée (jour 7)." }; } };
+const tFe = { t: "task", c: "mod", label: "Observe les trois situations jusqu'au bout.", okMsg: "Les trois situations sont observées.", done: () => { const n = Object.keys(xst().fe || {}).length; return { ok: n >= 3, msg: `${n}/3 situations observées jusqu'au bout.` }; } };
+const mNom = { t: "match", c: "sch", label: "Consigne de la fiche : place le bon terme sous chaque image.", ask: "Choisis le terme de", rows: [{ e: "A", txt: "Image A", v: "pupe" }, { e: "B", txt: "Image B", v: "mouche adulte" }, { e: "C", txt: "Image C", v: "œufs" }, { e: "D", txt: "Image D", v: "larve (asticot)" }] };
+const lCyc = { t: "loop", c: "sch", label: "Consigne de la fiche : replace les stades dans l'ordre sur le cycle, à partir des mouches adultes.", start: "Mouches adultes", items: ["Œufs", "Larve (asticot)", "Pupe"], back: "La pupe donne une mouche adulte" };
+const rArc = { t: "rows", c: "sch", label: "Consigne de la fiche : écris dans le cycle où se déroulent la reproduction et la métamorphose. Que se passe-t-il sur chaque flèche ?", choices: ["reproduction", "métamorphose", "ni l'une ni l'autre"],
+  rows: [{ txt: "Flèche 1 (de la case 1 à la case 2)", a: 0 }, { txt: "Flèche 2 (de la case 2 à la case 3)", a: 2 }, { txt: "Flèche 3 (de la case 3 à la case 4)", a: 1 }, { txt: "Flèche 4 (de la case 4 à la case 1)", a: 1 }] };
+const rRedi = { t: "rows", c: "exp", label: "Au jour 7, trouve-t-on des asticots dans la viande ?", choices: ["oui", "non"], rows: [{ txt: "Bocal 1 · ouvert", a: 0 }, { txt: "Bocal 2 · fermé", a: 1 }, { txt: "Bocal 3 · gaze", a: 1 }] };
+const rFe = { t: "rows", c: "exp", label: "Dans chaque situation, y a-t-il fécondation ?", choices: ["fécondation", "pas de fécondation"], rows: [{ txt: "🌊 Oursins : cellules libérées dans l'eau", a: 0 }, { txt: "🌬 Mouches : cellules libérées dans l'air", a: 1 }, { txt: "🪰 Mouches : accouplement", a: 0 }] };
+
+const GROUPS = [
+{ id: "p1", n: 1, icon: "🔄", tab: "Le cycle", title: "Le cycle de vie de la mouche", sub: "Les quatre stades à la loupe, puis le cycle de la fiche · environ 15 minutes.",
+  items: [
+  { id: "a1", lvl: "easy", title: "Les quatre stades", docs: [DOCSZ],
+    widget: { title: "Document · Quatre images prises dans l'élevage", w: "planche" },
+    parts: [ tLp, mNom,
+      { t: "choice", c: "lire", label: "La larve ressemble-t-elle à la mouche adulte ?", o: ["Non : elle n'a ni pattes, ni ailes, ni yeux visibles", "Oui, c'est une mouche en plus petit", "Oui, mais sans ailes"], a: 0 },
+      { t: "choice", c: "lire", label: "Quel stade ne bouge pas et ne mange pas ?", o: ["la pupe", "la larve", "la mouche adulte"], a: 0 }],
+    hints: ["Touche 🔍 sous chaque image et lis la fiche de la loupe.", "Ce qui vole a des ailes ; ce qui rampe est un ver sans pattes ; les petits grains sont pondus en tas ; le tonnelet brun est immobile.", "A : pupe · B : mouche adulte · C : œufs · D : larve (asticot) · la larve ne ressemble pas à l'adulte · la pupe est immobile."],
+    corr: "Image A : la pupe, un tonnelet brun et immobile. Image B : la mouche adulte, avec six pattes, deux ailes et deux gros yeux. Image C : les œufs, de petits grains blancs pondus en tas. Image D : la larve, ou asticot, un ver blanc sans pattes qui mange sans arrêt. La larve ne ressemble pas du tout à l'adulte. La pupe ne bouge pas et ne mange pas." },
+  { id: "a2", lvl: "mid", title: "Compléter le cycle de la fiche",
+    widget: { title: "Schéma · Le cycle de vie de la mouche", w: "cycle" },
+    parts: [ lCyc, rArc],
+    hints: ["Le cycle commence avec les mouches adultes : que pond la femelle ? Que sort-il de l'œuf ?", "La reproduction fait apparaître de nouveaux œufs. La métamorphose est la transformation de la larve en adulte, dans la pupe. La sortie de la larve hors de l'œuf n'est ni l'une ni l'autre.", "Ordre : adultes → œufs → larve → pupe → adultes · flèche 1 : reproduction · flèche 2 : ni l'une ni l'autre · flèches 3 et 4 : métamorphose."],
+    corr: "Le cycle : mouches adultes (case 1) → œufs (case 2) → larve ou asticot (case 3) → pupe (case 4) → mouches adultes. La reproduction a lieu sur la flèche 1 : les adultes s'accouplent et la femelle pond des œufs. Sur la flèche 2, la larve sort de l'œuf : ce n'est ni une reproduction ni une métamorphose. La métamorphose a lieu sur les flèches 3 et 4 : la larve s'immobilise dans la pupe et s'y transforme en mouche adulte." }] },
+
+{ id: "p2", n: 2, icon: "🪰", tab: "L'élevage", title: "Faire tourner l'élevage", sub: "Deux semaines dans l'élevage, puis une vieille croyance à tester · environ 15 minutes.",
+  items: [
+  { id: "b1", lvl: "mid", title: "Deux semaines dans l'élevage", docs: [DOCJ],
+    widget: { title: "Élevage virtuel · Une ponte suivie pendant 14 jours", w: "elevage", sim: "Modèle simplifié, tailles agrandies" },
+    parts: [ tEl,
+      { t: "num", c: "lire", label: "Combien de jours s'écoulent entre la ponte des œufs et la sortie des nouvelles mouches ?", unit: "jours", ans: 11, err: [[v => v === 10, "Compte aussi le jour passé dans l'œuf : 1 + 5 + 5."], [v => v === 31, "La vie de l'adulte (20 jours) ne compte pas : on s'arrête à la sortie des nouvelles mouches."], [v => v === 14, "14 jours, c'est la durée de toute l'observation. Regarde le journal : quel jour sortent les mouches ?"]] },
+      { t: "choice", c: "lire", label: "Quel stade mange et grossit ?", o: ["la larve", "la pupe", "l'œuf"], a: 0 },
+      { t: "choice", c: "rais", label: "Les poules de la base mangent des larves. Quel jour les marsonautes récoltent-ils les plus grosses larves, avant qu'elles deviennent des pupes ?", o: ["Jour 5", "Jour 9", "Jour 12"], a: 0 }],
+    hints: ["Lance l'élevage jusqu'au jour 14 et lis le journal sous l'animation. Tu peux mettre en pause pour lire la taille des larves.", "Le journal donne le jour de la ponte et le jour de la sortie des mouches. Le document donne aussi les durées : 1 + 5 + 5.", "11 jours · la larve · jour 5 (au jour 9 ce sont des pupes, au jour 12 des mouches)."],
+    corr: "La ponte a lieu au jour 0 et les nouvelles mouches sortent des pupes au jour 11 : 1 jour dans l'œuf + 5 jours de larve + 5 jours de pupe = 11 jours. C'est la larve qui mange et grossit (jusqu'à 12 mm). Les marsonautes récoltent les larves vers le jour 5 : elles sont presque à leur taille maximale ; au jour 9 ce sont déjà des pupes, au jour 12 des mouches." },
+  { id: "b2", lvl: "hard", title: "Défi · D'où viennent les asticots ?", docs: [DOCR],
+    pre: { label: "Avant de lancer l'expérience : d'où viennent les asticots ?", o: ["Ils naissent tout seuls de la viande pourrie", "Ils sortent d'œufs pondus par des mouches"], a: 1 },
+    widget: { title: "TP virtuel · L'expérience de Redi : trois bocaux de viande pendant 7 jours", w: "redi", sim: "Modèle simplifié" },
+    parts: [ tRd, rRedi,
+      { t: "choice", c: "rais", label: "Que montre l'expérience ?", o: ["Les asticots viennent d'œufs pondus par les mouches : ils ne naissent pas de la viande", "Les asticots naissent de la viande pourrie", "La viande ne pourrit que si des mouches la touchent"], a: 0 },
+      { t: "choice", c: "rais", label: "Pourquoi Redi a-t-il ajouté le bocal 3, couvert d'une gaze ?", o: ["L'air entre mais pas les mouches : ce n'est donc pas le manque d'air qui empêche les asticots d'apparaître dans le bocal 2", "Pour que la viande pourrisse plus vite", "Pour attirer plus de mouches"], a: 0 }],
+    hints: ["Lance l'expérience jusqu'au jour 7, puis lis les résultats à la loupe.", "La viande pourrit dans les trois bocaux. Où les mouches ont-elles pu pondre ? Où trouve-t-on des asticots ?", "Asticots dans la viande : bocal 1 seulement · ils viennent d'œufs de mouches · la gaze laisse passer l'air mais pas les mouches."],
+    corr: "La viande pourrit dans les trois bocaux, mais on ne trouve des asticots dans la viande que dans le bocal 1, le seul où les mouches ont pu pondre sur la viande. Dans le bocal 3, les mouches ont pondu sur la gaze, et les asticots sont restés sur la gaze. Les asticots ne naissent donc pas de la viande : ils sortent des œufs pondus par les mouches. La gaze laisse passer l'air : ce n'est pas le manque d'air qui empêche les asticots d'apparaître." }] },
+
+{ id: "p3", n: 3, icon: "🌬", tab: "Dans l'air", title: "Se reproduire dans l'air", sub: "Trois situations comparées, puis le bilan · environ 15 minutes.",
+  items: [
+  { id: "c1", lvl: "hard", title: "Défi · Pourquoi un accouplement ?", docs: [DOCE],
+    pre: { label: "Avant de lancer : une mouche peut-elle libérer ses cellules reproductrices dans l'air, comme l'oursin dans l'eau ?", o: ["Oui, la fécondation se fera dans l'air", "Non, la fécondation n'aura pas lieu"], a: 1 },
+    widget: { title: "Animation · Se reproduire dans l'eau ou dans l'air", w: "fecond", sim: "Modèle simplifié" },
+    parts: [ tFe, rFe,
+      { t: "choice", c: "exp", label: "Chez la mouche, où a lieu la fécondation ?", o: ["dans le corps de la femelle", "dans l'air", "sur la nourriture"], a: 0 },
+      { t: "choice", c: "rais", label: "Pourquoi les mouches ne libèrent-elles pas leurs cellules reproductrices dans l'air ?", o: ["Dans l'air, les spermatozoïdes ne peuvent pas nager et les cellules se dessèchent", "Il n'y a pas assez de lumière dans l'air", "Les mouches n'ont pas de cellules reproductrices"], a: 0 }],
+    hints: ["Lance les trois situations l'une après l'autre et lis la phrase sous l'animation.", "Compare les deux situations des mouches : où se rencontrent les cellules reproductrices quand il y a accouplement ?", "Eau : fécondation · air : pas de fécondation · accouplement : fécondation · dans le corps de la femelle · les cellules se dessèchent dans l'air."],
+    corr: "Dans l'eau, les spermatozoïdes nagent jusqu'aux ovules : la fécondation est externe. Dans l'air, les spermatozoïdes ne peuvent pas nager et les cellules reproductrices se dessèchent : pas de fécondation. Chez la mouche, le mâle et la femelle s'accouplent : le mâle dépose ses spermatozoïdes dans le corps de la femelle, où ils rencontrent les ovules. La fécondation a lieu dans le corps de la femelle : c'est une fécondation interne. La femelle pond ensuite ses œufs." },
+  { id: "d1", lvl: "mid", title: "Le bilan de l'activité", recop: true, docs: [DOCB],
+    parts: [
+      { t: "rows", c: "conn", label: "Complète le bilan.", rows: [{ txt: "Les stades de la mouche : œufs → ……… → pupe → adulte.", o: ["larve", "cellule-œuf"], a: 0 }, { txt: "La reproduction a lieu chez ………", o: ["les larves", "les adultes"], a: 1 }, { txt: "La métamorphose a lieu dans ………", o: ["l'œuf", "la pupe"], a: 1 }, { txt: "Chez la mouche, la fécondation a lieu après ………", o: ["l'accouplement", "la métamorphose"], a: 0 }, { txt: "Elle a lieu dans le corps de la femelle : elle est ………", o: ["externe", "interne"], a: 1 }] },
+      { t: "choice", c: "rais", label: "Problème de la mission : l'élevage de la base ne donne plus de larves. Que vérifier en premier ?", o: ["Qu'il reste des mouches adultes, mâles et femelles, pour s'accoupler et pondre", "Que les pupes aient assez de nourriture", "Que l'élevage soit rempli d'eau"], a: 0 }],
+    hints: ["Relis le rappel : le cycle de la partie 1, puis l'accouplement de la partie 3.", "Sans adultes, pas d'accouplement, donc pas d'œufs. Les pupes ne mangent pas.", "larve · les adultes · la pupe · l'accouplement · interne · vérifier qu'il reste des adultes mâles et femelles."],
+    corr: "Bilan : œufs → larve → pupe → adulte. La reproduction a lieu chez les adultes : après l'accouplement, la fécondation est interne, dans le corps de la femelle. La métamorphose a lieu dans la pupe. Si l'élevage ne donne plus de larves, il faut d'abord vérifier qu'il reste des mouches adultes, mâles et femelles, pour s'accoupler et pondre. Recopie la fiche mémo dans ton cahier." }] }
+];
+const RAPPEL = { id: "r0", lvl: "easy", title: "Échauffement",
+  parts: [
+    { t: "choice", c: "conn", label: "Chez les oursins et les poissons, la fécondation a lieu…", o: ["dans l'eau", "dans le corps de la femelle", "dans l'air"], a: 0 },
+    { t: "choice", c: "conn", label: "La fécondation aboutit à…", o: ["une cellule-œuf", "un tubercule", "une fleur"], a: 0 },
+    { t: "choice", c: "conn", label: "Activité 3 : le pollen est produit par…", o: ["les étamines", "le pistil", "les racines"], a: 0 }],
+  hints: ["Pense aux oursins de l'activité sur la fécondation externe.", "Union d'une cellule reproductrice mâle et d'une cellule reproductrice femelle → ?", "Dans l'eau · une cellule-œuf · les étamines."],
+  corr: "Chez les oursins et les poissons, la fécondation a lieu dans l'eau : elle est externe. La fécondation aboutit à une cellule-œuf. Le pollen est produit par les étamines de la fleur." };
+
+/* ===== VERSION EXPERTE : mêmes images et manipulations, réponses écrites et explications rédigées ===== */
+const EXPERT = {
+r0: { parts: [
+    { t: "word", c: "conn", label: `Chez les oursins, la fécondation a lieu dans l'eau : elle est ${gap}.`, ans: ["externe"], err: [[["interne"], "Interne : dans le corps de la femelle. Ici, les cellules se rencontrent dans l'eau."]] },
+    { t: "word", c: "conn", label: `La fécondation aboutit à une ${gap}.`, ans: ["cellule-œuf", "cellule œuf", "cellule oeuf", "cellule-oeuf"] },
+    { t: "word", c: "conn", label: `Activité 3 : le pollen est produit par les ${gap}.`, ans: ["étamines", "etamine", "étamine"] }],
+  hints: ["Pense aux oursins de l'activité sur la fécondation externe.", "Union d'une cellule reproductrice mâle et d'une cellule reproductrice femelle → ?", "externe · cellule-œuf · étamines."] },
+a1: { parts: [ tLp,
+    { t: "word", c: "sch", label: "Écris le nom du stade de l'image A.", ans: ["pupe", "pupes", "puparium", "nymphe"] },
+    { t: "word", c: "sch", label: "Écris le nom du stade de l'image B.", ans: ["mouche adulte", "adulte", "mouche", "imago"] },
+    { t: "word", c: "sch", label: "Écris le nom du stade de l'image C.", ans: ["œufs", "oeufs", "oeuf", "œuf"] },
+    { t: "word", c: "sch", label: "Écris le nom du stade de l'image D.", ans: ["larve", "larves", "asticot", "asticots"] },
+    { t: "redac", c: "lire", min: 15, label: "Compare la larve et la mouche adulte : cite au moins deux différences.",
+      crit: [{ g: "vois", lab: "Une différence d'aspect : pattes, ailes ou yeux", re: [/patte|aile|yeux|oeil/] }, { g: "vois", lab: "Une différence de mode de vie : la larve rampe et mange, l'adulte vole", re: [/rampe|vole|vol|mange|nourriture|deplace/] }, { g: "deduis", lab: "La larve ne ressemble pas à l'adulte", re: [/ressembl|differen|pas pareil|transform/] }],
+      model: "La larve n'a ni pattes, ni ailes, ni yeux visibles, alors que la mouche adulte a six pattes, deux ailes et deux gros yeux. La larve rampe dans la nourriture et mange sans arrêt, l'adulte vole. La larve ne ressemble donc pas du tout à l'adulte." }],
+  hints: ["Touche 🔍 sous chaque image et lis la fiche de la loupe.", "Ce qui vole a des ailes ; ce qui rampe est un ver sans pattes ; les petits grains sont pondus en tas ; le tonnelet brun est immobile.", "A : pupe · B : adulte · C : œufs · D : larve · différences : pattes, ailes, yeux ; rampe et mange / vole."] },
+a2: { parts: [ lCyc, rArc,
+    { t: "redac", c: "rais", min: 20, label: "Explique ce qu'est la métamorphose de la mouche, en t'appuyant sur le cycle.",
+      crit: [{ g: "vois", lab: "La larve devient une pupe immobile", re: [/larve|asticot/, /pupe/] }, { g: "sais", lab: "Dans la pupe, elle se transforme", re: [/transform|change|devient/] }, { g: "deduis", lab: "Il en sort une mouche adulte, très différente de la larve", re: [/adulte|mouche/] }],
+      model: "La larve s'immobilise et devient une pupe. Dans la pupe, elle se transforme complètement : il en sort une mouche adulte, avec des pattes et des ailes, qui ne ressemble pas du tout à la larve. Ce changement de forme est la métamorphose." }],
+  hints: ["Le cycle commence avec les mouches adultes : que pond la femelle ? Que sort-il de l'œuf ?", "La reproduction fait apparaître de nouveaux œufs. La métamorphose transforme la larve en adulte, dans la pupe. La sortie de la larve hors de l'œuf n'est ni l'une ni l'autre.", "adultes → œufs → larve → pupe · 1 : reproduction · 2 : ni l'une ni l'autre · 3 et 4 : métamorphose."] },
+b1: { parts: [ tEl,
+    { t: "num", c: "lire", label: "Combien de jours s'écoulent entre la ponte des œufs et la sortie des nouvelles mouches ?", unit: "jours", ans: 11, err: [[v => v === 10, "Compte aussi le jour passé dans l'œuf : 1 + 5 + 5."], [v => v === 31, "La vie de l'adulte (20 jours) ne compte pas : on s'arrête à la sortie des nouvelles mouches."], [v => v === 14, "14 jours, c'est la durée de toute l'observation. Regarde le journal : quel jour sortent les mouches ?"]] },
+    { t: "word", c: "lire", label: `Le stade qui mange et grossit est la ${gap}.`, ans: ["larve", "larves", "asticot"] },
+    { t: "redac", c: "rais", min: 25, label: "Les poules de la base mangent des larves. Quel jour les marsonautes doivent-ils récolter les larves ? Justifie avec l'élevage.",
+      crit: [{ g: "vois", lab: "Un jour de récolte avant le jour 6 (jour 4, 5 ou 6)", re: [/\b(4|5|6)\b|quatre|cinq|six/] }, { g: "vois", lab: "Les larves sont alors presque à leur taille maximale", re: [/gros|grand|taille|mm|maxim/] },
+        { g: "deduis", lab: "Plus tard, elles sont devenues des pupes (ou des mouches)", re: [/pupe|mouche|tonnelet|immobile/] }],
+      model: "Les marsonautes doivent récolter les larves vers le jour 5 : elles mesurent alors environ 11 mm, presque leur taille maximale. Au jour 6, elles quittent la nourriture pour devenir des pupes, et au jour 11 des mouches : il serait trop tard." }],
+  hints: ["Lance l'élevage jusqu'au jour 14 et lis le journal. Mets en pause pour lire la taille des larves.", "Durées : 1 + 5 + 5. Pour la récolte : regarde la taille des larves et le jour où elles deviennent des pupes.", "11 jours · larve · récolte vers le jour 5, avant qu'elles deviennent des pupes au jour 6."] },
+b2: { parts: [ tRd, rRedi,
+    { t: "redac", c: "rais", min: 30, label: "Que montre l'expérience de Redi ? Compare les bocaux deux par deux et conclus.",
+      crit: [{ g: "vois", lab: "Bocal 1 : les mouches pondent sur la viande, asticots dans la viande", re: [/1|ouvert/, /asticot|larve/] }, { g: "vois", lab: "Bocal 2 (ou 3) : les mouches n'atteignent pas la viande, pas d'asticots dans la viande", re: [/2|3|ferme|gaze|couvercle/, /pas d.asticot|aucun|pas de larve|sans asticot/] },
+        { g: "sais", lab: "La gaze laisse passer l'air : ce n'est pas le manque d'air", re: [/air/] }, { g: "deduis", lab: "Les asticots viennent d'œufs pondus par les mouches, pas de la viande", re: [/oeuf|pondu|ponte|mouche/] }],
+      model: "Dans le bocal 1, ouvert, les mouches pondent sur la viande et on y trouve des asticots. Dans le bocal 2, fermé, et dans le bocal 3, couvert d'une gaze, les mouches n'atteignent pas la viande : la viande pourrit, mais il n'y a aucun asticot dedans. La gaze laisse passer l'air : ce n'est donc pas le manque d'air qui empêche les asticots d'apparaître. Les asticots ne naissent pas de la viande : ils sortent des œufs pondus par les mouches." }],
+  hints: ["Lance l'expérience jusqu'au jour 7, puis lis les résultats à la loupe.", "Une seule chose change entre deux bocaux : laquelle, et quel résultat ?", "Asticots dans la viande : bocal 1 seulement · la gaze laisse passer l'air · ils viennent des œufs des mouches."] },
+c1: { parts: [ tFe, rFe,
+    { t: "redac", c: "rais", min: 30, label: "Explique comment la mouche se reproduit en milieu aérien, et pourquoi elle ne peut pas faire comme l'oursin.",
+      crit: [{ g: "vois", lab: "Dans l'air, les cellules reproductrices se dessèchent (les spermatozoïdes ne peuvent pas nager)", re: [/desseche|sec|nage|meurent|eau/] }, { g: "vois", lab: "Le mâle et la femelle s'accouplent", re: [/accoupl/] },
+        { g: "sais", lab: "Les spermatozoïdes rencontrent les ovules dans le corps de la femelle", re: [/corps|interieur|dans la femelle|ventre/] }, { g: "deduis", lab: "C'est une fécondation interne", re: [/interne/] }],
+      model: "Dans l'air, les spermatozoïdes ne peuvent pas nager jusqu'aux ovules et les cellules reproductrices se dessèchent : la mouche ne peut pas faire comme l'oursin, qui les libère dans l'eau. Le mâle et la femelle s'accouplent : le mâle dépose ses spermatozoïdes dans le corps de la femelle, où ils rencontrent les ovules. C'est une fécondation interne. Puis la femelle pond ses œufs." }],
+  hints: ["Lance les trois situations l'une après l'autre et lis la phrase sous l'animation.", "Explique ce qui se passe dans l'air, puis ce que permet l'accouplement.", "Eau : fécondation · air : pas de fécondation · accouplement : fécondation dans la femelle = fécondation interne."] },
+d1: { parts: [
+    { t: "rows", c: "conn", label: "Complète le bilan.", rows: [{ txt: "Les stades de la mouche : œufs → ……… → pupe → adulte.", o: ["larve", "cellule-œuf"], a: 0 }, { txt: "La reproduction a lieu chez ………", o: ["les larves", "les adultes"], a: 1 }, { txt: "La métamorphose a lieu dans ………", o: ["l'œuf", "la pupe"], a: 1 }, { txt: "Chez la mouche, la fécondation a lieu après ………", o: ["l'accouplement", "la métamorphose"], a: 0 }, { txt: "Elle a lieu dans le corps de la femelle : elle est ………", o: ["externe", "interne"], a: 1 }] },
+    { t: "redac", c: "rais", min: 35, label: "Réponds au problème : comment la mouche, qui vit dans l'air, se reproduit-elle et se développe-t-elle ?",
+      crit: [{ g: "sais", lab: "Accouplement des adultes et fécondation interne", re: [/accoupl|interne/] }, { g: "sais", lab: "La femelle pond des œufs", re: [/pond|ponte|oeuf/] },
+        { g: "sais", lab: "Les stades : œuf, larve, pupe, adulte", re: [/larve|asticot/, /pupe/] }, { g: "deduis", lab: "Métamorphose de la larve en adulte dans la pupe", re: [/metamorphose|transform/] }],
+      model: "Les mouches adultes, mâle et femelle, s'accouplent : la fécondation a lieu dans le corps de la femelle, c'est une fécondation interne, adaptée au milieu aérien. La femelle pond des œufs. De chaque œuf sort une larve, l'asticot, qui mange et grossit, puis s'immobilise dans une pupe. Dans la pupe, elle se transforme en mouche adulte : c'est la métamorphose. Le cycle peut alors recommencer." }],
+  hints: ["Relis le rappel : le cycle de la partie 1, puis l'accouplement de la partie 3.", "Raconte dans l'ordre : accouplement, fécondation, ponte, larve, pupe, adulte.", "larve · adultes · pupe · accouplement · interne · accouplement → fécondation interne → œufs → larve → pupe (métamorphose) → adulte."] }
+};
+[RAPPEL, ...GROUPS.flatMap(g => g.items)].forEach(it => { if (EXPERT[it.id]) it.L = EXPERT[it.id]; });
+const RESUME = `Le problème : ${PROBLEM}\n${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
+typo(GROUPS); typo(RAPPEL);
+
+/* ===== Moteur « parcours à étapes, deux versions » (dérivé de bio.js) · navigation, questions, correction, bilan =====
+   Données attendues : HOME (avec HOME.vers ; HOME.howL facultatif : consignes de la version exigeante dans le mode d'emploi), GROUPS, RAPPEL, RESUME, bilanHTML, EXPERT (blocs de la version exigeante), WID. */
+const LV = { easy: ["🟢 Facile", "easy", "🟢"], mid: ["🟡 Moyen", "mid", "🟡"], hard: ["🔴 Défi", "hard", "🔴"] };
+const COMPS = HOME.comps;
+const SIGN = "Mr Moreira, Vauban Luxembourg";
+const ITEMS = {};
+GROUPS.forEach(g => g.items.forEach((it, i) => { ITEMS[it.id] = { it, g, i, label: `Partie ${g.n} (${g.tab}) · étape ${i + 1} · ${it.title}` }; }));
+ITEMS.r0 = { it: RAPPEL, g: null, i: 0, label: "Accueil · " + RAPPEL.title };
+
+/* ---------- état ---------- */
+const DEF = { fs: 21, theme: null, proj: false, it: {}, itL: {}, mode: "g", view: "accueil", step: {}, x: {} };
+let S = Store.load(DEF);
+["it", "itL", "step", "x"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
+/* ---------- deux versions dans le même fichier : guidée (g) ou exigeante (l) ---------- */
+{ const q = new URLSearchParams(location.search).get("version"); if (q === HOME.vers.l.q || q === "lycee" || q === "experte") S.mode = "l"; else if (q === HOME.vers.g.q || q === "guidee") S.mode = "g"; else if (S.mode !== "l") S.mode = "g"; }
+const EXP = () => S.mode === "l";
+const IT = () => EXP() ? S.itL : S.it;
+const ALLIT = [RAPPEL, ...GROUPS.flatMap(g => g.items)];
+ALLIT.forEach(it => { it.G = { parts: it.parts, hints: it.hints, pre: it.pre, intro: it.intro, corr: it.corr }; });
+function applyMode() { ALLIT.forEach(it => Object.assign(it, it.G, EXP() && it.L ? it.L : {})); document.documentElement.classList.toggle("exp", EXP()); }
+applyMode();
+const VX = () => HOME.vers[EXP() ? "l" : "g"], VNAME = () => VX().name;
+const save = () => Store.save(S);
+const scorable = p => p.t !== "text";
+function itState(id) { if (!IT()[id]) IT()[id] = { v: {}, hints: 0, crit: {} }; return IT()[id]; }
+const pw = p => p.t === "redac" ? p.crit.length : 1;
+const itemMax = it => it.parts.filter(scorable).reduce((n, p) => n + pw(p), 0);
+const rpts = r => r ? (r.pts !== undefined ? r.pts : r.ok ? 1 : 0) : 0;
+const corrShown = st => !!(st && st.first && (st.lastOk || (st.tries || 0) >= 2));
+function status(it) { const st = IT()[it.id]; if (!st || !st.first) return ["", "à faire"]; if (!itemMax(it)) return ["✓", "rédigé"]; return st.first.pts === st.first.max ? ["✓", "réussi au premier essai"] : ["◐", st.first.pts + "/" + st.first.max + " au premier essai"]; }
+
+/* ---------- vérification ---------- */
+const stripUnit = s => String(s === undefined || s === null ? "" : s).replace(/[\s  ]*[a-zA-Zéèµ°%²³₂][\sa-zA-Zéèµ°%²³₂.\/  ]*$/, "");
+const nzT = s => String(s === undefined || s === null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/Œ/g, "Oe").replace(/[’`]/g, "'").replace(/\s+/g, " ").trim();
+const nWords = s => (String(s || "").match(/[A-Za-zÀ-ÿ0-9]+/g) || []).length;
+const critHit = (c, T) => { const n = T.toLowerCase(); return [].concat(c.re).every(x => typeof x === "function" ? x(T, n) : x.test(n)); };
+const GK = Object.assign({ vois: "Je vois", sais: "Je sais", deduis: "J'en déduis" }, HOME.gk || {});
+function checkPart(p, val, self) {
+  if (p.t === "phase") { const v = val || {}; if (p.rows.some((r, i) => v[i] === undefined)) return { ok: false, empty: true, msg: "Dessine chaque Lune (touche « Rien d'éclairé » si aucune partie éclairée n'est visible)." }; const bad = p.rows.filter((r, i) => v[i] !== r.a).length; return bad ? { ok: false, msg: `✗ ${bad} Lune(s) à corriger (marquées ✗).` } : { ok: true, msg: "✓ Toutes les Lunes sont justes." }; }
+  if (p.t === "redac") {
+    const T = nzT(val), min = p.min || 12;
+    if (!T) return { ok: false, empty: true, pts: 0, msg: "Réponse rédigée manquante." };
+    if (nWords(val) < min) return { ok: false, empty: true, pts: 0, msg: `Réponse rédigée trop courte : écris au moins ${min} mots, en phrases complètes.` };
+    const auto = p.crit.map(c => critHit(c, T)), hits = auto.map((h, i) => h || !!(self && self[i])), n = hits.filter(Boolean).length;
+    const cats = Object.keys(GK).filter(g => p.crit.some(c => c.g === g)).map(g => `${GK[g].toLowerCase()} ${p.crit.filter((c, i) => c.g === g && hits[i]).length}/${p.crit.filter(c => c.g === g).length}`).join(" · ");
+    return { ok: n === hits.length, pts: n, hits, auto, msg: n === hits.length ? `✓ ${n}/${n} éléments attendus repérés dans ta réponse.` : `◐ ${n}/${hits.length} éléments attendus repérés (${cats}).` };
+  }
+  if (p.t === "list") {
+    const n = nzT(val).toLowerCase(); if (!n) return { ok: false, empty: true, msg: "Réponse manquante." };
+    const found = p.need.filter(x => x.re.test(n)).length, extra = (p.bad || []).filter(x => x.re.test(n)).length;
+    if (found === p.need.length && !extra) return { ok: true, msg: `✓ Juste : ${found} élément(s) attendu(s), aucun en trop.` };
+    return { ok: false, msg: "✗ Pas encore : " + [`${found}/${p.need.length} élément(s) attendu(s) repéré(s)`, extra ? `${extra} élément(s) cité(s) à tort` : ""].filter(Boolean).join(" · ") + "." };
+  }
+  if (p.t === "word") {
+    const r = fuzzy(val, p.ans); if (r.empty) return { ok: false, empty: true, msg: "Réponse manquante." };
+    if (r.ok) return { ok: true, msg: (r.typo || (p.spell && normTxt(val) !== normTxt(p.ans[0]))) ? `✓ Juste. Orthographe exacte : « ${p.ans[0]} ».` : "✓ Juste." };
+    for (const [alts, m] of (p.err || [])) if (fuzzy(val, alts).ok) return { ok: false, msg: "✗ Faux. " + m };
+    return { ok: false, msg: "✗ Pas encore : réfléchis encore, puis utilise un coup de pouce si besoin." };
+  }
+  if (p.t === "num") {
+    if (val === undefined || String(val).trim() === "") return { ok: false, empty: true, msg: "Réponse manquante." };
+    let v = parseNum(val); if (!Number.isFinite(v)) v = parseNum(stripUnit(val));
+    if (!Number.isFinite(v)) { const wv = ({ deux: 2, quatre: 4, huit: 8 })[normTxt(val)]; if (wv !== undefined) v = wv; }
+    if (!Number.isFinite(v)) return { ok: false, msg: "✗ Écris un nombre (la virgule est acceptée)." };
+    const A = [].concat(typeof p.ans === "function" ? p.ans() : p.ans);
+    if (A.some(a => near(v, a, p.tol || 0, 0))) return { ok: true, msg: "✓ Juste." };
+    for (const [f, m] of (p.err || [])) if (f(v)) return { ok: false, msg: "✗ Faux. " + m };
+    return { ok: false, msg: "✗ Pas encore : vérifie ta lecture ou ton calcul." };
+  }
+  if (p.t === "choice") { if (val === undefined || val === null) return { ok: false, empty: true, msg: "Choisis une réponse." }; return val === p.a ? { ok: true, msg: "✓ Juste." } : { ok: false, msg: "✗ Faux. " + ((p.no && p.no[val]) || "Ce n'est pas la bonne proposition.") }; }
+  if (p.t === "multi") { const s = (val || []).slice().sort().join(","); if (!s) return { ok: false, empty: true, msg: "Choisis au moins une réponse." }; return s === p.a.slice().sort().join(",") ? { ok: true, msg: "✓ Juste." } : { ok: false, msg: "✗ Pas encore : il y a " + p.a.length + " bonnes réponses." }; }
+  if (p.t === "match") { const v = val || {}; if (p.rows.some((r, i) => v[i] === undefined)) return { ok: false, empty: true, msg: "Complète chaque ligne." }; const bad = p.rows.filter((r, i) => v[i] !== i).length; return bad ? { ok: false, msg: `✗ ${bad} étiquette(s) mal placée(s) (marquées ✗).` } : { ok: true, msg: "✓ Tout est bien relié." }; }
+  if (p.t === "rows") { const v = val || {}; if (p.rows.some((r, i) => v[i] === undefined)) return { ok: false, empty: true, msg: "Réponds à chaque ligne." }; const bad = p.rows.filter((r, i) => v[i] !== r.a).length; return bad ? { ok: false, msg: `✗ ${bad} ligne(s) à corriger (marquées ✗).` } : { ok: true, msg: "✓ Toutes les lignes sont justes." }; }
+  if (p.t === "order") { const v = val || []; if (v.length < p.keys.length) return { ok: false, empty: true, msg: "Place toutes les images." }; const bad = v.filter((x, i) => x !== i).length; return bad ? { ok: false, msg: `✗ ${bad} image(s) mal placée(s) (marquées ✗).` } : { ok: true, msg: "✓ Ordre juste." }; }
+  if (p.t === "shot") {
+    if (val === undefined || val === null) return { ok: false, empty: true, msg: "Photo manquante." };
+    const w = SHOTWIN[p.ph]; if (val >= w[0] && val <= w[1]) return { ok: true, msg: "✓ Bonne photo." };
+    const other = Object.entries(SHOTWIN).find(([k, x]) => k !== p.ph && val >= x[0] && val <= x[1]);
+    const NM = { pro: "la prophase : les chromosomes sont visibles, mais pas encore alignés", meta: "la métaphase : les chromosomes sont alignés au milieu", ana: "l'anaphase : les bâtonnets sont en train de s'écarter", telo: "la télophase : les bâtonnets sont déjà arrivés aux pôles" };
+    if (other) return { ok: false, msg: "✗ Faux. Ta photo montre " + NM[other[0]] + "." };
+    return { ok: false, msg: val < 0.3 ? "✗ Trop tôt : les chromosomes ne sont pas encore bien visibles." : val > 0.8 ? "✗ Trop tard : la cellule est déjà en train de se couper en deux." : "✗ Presque : ta photo est prise entre deux étapes. Avance ou recule un peu." };
+  }
+  if (p.t === "task") { const r = p.done(); return r.ok ? { ok: true, msg: "✓ " + p.okMsg } : { ok: false, empty: true, msg: "Termine d'abord la manipulation." }; }
+  if (p.t === "loop") { const v = val || []; if (v.length < p.items.length) return { ok: false, empty: true, msg: "Place toutes les étiquettes." }; const bad = v.filter((x, i) => x !== i).length; return bad ? { ok: false, msg: `✗ ${bad} étiquette(s) mal placée(s) (marquées ✗).` } : { ok: true, msg: "✓ Boucle juste." }; }
+  return { ok: true, msg: "" };
+}
+function order(key, n) { const base = Array.from({ length: n }, (_, i) => i); let h = 7; for (const c of key) h = (h * 31 + c.charCodeAt(0)) & 0x7fffffff; let r = shuffle(base, h); if (r.every((x, i) => x === i)) r = r.reverse(); return r; }
+
+/* ---------- documents ---------- */
+function docHTML(d) {
+  return `<figure class="doc" style="margin:0"><figcaption class="dh"><span>${d.title}</span>${d.sim ? `<span class="sim">⚠ ${d.sim}</span>` : ""}</figcaption><div class="db">${d.html || ""}${d.w ? `<div data-w="${d.w}"></div>` : ""}${d.fig ? `<div class="figbox" data-fig="${d.fig}"></div>` : ""}${d.cap ? `<p class="cap">${d.cap}</p>` : ""}</div></figure>`;
+}
+function mountFigs(root) { $$("[data-w]", root).forEach(el => { if (el.dataset.mounted) return; el.dataset.mounted = "1"; WID[el.dataset.w](el); }); }
+
+/* ---------- navigation ---------- */
+const VIEWS = ["accueil", ...GROUPS.map(g => g.id), "bilan"];
+const grp = id => GROUPS.find(g => g.id === id);
+function gScore(g) { let pts = 0, max = 0, done = 0; g.items.forEach(it => { const st = IT()[it.id]; max += itemMax(it); if (st && st.first) { pts += st.first.pts; done++; } }); return { pts, max, done, n: g.items.length }; }
+function tabs() {
+  $("#tabs").innerHTML = VIEWS.map(v => {
+    if (v === "accueil") return `<button class="tab" type="button" data-v="accueil">Accueil</button>`;
+    if (v === "bilan") return `<button class="tab" type="button" data-v="bilan">Bilan</button>`;
+    const g = grp(v), sc = gScore(g);
+    return `<button class="tab" type="button" data-v="${v}">${g.icon} ${g.n} · ${g.tab}<span class="dot" aria-label="${sc.done} étape(s) faite(s) sur ${sc.n}">${sc.done}/${sc.n}</span></button>`;
+  }).join("");
+  $$("#tabs .tab").forEach(b => { b.onclick = () => go(b.dataset.v); if (b.dataset.v === S.view) b.setAttribute("aria-current", "page"); });
+  const tx = $("#tabx"); if (tx) { tx.innerHTML = `<button type="button" class="vchip" aria-label="${VNAME()} : changer de version">${VX().icon}<span class="vl"> ${VX().short}</span></button>`; tx.firstChild.onclick = () => { go("accueil"); const n = $("#vers"); if (n) { n.scrollIntoView({ block: "center" }); const b = $("[aria-checked='true']", n); if (b) b.focus(); } }; }
+}
+function setMode(m) { if (m === S.mode) return; S.mode = m; save(); applyMode(); go("accueil", true); const b = $(`#vers [data-mode="${m}"]`); if (b) b.focus(); }
+function go(v, noScroll) {
+  if (!VIEWS.includes(v)) v = "accueil";
+  S.view = v; save(); tabs();
+  if (location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch (e) {} }
+  const m = $("#main");
+  if (v === "accueil") renderHome(m); else if (v === "bilan") renderBilan(m); else renderGroup(m, grp(v));
+  if (!noScroll) window.scrollTo(0, 0);
+  const cur = $("#tabs [aria-current]"); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+/* ---------- accueil ---------- */
+function renderHome(m) {
+  m.innerHTML = `<section class="view">
+    <div class="panel"><p class="kicker">${HOME.kicker}</p><h2 class="sec-title">${HOME.title}</h2>
+      <p>${nb(HOME.intro)}</p>
+      <div class="box info"><p class="lab">ℹ ${HOME.lab}</p><p><b>${nb(PROBLEM)}</b></p><p>${nb(HOME.goal)}</p></div>
+      <div class="box warn"><p class="lab">⚠ Le savais-tu ?</p><p>${nb(HOME.fact)}</p></div></div>
+    <div class="panel" id="vers"><p class="kicker">Choisis ta version</p>
+      <div class="vers" role="radiogroup" aria-label="Version de l'activité">
+        <button class="card-btn" type="button" role="radio" aria-checked="${!EXP()}" data-mode="g"><span class="t">${HOME.vers.g.icon} ${HOME.vers.g.name} ${!EXP() ? `<span class="chip ok">✓ choisie</span>` : ""}</span><span class="m">${HOME.vers.g.desc}</span></button>
+        <button class="card-btn" type="button" role="radio" aria-checked="${EXP()}" data-mode="l"><span class="t">${HOME.vers.l.icon} ${HOME.vers.l.name} ${EXP() ? `<span class="chip ok">✓ choisie</span>` : ""}</span><span class="m">${HOME.vers.l.desc}</span></button>
+      </div>
+      <p class="lead">Tu peux changer de version à tout moment : tes manipulations sont conservées, et chaque version garde ses réponses et son score.</p></div>
+    <article class="panel itemroot" id="item"></article>
+    <div><p class="kicker">${HOME.parts}</p><div class="grid-cards" style="margin-top:.5rem">${GROUPS.map(g => { const sc = gScore(g); return `<button class="card-btn" type="button" data-go="${g.id}"><span class="kicker">Partie ${g.n}</span><span class="t">${g.icon} ${g.title}</span><span class="m">${g.sub}</span><span class="row" style="gap:.3rem"><span class="chip ${sc.done === sc.n ? "ok" : sc.done ? "mid" : ""}">${sc.done}/${sc.n} étapes</span>${g.items.map(it => `<span aria-hidden="true">${LV[it.lvl][2]}</span>`).join("")}</span></button>`; }).join("")}</div></div>
+    <div class="panel"><p class="kicker">Mode d'emploi</p>
+      <ul class="ul">
+        <li>Fais les parties <b>dans l'ordre</b>, de 1 à ${GROUPS.length}${HOME.dur ? " : " + HOME.dur : ""}.</li>
+        <li>Chaque étape contient une <b>manipulation</b> ou une <b>animation</b> : réalise-la avant de répondre.</li>
+        ${EXP() ? (HOME.howL || `<li>Rédige en phrases complètes, avec la méthode <b>je vois → je sais → j'en déduis</b>. Touche <b>Vérifier</b> : l'application repère les éléments attendus dans ta réponse (un point par élément). Seul le premier essai compte, puis tu complètes librement.</li>
+        <li>Le repérage est automatique (mots-clés) : ton professeur lit tes réponses rédigées dans ton bilan.</li>`) : `<li>Touche <b>Vérifier</b> : la correction est immédiate. Seul le premier essai compte, puis tu corriges librement.</li>`}
+        <li>Bloqué ? Trois <b>coups de pouce</b> s'affichent un par un.</li>
+        <li>À la fin, l'onglet <b>Bilan</b> affiche le bilan de l'activité et te permet de télécharger ton résultat.</li>
+      </ul></div>
+  </section>`;
+  $$("[data-go]", m).forEach(b => b.onclick = () => go(b.dataset.go));
+  $$("[data-mode]", m).forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  renderItem(RAPPEL, $("#item"));
+}
+
+/* ---------- vue d'un atelier ---------- */
+function indDone(ind) { return ind.items.every(id => { const st = IT()[id]; return st && st.first && (st.lastOk || !itemMax(ITEMS[id].it)); }); }
+function renderGroup(m, g) {
+  const k = Math.max(0, Math.min(g.items.length - 1, S.step[g.id] || 0)), it = g.items[k], gi = GROUPS.indexOf(g);
+  m.innerHTML = `<section class="view"><div><p class="kicker">Partie ${g.n} · ${VNAME()}</p><h2 class="sec-title">${g.icon} ${g.title}</h2><p class="lead">${g.sub}</p></div>
+    ${(g.inds || []).length ? `<div class="panel"><p class="kicker">Indicateurs de réussite</p><ul class="inds">${g.inds.map((d, i) => { const ok = indDone(d); return `<li class="${ok ? "done" : ""}"><span class="bx" aria-hidden="true">${ok ? "✓" : ""}</span><span><b>${i + 1}.</b> ${d.t} <span class="st">${ok ? "✓ fait" : "à faire · étape" + (d.items.length > 1 ? "s " : " ") + d.items.map(id => ITEMS[id].i + 1).join(" et ")}</span></span></li>`; }).join("")}</ul></div>` : ""}
+    <div class="stepper" role="group" aria-label="Étapes">${g.items.map((x, i) => { const s = status(x); return `<button type="button" data-s="${i}" ${i === k ? 'aria-current="step"' : ""} aria-label="Étape ${i + 1}, ${LV[x.lvl][0].split(" ")[1]}, ${s[1]}">${i + 1} <span aria-hidden="true">${LV[x.lvl][2]}</span>${s[0] ? `<span aria-hidden="true">${s[0]}</span>` : ""}</button>`; }).join("")}</div>
+    <article class="panel itemroot" id="item"></article>
+    <div class="row" id="navx"></div></section>`;
+  $$(".stepper button", m).forEach(b => b.onclick = () => { S.step[g.id] = +b.dataset.s; save(); renderGroup(m, g); window.scrollTo(0, 0); });
+  renderItem(it, $("#item"));
+  const nx = $("#navx"), nextG = GROUPS[gi + 1];
+  nx.innerHTML = `${k > 0 ? `<button class="btn ghost" type="button" data-p>← Étape ${k}</button>` : ""}${k < g.items.length - 1 ? `<button class="btn" type="button" data-n>Étape ${k + 2} →</button>` : nextG ? `<button class="btn" type="button" data-c>${nextG.icon} Partie ${nextG.n} →</button>` : `<button class="btn" type="button" data-b>Voir mon bilan →</button>`}`;
+  const st = d => { S.step[g.id] = k + d; save(); renderGroup(m, g); window.scrollTo(0, 0); };
+  const a = $("[data-p]", nx); if (a) a.onclick = () => st(-1);
+  const b = $("[data-n]", nx); if (b) b.onclick = () => st(1);
+  const c = $("[data-c]", nx); if (c) c.onclick = () => go(nextG.id);
+  const d = $("[data-b]", nx); if (d) d.onclick = () => go("bilan");
+}
+function refreshChrome(it) {
+  tabs(); const g = ITEMS[it.id].g; if (!g) return;
+  $$(".stepper button").forEach((b, i) => { const x = g.items[i], s = status(x); b.innerHTML = `${i + 1} <span aria-hidden="true">${LV[x.lvl][2]}</span>${s[0] ? `<span aria-hidden="true">${s[0]}</span>` : ""}`; b.setAttribute("aria-label", `Étape ${i + 1}, ${LV[x.lvl][0].split(" ")[1]}, ${s[1]}`); });
+  if (0) $$(".inds li").forEach((li, i) => { const d = g.inds[i], ok = indDone(d); li.classList.toggle("done", ok); $(".bx", li).textContent = ok ? "✓" : ""; $(".st", li).textContent = ok ? "✓ fait" : "à faire · étape" + (d.items.length > 1 ? "s " : " ") + d.items.map(id => ITEMS[id].i + 1).join(" et "); });
+}
+
+/* ---------- une étape ---------- */
+let CUR = null;
+function refreshTasks() { if (!CUR || !document.body.contains(CUR.root)) return; CUR.it.parts.forEach((p, k) => { if (p.t === "task") { const n = $(`.part[data-k="${k}"] [data-task]`, CUR.root); if (n) n.innerHTML = p.done().msg; } }); }
+function renderItem(it, root) {
+  CUR = { it, root };
+  const id = it.id, st = itState(id), lvl = LV[it.lvl], locked = it.pre && st.pre === undefined;
+  root.innerHTML = `<p class="lv ${lvl[1]}">${lvl[0]}</p><h3 class="item-title">${it.title}</h3>${it.intro ? `<p>${it.intro}</p>` : ""}${(it.docs || []).map(docHTML).join("")}
+    ${it.pre ? `<div class="hypo" id="hypo"></div>` : ""}
+    ${it.live ? `<figure class="doc" style="margin:0"><figcaption class="dh"><span>${it.liveTitle}</span></figcaption><div class="db"><div class="figbox" id="livefig"></div></div></figure>` : ""}
+    ${it.widget ? `<figure class="doc" style="margin:0"><figcaption class="dh"><span>${it.widget.title}</span>${it.widget.sim ? `<span class="sim">⚠ ${it.widget.sim}</span>` : ""}</figcaption><div class="db" id="wz">${locked ? `<p class="locked">🔒 Donne d'abord ton hypothèse : la manipulation se débloque ensuite.</p>` : ""}</div></figure>` : ""}
+    <div class="parts ${it.parts.every(p => p.t === "shot") ? "grid4" : ""}" style="display:grid;gap:.9rem" ${locked ? "hidden" : ""}>${it.parts.map((p, k) => `<div class="part" data-k="${k}"></div>`).join("")}</div>
+    <div class="row acts" ${locked ? "hidden" : ""}></div><div class="gfb" aria-live="polite"></div>
+    <div class="hints hz"></div><div class="after" style="display:grid;gap:.9rem"></div><div class="unl"></div>`;
+  mountFigs(root);
+  if (it.pre) paintPre(it, root);
+  if (it.widget && !locked) WID[it.widget.w]($("#wz", root));
+  if (it.live) root._live = liveSVG($("#livefig", root), (W, F) => LIVE[it.live](W, F, IT()[id].v));
+  it.parts.forEach((p, k) => renderPart(it, k, root));
+  paintActions(it, root);
+}
+function paintPre(it, root) {
+  const st = IT()[it.id], h = $("#hypo", root), fixed = !!st.first, shown = corrShown(st), pre = it.pre, good = pre.num ? st.pre === pre.n : st.pre === pre.a;
+  const tail = shown && st.pre !== undefined ? `<p class="pfb ${good ? "ok" : ""}">${good ? (pre.yes || "✓ Tu avais raison : ton hypothèse est confirmée.") : (pre.nope || "↻ Tu as révisé ton hypothèse de départ : c'est ainsi que l'on progresse.")}</p>` : fixed ? `<p class="lead">Hypothèse enregistrée.</p>` : st.pre === undefined ? "" : `<p class="lead">Hypothèse enregistrée : tu peux encore la changer avant de vérifier.</p>`;
+  const done = was => { save(); if (was) renderItem(it, root); else paintPre(it, root); };
+  if (pre.num) {
+    h.innerHTML = `<p class="hl" id="preL">🤔 ${pre.label} <span class="ctag">non noté</span></p><div class="row"><input class="inp" id="preN" inputmode="numeric" autocomplete="off" aria-labelledby="preL" value="${st.pre === undefined ? "" : st.pre}" ${fixed ? "disabled" : ""}><span class="unit">${pre.unit || ""}</span>${fixed ? "" : `<button type="button" class="btn" data-preok>Enregistrer mon hypothèse</button>`}</div><p class="pfb bad" id="preE" aria-live="polite"></p>${tail}`;
+    const ok = $("[data-preok]", h), inp = $("#preN", h);
+    const reg = () => { const v = parseNum(inp.value); if (!Number.isFinite(v) || v < 1 || v !== Math.round(v)) { $("#preE", h).textContent = "Écris un nombre entier."; return; } const was = st.pre === undefined; st.pre = v; done(was); const n = $(was ? ".parts textarea, .parts input, #wz button" : "[data-preok]", root); if (n) n.focus(); };
+    if (ok) { ok.onclick = reg; inp.addEventListener("keydown", ev => { if (ev.key === "Enter") reg(); }); }
+    return;
+  }
+  h.innerHTML = `<p class="hl">🤔 ${pre.label} <span class="ctag">non noté</span></p><div class="opts" role="radiogroup">${pre.o.map((o, j) => `<button type="button" class="opt" role="radio" aria-checked="${st.pre === j}" data-h="${j}" ${fixed ? "disabled" : ""}><span class="k">${"ABCD"[j]}</span><span>${o}</span></button>`).join("")}</div>${tail}`;
+  $$("[data-h]", h).forEach(b => b.onclick = () => { const was = st.pre === undefined; st.pre = +b.dataset.h; done(was); const n = $(`[data-h="${st.pre}"]`, root); if (n) n.focus(); });
+}
+function renderPart(it, k, root) {
+  const id = it.id, p = it.parts[k], st = IT()[id], box = $(`.part[data-k="${k}"]`, root), v = st.v[k], pid = `${id}-p${k}`;
+  const checked = !!st.checked; const r = checked && scorable(p) ? checkPart(p, v, st.self && st.self[k]) : null;
+  let h = `<p class="pl" id="${pid}-l"><span class="muted">${k + 1}.</span> ${p.label} <span class="ctag">${COMPS[p.c || "conn"]}</span></p>${p.th ? `<div class="th" style="max-width:12rem;border-radius:10px;overflow:hidden;background:var(--surface-2)">${thumb(TAUREF[p.th])}</div>` : ""}`;
+  const okc = r ? (r.ok ? "is-ok" : "is-bad") : "";
+  if (p.t === "num") h += `<div class="row"><input id="${pid}" class="inp ${okc}" inputmode="decimal" autocomplete="off" aria-labelledby="${pid}-l" value="${esc(v || "")}"><span class="unit">${p.unit || ""}</span></div>`;
+  if (p.t === "word") h += `<div class="row"><input id="${pid}" class="inp wide ${okc}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="${pid}-l" value="${esc(v || "")}" style="max-width:22rem"></div>`;
+  if (p.t === "choice") h += `<div class="opts" role="radiogroup" aria-labelledby="${pid}-l">${p.o.map((o, j) => { let cls = "", t = ""; if (checked && v === j) { cls = j === p.a ? "is-ok" : "is-bad"; t = j === p.a ? "✓ Juste" : "✗ Faux"; } return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === j}" data-j="${j}"><span class="k">${"ABCD"[j]}</span><span>${o}</span>${t ? `<span class="tag">${t}</span>` : ""}</button>`; }).join("")}</div>`;
+  if (p.t === "multi") h += `<div class="opts" role="group" aria-labelledby="${pid}-l">${p.o.map((o, j) => { const on = (v || []).includes(j); return `<button type="button" class="opt" aria-pressed="${on}" aria-checked="${on}" data-j="${j}"><span class="k" style="border-radius:6px">${on ? "✓" : ""}</span><span>${o}</span></button>`; }).join("")}</div>`;
+  if (p.t === "match") {
+    const cur = v || {}, used = Object.values(cur), ord = order(id + k, p.rows.length); let sel = box._sel; if (sel === undefined || cur[sel] !== undefined) sel = p.rows.findIndex((r, i) => cur[i] === undefined);
+    box._sel = sel;
+    h += `<div class="match">${p.rows.map((r, i) => { const has = cur[i] !== undefined, cls = checked && has ? (cur[i] === i ? "is-ok" : "is-bad") : ""; return `<button type="button" class="mrow ${cls}" data-mi="${i}" aria-pressed="${sel === i}"><span class="me" aria-hidden="true">${r.e}</span><span class="mn">${r.txt}</span><span class="mv ${has ? "has" : ""}">${has ? p.rows[cur[i]].v : "?"}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}</div>
+      <p class="lead">${sel >= 0 ? `${p.ask || "Choisis l'étiquette de"} : <b>${p.rows[sel].txt}</b>` : "Touche une ligne pour changer son étiquette."}</p><div class="chips">${ord.filter(j => !used.includes(j)).map(j => `<button type="button" class="chipb" data-mj="${j}">${p.rows[j].v}</button>`).join("")}</div>`;
+  }
+  if (p.t === "rows") h += `<div class="rows">${p.rows.map((row, i) => { const cur = (v || {})[i]; return `<div class="rowq"><span class="rt">${row.txt}</span><div class="seg" role="group" aria-label="${esc(row.txt)}">${(row.o || p.choices).map((c, j) => { const cls = checked && cur === j ? (j === row.a ? "is-ok" : "is-bad") : ""; return `<button type="button" class="${cls}" aria-pressed="${cur === j}" data-i="${i}" data-j="${j}">${cls === "is-ok" ? "✓ " : cls === "is-bad" ? "✗ " : ""}${c}</button>`; }).join("")}</div></div>`; }).join("")}</div>`;
+  if (p.t === "order") {
+    const ord = order(id + k, p.keys.length), chosen = v || [];
+    h += `<div class="order-list pics">${ord.map(j => { const pos = chosen.indexOf(j); const cls = checked && pos >= 0 ? (pos === j ? "is-ok" : "is-bad") : ""; return `<button type="button" class="order-item ${cls}" data-j="${j}" ${pos >= 0 ? `data-pos="${pos + 1}"` : ""} aria-label="${esc(p.alts[j])}${pos >= 0 ? ", placée en position " + (pos + 1) : ""}"><span class="n">${pos >= 0 ? pos + 1 : ""}</span><span class="th">${thumb(TAUREF[p.keys[j]])}</span>${cls ? `<span class="tag" style="margin-left:auto;font-weight:800">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}</div><div class="row"><button type="button" class="btn ghost" data-clear>Effacer l'ordre</button><span class="lead">Touche une image placée pour la retirer.</span></div>`;
+  }
+  if (p.t === "shot") {
+    const has = v !== undefined && v !== null;
+    h += `<div class="shot"><div class="frame ${has ? "has" : ""} ${okc}">${has ? thumb(v) : "Pas encore de photo"}</div><div class="row"><button type="button" class="btn" data-shot aria-label="${has ? "Refaire la photo" : "Prendre la photo"}">📸 ${has ? "Refaire" : "Photo"}</button></div></div>`;
+  }
+  if (p.t === "loop") {
+    const chosen = v || [], ord = order(id + k, p.items.length), solved = checked && r && r.ok;
+    h += `<div class="loopd"><span class="lhead" aria-hidden="true">▶</span><div class="lslot fixed"><span class="n">1</span><span>${p.start}</span></div>${p.items.map((_, i) => { const j = chosen[i], cls = checked && j !== undefined ? (j === i ? "is-ok" : "is-bad") : ""; return `<div class="larr" aria-hidden="true">↓</div><button type="button" class="lslot ${j !== undefined ? "filled" : ""} ${cls}" data-slot="${i}" ${j === undefined ? "disabled" : ""} aria-label="Case ${i + 2} : ${j !== undefined ? esc(p.items[j]) + ". Toucher pour retirer." : "vide"}"><span class="n">${i + 2}</span><span>${j !== undefined ? p.items[j] : `<span class="muted">…</span>`}</span>${cls ? `<span class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</span>` : ""}</button>`; }).join("")}<p class="lret">↺ ${solved ? p.back + " : retour à la case 1." : "puis retour à la case 1 : la boucle est bouclée."}</p></div>
+      <div class="bank">${ord.filter(j => !chosen.includes(j)).map(j => `<button type="button" class="order-item" data-j="${j}"><span class="n">+</span><span>${p.items[j]}</span></button>`).join("")}</div><p class="lead">Touche une étiquette pour la placer dans la première case libre. Touche une case remplie pour la vider.</p>`;
+  }
+  if (p.t === "task") h += `<p class="task ${okc}" data-task>${p.done().msg}</p>`;
+  if (p.t === "phase") h += `<div class="phg">${p.rows.map((row, i) => { const cur = (v || {})[i], has = cur !== undefined, L = has && (cur & 2), R = has && (cur & 1), cls = checked && has ? (cur === row.a ? "is-ok" : "is-bad") : ""; return `<div class="phr ${cls}" role="group" aria-label="${esc(row.txt)}"><p class="pht">${row.txt}</p><div class="moon ${has ? "" : "unset"}"><button type="button" class="mh l" data-i="${i}" data-b="2" aria-pressed="${!!L}" aria-label="${esc(row.txt)} : moitié gauche, ${L ? "éclairée" : "sombre"}"></button><button type="button" class="mh r" data-i="${i}" data-b="1" aria-pressed="${!!R}" aria-label="${esc(row.txt)} : moitié droite, ${R ? "éclairée" : "sombre"}"></button></div><p class="phd">${has ? PH_TXT[cur] : "Pas encore dessinée"}</p><button type="button" class="btn ghost phz" data-i="${i}" data-b="0" aria-pressed="${has && cur === 0}">🌑 Rien d'éclairé</button>${cls ? `<p class="tag">${cls === "is-ok" ? "✓ Juste" : "✗ Faux"}</p>` : ""}</div>`; }).join("")}</div><p class="lead">Touche une moitié pour l'éclairer ou l'assombrir.</p>`;
+  if (p.t === "list") h += `<div class="row"><input id="${pid}" class="inp wide ${okc}" autocomplete="off" autocapitalize="off" aria-labelledby="${pid}-l" value="${esc(v || "")}" placeholder="${esc(p.ph || "élément 1, élément 2, …")}" style="max-width:none;flex:1 1 16rem"></div><p class="lead">Écris seulement les éléments présents, séparés par des virgules.</p>`;
+  if (p.t === "redac") h += `<textarea id="${pid}" class="inp" aria-labelledby="${pid}-l" placeholder="Rédige ta réponse ici, en phrases complètes…">${esc(v || "")}</textarea><p class="lead wc" data-wc></p>`;
+  if (p.t === "text") h += `<textarea id="${pid}" class="inp" aria-labelledby="${pid}-l" placeholder="Rédige ta réponse ici, en phrases complètes…">${esc(v || "")}</textarea><p class="lead">Après validation : réponse modèle et grille d'auto-évaluation.</p>`;
+  const shownC = corrShown(st);
+  let grid = "";
+  if (p.t === "redac" && r && r.hits) grid = `<ul class="grille">${p.crit.map((c, i) => { const hit = r.hits[i], mine = hit && !r.auto[i]; return `<li class="${hit ? "ok" : "no"}"><span class="gk">${GK[c.g]}</span><span class="gl">${c.lab}</span><span class="gt">${mine ? "✓ validé par toi" : hit ? "✓ repéré" : "✗ non repéré"}</span>${!hit && shownC ? `<button type="button" class="btn ghost gs" data-self="${i}">Ma réponse le contient</button>` : ""}</li>`; }).join("")}</ul>`;
+  h += `<div class="pfbw" aria-live="polite">${r ? `<p class="pfb ${r.ok ? "ok" : p.t === "redac" && !r.empty ? "mid" : "bad"}">${r.msg}</p>` : ""}${grid}</div>`;
+  if (p.t === "redac" && shownC) h += `<div class="box info"><p class="lab">ℹ Réponse modèle</p><p>${p.model}</p></div><p class="lead">Le repérage est automatique (mots-clés) et peut se tromper. Compare ta réponse à la réponse modèle : si un élément marqué ✗ figure bien dans ta réponse, valide-le toi-même. Ton professeur lit ta réponse dans ton bilan.</p>`;
+  box.innerHTML = h;
+  const setV = (val, rerender) => { st.v[k] = val; save(); if (rerender) renderPart(it, k, root); if (root._live) root._live.draw(); };
+  const clear = () => { $$(".is-ok,.is-bad", box).forEach(x => x.classList.remove("is-ok", "is-bad")); const f = $(".pfbw", box); if (f) f.innerHTML = ""; };
+  const refocus = sel => { const n = box.querySelector(sel); if (n) n.focus(); };
+  if (p.t === "redac") { const wc = $("[data-wc]", box), ta = box.querySelector("textarea"), up = () => { const n = nWords(ta.value), min = p.min || 12; wc.textContent = `${n} mot(s) · au moins ${min} mots attendus.`; }; up(); ta.addEventListener("input", up);
+    $$("[data-self]", box).forEach(b => b.onclick = () => { const i = +b.dataset.self; st.self = st.self || {}; st.self[k] = st.self[k] || {}; st.self[k][i] = true; const e = evalItem(it, st); st.lastPts = e.pts; st.lastOk = e.pts === itemMax(it); save(); renderPart(it, k, root); paintActions(it, root); refreshChrome(it); const n = $(`.part[data-k="${k}"] [data-self], .part[data-k="${k}"] textarea`, root); if (n) n.focus(); }); }
+  if (["num", "text", "word", "list", "redac"].includes(p.t)) { const inp = box.querySelector("input,textarea"); inp.addEventListener("input", () => { setV(inp.value, false); clear(); }); if (p.t !== "text" && p.t !== "redac") inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { const b = $(".acts [data-check]", root); if (b) b.click(); } }); }
+  if (p.t === "choice") $$(".opt", box).forEach(b => b.onclick = () => { setV(+b.dataset.j, true); refocus(`.opt[data-j="${b.dataset.j}"]`); });
+  if (p.t === "multi") $$(".opt", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); const j = +b.dataset.j; const i = cur.indexOf(j); if (i >= 0) cur.splice(i, 1); else cur.push(j); setV(cur, true); refocus(`[data-j="${j}"]`); });
+  if (p.t === "match") {
+    $$("[data-mi]", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}); const i = +b.dataset.mi; delete cur[i]; box._sel = i; setV(cur, true); refocus(`[data-mi="${i}"]`); });
+    $$("[data-mj]", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}); const i = box._sel; if (i === undefined || i < 0) return; cur[i] = +b.dataset.mj; box._sel = undefined; setV(cur, true); refocus(".chipb") || refocus(".mrow"); });
+  }
+  if (p.t === "phase") $$("[data-b]", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}), i = +b.dataset.i, bit = +b.dataset.b; cur[i] = bit ? ((cur[i] || 0) ^ bit) : 0; setV(cur, true); refocus(`[data-i="${i}"][data-b="${bit}"]`); });
+  if (p.t === "rows") $$(".seg button", box).forEach(b => b.onclick = () => { const cur = Object.assign({}, st.v[k] || {}); cur[+b.dataset.i] = +b.dataset.j; setV(cur, true); refocus(`[data-i="${b.dataset.i}"][data-j="${b.dataset.j}"]`); });
+  if (p.t === "order") { $$(".order-item", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); const j = +b.dataset.j; const i = cur.indexOf(j); if (i >= 0) cur.splice(i, 1); else cur.push(j); setV(cur, true); refocus(`[data-j="${j}"]`); }); box.querySelector("[data-clear]").onclick = () => setV([], true); }
+  if (p.t === "shot") box.querySelector("[data-shot]").onclick = () => { setV(CELL.tau, true); refocus("[data-shot]"); };
+  if (p.t === "loop") {
+    $$(".bank [data-j]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); cur.push(+b.dataset.j); setV(cur, true); refocus(".bank [data-j]") || refocus(`[data-slot="${cur.length - 1}"]`); });
+    $$("[data-slot]", box).forEach(b => b.onclick = () => { const cur = (st.v[k] || []).slice(); cur.splice(+b.dataset.slot, 1); setV(cur, true); refocus(".bank [data-j]"); });
+  }
+}
+
+function evalItem(it, st) { const res = it.parts.map((p, k) => scorable(p) ? checkPart(p, st.v[k], st.self && st.self[k]) : null); return { res, pts: res.reduce((n, r) => n + rpts(r), 0) }; }
+function recopHTML() { return `<div class="recop"><p class="lab">✔ ${HOME.recop}</p>${bilanHTML()}</div>`; }
+
+function paintActions(it, root) {
+  const id = it.id, st = IT()[id]; const acts = $(".acts", root), gfb = $(".gfb", root), hints = $(".hz", root), after = $(".after", root);
+  const max = itemMax(it), hasText = it.parts.some(p => p.t === "text"), shown = corrShown(st);
+  acts.innerHTML = `<button class="btn" type="button" data-check>${max ? "Vérifier" : "Valider ma réponse"}</button>
+    ${st.hints < 3 && !(shown && st.lastOk) ? `<button class="btn ghost" type="button" data-hint>💡 Coup de pouce ${st.hints + 1}/3</button>` : ""}
+    <button class="btn ghost" type="button" data-reset>↺ Recommencer</button>`;
+  hints.innerHTML = it.hints.slice(0, st.hints).map((h, i) => `<p class="hint"><b>Coup de pouce ${i + 1}/3</b> · ${h}</p>`).join("");
+  if (st.first) {
+    const f = st.first;
+    gfb.innerHTML = max ? (st.lastOk ? `<div class="fb ok"><p class="h">✓ Tout est juste${f.pts === f.max ? (st.tries === 1 ? " du premier coup !" : ".") : " (après correction)."}</p><p>Score retenu (premier essai) : ${f.pts}/${f.max}${f.hints ? ` · ${f.hints} coup(s) de pouce avant le premier essai` : ""}.</p></div>`
+      : `<div class="fb bad"><p class="h">✗ ${st.lastPts}/${max} ${it.parts.some(p => pw(p) > 1) ? "point(s)" : "réponse(s) juste(s)"}.</p><p>${shown ? (it.parts.some(p => p.t === "redac") ? "Le corrigé et les réponses modèles sont affichés : complète tes réponses, puis vérifie à nouveau." : "Le corrigé est affiché ci-dessous : corrige les réponses marquées ✗, puis vérifie à nouveau.") : "Corrige les réponses marquées ✗, puis vérifie à nouveau. Le corrigé s'affichera au deuxième essai." + (it.recop ? " Le bilan à recopier est déjà débloqué : il est ci-dessous et dans l'onglet Bilan." : "")} (Score retenu : ${f.pts}/${f.max}, premier essai.)</p></div>`) : `<div class="fb ok"><p class="h">✓ Réponse enregistrée.</p><p>Compare-la à la réponse modèle, puis coche la grille.</p></div>`;
+  } else gfb.innerHTML = "";
+  let a = "";
+  if (shown && it.corr) a += `<div class="corr"><p class="h">Corrigé</p><p>${it.corr}</p>${it.corrx || ""}</div>`;
+  if (0) a += `<div class="panel" style="background:var(--surface-2)"><p class="kicker">Réponse rédigée · auto-évaluation</p><div class="box info"><p class="lab">ℹ Réponse modèle</p><p>${it.model}</p></div><p><b>Coche ce que ta réponse contient :</b></p><div class="crit">${it.crit.map((c, i) => `<button type="button" aria-pressed="${!!st.crit[i]}" data-ci="${i}"><span class="bx">${st.crit[i] ? "✓" : ""}</span><span>${c}</span></button>`).join("")}</div><p class="lead">Auto-évaluation : ${Object.values(st.crit).filter(Boolean).length}/${it.crit.length} critères.</p></div>`;
+  if (st.first && it.recop) a += recopHTML();
+  after.innerHTML = a;
+  const unl = $(".unl", root), ustate = !it.unlock ? "" : (shown && st.lastOk) ? "open" : st.first ? "locked" : "";
+  if (unl.dataset.state !== ustate) {
+    unl.dataset.state = ustate;
+    unl.innerHTML = ustate === "open" ? `<figure class="doc unlock" style="margin:0"><figcaption class="dh"><span>${it.unlock.title}</span>${it.unlock.sim ? `<span class="sim">⚠ ${it.unlock.sim}</span>` : ""}</figcaption><div class="db unlockz"></div></figure>` : ustate === "locked" ? `<p class="locked">🔒 Une simulation se débloque quand toutes les réponses sont justes.</p>` : "";
+    if (ustate === "open") WID[it.unlock.w]($(".unlockz", unl));
+  }
+  $("[data-check]", acts).onclick = () => {
+    const { res, pts } = evalItem(it, st);
+    const empty = res.some(r => r && r.empty);
+    const textEmpty = it.parts.some((p, k) => p.t === "text" && !String(st.v[k] || "").trim());
+    if ((empty || textEmpty) && !st.first) { const why = [...new Set(res.filter(r => r && r.empty && /courte|manipulation/.test(r.msg)).map(r => r.msg))].join(" ");
+      gfb.innerHTML = `<div class="fb neutral"><p class="h">Complète toutes les questions avant de vérifier.</p><p>${why ? why + " " : ""}Le premier essai n'est compté que lorsque tout est rempli.</p></div>`; gfb.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+    st.checked = true; st.lastPts = pts; st.lastOk = pts === max; st.tries = (st.tries || 0) + 1;
+    if (!st.first) st.first = { pts, max, hints: st.hints, parts: res.map(r => r ? !!r.ok : null), pp: res.map(r => r ? rpts(r) : null), txt: it.parts.map((p, k) => p.t === "redac" ? String(st.v[k] || "").trim() : null) };
+    save();
+    it.parts.forEach((p, k) => renderPart(it, k, root)); if (it.pre) paintPre(it, root); paintActions(it, root); refreshChrome(it);
+    const g = $(".gfb", root); if (g && g.scrollIntoView) g.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  const hb = $("[data-hint]", acts); if (hb) hb.onclick = () => { st.hints = Math.min(3, st.hints + 1); save(); paintActions(it, root); const hs = $$(".hz .hint", root); const last = hs[hs.length - 1]; if (last) last.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+  armButton($("[data-reset]", acts), "↺ Recommencer", "Effacer mes réponses ?", () => { const keep = st.first; IT()[id] = { v: {}, hints: 0, crit: {}, pre: st.pre, first: keep, tries: keep ? st.tries : 0, lastOk: false }; save(); renderItem(it, root); refreshChrome(it); });
+  $$(".crit button", after).forEach(b => b.onclick = () => { const i = +b.dataset.ci; st.crit[i] = !st.crit[i]; save(); paintActions(it, root); const nb2 = $(`.after [data-ci="${i}"]`, root); if (nb2) nb2.focus(); });
+}
+
+/* ---------- bilan ---------- */
+function compStats() { const out = {}; Object.keys(COMPS).forEach(k => out[k] = { ok: 0, n: 0 }); Object.values(ITEMS).forEach(({ it }) => { const st = IT()[it.id]; if (!st || !st.first) return; it.parts.forEach((p, k) => { if (!scorable(p)) return; const c = p.c || "conn", w = pw(p); out[c].n += w; out[c].ok += st.first.pp ? (st.first.pp[k] || 0) : st.first.parts[k] ? w : 0; }); }); return out; }
+function missedParts() { const out = []; Object.values(ITEMS).forEach(({ it, label }) => { const st = IT()[it.id]; if (!st || !st.first) return; st.first.parts.forEach((ok, k) => { if (ok === false) out.push(`${label} · question ${k + 1}${it.parts[k] && it.parts[k].t === "redac" && st.first.pp ? ` (réponse rédigée : ${st.first.pp[k]}/${pw(it.parts[k])} éléments repérés)` : ""}`); }); }); return out; }
+const plain = x => String(x).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+function writtenParts() { const out = []; Object.values(ITEMS).forEach(({ it, label }) => { const st = IT()[it.id]; it.parts.forEach((p, k) => { if (p.t !== "redac" && p.t !== "list") return; const v = st && st.v[k] ? String(st.v[k]).trim() : "", f = st && st.first && st.first.txt ? st.first.txt[k] : null; out.push({ label, q: plain(p.label), v, v1: f && f !== v ? f : "", score: p.t === "redac" && st && st.first && st.first.pp ? `${st.first.pp[k]}/${pw(p)} éléments repérés au premier essai` : "" }); }); }); return out; }
+function rScore() { const st = IT().r0; return { pts: st && st.first ? st.first.pts : 0, max: itemMax(RAPPEL), done: st && st.first ? 1 : 0, n: 1 }; }
+function totals() { const r = rScore(); let pts = r.pts, max = r.max, done = r.done, n = 1; GROUPS.forEach(g => { const s = gScore(g); pts += s.pts; max += s.max; done += s.done; n += s.n; }); return { pts, max, done, n }; }
+const gName = g => `Partie ${g.n} · ${g.title}`;
+const recopReady = () => { const st = IT()[HOME.last]; return !!(st && st.first); };
+/* verrou du bilan : seule la dernière étape compte (pas les autres étapes, pas l'autre version) ; il saute dès sa première vérification */
+function lockMsg() {
+  const L = ITEMS[HOME.last], where = `la dernière étape (partie ${GROUPS.length}, étape ${L.i + 1} · ${L.it.title})`;
+  return `🔒 Le bilan se débloque dès que tu as vérifié ${where} une fois. Les autres étapes ne sont pas obligatoires pour l'obtenir.`;
+}
+function bilanText(name) {
+  const T = totals(), cs = compStats(), ms = missedParts(), r = rScore(), clean = x => String(x).replace(/\u00a0|\u202f/g, " ");
+  let t = `${HOME.txt}\n\nRÉSUMÉ DE L'ACTIVITÉ\n${RESUME}\n\nBILAN DE L'ÉLÈVE\nÉlève : ${name || "—"}\nDate : ${today()}\nVersion : ${EXP() ? HOME.vers.l.short.toLowerCase() + " (réponses rédigées ; repérage automatique des éléments attendus, à relire par le professeur)" : HOME.vers.g.short.toLowerCase()}\n\nPoints au premier essai\n- Accueil · ${RAPPEL.title} : ${r.done ? r.pts + "/" + r.max : "—"}\n`;
+  GROUPS.forEach(g => { const s = gScore(g); t += `- ${gName(g)} : ${s.done ? s.pts + "/" + s.max : "—"} (${s.done}/${s.n} étapes faites)\n`; g.items.forEach((it, i) => { const st = IT()[it.id]; t += `    étape ${i + 1} ${LV[it.lvl][2]} ${it.title} : ${st && st.first ? st.first.pts + "/" + st.first.max + (st.first.hints ? ` (${st.first.hints} coup(s) de pouce)` : "") : "—"}\n`; }); });
+  t += `Total : ${T.pts}/${T.max} (${T.done}/${T.n} étapes faites)\n\nBilan par compétence (premier essai)\n`; Object.entries(COMPS).forEach(([k, lab]) => { const c = cs[k]; t += `- ${lab} : ${c.n ? c.ok + "/" + c.n : "—"}\n`; });
+  t += `\nQuestions ratées au premier essai (${ms.length})\n${ms.length ? ms.map(x => "- " + x).join("\n") : "- aucune"}\n`;
+  if (EXP()) { const w = writtenParts(); t += `\nMES RÉPONSES RÉDIGÉES (${w.filter(x => x.v).length}/${w.length})\n` + w.map(x => `\n${x.label}\nQuestion : ${x.q}\n${x.v1 ? "Réponse au premier essai : " + x.v1 + "\nRéponse finale : " : "Réponse : "}${x.v || "—"}${x.score ? "\n(" + x.score + ")" : ""}\n`).join(""); }
+  return clean(t + "\n" + HOME.extra() + `\n${SIGN}\n`);
+}
+function renderBilan(m) {
+  const T = totals(), cs = compStats(), ms = missedParts(), r = rScore();
+  m.innerHTML = `<section class="view"><div><p class="kicker">Bilan</p><h2 class="sec-title">Mon bilan de l'activité</h2><p class="lead"><b>${VNAME()}</b> · points comptés au premier essai. ${T.done}/${T.n} étapes faites.</p></div>
+    <div class="panel"><h3>${HOME.recop}</h3>${recopReady() ? recopHTML() : `<p class="locked">${lockMsg()}</p><div class="row"><button class="btn" type="button" id="goD2">🧩 Aller à la dernière étape</button></div>`}</div>
+    <div class="panel"><h3>${HOME.extraTitle || "Mes tableaux"}</h3>${HOME.extraHTML()}</div>
+    <div class="panel"><p class="score-big">${T.pts}/${T.max}</p><div class="bar" aria-hidden="true"><i style="width:${T.max ? T.pts / T.max * 100 : 0}%"></i></div></div>
+    <div class="panel"><h3>Par partie</h3><div class="tablewrap"><table class="t"><thead><tr><th>Partie</th><th>Étapes faites</th><th>Points (premier essai)</th></tr></thead><tbody><tr><td>Accueil · ${RAPPEL.title}</td><td class="n">${r.done}/1</td><td class="n">${r.done ? r.pts + "/" + r.max : "—"}</td></tr>${GROUPS.map(g => { const s = gScore(g); return `<tr><td>${g.icon} ${gName(g)}</td><td class="n">${s.done}/${s.n}</td><td class="n">${s.done ? s.pts + "/" + s.max : "—"}</td></tr>`; }).join("")}</tbody></table></div></div>
+    <div class="panel"><h3>Par compétence</h3><div class="comps">${Object.entries(COMPS).map(([k, lab]) => { const c = cs[k]; const q = c.n ? c.ok / c.n : 0; return `<div class="comp"><div class="row" style="justify-content:space-between"><span>${lab}</span><b class="num">${c.n ? c.ok + "/" + c.n : "—"}</b></div><div class="bar" aria-hidden="true"><i style="width:${q * 100}%"></i></div></div>`; }).join("")}</div></div>
+    <div class="panel"><h3>Questions ratées au premier essai</h3>${ms.length ? `<ul class="ul">${ms.map(x => `<li>${x}</li>`).join("")}</ul>` : "<p>Aucune pour l'instant.</p>"}</div>
+    ${EXP() ? `<div class="panel"><h3>Mes réponses rédigées</h3><p class="lead">Ton professeur les lit dans ton bilan : le repérage automatique ne remplace pas sa lecture.</p><div class="redlist">${writtenParts().map(x => `<div class="red"><p class="rq">${esc(x.label)}</p><p class="lead">${esc(x.q)}</p>${x.v1 ? `<p class="lead">Premier essai</p><p class="rv">${esc(x.v1)}</p><p class="lead">Réponse finale</p>` : ""}<p class="rv">${x.v ? esc(x.v) : "—"}</p>${x.score ? `<p class="lead">${x.score}</p>` : ""}</div>`).join("")}</div></div>` : ""}
+    <div class="panel"><h3>Transmettre mon bilan</h3><p class="lead">Le fichier contient le résumé de l'activité (avec le bilan), tes tableaux, tes points par partie et par compétence${EXP() ? ", tes réponses rédigées" : ""} et les questions ratées au premier essai.</p><div id="bt"></div></div>
+    <div class="panel"><h3>Recommencer</h3><p class="lead">Efface toutes les réponses (des deux versions) et toutes les manipulations de cette activité sur cet appareil.</p><div class="row"><button class="btn ghost" type="button" id="reset">Tout effacer</button></div></div></section>`;
+  const gd = $("#goD2"); if (gd) gd.onclick = () => { S.step[HOME.lastG] = HOME.lastK; save(); go(HOME.lastG); };
+  renderBilanTools($("#bt"), bilanText, name => `<p class="kicker">Bilan à montrer au professeur</p><h2>${esc(name || "Élève")}</h2><p>${HOME.short} · ${VNAME()} · ${today()}</p>${GROUPS.map(g => { const s = gScore(g); return `<div class="line"><span>${g.icon} ${gName(g)}</span><b class="num">${s.done ? s.pts + "/" + s.max : "—"} <span style="font-weight:400">(${s.done}/${s.n} étapes)</span></b></div>`; }).join("")}<div class="line"><span><b>Total (premier essai)</b></span><b class="num">${T.pts}/${T.max}</b></div><div class="line"><span>Questions ratées au premier essai</span><b class="num">${ms.length}</b></div><div class="line"><span>Bilan de l'activité</span><b>${recopReady() ? "✓ débloqué" : "pas encore"}</b></div>`, HOME.slug);
+  armButton($("#reset"), "Tout effacer", "Confirmer l'effacement ?", () => { S.it = {}; S.itL = {}; S.step = {}; S.x = {}; save(); go("accueil"); });
+}
+
+/* ---------- démarrage ---------- */
+Display.init(S, save);
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== S.view && VIEWS.includes(h)) go(h); });
+go(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : (S.view || "accueil"), true);
+
+</script>
+<footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>

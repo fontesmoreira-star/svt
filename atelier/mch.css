@@ -1,0 +1,28 @@
+/* ---------- 5e EIST · Mission 7 · Activité 4 · Le cycle de vie de la mouche (complète lune.css, chloro.css, seve.css et rvg.css) ---------- */
+/* schéma en boucle (type « loop », repris de retro.css) */
+.loopd{position:relative;display:grid;gap:.2rem;padding-left:2.4rem}
+.loopd::before{content:"";position:absolute;left:.75rem;top:1.5rem;bottom:1.5rem;width:1.2rem;border:3px solid var(--accent);border-right:0;border-radius:16px 0 0 16px}
+.loopd .lhead{position:absolute;left:1.5rem;top:.78rem;color:var(--accent);font-size:1rem;line-height:1.45rem;font-weight:800}
+.lslot{min-height:52px;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);padding:.55rem .8rem;display:flex;gap:.6rem;align-items:center;text-align:left;color:var(--ink);font-size:.95rem;width:100%}
+.lslot.fixed{border-style:solid;border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.lslot.filled{border-style:solid;border-color:var(--accent)}
+.lslot.is-ok{border-color:var(--ok);background:var(--ok-soft)} .lslot.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.lslot .n{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--muted);color:var(--muted);font-size:.9rem}
+.lslot .tag{margin-left:auto;font-weight:800;flex:none}
+.larr{text-align:center;font-weight:800;color:var(--accent);line-height:1.1}
+.lret{font-weight:700;color:var(--accent);font-size:.92rem;padding:.2rem 0 0}
+.bank{display:grid;gap:.45rem;margin-top:.5rem}
+.bank .order-item{border-style:solid}
+.cards4{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+@media (min-width:700px){.cards4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.cards4 .c5h{font-size:.92rem}}
+.cards4 .btn{width:100%}
+.arcleg{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));font-weight:700}
+.arcleg li{display:flex;align-items:center;gap:.35rem}
+.arcleg i{display:inline-block;width:1.4rem;height:.45rem;border-radius:4px;flex:none}
+.journal{margin-top:.6rem}
+.journal .hl{font-weight:800;margin:0 0 .3rem}
+.journal td:first-child,.journal th:first-child{white-space:nowrap;width:1%}
+@media (max-width:600px){.journal th,.journal td{padding:.3rem .35rem;font-size:.85rem;line-height:1.3}}
+.jres{margin-top:.6rem}
+[data-lp][aria-pressed="true"],[data-fm][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
