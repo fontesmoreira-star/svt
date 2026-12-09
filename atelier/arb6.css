@@ -1,0 +1,6 @@
+/* ---------- 3e SVT · Chapitre 3 · Activité 6 · L'arbre du vivant ---------- */
+.doc > .db > *{min-width:0}
+[data-leaf]:focus{outline:none}
+[data-leaf]:focus-visible rect{stroke:var(--accent,#1f6f4a);stroke-width:3}
+.sq{display:inline-block;width:.8em;height:.8em;vertical-align:-.05em}
+.sq.u{background:#a3195b}.sq.p{background:#7fb800}
