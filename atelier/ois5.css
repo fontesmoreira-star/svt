@@ -1,0 +1,21 @@
+/* ---------- 3e SVT · Chapitre 3 · Activité 5 · L'histoire des oiseaux ---------- */
+.doc > .db > *{min-width:0}
+.psel button,.esel button{font-size:.85rem}
+.fvu{color:var(--ok);font-weight:800}
+.skels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin-top:.5rem}
+.skels figure{margin:0;border:1.5px solid var(--line);border-radius:12px;padding:.45rem .55rem;background:var(--surface);display:grid;gap:.35rem;align-content:start}
+.skels figcaption{font-weight:800;font-size:.92rem}
+svg.skel{width:100%;height:auto;display:block}
+.skels .desc{margin:0;font-size:.95rem;min-height:3em}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.4rem 0;font-size:.9rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.legend i{display:inline-block;width:1.4rem;height:.45rem;border-radius:4px}
+.bd{margin:.2rem 0;padding-left:1.4rem}
+.bd li{margin:.15rem 0}
+.letter{border:1.5px solid var(--line);border-radius:12px;padding:.6rem .9rem;background:var(--surface);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.letter p{margin:.35rem 0}
+.letter .lh{font-style:italic}
+.rowq .seg button{text-align:left}
+.armsl{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.4rem 0}
+.armsl input{flex:1 1 10rem;min-width:8rem}
+.armsl span{font-weight:700}

@@ -504,6 +504,12 @@
          "tag": "Activité 4",
          "titre": "L'histoire de la lignée humaine",
          "desc": "La bipédie en animation, les fiches de cinq espèces (lieu, époque, taille, crâne, activités), le tableau qui se remplit, puis une frise pour repérer les espèces qui ont vécu en même temps. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "histoire-des-oiseaux.html",
+         "tag": "Activité 5",
+         "titre": "L'histoire des oiseaux",
+         "desc": "Squelettes d'un dinosaure à plumes et d'un oiseau, un bras qui se transforme en aile, l'histoire de la plume, une frise des fossiles et deux ailes à comparer, puis la réponse à Louis et la fiche mémo. Deux versions : guidée ou exigeante."
         }
        ]
       }

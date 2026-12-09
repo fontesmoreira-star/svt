@@ -105,7 +105,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Devenir adulte : la puberté](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/devenir-adulte.html) · Séance animée · 45 min
     - [Maîtriser la reproduction, se protéger](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/maitriser-reproduction.html) · Séance animée · 45 min
 
-### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 17 activités
+### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 18 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 3e](https://fontesmoreira-star.github.io/svt/3e/automatismes.html)
 - 📌 **Toute l'année** · [¿Podemos vivir en Marte ? · Misión Base Marciana](https://fontesmoreira-star.github.io/svt/3e/3e_svt_dnl_espa_ol_podemos_vivir_en_marte.html)
@@ -128,6 +128,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Des comparaisons d'ADN](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/comparaisons-adn.html) · Activité 2
     - [La place de l'Homme dans l'évolution](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/place-de-l-homme.html) · Activité 3
     - [L'histoire de la lignée humaine](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/lignee-humaine.html) · Activité 4
+    - [L'histoire des oiseaux](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/histoire-des-oiseaux.html) · Activité 5
 - ▫️ **Thème 2 · Le corps humain et la santé** · à venir
   - ▫️ Chapitre 4 · Le monde microbien et la santé · à venir
 - ▫️ **Thème 3 · La planète Terre, l'environnement et l'action humaine** · à venir
