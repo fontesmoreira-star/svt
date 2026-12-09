@@ -1,0 +1,30 @@
+/* ---------- Terminale ES · 3.1 · Activité 6 : TP Tara, identifier le plancton par son ADN (complète mouv.css, lune.css et simc.css) ---------- */
+.hw{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+.hw > *{min-width:0}
+.hw .seg{display:flex;flex-wrap:wrap}
+.hw .seg button{white-space:normal;line-height:1.25;flex:1 1 auto;min-width:0}
+.figbox svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.sm{font-size:.88rem}
+.aln{display:grid;gap:.8rem;padding:.7rem;border-radius:12px;background:var(--surface);border:1.5px solid var(--line);overflow-x:auto}
+.ablk{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.6rem;row-gap:.05rem;align-items:center}
+.ablk .al{font-weight:700;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.ablk .pos{grid-column:2;font-size:.78rem;color:var(--muted)}
+.ablk .sq{display:flex;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.82rem,3.4vw,1.05rem);font-weight:700}
+.ablk .b{display:inline-block;width:1.15ch;text-align:center;line-height:1.5;border-radius:3px}
+.ablk .b:nth-child(10n){margin-right:.5ch}
+.ablk .b.same{background:var(--ok-soft)}
+.ablk .b.diff{background:var(--bad-soft);color:var(--bad);text-decoration:underline 2px}
+.ablk .b.mk{color:var(--muted);font-weight:400;line-height:1}
+.steps{margin:0}
+.seqc{display:grid;gap:.5rem;padding:.8rem .9rem;border-radius:14px;background:var(--surface-2);border:1.5px solid var(--line);min-width:0}
+.seqc.bonus{border-style:dashed}
+.seqc .muted{font-weight:400;letter-spacing:0}
+pre.seq{margin:0;padding:.55rem .65rem;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.45;white-space:pre-wrap;word-break:break-all;max-height:9.5rem;overflow:auto;user-select:all;-webkit-user-select:all}
+.blin{display:grid;grid-template-columns:minmax(0,1fr) 8rem;gap:.6rem}
+.blin label{display:grid;gap:.25rem;font-weight:700;font-size:.9rem;min-width:0}
+.blin input{min-height:48px;font:inherit;font-weight:400;padding:.3rem .6rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-width:0}
+.fbl{margin:0;padding-left:1.2rem;display:grid;gap:.35rem;line-height:1.35}
+@media (max-width:520px){.blin{grid-template-columns:minmax(0,1fr)}.ablk{grid-template-columns:minmax(0,1fr)}.ablk .pos{grid-column:1}}
+.fbx{min-width:0}
+.fbx[open]{grid-template-columns:minmax(0,1fr)}
+.fbx > summary{line-height:1.3}

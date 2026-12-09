@@ -869,6 +869,12 @@
          "tag": "Simulation · 2 versions",
          "titre": "Activité 5 · Une seule santé : la maladie de Lyme",
          "desc": "Diagramme « Une seule santé » à compléter ; cycle de la tique animé (hôte réservoir ou non) ; saison d'activité des tiques selon le réchauffement et l'altitude ; effet de dilution dans une forêt préservée ou appauvrie et rôle des renards (d'après Hofmeester et al., 2017). Version guidée ou exigeante."
+        },
+        {
+         "fichier": "tp-tara-adn.html",
+         "tag": "TP · 2 versions",
+         "titre": "Activité 6 · TP Tara : identifier le plancton par son ADN",
+         "desc": "Outils de collecte de Tara (filets de différentes mailles, pompe et filtration, rosette CTD) et taille du plancton ; alignement animé et pourcentage d'identité ; identification des quatre séquences inconnues avec BLAST (résultats de secours de décembre 2026). Version guidée ou exigeante."
         }
        ]
       },
