@@ -1,0 +1,16 @@
+/* ---------- 5e EIST · Mission 7 · Activité 3 · La reproduction des plantes (complète lune.css, chloro.css et seve.css) ---------- */
+.cards5{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr))}
+.c5{border:1.5px solid var(--line);border-radius:10px;padding:.5rem;background:var(--surface);display:grid;gap:.35rem;align-content:start}
+.c5h{margin:0;font-weight:800;line-height:1.25}
+.c5t{margin:0;font-size:.9rem;line-height:1.35}
+.loupe{display:grid;gap:.4rem;align-content:start}
+.loupe .anac p{margin:.2rem 0}
+.harv{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.harv p{margin:.25rem 0}
+.tubs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.tubs i{display:inline-block;border-radius:50%;border:2px solid #7a5a2e}
+.boxes4{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));margin-bottom:.5rem}
+.boxes4 .hl{margin:0 0 .25rem}
+.cond{display:flex;flex-wrap:wrap;gap:.25rem .6rem;margin:0;font-size:.92rem}
+[data-org][aria-pressed="true"],[data-f][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.potlab{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;text-align:center;font-weight:800;margin-top:.4rem}

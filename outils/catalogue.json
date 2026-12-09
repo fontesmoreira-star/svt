@@ -254,6 +254,18 @@
          "desc": "Un plant de pomme de terre à l'eau iodée, trois pots dans la serre (feuilles, sans feuilles, obscurité), deux sèves à prélever et analyser, un céleri dans l'eau colorée, le schéma des deux sèves à colorier et le voyage de l'amidon jusqu'au tubercule, puis le raisonnement. Deux versions : guidée ou experte. Fiche mémo à recopier."
         }
        ]
+      },
+      {
+       "id": "reproduction",
+       "titre": "La reproduction des êtres vivants",
+       "activites": [
+        {
+         "fichier": "reproduction-plantes.html",
+         "tag": "Activité 3",
+         "titre": "Comment les végétaux se reproduisent-ils ?",
+         "desc": "Le plant de pomme de terre à la loupe (appareils végétatif et reproducteur), le cycle de la pomme de terre à remettre dans l'ordre, la fleur de la pollinisation au fruit, la course graine contre tubercule dans la serre martienne et des graines à faire germer sur Mars. Deux versions : guidée ou experte. Fiche mémo à recopier."
+        }
+       ]
       }
      ]
     },
