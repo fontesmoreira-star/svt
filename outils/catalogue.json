@@ -655,6 +655,13 @@
          "tag": "Activité · TP virtuels",
          "titre": "Espèce, parentés et échelles de la biodiversité",
          "desc": "Séance d'une heure : croisements de canards (notion d'espèce), groupes emboîtés et arbre de parenté, portraits, exploration d'un lac, d'une forêt et d'un champ. Deux versions au choix : guidée, ou lycée (réponses rédigées et argumentées, un calcul)."
+        },
+        {
+         "fichier": "biodiversity-levels-dnl.html",
+         "lang": "en",
+         "tag": "English · DNL",
+         "titre": "Species, relatives and the levels of biodiversity",
+         "desc": "Version DNL anglais de l'activité 1 (B1) : mêmes TP virtuels (croisements de canards et d'équidés, groupes emboîtés et arbre de parenté, portraits, lac, forêt et champ), mots-clés anglais-français avec prononciation, glossaire et « Can I do it? » dans le bilan, question de vocabulaire. Deux versions : guidée ou exigeante (réponses rédigées en anglais « I see → I know → so »)."
         }
        ]
       },
@@ -1103,6 +1110,13 @@
          "tag": "En classe · Activité · TP virtuels",
          "titre": "Espèce, parentés et échelles de la biodiversité",
          "desc": "Séance d'une heure : croisements de canards (notion d'espèce), groupes emboîtés et arbre de parenté, portraits, exploration d'un lac, d'une forêt et d'un champ. Deux versions au choix : guidée, ou lycée (réponses rédigées et argumentées, un calcul)."
+        },
+        {
+         "chemin": "2nde/theme-1/echelles-biodiversite/biodiversity-levels-dnl.html",
+         "lang": "en",
+         "tag": "En classe · English · DNL",
+         "titre": "Species, relatives and the levels of biodiversity",
+         "desc": "Version DNL anglais de l'activité 1 (B1) : mêmes TP virtuels (croisements de canards et d'équidés, groupes emboîtés et arbre de parenté, portraits, lac, forêt et champ), mots-clés anglais-français avec prononciation, glossaire et « Can I do it? » dans le bilan, question de vocabulaire. Deux versions : guidée ou exigeante (réponses rédigées en anglais « I see → I know → so »)."
         },
         {
          "chemin": "2nde/theme-1/biodiversite-temps/evolution-biodiversite-temps.html",

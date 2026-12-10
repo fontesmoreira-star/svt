@@ -1,0 +1,526 @@
+[
+[
+"Store.key = \"svt2-echelles-biodiversite-v1\"",
+"Store.key = \"svt2-biodiversity-levels-dnl-v1\""
+],
+[
+"Dessins simplifiés d'après des photographies : A, B, C et D sont ceux de la fiche ; E a été observé sur le même étang.",
+"Simplified drawings based on photographs: A, B, C and D are the ducks of the worksheet; E was seen on the same pond."
+],
+[
+"Cinq canards. A : tête verte, collier blanc, corps gris. B : entièrement blanc, bec orange. C : tête verte, poitrine blanche, flancs roux, grand bec large et noir. D : brun tacheté. E : brun tacheté, grand bec large.",
+"Five ducks. A: green head, white collar, grey body. B: all white, orange bill. C: green head, white chest, chestnut sides, large wide black bill. D: speckled brown. E: speckled brown, large wide bill."
+],
+[
+"const OUT = { fert: \"✓ petits fertiles\", ster: \"◐ petits stériles\", none: \"✗ pas de descendance\" };",
+"const OUT = { fert: \"✓ fertile young\", ster: \"◐ sterile young\", none: \"✗ no offspring\" };"
+],
+[
+"<span class=\"lab3\">♂ Mâle</span>",
+"<span class=\"lab3\">♂ Male</span>"
+],
+[
+"aria-label=\"Choix du mâle\"",
+"aria-label=\"Choose the male\""
+],
+[
+"<span class=\"lab3\">♀ Femelle</span>",
+"<span class=\"lab3\">♀ Female</span>"
+],
+[
+"aria-label=\"Choix de la femelle\"",
+"aria-label=\"Choose the female\""
+],
+[
+"<b>Mes croisements</b> : ${n}/${tot} réalisés.",
+"<b>My crosses</b>: ${n}/${tot} done."
+],
+[
+"`<span class=\"muted\">à tester</span>`",
+"`<span class=\"muted\">to test</span>`"
+],
+[
+"\"Avant le croisement\" : \"Génération 1 : les parents\"",
+"\"Before the cross\" : \"Generation 1: the parents\""
+],
+[
+"\"nid vide\"",
+"\"empty nest\""
+],
+[
+"\"⏳ gestation : environ un an\"",
+"\"⏳ pregnancy: about one year\""
+],
+[
+"cap(\"Génération 2 : les jeunes adultes\")",
+"cap(\"Generation 2: the young adults\")"
+],
+[
+"\"✗ toujours aucun petit\"",
+"\"✗ still no young\""
+],
+[
+"alt: \"Volière : un mâle et une femelle sont réunis. Le résultat du croisement est écrit sous le dessin et dans le tableau.\"",
+"alt: \"Aviary: a male and a female are put together. The result of the cross is written under the drawing and in the table.\""
+],
+[
+"lead: \"Choisis un mâle et une femelle, puis touche « ▶ Lancer » : ils sont réunis dans une volière pendant deux saisons de reproduction (temps accéléré). Réalise les <b>six croisements</b> possibles.\"",
+"lead: \"Choose a male and a female, then tap “▶ Start”: they are put together in an aviary for two breeding seasons (fast-forward). Do all <b>six possible crosses</b>.\""
+],
+[
+"males: [[\"A\", \"Canard A\"], [\"C\", \"Canard C\"]], females: [[\"B\", \"Canard B\"], [\"D\", \"Canard D\"], [\"E\", \"Canard E\"]]",
+"males: [[\"A\", \"Duck A\"], [\"C\", \"Duck C\"]], females: [[\"B\", \"Duck B\"], [\"D\", \"Duck D\"], [\"E\", \"Duck E\"]]"
+],
+[
+"`${m} et ${f} sont prêts : touche « ▶ Lancer ».` : q < 0.2 ? `${m} et ${f} sont réunis dans la volière…`",
+"`${m} and ${f} are ready: tap “▶ Start”.` : q < 0.2 ? `${m} and ${f} are together in the aviary…`"
+],
+[
+"\"Ils s'observent, mais ne forment pas de couple.\" : q < 1 ? \"Le nid reste vide…\" : `✗ <b>${m} × ${f}</b> : aucun œuf, aucun caneton. <b>Pas de descendance.</b>`",
+"\"They look at each other, but they do not pair up.\" : q < 1 ? \"The nest stays empty…\" : `✗ <b>${m} × ${f}</b>: no eggs, no ducklings. <b>No offspring.</b>`"
+],
+[
+"\"Ils forment un couple : accouplement.\" : q < 0.56 ? \"La femelle pond : <b>6 œufs</b>.\" : q < 0.74 ? \"Éclosion : <b>6 canetons</b>, qui grandissent.\" : q < 0.88 ? \"Un an plus tard : les jeunes, devenus adultes, forment un couple à leur tour.\" : q < 1 ? \"Nouvelle ponte…\" : `✓ <b>${m} × ${f}</b> : des canetons, capables d'avoir eux-mêmes des petits. <b>Descendance fertile.</b>`",
+"\"They pair up: mating.\" : q < 0.56 ? \"The female lays <b>6 eggs</b>.\" : q < 0.74 ? \"Hatching: <b>6 ducklings</b>, which grow up.\" : q < 0.88 ? \"One year later: the young, now adults, pair up in their turn.\" : q < 1 ? \"New eggs…\" : `✓ <b>${m} × ${f}</b>: ducklings that can have young themselves. <b>Fertile offspring.</b>`"
+],
+[
+"alt: \"Pré : un mâle et une femelle sont réunis. Le résultat du croisement est écrit sous le dessin et dans le tableau.\"",
+"alt: \"Meadow: a male and a female are put together. The result of the cross is written under the drawing and in the table.\""
+],
+[
+"lead: \"Même protocole dans un pré : réunis un mâle et une femelle, puis observe leur petit… et ce qu'il devient une fois adulte. Réalise les <b>quatre croisements</b>.\"",
+"lead: \"Same method in a meadow: put a male and a female together, then watch their young… and what happens when it grows up. Do the <b>four crosses</b>.\""
+],
+[
+"males: [[\"H\", \"Étalon (cheval)\"], [\"D\", \"Âne\"]], females: [[\"J\", \"Jument (cheval)\"], [\"N\", \"Ânesse\"]]",
+"males: [[\"H\", \"Stallion (horse)\"], [\"D\", \"Jack (donkey)\"]], females: [[\"J\", \"Mare (horse)\"], [\"N\", \"Jenny (donkey)\"]]"
+],
+[
+"tag: k => ({ H: \"étalon\", J: \"jument\", D: \"âne\", N: \"ânesse\" })[k]",
+"tag: k => ({ H: \"stallion\", J: \"mare\", D: \"jack\", N: \"jenny\" })[k]"
+],
+[
+"const kid = o === \"fert\" ? (m.startsWith(\"É\") ? \"un poulain\" : \"un ânon\") : (m.startsWith(\"Â\") ? \"un mulet (ou une mule)\" : \"un bardot\");",
+"const kid = o === \"fert\" ? (m.startsWith(\"S\") ? \"a foal\" : \"a donkey foal\") : (m.startsWith(\"J\") ? \"a mule\" : \"a hinny\");"
+],
+[
+"`${m} et ${f} sont prêts : touche « ▶ Lancer ».` : q < 0.2 ? `${m} et ${f} sont réunis dans le pré…`",
+"`${m} and ${f} are ready: tap “▶ Start”.` : q < 0.2 ? `${m} and ${f} are together in the meadow…`"
+],
+[
+"\"Ils forment un couple : accouplement.\" : q < 0.56 ? \"Gestation…\" : q < 0.74 ? `Naissance : <b>${kid}</b>, qui grandit.` : q < 0.88 ? \"Quelques années plus tard : les petits de ce croisement sont adultes. On réunit un mâle et une femelle.\" : q < 1 ? \"…\" : o === \"fert\" ? `✓ <b>${m} × ${f}</b> : ${kid}, capable d'avoir à son tour des petits. <b>Descendance fertile.</b>` : `◐ <b>${m} × ${f}</b> : ${kid}, mais il ne peut pas avoir de petits. <b>Descendance stérile.</b>`",
+"\"They pair up: mating.\" : q < 0.56 ? \"Pregnancy…\" : q < 0.74 ? `Birth: <b>${kid}</b>, which grows up.` : q < 0.88 ? \"A few years later: the young from this cross are adults. A male and a female are put together.\" : q < 1 ? \"…\" : o === \"fert\" ? `✓ <b>${m} × ${f}</b>: ${kid}, which can have young in its turn. <b>Fertile offspring.</b>` : `◐ <b>${m} × ${f}</b>: ${kid}, but it cannot have any young. <b>Sterile offspring.</b>`"
+],
+[
+"hint: \"Touche un caractère (en gras) ou un végétal.\"",
+"hint: \"Tap a character (in bold) or a plant.\""
+],
+[
+"[\"Chlorophylle\", \"pigment vert qui capte la lumière : il permet au végétal de fabriquer sa matière organique (photosynthèse).\", [[\"Ulve (algue verte)\", \"algue verte marine, en forme de lame, aussi appelée laitue de mer.\"]]]",
+"[\"Chlorophyll\", \"green pigment that captures light: it lets the plant make its own organic matter (photosynthesis).\", [[\"Ulva (green alga)\", \"green seaweed shaped like a blade, also called sea lettuce.\"]]]"
+],
+[
+"[\"Tige et feuilles\", \"organes aériens : la tige porte les feuilles.\", [[\"Polytric (mousse)\", \"mousse des sous-bois humides ; elle se reproduit par des spores.\"]]]",
+"[\"Stem and leaves\", \"organs above the ground: the stem carries the leaves.\", [[\"Haircap moss (moss)\", \"moss of damp woodland; it reproduces with spores.\"]]]"
+],
+[
+"[\"Racines et vaisseaux conducteurs\", \"les racines puisent l'eau et les sels minéraux ; les vaisseaux conduisent la sève dans toute la plante.\", [[\"Fougère\", \"plante des sous-bois ; elle se reproduit par des spores, visibles sous les feuilles.\"]]]",
+"[\"Roots and vessels\", \"roots take up water and mineral salts; vessels carry sap through the whole plant.\", [[\"Fern\", \"woodland plant; it reproduces with spores, visible under the leaves.\"]]]"
+],
+[
+"[\"Graines\", \"la graine contient un embryon et des réserves : en germant, elle donne une nouvelle plante.\", [[\"Pin sylvestre (conifère)\", \"arbre dont les graines sont portées par des cônes (pommes de pin).\"]]]",
+"[\"Seeds\", \"a seed contains an embryo and food reserves: when it germinates, it gives a new plant.\", [[\"Scots pine (conifer)\", \"tree whose seeds are carried by cones (pine cones).\"]]]"
+],
+[
+"[\"Fleurs et fruits\", \"la fleur est l'organe de la reproduction ; elle se transforme en fruit, qui renferme les graines.\", [[\"Cerisier\", \"arbre dont la fleur donne un fruit, la cerise, qui renferme une graine.\"], [\"Coquelicot\", \"plante des champs à fleurs rouges ; son fruit est une capsule pleine de graines.\"]]]",
+"[\"Flowers and fruits\", \"the flower is the reproductive organ; it turns into a fruit, which contains the seeds.\", [[\"Cherry tree\", \"tree whose flower gives a fruit, the cherry, which contains a seed.\"], [\"Poppy\", \"field plant with red flowers; its fruit is a capsule full of seeds.\"]]]"
+],
+[
+"hint: \"Touche un caractère (en gras) ou un animal.\"",
+"hint: \"Tap a character (in bold) or an animal.\""
+],
+[
+"[\"Crâne et vertèbres\", \"squelette interne : le crâne protège l'encéphale, les vertèbres forment la colonne vertébrale.\", [[\"Lamproie\", \"animal aquatique au corps allongé, à la bouche ronde en ventouse.\"]]]",
+"[\"Skull and vertebrae\", \"internal skeleton: the skull protects the brain, the vertebrae make up the backbone.\", [[\"Lamprey\", \"water animal with a long body and a round sucker-like mouth.\"]]]"
+],
+[
+"[\"Mâchoires\", \"pièces du squelette qui bordent la bouche : elles permettent de saisir la nourriture.\", [[\"Requin\", \"poisson dont le squelette est fait de cartilage.\"]]]",
+"[\"Jaws\", \"parts of the skeleton around the mouth: they are used to grab food.\", [[\"Shark\", \"fish whose skeleton is made of cartilage.\"]]]"
+],
+[
+"[\"Squelette osseux\", \"squelette fait d'os, et non de cartilage.\", [[\"Sardine\", \"poisson à nageoires rayonnées, qui vit en bancs.\"]]]",
+"[\"Bony skeleton\", \"skeleton made of bone, not of cartilage.\", [[\"Sardine\", \"ray-finned fish that lives in shoals.\"]]]"
+],
+[
+"[\"Doigts\", \"quatre membres terminés par des doigts.\", [[\"Crapaud (amphibien)\", \"amphibien : sa peau est nue et humide, ses œufs sont pondus dans l'eau.\"], [\"Grenouille (amphibien)\", \"amphibien : le têtard vit dans l'eau, l'adulte respire aussi par des poumons.\"]]]",
+"[\"Digits\", \"four limbs ending in fingers or toes (digits).\", [[\"Toad (amphibian)\", \"amphibian: its skin is bare and moist, its eggs are laid in water.\"], [\"Frog (amphibian)\", \"amphibian: the tadpole lives in water, the adult also breathes with lungs.\"]]]"
+],
+[
+"[\"Amnios\", \"poche remplie de liquide qui protège l'embryon : il peut se développer hors de l'eau.\", [[\"Lézard\", \"animal couvert d'écailles soudées, qui pond des œufs à coquille.\"], [\"Crocodile\", \"grand animal à écailles, qui pond ses œufs à terre.\"], [\"Mésange\", \"oiseau : son corps est couvert de plumes.\"]]]",
+"[\"Amnion\", \"fluid-filled bag that protects the embryo: it can develop out of water.\", [[\"Lizard\", \"animal covered in joined scales, which lays eggs with a shell.\"], [\"Crocodile\", \"large scaly animal, which lays its eggs on land.\"], [\"Blue tit\", \"bird: its body is covered in feathers.\"]]]"
+],
+[
+"[\"Poils et mamelles\", \"le corps est couvert de poils ; les femelles allaitent leurs petits.\", [[\"Chat\", \"mammifère carnivore.\"], [\"Gorille\", \"mammifère : grand singe d'Afrique.\"], [\"Homme\", \"mammifère : l'espèce humaine.\"]]]",
+"[\"Hair and mammary glands\", \"the body is covered in hair; females feed their young with milk.\", [[\"Cat\", \"meat-eating mammal.\"], [\"Gorilla\", \"mammal: a great ape from Africa.\"], [\"Human\", \"mammal: the human species.\"]]]"
+],
+[
+"${d.hint} Une fenêtre d'explication s'ouvre sous le document. Un être vivant possède <b>tous les caractères des boîtes dans lesquelles il est rangé</b>.",
+"${d.hint} An explanation box opens under the document. A living thing has <b>all the characters of the boxes it is in</b>."
+],
+[
+"<p class=\"lab\">ℹ Fenêtre d'explication</p><p class=\"wtxt\">Touche un terme du document.</p>",
+"<p class=\"lab\">ℹ Explanation box</p><p class=\"wtxt\">Tap a word in the document.</p>"
+],
+[
+"`<b>${L[0]}</b> : ${L[1]} Ce caractère est présent chez tous les êtres vivants rangés dans la boîte encadrée.`",
+"`<b>${L[0]}</b>: ${L[1]} This character is found in all the living things inside the outlined box.`"
+],
+[
+"`<b>${s[0]}</b> : ${s[1]} Pour connaître ses caractères, repère toutes les boîtes qui le contiennent.`",
+"`<b>${s[0]}</b>: ${s[1]} To find its characters, spot all the boxes it is in.`"
+],
+[
+"const BOXA = [\"Sardine\", \"Crapaud\", \"Gorille\", \"Requin\", \"Crocodile\", \"Homme\"], BOXN = [\"Mâchoires\", \"Doigts\", \"Mamelles\"];",
+"const BOXA = [\"Sardine\", \"Toad\", \"Gorilla\", \"Shark\", \"Crocodile\", \"Human\"], BOXN = [\"Jaws\", \"Digits\", \"Mammary glands\"];"
+],
+[
+"todo.length ? \"À ranger : \" + todo.join(\", \") : \"Tous les animaux sont rangés.\"",
+"todo.length ? \"To sort: \" + todo.join(\", \") : \"All the animals are sorted.\""
+],
+[
+"aria-label=\"Trois boîtes emboîtées : Mâchoires, qui contient Doigts, qui contient Mamelles. ${BOXA.map((a, i) => a + \" : \" + (cur[i] === undefined ? \"à ranger\" : \"boîte \" + BOXN[cur[i]])).join(\" ; \")}.\"",
+"aria-label=\"Three nested boxes: Jaws, which contains Digits, which contains Mammary glands. ${BOXA.map((a, i) => a + \": \" + (cur[i] === undefined ? \"to sort\" : \"box \" + BOXN[cur[i]])).join(\"; \")}.\""
+],
+[
+"const TROWS = [[\"h\", \"Mâchoires\", 1], [\"s\", \"Requin\", 1], [\"s\", \"Sardine\", 1], [\"h\", \"Doigts\", 2], [\"s\", \"Crapaud\", 2], [\"s\", \"Crocodile\", 2], [\"s\", \"Lézard\", 2], [\"s\", \"Mésange\", 2], [\"s\", \"Pigeon\", 2], [\"h\", \"Mamelles\", 3], [\"s\", \"Chat sauvage\", 3], [\"s\", \"Homme\", 3], [\"s\", \"Gorille\", 3]];",
+"const TROWS = [[\"h\", \"Jaws\", 1], [\"s\", \"Shark\", 1], [\"s\", \"Sardine\", 1], [\"h\", \"Digits\", 2], [\"s\", \"Toad\", 2], [\"s\", \"Crocodile\", 2], [\"s\", \"Lizard\", 2], [\"s\", \"Blue tit\", 2], [\"s\", \"Pigeon\", 2], [\"h\", \"Mammary glands\", 3], [\"s\", \"Wildcat\", 3], [\"s\", \"Human\", 3], [\"s\", \"Gorilla\", 3]];"
+],
+[
+"INNOV = [\"mâchoires\", \"doigts\", \"mamelles\"]",
+"INNOV = [\"jaws\", \"digits\", \"mammary glands\"]"
+],
+[
+"<b>①, ②, ③</b> : ancêtres communs 1, 2 et 3. Un trait de couleur sur une branche : apparition d'un caractère, transmis à tous les descendants. Arbre construit avec trois caractères seulement.",
+"<b>①, ②, ③</b>: common ancestors 1, 2 and 3. A coloured mark on a branch: a new character appears and is passed on to all the descendants. Tree built with only three characters."
+],
+[
+"alt: \"Animation : les trois boîtes emboîtées deviennent, une à une, les branches d'un arbre de parenté.\"",
+"alt: \"Animation: the three nested boxes become, one by one, the branches of a family tree.\""
+],
+[
+"\"Trois boîtes emboîtées… à convertir en arbre.\" : q < 0.34 ? \"<b>Boîte « Mâchoires »</b> : tous ses animaux ont hérité des mâchoires d'un <b>ancêtre commun 1</b>.\" : q < 0.68 ? \"<b>Boîte « Doigts »</b> : ses animaux ont hérité des doigts d'un <b>ancêtre commun 2</b>, plus récent.\" : q < 1 ? \"<b>Boîte « Mamelles »</b> : ses animaux ont hérité des mamelles d'un <b>ancêtre commun 3</b>, encore plus récent.\" : \"Chaque boîte est devenue une branche : un groupe emboîté correspond à un ancêtre commun et à tous ses descendants.\"",
+"\"Three nested boxes… to turn into a tree.\" : q < 0.34 ? \"<b>“Jaws” box</b>: all its animals inherited jaws from a <b>common ancestor 1</b>.\" : q < 0.68 ? \"<b>“Digits” box</b>: its animals inherited digits from a <b>common ancestor 2</b>, more recent.\" : q < 1 ? \"<b>“Mammary glands” box</b>: its animals inherited mammary glands from a <b>common ancestor 3</b>, even more recent.\" : \"Each box has become a branch: a nested group matches one common ancestor and all its descendants.\""
+],
+[
+"Touche <b>deux espèces</b> : le chemin qui les relie à leur dernier ancêtre commun s'affiche sur l'arbre.",
+"Tap <b>two species</b>: the path that links them to their last common ancestor appears on the tree."
+],
+[
+"alt: \"Arbre de parenté. Ancêtre commun 1 (mâchoires) : Requin, Sardine et tous les suivants. Ancêtre commun 2 (doigts) : Crapaud, Crocodile, Lézard, Mésange, Pigeon et les suivants. Ancêtre commun 3 (mamelles) : Chat sauvage, Homme, Gorille.\"",
+"alt: \"Family tree. Common ancestor 1 (jaws): Shark, Sardine and all the next ones. Common ancestor 2 (digits): Toad, Crocodile, Lizard, Blue tit, Pigeon and the next ones. Common ancestor 3 (mammary glands): Wildcat, Human, Gorilla.\""
+],
+[
+"`<b>${sel[0]}</b> sélectionné : touche une deuxième espèce.` : \"Aucune espèce sélectionnée.\") : `Dernier ancêtre commun de <b>${sel[0]}</b> et <b>${sel[1]}</b> : <b>ancêtre commun ${Math.min(lv(sel[0]), lv(sel[1]))}</b>.`",
+"`<b>${sel[0]}</b> selected: tap a second species.` : \"No species selected.\") : `Last common ancestor of <b>${sel[0]}</b> and <b>${sel[1]}</b>: <b>common ancestor ${Math.min(lv(sel[0]), lv(sel[1]))}</b>.`"
+],
+[
+"const P_Y = [[\"bleus\", \"#4b86c8\"], [\"verts\", \"#4f9a5b\"], [\"noisette\", \"#a5743a\"], [\"marron\", \"#5b381f\"]], P_C = [[\"blonds\", \"#e2c168\"], [\"roux\", \"#c2612b\"], [\"bruns\", \"#6a4424\"], [\"noirs\", \"#1e1b19\"]], P_T = [\"raides\", \"ondulés\", \"frisés\"], P_G = [\"A+\", \"A−\", \"B+\", \"B−\", \"AB+\", \"AB−\", \"O+\", \"O−\", \"inconnu\"];",
+"const P_Y = [[\"blue\", \"#4b86c8\"], [\"green\", \"#4f9a5b\"], [\"hazel\", \"#a5743a\"], [\"brown\", \"#5b381f\"]], P_C = [[\"blond\", \"#e2c168\"], [\"red\", \"#c2612b\"], [\"brown\", \"#6a4424\"], [\"black\", \"#1e1b19\"]], P_T = [\"straight\", \"wavy\", \"curly\"], P_G = [\"A+\", \"A−\", \"B+\", \"B−\", \"AB+\", \"AB−\", \"O+\", \"O−\", \"unknown\"];"
+],
+[
+"const PF = [[\"y\", \"Couleur des yeux\", P_Y.map(x => x[0])], [\"c\", \"Couleur des cheveux\", P_C.map(x => x[0])], [\"t\", \"Texture des cheveux\", P_T], [\"g\", \"Groupe sanguin\", P_G]];",
+"const PF = [[\"y\", \"Eye colour\", P_Y.map(x => x[0])], [\"c\", \"Hair colour\", P_C.map(x => x[0])], [\"t\", \"Hair type\", P_T], [\"g\", \"Blood group\", P_G]];"
+],
+[
+"Pense à trois personnes de ton entourage (amis, famille). Pour chacune, choisis ses caractères : le portrait et le tableau se construisent. Aucun nom n'est demandé ; si tu ne connais pas un groupe sanguin, choisis « inconnu ».",
+"Think of three people you know (friends, family). For each one, choose their characters: the portrait and the table build up. No names needed; if you do not know a blood group, choose “unknown”."
+],
+[
+"aria-label=\"Personne décrite\"",
+"aria-label=\"Person described\""
+],
+[
+">Personne ${i}</button>",
+">Person ${i}</button>"
+],
+[
+"sT(cx, r * 2.5 + tk * 1.1, \"Personne \" + (i + 1)",
+"sT(cx, r * 2.5 + tk * 1.1, \"Person \" + (i + 1)"
+],
+[
+"o.g === undefined ? \"groupe : —\" : o.g === 8 ? \"groupe inconnu\" : \"groupe \" + P_G[o.g]",
+"o.g === undefined ? \"group: —\" : o.g === 8 ? \"group unknown\" : \"group \" + P_G[o.g]"
+],
+[
+"aria-label=\"Portraits des trois personnes décrites ; leurs caractères sont repris dans le tableau sous le dessin.\"",
+"aria-label=\"Portraits of the three people described; their characters are also in the table under the drawing.\""
+],
+[
+"aria-label=\"${f[1]}, personne ${cur + 1}\"",
+"aria-label=\"${f[1]}, person ${cur + 1}\""
+],
+[
+"`<p class=\"lead\"><b>Mon tableau</b> : ${porCount()}/12 cases remplies.</p>` + tbl([\"Caractère\", \"Personne 1\", \"Personne 2\", \"Personne 3\"], porRows())",
+"`<p class=\"lead\"><b>My table</b>: ${porCount()}/12 boxes filled in.</p>` + tbl([\"Character\", \"Person 1\", \"Person 2\", \"Person 3\"], porRows())"
+],
+[
+"Avec seulement ces quatre caractères, combien de portraits différents peut-on obtenir ? Tire une classe de 24 élèves au hasard.</p><div class=\"row\"><button type=\"button\" class=\"btn\" data-draw>🎲 Tirer une classe au hasard</button></div><div class=\"figbox\"></div><p class=\"readout\" aria-live=\"polite\"></p><p class=\"cap\">Modèle simplifié : chaque version d'un caractère a ici la même chance d'être tirée, ce qui n'est pas le cas dans une vraie population.",
+"With only these four characters, how many different portraits can we get? Draw a class of 24 students at random.</p><div class=\"row\"><button type=\"button\" class=\"btn\" data-draw>🎲 Draw a random class</button></div><div class=\"figbox\"></div><p class=\"readout\" aria-live=\"polite\"></p><p class=\"cap\">Simplified model: here, each version of a character has the same chance of being drawn, which is not the case in a real population."
+],
+[
+"aria-label=\"Vingt-quatre portraits tirés au hasard ; le nombre de portraits différents est écrit sous le dessin.\"",
+"aria-label=\"Twenty-four portraits drawn at random; the number of different portraits is written under the drawing.\""
+],
+[
+"`24 élèves tirés au hasard : <b>${n} portraits différents</b>. Avec ces quatre caractères seulement, il existe 4 × 4 × 3 × 8 = <b>384 combinaisons</b> possibles.`",
+"`24 students drawn at random: <b>${n} different portraits</b>. With only these four characters, there are 4 × 4 × 3 × 8 = <b>384 possible combinations</b>.`"
+],
+[
+"\"Touche le bouton pour tirer une classe.\"",
+"\"Tap the button to draw a class.\""
+],
+[
+"lac: { name: \"Lac\", btn: \"🏞 Lac\", type: \"aquatique\", cond: { t: [\"Température de l'eau\", 16, \"°C\", 40], l: [\"Luminosité à 1 m sous la surface\", 20000, \"lux\", 100000], h: [\"Humidité de l'air au-dessus de l'eau\", 75, \"%\", 100] }",
+"lac: { name: \"Lake\", btn: \"🏞 Lake\", type: \"aquatic\", cond: { t: [\"Water temperature\", 16, \"°C\", 40], l: [\"Light intensity 1 m below the surface\", 20000, \"lux\", 100000], h: [\"Air humidity above the water\", 75, \"%\", 100] }"
+],
+[
+"[\"canard\", \"🦆\", \"Canard colvert\", \"oiseau\",",
+"[\"canard\", \"🦆\", \"Mallard\", \"bird\","
+],
+[
+"[\"cygne\", \"🦢\", \"Cygne tuberculé\", \"oiseau\",",
+"[\"cygne\", \"🦢\", \"Mute swan\", \"bird\","
+],
+[
+"[\"gren\", \"🐸\", \"Grenouille verte\", \"amphibien\",",
+"[\"gren\", \"🐸\", \"Green frog\", \"amphibian\","
+],
+[
+"[\"perche\", \"🐟\", \"Perche\", \"poisson\",",
+"[\"perche\", \"🐟\", \"Perch\", \"fish\","
+],
+[
+"[\"limnee\", \"🐌\", \"Limnée\", \"mollusque (escargot d'eau douce)\",",
+"[\"limnee\", \"🐌\", \"Pond snail\", \"mollusc (freshwater snail)\","
+],
+[
+"[\"ecrev\", \"🦞\", \"Écrevisse\", \"crustacé\",",
+"[\"ecrev\", \"🦞\", \"Crayfish\", \"crustacean\","
+],
+[
+"[\"moust\", \"🦟\", \"Moustique\", \"insecte\",",
+"[\"moust\", \"🦟\", \"Mosquito\", \"insect\","
+],
+[
+"[\"roseau\", \"🌾\", \"Roseau\", \"plante à fleurs\",",
+"[\"roseau\", \"🌾\", \"Common reed\", \"flowering plant\","
+],
+[
+"foret: { name: \"Forêt\", btn: \"🌲 Forêt\", type: \"terrestre\", cond: { t: [\"Température de l'air\", 18, \"°C\", 40], l: [\"Luminosité dans le sous-bois\", 2000, \"lux\", 100000], h: [\"Humidité de l'air\", 85, \"%\", 100] }",
+"foret: { name: \"Forest\", btn: \"🌲 Forest\", type: \"on land\", cond: { t: [\"Air temperature\", 18, \"°C\", 40], l: [\"Light intensity on the forest floor\", 2000, \"lux\", 100000], h: [\"Air humidity\", 85, \"%\", 100] }"
+],
+[
+"[\"chene\", \"🌳\", \"Chêne pédonculé\", \"plante à fleurs (arbre)\",",
+"[\"chene\", \"🌳\", \"English oak\", \"flowering plant (tree)\","
+],
+[
+"[\"chouette\", \"🦉\", \"Chouette hulotte\", \"oiseau\",",
+"[\"chouette\", \"🦉\", \"Tawny owl\", \"bird\","
+],
+[
+"[\"ecur\", \"🐿️\", \"Écureuil roux\", \"mammifère\",",
+"[\"ecur\", \"🐿️\", \"Red squirrel\", \"mammal\","
+],
+[
+"[\"cerf\", \"🦌\", \"Cerf élaphe\", \"mammifère\",",
+"[\"cerf\", \"🦌\", \"Red deer\", \"mammal\","
+],
+[
+"[\"renard\", \"🦊\", \"Renard roux\", \"mammifère\",",
+"[\"renard\", \"🦊\", \"Red fox\", \"mammal\","
+],
+[
+"[\"fougere\", \"🌿\", \"Fougère aigle\", \"fougère\",",
+"[\"fougere\", \"🌿\", \"Bracken\", \"fern\","
+],
+[
+"[\"amanite\", \"🍄\", \"Amanite tue-mouches\", \"champignon\",",
+"[\"amanite\", \"🍄\", \"Fly agaric\", \"fungus\","
+],
+[
+"[\"fourmi\", \"🐜\", \"Fourmi rousse\", \"insecte\",",
+"[\"fourmi\", \"🐜\", \"Red wood ant\", \"insect\","
+],
+[
+"champ: { name: \"Champ\", btn: \"🌾 Champ\", type: \"terrestre\", cond: { t: [\"Température de l'air\", 25, \"°C\", 40], l: [\"Luminosité en plein soleil\", 80000, \"lux\", 100000], h: [\"Humidité de l'air\", 45, \"%\", 100] }",
+"champ: { name: \"Field\", btn: \"🌾 Field\", type: \"on land\", cond: { t: [\"Air temperature\", 25, \"°C\", 40], l: [\"Light intensity in full sun\", 80000, \"lux\", 100000], h: [\"Air humidity\", 45, \"%\", 100] }"
+],
+[
+"[\"ble\", \"🌾\", \"Blé tendre\", \"plante à fleurs\",",
+"[\"ble\", \"🌾\", \"Wheat\", \"flowering plant\","
+],
+[
+"[\"tournesol\", \"🌻\", \"Tournesol\", \"plante à fleurs\",",
+"[\"tournesol\", \"🌻\", \"Sunflower\", \"flowering plant\","
+],
+[
+"[\"lapin\", \"🐇\", \"Lapin de garenne\", \"mammifère\",",
+"[\"lapin\", \"🐇\", \"European rabbit\", \"mammal\","
+],
+[
+"[\"abeille\", \"🐝\", \"Abeille domestique\", \"insecte\",",
+"[\"abeille\", \"🐝\", \"Honeybee\", \"insect\","
+],
+[
+"[\"cocci\", \"🐞\", \"Coccinelle à sept points\", \"insecte\",",
+"[\"cocci\", \"🐞\", \"Seven-spot ladybird\", \"insect\","
+],
+[
+"[\"papillon\", \"🦋\", \"Piéride du chou\", \"insecte (papillon)\",",
+"[\"papillon\", \"🦋\", \"Large white\", \"insect (butterfly)\","
+],
+[
+"[\"campa\", \"🐁\", \"Campagnol des champs\", \"mammifère\",",
+"[\"campa\", \"🐁\", \"Common vole\", \"mammal\","
+],
+[
+"[\"saut\", \"🦗\", \"Grande sauterelle verte\", \"insecte\",",
+"[\"saut\", \"🦗\", \"Great green bush-cricket\", \"insect\","
+],
+[
+"const SENS = [[\"t\", \"🌡 Thermomètre\"], [\"l\", \"☀ Luxmètre\"], [\"h\", \"💧 Hygromètre\"]];",
+"const SENS = [[\"t\", \"🌡 Thermometer\"], [\"l\", \"☀ Light meter\"], [\"h\", \"💧 Hygrometer\"]];"
+],
+[
+"const ecoRows = ks => [[\"Type de milieu\", ...ks.map(k => ECO[k].type)], [\"Température\", ...ks.map(k => ecoVal(k, \"t\"))], [\"Luminosité\", ...ks.map(k => ecoVal(k, \"l\"))], [\"Humidité de l'air\", ...ks.map(k => ecoVal(k, \"h\"))], [\"Espèces identifiées\",",
+"const ecoRows = ks => [[\"Type of habitat\", ...ks.map(k => ECO[k].type)], [\"Temperature\", ...ks.map(k => ecoVal(k, \"t\"))], [\"Light intensity\", ...ks.map(k => ecoVal(k, \"l\"))], [\"Air humidity\", ...ks.map(k => ecoVal(k, \"h\"))], [\"Species identified\","
+],
+[
+"`${ECO[k].name} : ${a}/3 mesures, ${Math.min(b, 5)}/5 espèces`",
+"`${ECO[k].name}: ${a}/3 measurements, ${Math.min(b, 5)}/5 species`"
+],
+[
+"${best === \"foret\" && !terr ? \" (ou le champ)\" : \"\"}",
+"${best === \"foret\" && !terr ? \" (or the field)\" : \"\"}"
+],
+[
+"Explore le <b>lac</b> et <b>un milieu terrestre</b> au choix (forêt ou champ). Dans chacun : fais les <b>trois mesures</b>, puis touche les êtres vivants pour en identifier <b>au moins cinq</b>. Ton tableau se construit sous le paysage.",
+"Explore the <b>lake</b> and <b>one land habitat</b> of your choice (forest or field). In each one: take the <b>three measurements</b>, then tap the living things to identify <b>at least five</b>. Your table builds up under the landscape."
+],
+[
+"aria-label=\"Milieu exploré\"",
+"aria-label=\"Habitat explored\""
+],
+[
+"found ? s[2] + \", \" + s[3] + \", identifié\" : \"Être vivant à identifier\"",
+"found ? s[2] + \", \" + s[3] + \", identified\" : \"Living thing to identify\""
+],
+[
+"aria-label=\"Paysage : ${e.name}. Touche les êtres vivants pour les identifier.\"",
+"aria-label=\"Landscape: ${e.name}. Tap the living things to identify them.\""
+],
+[
+"`<p class=\"lead\"><b>${ECO[cur].name}</b> : ${a}/3 mesures · ${b}/8 espèces identifiées (au moins 5).</p>` + (ks.length ? `<p class=\"lead\"><b>Mon tableau</b></p>`",
+"`<p class=\"lead\"><b>${ECO[cur].name}</b>: ${a}/3 measurements · ${b}/8 species identified (at least 5).</p>` + (ks.length ? `<p class=\"lead\"><b>My table</b></p>`"
+],
+[
+"paused ? \"▶ Reprendre l'animation\" : \"⏸ Pause\"",
+"paused ? \"▶ Resume the animation\" : \"⏸ Pause\""
+],
+[
+"say(`${s[1]} <b>${s[2]}</b> · ${s[3]} · milieu : ${ECO[cur].name.toLowerCase()}.`)",
+"say(`${s[1]} <b>${s[2]}</b> · ${s[3]} · habitat: ${ECO[cur].name.toLowerCase()}.`)"
+],
+[
+"say(`Tu es dans le milieu « ${ECO[cur].name} » (${ECO[cur].type}).`)",
+"say(`You are in the habitat “${ECO[cur].name}” (${ECO[cur].type}).`)"
+],
+[
+"say(`${c[0]} : <b>${fmt(c[1])}${NB}${c[2]}</b>.`)",
+"say(`${c[0]}: <b>${fmt(c[1])}${NB}${c[2]}</b>.`)"
+],
+[
+"const TXT = [\"<b>① Diversité des écosystèmes</b> : des milieux de vie aux conditions différentes.\", \"<b>② Diversité des espèces</b> : dans un même milieu vivent de nombreuses espèces.\", \"<b>③ Diversité génétique</b> : au sein d'une même espèce, les individus sont différents.\"];",
+"const TXT = [\"<b>① Ecosystem diversity</b>: habitats with different living conditions.\", \"<b>② Species diversity</b>: many species live in the same habitat.\", \"<b>③ Genetic diversity</b>: within one species, individuals are different.\"];"
+],
+[
+"[[\"#4f93c4\", \"🏞\", \"Lac\"], [\"#3d6b47\", \"🌲\", \"Forêt\"], [\"#d9c36a\", \"🌾\", \"Champ\"]]",
+"[[\"#4f93c4\", \"🏞\", \"Lake\"], [\"#3d6b47\", \"🌲\", \"Forest\"], [\"#d9c36a\", \"🌾\", \"Field\"]]"
+],
+[
+"[\"① Écosystèmes\", \"② Espèces\", \"③ Individus d'une même espèce\"]",
+"[\"① Ecosystems\", \"② Species\", \"③ Individuals of one species\"]"
+],
+[
+"aria-label=\"Zoom en trois temps : trois écosystèmes, puis les espèces d'un lac, puis des individus différents d'une même espèce de canard.\"",
+"aria-label=\"Zoom in three steps: three ecosystems, then the species of a lake, then different individuals of one duck species.\""
+],
+[
+"\"Un zoom en trois temps sur la biodiversité.\" : TXT[x < 1 / 3 ? 0 : x < 2 / 3 ? 1 : 2] + (x >= 1 ? \" La biodiversité, c'est tout cela à la fois.\" : \"\")",
+"\"A three-step zoom into biodiversity.\" : TXT[x < 1 / 3 ? 0 : x < 2 / 3 ? 1 : 2] + (x >= 1 ? \" Biodiversity is all of this at once.\" : \"\")"
+],
+[
+"const VNAME = () => LYC() ? \"Version lycée\" : \"Version guidée\";",
+"const VNAME = () => LYC() ? \"Advanced version\" : \"Guided version\";"
+],
+[
+"${LYC() ? \"Lycée\" : \"Guidée\"}",
+"${LYC() ? \"Advanced\" : \"Guided\"}"
+],
+[
+"🧭 Version guidée ${",
+"🧭 Guided version ${"
+],
+[
+"<span class=\"m\">Questions pas à pas : réponses à choisir ou à compléter.</span>",
+"<span class=\"m\">Step-by-step questions: choose or complete the answers.</span>"
+],
+[
+"🎓 Version lycée ${",
+"🎓 Advanced version ${"
+],
+[
+"<span class=\"m\">Les mêmes TP virtuels, moins de questions : tu rédiges et tu argumentes (je vois → je sais → j'en déduis), avec un calcul.</span>",
+"<span class=\"m\">The same virtual labs, fewer questions: you write and explain (I see → I know → so), with one calculation.</span>"
+],
+[
+"<li>Fais les parties <b>dans l'ordre</b>, de 1 à 3 : la séance dure environ une heure.</li>",
+"<li>Do the parts <b>in order</b>, from 1 to 3: the lesson lasts about one hour.</li>"
+],
+[
+"\"✓ Tu avais raison : ton hypothèse est confirmée par les croisements.\" : \"↻ Les croisements t'ont conduit à réviser ton hypothèse de départ : c'est ainsi que l'on progresse.\"",
+"\"✓ You were right: the crosses confirm your hypothesis.\" : \"↻ The crosses led you to change your first hypothesis: that is how science moves forward.\""
+],
+[
+"Version : ${LYC() ? \"lycée (réponses rédigées ; repérage automatique des éléments attendus, à relire par le professeur)\" : \"guidée\"}",
+"Version: ${LYC() ? \"advanced (written answers; expected elements spotted automatically, to be read by the teacher)\" : \"guided\"}"
+],
+[
+"🔒 Le bilan s'affiche quand tu as terminé la dernière étape de la partie 3.",
+"🔒 The summary appears when you have finished the last step of part 3."
+],
+[
+"🧩 Go to the mission report",
+"🧩 Go to the last step"
+],
+[
+"Le fichier contient le résumé de l'activité (avec le bilan), tes tableaux, tes points par partie et par compétence${LYC() ? \", tes réponses rédigées\" : \"\"} et les questions ratées au premier essai.",
+"The file contains the activity summary, your tables, your points per part and per skill${LYC() ? \", your written answers\" : \"\"} and the questions missed on the first try."
+],
+[
+"Efface toutes les réponses (des deux versions), les croisements et les tableaux de cette activité sur cet appareil.",
+"Erases all the answers (both versions), the crosses and the tables of this activity on this device."
+],
+[
+"const wv = ({ deux: 2, quatre: 4, huit: 8 })[normTxt(val)]",
+"const wv = ({ deux: 2, quatre: 4, huit: 8, two: 2, four: 4, eight: 8, ten: 10 })[normTxt(val)]"
+],
+[
+"map(g => `${GK[g].toLowerCase()} ${p.crit",
+"map(g => `${GK[g]} ${p.crit"
+],
+[
+"<div class=\"panel\"><h3>Mes tableaux</h3>",
+"<div class=\"panel\"><h3>My tables</h3>"
+]
+]

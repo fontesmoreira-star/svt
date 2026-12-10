@@ -139,7 +139,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - ▫️ Chapitre 4 · Le monde microbien et la santé · à venir
 - ▫️ **Thème 3 · La planète Terre, l'environnement et l'action humaine** · à venir
 
-### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 15 activités
+### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 16 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 2nde](https://fontesmoreira-star.github.io/svt/2nde/automatismes.html)
 - 📂 **Thème 1 · La Terre, la vie et l'organisation du vivant** · [page](https://fontesmoreira-star.github.io/svt/2nde/theme-1/)
@@ -155,6 +155,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Le métabolisme des cellules : la fiche animée](https://fontesmoreira-star.github.io/svt/2nde/theme-1/metabolisme/fiche-animee-metabolisme.html) · Fiche de révision animée
   - 📁 **Chapitre 3 · Les échelles de la biodiversité**
     - [Espèce, parentés et échelles de la biodiversité](https://fontesmoreira-star.github.io/svt/2nde/theme-1/echelles-biodiversite/trois-echelles-biodiversite.html) · Activité · TP virtuels
+    - [Species, relatives and the levels of biodiversity](https://fontesmoreira-star.github.io/svt/2nde/theme-1/echelles-biodiversite/biodiversity-levels-dnl.html) · English · DNL
   - 📁 **Chapitre 4 · La biodiversité change au cours du temps**
     - [Comment la biodiversité a-t-elle évolué au cours du temps ?](https://fontesmoreira-star.github.io/svt/2nde/theme-1/biodiversite-temps/evolution-biodiversite-temps.html) · Activité 2 · logiciel et TP virtuels
     - [Décrire et comparer l'organisation des vertébrés](https://fontesmoreira-star.github.io/svt/2nde/theme-1/biodiversite-temps/organisation-vertebres.html) · Activité 3 · TP virtuels et logiciel de classification
