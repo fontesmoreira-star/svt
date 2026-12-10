@@ -1,0 +1,12 @@
+/* ---------- Terminale ES · 3.2 · Activité 2 : des traces de l'évolution dans notre anatomie (complète mouv.css, lune.css et simc.css) ---------- */
+.hw{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+.hw > *{min-width:0}
+.hw .seg{display:flex;flex-wrap:wrap}
+.hw .seg button{white-space:normal;line-height:1.25;flex:1 1 auto;min-width:0}
+.pseg button{flex:1 1 7rem}
+.figbox svg{display:block;max-width:100%;height:auto;margin:0 auto}
+table.t.dvt,table.t.pvt{width:100%;font-size:.9rem}
+table.t.dvt th{width:3rem;text-align:left}
+table.t.pvt caption{caption-side:top;text-align:left;font-weight:700;color:var(--muted);padding:.2rem 0}
+.lg{display:inline-block;width:1.4rem;height:0;vertical-align:middle;margin-right:.15rem;border-top:3px dashed}
+.lg.l1{border-color:var(--c1)}.lg.l2{border-color:var(--c2)}.lg.l0{border-top:4px solid var(--ink)}

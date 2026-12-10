@@ -177,7 +177,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - ▫️ Chapitre 4 · Agents pathogènes et maladies vectorielles · à venir
   - ▫️ Chapitre 5 · Microbiote humain et santé · à venir
 
-### [Terminale · Enseignement scientifique](https://fontesmoreira-star.github.io/svt/terminale/) · 13 activités
+### [Terminale · Enseignement scientifique](https://fontesmoreira-star.github.io/svt/terminale/) · 14 activités
 
 - 📂 **Thème 1 · Science, climat et société** · [page](https://fontesmoreira-star.github.io/svt/terminale/theme-1/)
   - 📌 [Fiches Atmosphère et climat](https://fontesmoreira-star.github.io/svt/terminale/theme-1/fiches-atmosphere-climat.html)
@@ -203,6 +203,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Activité 6 · TP Tara : identifier le plancton par son ADN](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-1-biodiversite/tp-tara-adn.html) · TP · 2 versions
   - 📁 **3.2 · L'évolution comme grille de lecture du monde**
     - [Activité 1 · L'œil, un témoin de l'évolution](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-2-evolution-grille-lecture/oeil-temoin-evolution.html) · Activité · 2 versions
+    - [Activité 2 · Des traces de l'évolution dans notre anatomie](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-2-evolution-grille-lecture/traces-evolution-anatomie.html) · Activité · 2 versions
   - ▫️ 3.3 · L'évolution humaine · à venir
   - ▫️ 3.4 · Les modèles démographiques · à venir
   - ▫️ 3.5 · De la machine de Turing à l'intelligence artificielle · à venir
