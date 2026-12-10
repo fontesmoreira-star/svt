@@ -1,0 +1,26 @@
+/* ---------- Terminale ES · 3.2 · Activité 1 : l'œil, un témoin de l'évolution (complète mouv.css, lune.css et simc.css) ---------- */
+.hw{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+.hw > *{min-width:0}
+.hw .seg{display:flex;flex-wrap:wrap}
+.hw .seg button{white-space:normal;line-height:1.25;flex:1 1 auto;min-width:0}
+.pseg button{flex:1 1 9rem}
+.figbox svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.figbox .mk{cursor:pointer}
+.figbox .mk:focus{outline:none}
+.figbox .mk:focus-visible circle,.figbox .mk:focus-visible rect{stroke:var(--warn);stroke-width:4}
+.steps{margin:0}
+.bsbox{position:relative;height:9rem;border-radius:12px;background:#fff;border:1.5px solid var(--line);overflow:hidden}
+.bsx{position:absolute;left:12%;top:50%;transform:translate(-50%,-50%);font-size:2rem;color:#111;line-height:1}
+.bsd{position:absolute;left:72%;top:50%;width:2rem;height:2rem;border-radius:50%;background:#c0392b;transform:translate(-50%,-50%)}
+.nodel{list-style:none;margin:0;padding:0;display:grid;gap:.2rem;font-size:.88rem;color:var(--muted)}
+table.t.eyt{width:100%;font-size:.88rem}
+table.t.eyt th,table.t.eyt td{padding:.3rem .35rem;text-align:center}
+table.t.eyt tbody th{text-align:left;font-weight:600;min-width:8rem}
+table.t.eyt th.sub{text-align:left;font-weight:800;color:var(--accent);background:var(--surface-2)}
+table.t.eyt caption{caption-side:top;text-align:left;font-weight:700;color:var(--muted);padding:.2rem 0}
+.yes{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
+.sm{font-size:.88rem}
+.rleg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.85rem}
+.rleg li{display:flex;align-items:center;gap:.35rem}
+.rleg i{display:inline-block;width:.9rem;height:.9rem;border-radius:50%}
+.rleg i.ph{border-radius:4px;width:.55rem;height:1.1rem}

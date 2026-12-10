@@ -892,7 +892,15 @@
       },
       {
        "id": "3-2-evolution-grille-lecture",
-       "titre": "3.2 L'évolution comme grille de lecture du monde"
+       "titre": "3.2 L'évolution comme grille de lecture du monde",
+       "activites": [
+        {
+         "fichier": "oeil-temoin-evolution.html",
+         "tag": "Activité · 2 versions",
+         "titre": "Activité 1 · L'œil, un témoin de l'évolution",
+         "desc": "Coupe de l'œil à explorer ; test de la tache aveugle et rétine « à l'envers » (comparée à celle de la pieuvre) ; arbre de parenté et yeux de sept êtres vivants ; grandes étapes de l'évolution de l'œil et estimation de Nilsson et Pelger. Version guidée ou exigeante."
+        }
+       ]
       },
       {
        "id": "3-3-evolution-humaine",
