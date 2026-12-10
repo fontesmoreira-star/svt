@@ -1,0 +1,7 @@
+/* ---------- 3e SVT · Chapitre 3 · Activité 7 · L'histoire de la vie ---------- */
+.doc > .db > *{min-width:0}
+.evlist{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.3rem}
+.evlist li{border-left:4px solid var(--line);padding:.15rem .5rem;font-size:.95rem}
+.evlist .ic{margin-right:.35rem}
+details.tbl{margin-top:.4rem}
+details.tbl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}

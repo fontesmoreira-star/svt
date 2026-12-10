@@ -534,6 +534,12 @@
          "tag": "Activité 6",
          "titre": "L'arbre du vivant",
          "desc": "Un arbre du vivant à toucher : deux groupes, leur dernier ancêtre commun s'allume ; unicellulaires et pluricellulaires ; on remonte le temps jusqu'à l'origine commune, puis le bilan. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "histoire-de-la-vie.html",
+         "tag": "Activité 7",
+         "titre": "L'histoire de la vie sur Terre",
+         "desc": "Un voyage de 600 millions d'années sur la frise (explosion cambrienne, sortie des eaux, mammifères, plantes à fleurs, hominidés), puis l'histoire des ammonites lue sur un graphique, et le bilan. Deux versions : guidée ou exigeante."
         }
        ]
       }
