@@ -540,6 +540,12 @@
          "tag": "Activité 7",
          "titre": "L'histoire de la vie sur Terre",
          "desc": "Un voyage de 600 millions d'années sur la frise (explosion cambrienne, sortie des eaux, mammifères, plantes à fleurs, hominidés), puis l'histoire des ammonites lue sur un graphique, et le bilan. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "symbioses-coevolution.html",
+         "tag": "Activité 8 · entraînement",
+         "titre": "Symbioses et co-évolution",
+         "desc": "Lichen au microscope et expérience des rochers nus, trèfles à nodosités avec témoin, schéma fonctionnel qui se construit, orchidée de Darwin et son papillon, puis le bilan. Deux versions : guidée ou exigeante."
         }
        ]
       }
