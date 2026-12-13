@@ -314,8 +314,20 @@
     },
     {
      "id": "mission-9",
-     "titre": "Mission 9",
+     "titre": "Mission 9 · Panne de courant au labo",
      "chapitres": [
+      {
+       "id": "court-circuit",
+       "titre": "Les dangers de l'électricité : le court-circuit",
+       "activites": [
+        {
+         "fichier": "court-circuit.html",
+         "tag": "Activité 1 · Physique-chimie · avec le vrai matériel",
+         "titre": "Qu'est-ce qu'un court-circuit, et pourquoi est-il dangereux ?",
+         "desc": "Une lampe court-circuitée en vrai avec un carnet de manipulation, un banc virtuel avec jauge d'intensité, le schéma à construire, l'expérience du professeur avec la laine d'acier, l'enquête sur la panne du labo et les bons réflexes de sécurité. Deux versions : guidée ou experte. Fiche mémo à recopier."
+        }
+       ]
+      },
       {
        "id": "respiration",
        "titre": "La respiration des animaux"

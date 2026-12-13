@@ -35,7 +35,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 <!-- plan:debut (généré par outils/generer_pages.py, ne pas modifier à la main) -->
 ## Plan du site
 
-### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 24 activités
+### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 25 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 5e](https://fontesmoreira-star.github.io/svt/5e/automatismes.html)
 - ▫️ **Mission 1 · Le système solaire · Les voyages dans l'espace …** · à venir
@@ -90,8 +90,10 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Comment construire et schématiser un circuit électrique ?](https://fontesmoreira-star.github.io/svt/5e/mission-8/circuits-electriques/circuit-electrique-simple.html) · Activité 1 · Physique-chimie · avec le vrai matériel
     - [Le courant électrique a-t-il un sens ?](https://fontesmoreira-star.github.io/svt/5e/mission-8/circuits-electriques/sens-du-courant.html) · Activités 2 et 3 · Physique-chimie · avec le vrai matériel
     - [Comment brancher deux lampes : en série ou en dérivation ?](https://fontesmoreira-star.github.io/svt/5e/mission-8/circuits-electriques/serie-derivation.html) · Activités 4 et 5 · Physique-chimie · avec le vrai matériel
-- ▫️ **Mission 9 · La respiration des animaux** · à venir
-  - ▫️ Chapitre 1 · La respiration des animaux · à venir
+- 📂 **Mission 9 · Panne de courant au labo** · [page](https://fontesmoreira-star.github.io/svt/5e/mission-9/)
+  - 📁 **Chapitre 1 · Les dangers de l'électricité : le court-circuit**
+    - [Qu'est-ce qu'un court-circuit, et pourquoi est-il dangereux ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/court-circuit/court-circuit.html) · Activité 1 · Physique-chimie · avec le vrai matériel
+  - ▫️ Chapitre 2 · La respiration des animaux · à venir
 - ▫️ **Mission 10 · La digestion** · à venir
   - ▫️ Chapitre 1 · La digestion · à venir
 - ▫️ **Mission 11 · La circulation sanguine** · à venir
