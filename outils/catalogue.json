@@ -295,6 +295,12 @@
          "tag": "Activité 1 · Physique-chimie · avec le vrai matériel",
          "titre": "Comment construire et schématiser un circuit électrique ?",
          "desc": "Le matériel à la loupe, le montage en vrai avec un carnet de manipulation, un banc virtuel pour vérifier (interrupteur, fil retiré, court-circuit), le memory des symboles normalisés, deux schémas à construire et quatre modules en panne à dépanner. Deux versions : guidée ou experte. Fiche mémo à recopier."
+        },
+        {
+         "fichier": "sens-du-courant.html",
+         "tag": "Activités 2 et 3 · Physique-chimie · avec le vrai matériel",
+         "titre": "Le courant électrique a-t-il un sens ?",
+         "desc": "Un moteur à hélice puis une DEL, en vrai avec un carnet de manipulation et sur un banc virtuel où l'on retourne la pile ; hypothèse sur le sens du courant, DEL passante ou non passante, flèches de courant sur deux schémas, le voyant du tableau de bord. Deux versions : guidée ou experte. Fiche mémo à recopier."
         }
        ]
       }

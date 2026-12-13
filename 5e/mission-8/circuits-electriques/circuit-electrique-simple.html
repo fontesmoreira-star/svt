@@ -958,11 +958,7 @@ function animCtl(el, dur, onP) {
 }
 
 
-/* ===== 5e EIST · Mission 8 · Défaillance technique · Activité 1 · Construire et schématiser un circuit électrique : banc virtuel, symboles, schémas, dépannage ===== */
-Store.key = "eist5-circuit-electrique-v1";
-const WID = {}, LIVE = {};
-const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
-const xst = () => S.x;
+/* ===== Kit électricité (5e EIST, Mission 8) : symboles normalisés, banc de montage dessiné comme les fiches. Partagé par elc_widgets.js, sct_widgets.js… ===== */
 const N1 = x => (+x).toFixed(1);
 const sX = (x, y, txt, a, size, extra) => `<text x="${N1(x)}" y="${N1(y)}" text-anchor="${a || "start"}" style="fill:#1b2126;font-size:${N1(size)}px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px" ${extra || ""}>${esc(txt)}</text>`;
 const WCOL = ["#d33a2c", "#1d1f22", "#1d6fd1", "#d08a00", "#2e9d4f", "#8e44ad"];
@@ -1006,7 +1002,8 @@ function partSVG(p, o) {
   if (p.k === "pile") {
     g += `<rect x="${x}" y="${y}" width="160" height="120" rx="8" style="fill:${o.hot ? "#e65b4f" : "#3f6fb5"};stroke:#1d2f52;stroke-width:3"/><rect x="${x}" y="${y + 74}" width="160" height="46" rx="6" style="fill:#f2f2f2;stroke:#1d2f52;stroke-width:3"/>`;
     g += `<path d="M${x + 28},${y} L${x + 28},${y - 18} L${x + 42},${y - 18} L${x + 42},${y}" style="fill:#c9c9c9;stroke:#555;stroke-width:2"/><path d="M${x + 118},${y} L${x + 118},${y - 18} L${x + 132},${y - 18} L${x + 132},${y}" style="fill:#c9c9c9;stroke:#555;stroke-width:2"/>`;
-    g += `<rect x="${x + 25}" y="${y + 24}" width="20" height="5" style="fill:#fff"/><rect x="${x + 115}" y="${y + 24}" width="20" height="5" style="fill:#fff"/><rect x="${x + 122.5}" y="${y + 16.5}" width="5" height="20" style="fill:#fff"/>` + sX(x + 80, y + 106, "4,5 V", "middle", 24, "");
+    const px = p.inv ? x + 35 : x + 125; /* p.inv : pile retournée, la borne + est à gauche */
+    g += `<rect x="${x + 25}" y="${y + 24}" width="20" height="5" style="fill:#fff"/><rect x="${x + 115}" y="${y + 24}" width="20" height="5" style="fill:#fff"/><rect x="${px - 2.5}" y="${y + 16.5}" width="5" height="20" style="fill:#fff"/>` + sX(x + 80, y + 106, "4,5 V", "middle", 24, "");
     if (o.hot) g += [0, 1, 2].map(i => `<path d="M${x + 40 + i * 40},${y - 30} q8,-12 0,-24 q-8,-12 0,-24" style="fill:none;stroke:#e65b4f;stroke-width:3;opacity:.85"/>`).join("");
   } else {
     g += `<rect x="${x}" y="${y}" width="180" height="46" rx="8" style="fill:#e9d9b8;stroke:#7a5c2e;stroke-width:3"/>`;
@@ -1028,7 +1025,20 @@ function partSVG(p, o) {
       g += `<circle cx="${on ? qx + 6 : qx - 10}" cy="${on ? py - 7 : py - 50}" r="7" style="fill:#d33a2c;stroke:#7a1a12;stroke-width:2"/>`;
       if (o.swTap) g += `<rect data-sw="1" x="${x + 30}" y="${y - 70}" width="120" height="90" style="fill:transparent;cursor:pointer"/>`;
     }
-    if (p.k === "moteur") {
+    if (p.k === "moteur" && p.fan !== undefined) { /* moteur vu de face : hélice dont une pale est rouge (p.fan = angle en degrés), borne a repérée en rouge */
+      const cx = x + 90, cy = y - 52;
+      g += `<rect x="${cx - 26}" y="${y - 22}" width="52" height="24" rx="6" style="fill:#7f8c99;stroke:#3a4652;stroke-width:3"/><circle cx="${x + 22}" cy="${y + 12}" r="17" style="fill:none;stroke:#d33a2c;stroke-width:5"/>`;
+      g += `<circle cx="${cx}" cy="${cy}" r="44" style="fill:#fff;fill-opacity:.55;stroke:#9aa5b1;stroke-width:2;stroke-dasharray:6,5"/>`;
+      g += [0, 120, 240].map((a, i) => `<path transform="rotate(${N1(p.fan + a)} ${cx} ${cy})" d="M${cx},${cy} C${cx + 14},${cy - 10} ${cx + 16},${cy - 38} ${cx + 4},${cy - 42} C${cx - 6},${cy - 40} ${cx - 8},${cy - 14} ${cx},${cy} Z" style="fill:${i ? "#4b5866" : "#d33a2c"};stroke:#222;stroke-width:1.5"/>`).join("") + `<circle cx="${cx}" cy="${cy}" r="7" style="fill:#222"/>`;
+    }
+    if (p.k === "del") { /* DEL sur son support, symbole imprimé sur le socle, pointe vers la gauche (anode = borne b, à droite) */
+      const cx = x + 90, lit = o.dels && o.dels[p.id];
+      if (lit) g += `<circle cx="${cx}" cy="${y - 34}" r="46" style="fill:#ff5a3c;opacity:.3"/><circle cx="${cx}" cy="${y - 34}" r="26" style="fill:#ff9a7a;opacity:.6"/>`;
+      g += `<line x1="${cx - 6}" y1="${y}" x2="${cx - 6}" y2="${y - 22}" style="stroke:#888;stroke-width:3"/><line x1="${cx + 6}" y1="${y}" x2="${cx + 6}" y2="${y - 22}" style="stroke:#888;stroke-width:3"/>`;
+      g += `<path d="M${cx - 13},${y - 20} L${cx - 13},${y - 40} A13,13 0 0 1 ${cx + 13},${y - 40} L${cx + 13},${y - 20} Z" style="fill:${lit ? "#ff3b1f" : "#e9b2a8"};stroke:#8a2a1a;stroke-width:2"/><rect x="${cx - 16}" y="${y - 22}" width="32" height="5" style="fill:${lit ? "#ff3b1f" : "#e9b2a8"};stroke:#8a2a1a;stroke-width:1.5"/>`;
+      g += `<g transform="translate(${cx + 33} ${y + 12}) scale(-.55 .55)">${symG("del", "#5a3a12")}</g>`;
+    }
+    if (p.k === "moteur" && p.fan === undefined) {
       const cx = x + 90;
       g += `<rect x="${cx - 30}" y="${y - 46}" width="60" height="44" rx="10" style="fill:#7f8c99;stroke:#3a4652;stroke-width:3"/><line x1="${cx + 30}" y1="${y - 24}" x2="${cx + 50}" y2="${y - 24}" style="stroke:#333;stroke-width:4"/><ellipse cx="${cx + 52}" cy="${y - 24}" rx="5" ry="24" style="fill:#d33a2c;stroke:#7a1a12;stroke-width:2"/>`;
     }
@@ -1046,16 +1056,22 @@ function bench(W, cfg) {
     if (cfg.wireTap) g += `<path data-wire="${i}" d="${d}" style="fill:none;stroke:transparent;stroke-width:30;cursor:pointer"/>`;
     [A, Bb].forEach(P => ends += `<rect x="${N1(P[0] - 7)}" y="${N1(P[1] - 9)}" width="14" height="18" rx="3" style="fill:${c};stroke:#111;stroke-width:1.5"/>`);
   });
-  cfg.parts.forEach(p => g += partSVG(p, { lit: cfg.lit, hot: cfg.hot, sel: cfg.sel, swTap: cfg.swTap }));
+  cfg.parts.forEach(p => g += partSVG(p, { lit: cfg.lit, hot: cfg.hot, sel: cfg.sel, swTap: cfg.swTap, dels: cfg.dels }));
   g += ends;
   Object.entries(B).forEach(([k, P]) => {
     const on = cfg.pick === k, hb = cfg.hiB && cfg.hiB.some(id => k.startsWith(id));
     g += `<circle cx="${P[0]}" cy="${P[1]}" r="${on || hb ? 14 : 9}" style="fill:${on ? "#ffd54a" : hb ? "#ffe680" : "#555"};stroke:${on || hb ? "#b07800" : "#222"};stroke-width:${on || hb ? 4 : 2}"/>`;
-    if (cfg.tap) g += `<circle data-b="${k}" cx="${P[0]}" cy="${P[1]}" r="34" tabindex="0" role="button" aria-label="${esc(BNAME[k] || k)}" style="fill:transparent;cursor:pointer"/>`;
+    if (cfg.tap) g += `<circle data-b="${k}" cx="${P[0]}" cy="${P[1]}" r="34" tabindex="0" role="button" aria-label="${esc((cfg.bname || {})[k] || k)}" style="fill:transparent;cursor:pointer"/>`;
   });
   g += cfg.extra || "";
   return `<svg viewBox="${vb.join(",")}" width="${N1(W)}" height="${N1(W * vb[3] / vb[2])}" role="img" aria-label="${esc(cfg.label || "Montage électrique")}" style="display:block;max-width:100%;border-radius:14px">${g}</svg>`;
 }
+
+/* ===== 5e EIST · Mission 8 · Défaillance technique · Activité 1 · Construire et schématiser un circuit électrique : banc virtuel, symboles, schémas, dépannage ===== */
+Store.key = "eist5-circuit-electrique-v1";
+const WID = {}, LIVE = {};
+const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
+const xst = () => S.x;
 const BNAME = { "P-": "Pile, borne −", "P+": "Pile, borne +", La: "Lampe, borne de gauche", Lb: "Lampe, borne de droite", Ia: "Interrupteur, borne de gauche", Ib: "Interrupteur, borne de droite" };
 
 /* ---------- état électrique du banc : fils et interrupteur fermé relient les bornes (union-find) ---------- */
@@ -1119,7 +1135,7 @@ WID.banc = el => {
     <div class="bpad" role="group" aria-label="Bornes">${BORNES.map(k => `<button type="button" class="btn ghost" data-bp="${k}">${BNAME[k]}</button>`).join("")}</div>`;
   const parts = () => [{ k: "pile", id: "P", x: 40, y: 80 }, { k: "inter", id: "I", x: 380, y: 110, sw: B.sw }, { k: "lampe", id: "L", x: 210, y: 320 }];
   let R = solve(B.w, B.sw);
-  const fig = liveSVG($(".fig", el), W => bench(W, { parts: parts(), wires: B.w, lit: R.lit, hot: R.cc, pick, tap: true, wireTap: true, swTap: true, h: 400, label: "Banc de montage virtuel" }));
+  const fig = liveSVG($(".fig", el), W => bench(W, { parts: parts(), wires: B.w, lit: R.lit, hot: R.cc, pick, tap: true, wireTap: true, swTap: true, h: 400, bname: BNAME, label: "Banc de montage virtuel" }));
   const paint = (why) => {
     const was = R.lit; R = solve(B.w, B.sw);
     if (R.lit) B.on = 1;
