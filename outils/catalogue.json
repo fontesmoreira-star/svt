@@ -283,11 +283,20 @@
     },
     {
      "id": "mission-8",
-     "titre": "Mission 8",
+     "titre": "Mission 8 · Défaillance technique",
+     "couleur": "pc",
      "chapitres": [
       {
        "id": "circuits-electriques",
-       "titre": "L'énergie et ses conversions : les circuits électriques"
+       "titre": "L'énergie et ses conversions : les circuits électriques",
+       "activites": [
+        {
+         "fichier": "circuit-electrique-simple.html",
+         "tag": "Activité 1 · Physique-chimie · avec le vrai matériel",
+         "titre": "Comment construire et schématiser un circuit électrique ?",
+         "desc": "Le matériel à la loupe, le montage en vrai avec un carnet de manipulation, un banc virtuel pour vérifier (interrupteur, fil retiré, court-circuit), le memory des symboles normalisés, deux schémas à construire et quatre modules en panne à dépanner. Deux versions : guidée ou experte. Fiche mémo à recopier."
+        }
+       ]
       }
      ]
     },
