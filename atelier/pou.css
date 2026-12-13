@@ -1,0 +1,18 @@
+/* ---------- 5e EIST · Mission 7 · Activité 5 · La reproduction de la poule (complète lune.css, chloro.css, seve.css, rvg.css) ---------- */
+.orgb{gap:.4rem;margin-top:.5rem}
+.orgb .btn{min-width:48px}
+[data-org][aria-pressed="true"],[data-sx][aria-pressed="true"],[data-mo][aria-pressed="true"],.eggb[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.figbox [data-org]{outline:none}
+.opts.mo{margin:.4rem 0}
+.pl{margin:.5rem 0}
+.pl .hl{font-weight:800;margin:0 0 .3rem}
+.eggs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem}
+@media (max-width:520px){.eggs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.eggb{border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:.3rem;display:grid;gap:.15rem;justify-items:center;min-height:48px;color:var(--ink);font-size:.85rem;font-weight:700}
+.eggb svg{max-width:70px}
+.dayl{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.4rem 0}
+.dayl input{flex:1;min-width:12rem;min-height:48px}
+.journal{margin-top:.6rem}
+.journal .hl{font-weight:800;margin:0 0 .3rem}
+.journal td:first-child,.journal th:first-child{white-space:nowrap;width:1%}
+@media (max-width:600px){.journal th,.journal td{padding:.3rem .35rem;font-size:.85rem;line-height:1.3}}
