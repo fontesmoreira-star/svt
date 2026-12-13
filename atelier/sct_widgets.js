@@ -3,7 +3,6 @@ Store.key = "eist5-sens-courant-v1";
 const WID = {}, LIVE = {};
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
 const xst = () => S.x;
-function loopWhile(el, fn) { let lt = 0; const st = ts => { if (!document.body.contains(el)) return; const dt = lt ? Math.min(0.1, (ts - lt) / 1000) : 0; lt = ts; fn(dt); requestAnimationFrame(st); }; requestAnimationFrame(st); }
 
 /* ---------- résolution d'un circuit simple : fils et interrupteur fermé relient les bornes ; on cherche les chemins de la borne + à la borne − à travers les récepteurs (une DEL ne se traverse que de son anode, borne b, vers sa cathode, borne a) ---------- */
 function solveG(parts, wires) {
@@ -23,23 +22,6 @@ function solveG(parts, wires) {
   return out;
 }
 
-/* ---------- carnet de manipulation du vrai matériel (étapes cochées, observations non notées) ---------- */
-function carnet(el, key, C0) {
-  const X = xst(); X[key] = X[key] || { s: {}, o: {} };
-  const paint = () => {
-    const C = X[key];
-    el.innerHTML = `${C0.warn ? `<div class="box warn"><p class="lab">⚠ Sécurité</p><p>${nb(C0.warn)}</p></div>` : ""}
-      <p class="hl">🔧 Le montage, étape par étape</p><div class="ck">${C0.steps.map((m, i) => `<button type="button" class="opt" data-ck="${i}" aria-pressed="${!!C.s[i]}"><span class="k" style="border-radius:6px">${C.s[i] ? "✓" : i + 1}</span><span>${nb(m)}</span></button>`).join("")}</div>
-      <p class="hl">👀 Ce que j'observe en vrai <span class="ctag">non noté</span></p>${C0.obs.map((o, i) => `<div class="obs"><p>${nb(o.q)}</p><div class="seg" role="radiogroup">${o.o.map((t, j) => `<button type="button" role="radio" data-ob="${i}" data-j="${j}" aria-checked="${C.o[i] === j}">${t}</button>`).join("")}</div></div>`).join("")}
-      ${C0.panne && C0.panne(C) ? `<div class="box err"><p class="lab">🛠 Ça ne marche pas ? Vérifie dans l'ordre</p><ul class="ul">${C0.fix.map(x => `<li>${nb(x)}</li>`).join("")}</ul></div>` : ""}
-      <div class="row"><button type="button" class="btn ghost" data-nomat aria-pressed="${!!C.nm}">${C.nm ? "✓ " : ""}Pas de matériel aujourd'hui : je fais le montage sur le banc virtuel (étape suivante)</button></div>`;
-    $$("[data-ck]", el).forEach(b => b.onclick = () => { const i = +b.dataset.ck; C.s[i] = !C.s[i]; keep(); paint(); const n = $(`[data-ck="${i}"]`, el); if (n) n.focus(); });
-    $$("[data-ob]", el).forEach(b => b.onclick = () => { C.o[+b.dataset.ob] = +b.dataset.j; keep(); paint(); const n = $(`[data-ob="${b.dataset.ob}"][data-j="${b.dataset.j}"]`, el); if (n) n.focus(); });
-    $("[data-nomat]", el).onclick = () => { C.nm = !C.nm; keep(); paint(); $("[data-nomat]", el).focus(); };
-  };
-  paint();
-}
-function carnetDone(key, C0) { const C = xst()[key] || { s: {}, o: {} }; if (C.nm) return { ok: true, msg: "Pas de matériel : tu feras le montage sur le banc virtuel." }; const a = C0.steps.filter((m, i) => C.s[i]).length, b = C0.obs.filter((o, i) => C.o[i] !== undefined).length; return { ok: a === C0.steps.length && b === C0.obs.length, msg: `${a}/${C0.steps.length} étapes du montage cochées · ${b}/${C0.obs.length} observations notées.` }; }
 const CM = { steps: ["Je prends 1 pile, 1 interrupteur, 1 moteur avec son hélice et 3 fils.", "Je relie la borne + de la pile à l'interrupteur, l'interrupteur au moteur, puis le moteur à la borne − de la pile.", "Je ferme l'interrupteur et je regarde le sens de rotation de l'hélice (de face).", "J'ouvre l'interrupteur, je retourne la pile : j'échange les deux fils sur ses bornes.", "Je ferme l'interrupteur et je regarde de nouveau l'hélice."],
   obs: [{ q: "Premier montage : vue de face, l'hélice tourne…", o: ["dans le sens des aiguilles d'une montre ↻", "dans le sens inverse ↺", "elle ne tourne pas"] }, { q: "Pile retournée : l'hélice tourne…", o: ["dans le même sens", "dans l'autre sens", "elle ne tourne pas"] }],
   panne: C => C.o[0] === 2 || C.o[1] === 2, fix: ["L'interrupteur est-il bien fermé ?", "Chaque pince est-elle serrée sur une borne ?", "Les fils forment-ils une seule boucle, de la borne + à la borne − ?", "Lance l'hélice d'une pichenette : certains petits moteurs démarrent mal.", "Toujours rien ? Demande une autre pile au professeur."],

@@ -44,7 +44,7 @@ const BIL = ["La pile, la lampe et l'interrupteur sont des <u>dipôles</u> car i
 const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("") + `<div class="symrow">${["pile", "lampe", "io", "if", "moteur", "res", "diode", "del"].map(k => `<figure>${symSVG(k, 90)}<figcaption>${SYM[k]}</figcaption></figure>`).join("")}</div>`;
 
 const tLp = { t: "task", c: "lire", label: "Observe les quatre objets à la loupe.", okMsg: "Les quatre objets sont observés.", done: () => { const n = Object.keys(xst().lp || {}).length; return { ok: n >= 4, msg: `${n}/4 objets observés à la loupe.` }; } };
-const tCn = { t: "task", c: "mod", label: "Réalise le montage avec le vrai matériel et note tes observations dans le carnet.", okMsg: "Le carnet de manipulation est rempli.", done: carnetDone };
+const tCn = { t: "task", c: "mod", label: "Réalise le montage avec le vrai matériel et note tes observations dans le carnet.", okMsg: "Le carnet de manipulation est rempli.", done: carnet1Done };
 const tBc = { t: "task", c: "mod", label: "Sur le banc virtuel : allume la lampe, puis éteins-la de deux façons différentes.", okMsg: "Les trois essais sont faits.", done: bancDone };
 const tMm = { t: "task", c: "sch", label: "Termine le memory des symboles.", okMsg: "Les 8 paires sont trouvées.", done: () => { const n = Object.keys((xst().mm || {}).f || {}).length; return { ok: n >= 8, msg: `${n}/8 paires trouvées.` }; } };
 const wS1 = { t: "wchk", c: "sch", label: "Construis le schéma du montage de la photo.", done: () => schemaDone("s1"), check: () => schemaCheck("s1") };

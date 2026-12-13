@@ -301,6 +301,12 @@
          "tag": "Activités 2 et 3 · Physique-chimie · avec le vrai matériel",
          "titre": "Le courant électrique a-t-il un sens ?",
          "desc": "Un moteur à hélice puis une DEL, en vrai avec un carnet de manipulation et sur un banc virtuel où l'on retourne la pile ; hypothèse sur le sens du courant, DEL passante ou non passante, flèches de courant sur deux schémas, le voyant du tableau de bord. Deux versions : guidée ou experte. Fiche mémo à recopier."
+        },
+        {
+         "fichier": "serie-derivation.html",
+         "tag": "Activités 4 et 5 · Physique-chimie · avec le vrai matériel",
+         "titre": "Comment brancher deux lampes : en série ou en dérivation ?",
+         "desc": "Le schéma à construire (puis à tester sous tension), deux lampes en vrai avec un carnet de manipulation, un banc virtuel qui calcule l'éclat des lampes et où l'on dévisse une lampe, le défi du circuit en dérivation, les boucles à compter et l'éclairage du couloir du module. Deux versions : guidée ou experte. Fiche mémo et schéma bilan à recopier."
         }
        ]
       }

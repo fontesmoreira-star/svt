@@ -54,7 +54,7 @@ WID.carnet = el => {
   };
   paint();
 };
-const carnetDone = () => { const C = (xst().cn) || { s: {}, o: {} }; if (C.nm) return { ok: true, msg: "Pas de matériel : tu feras le montage sur le banc virtuel." }; const a = MANIP.filter((m, i) => C.s[i]).length, b = OBS.filter((o, i) => C.o[i] !== undefined).length; return { ok: a === MANIP.length && b === OBS.length, msg: `${a}/${MANIP.length} étapes du montage cochées · ${b}/${OBS.length} observations notées.` }; };
+const carnet1Done = () => { const C = (xst().cn) || { s: {}, o: {} }; if (C.nm) return { ok: true, msg: "Pas de matériel : tu feras le montage sur le banc virtuel." }; const a = MANIP.filter((m, i) => C.s[i]).length, b = OBS.filter((o, i) => C.o[i] !== undefined).length; return { ok: a === MANIP.length && b === OBS.length, msg: `${a}/${MANIP.length} étapes du montage cochées · ${b}/${OBS.length} observations notées.` }; };
 
 /* ---------- Partie 1 · Le banc virtuel : brancher des fils, ouvrir et fermer l'interrupteur ---------- */
 const BORNES = ["P+", "P-", "Ia", "Ib", "La", "Lb"];

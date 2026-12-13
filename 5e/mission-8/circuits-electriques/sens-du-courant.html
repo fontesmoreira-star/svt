@@ -413,6 +413,9 @@ h4{font-size:1rem}
 .pl svg{vertical-align:middle;background:#fff;color:#1b2126;border-radius:6px;margin:0 .2rem}
 .mypara{font-size:1.05rem;line-height:1.6;border-left:4px solid var(--key);padding:.4rem .8rem;background:var(--key-soft);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:480px){.mem{gap:.3rem}.mc{min-height:64px}.mn{font-size:.72rem}}
+.duo{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));margin-top:.5rem}
+.duo figure{margin:0;display:grid;gap:.25rem}.duo figcaption{font-weight:800;font-size:.9rem}
+.duo svg{width:100%;height:auto}
 
 </style>
 <script>
@@ -1008,8 +1011,8 @@ function partSVG(p, o) {
   } else {
     g += `<rect x="${x}" y="${y}" width="180" height="46" rx="8" style="fill:#e9d9b8;stroke:#7a5c2e;stroke-width:3"/>`;
     if (p.k === "lampe") {
-      const cx = x + 90, up = p.fault === "devisse" ? 14 : 0, lit = o.lit && !p.fault;
-      if (lit) g += `<circle cx="${cx}" cy="${y - 44}" r="62" style="fill:#ffe066;opacity:.45"/><circle cx="${cx}" cy="${y - 44}" r="40" style="fill:#fff3b0;opacity:.8"/>`;
+      const cx = x + 90, up = p.fault === "devisse" ? 14 : 0, lum = o.lum ? Math.min(1, o.lum[p.id] || 0) : (o.lit ? 1 : 0), lit = lum > 0.05 && !p.fault; /* o.lum : éclat de chaque lampe (1 = lampe seule sur la pile) */
+      if (lit) g += `<circle cx="${cx}" cy="${y - 44}" r="${N1(30 + 32 * lum)}" style="fill:#ffe066;opacity:${N1(0.15 + 0.3 * lum)}"/><circle cx="${cx}" cy="${y - 44}" r="${N1(26 + 14 * lum)}" style="fill:#fff3b0;opacity:${N1(0.3 + 0.5 * lum)}"/>`;
       g += `<rect x="${cx - 18}" y="${y - 16}" width="36" height="18" style="fill:#9a9a9a;stroke:#555;stroke-width:2"/>`;
       g += `<g transform="translate(0 ${-up})"><path d="M${cx - 12},${y - 14} L${cx - 12},${y - 26} M${cx + 12},${y - 14} L${cx + 12},${y - 26}" style="stroke:#777;stroke-width:3"/>${[0, 1, 2].map(i => `<line x1="${cx - 13}" y1="${y - 16 - i * 4}" x2="${cx + 13}" y2="${y - 14 - i * 4}" style="stroke:#666;stroke-width:2"/>`).join("")}`;
       g += `<circle cx="${cx}" cy="${y - 50}" r="27" style="fill:${lit ? "#fff7c2" : "#eef3f6"};fill-opacity:.9;stroke:#6b7c88;stroke-width:2.5"/>`;
@@ -1056,7 +1059,7 @@ function bench(W, cfg) {
     if (cfg.wireTap) g += `<path data-wire="${i}" d="${d}" style="fill:none;stroke:transparent;stroke-width:30;cursor:pointer"/>`;
     [A, Bb].forEach(P => ends += `<rect x="${N1(P[0] - 7)}" y="${N1(P[1] - 9)}" width="14" height="18" rx="3" style="fill:${c};stroke:#111;stroke-width:1.5"/>`);
   });
-  cfg.parts.forEach(p => g += partSVG(p, { lit: cfg.lit, hot: cfg.hot, sel: cfg.sel, swTap: cfg.swTap, dels: cfg.dels }));
+  cfg.parts.forEach(p => g += partSVG(p, { lit: cfg.lit, lum: cfg.lum, hot: cfg.hot, sel: cfg.sel, swTap: cfg.swTap, dels: cfg.dels }));
   g += ends;
   Object.entries(B).forEach(([k, P]) => {
     const on = cfg.pick === k, hb = cfg.hiB && cfg.hiB.some(id => k.startsWith(id));
@@ -1067,12 +1070,53 @@ function bench(W, cfg) {
   return `<svg viewBox="${vb.join(",")}" width="${N1(W)}" height="${N1(W * vb[3] / vb[2])}" role="img" aria-label="${esc(cfg.label || "Montage électrique")}" style="display:block;max-width:100%;border-radius:14px">${g}</svg>`;
 }
 
+/* ---------- calcul d'un circuit (analyse nodale) : pile E = 4,5 V de résistance interne r, lampes identiques R ; éclat = puissance / puissance d'une lampe seule ----------
+   C = { wires: [[n1, n2]…] (fils et interrupteurs fermés), lamps: [{ id, a, b }], pile: { p, m } } ; renvoie { cc, lum: { id: éclat }, I: { id: intensité } } */
+const EL = { E: 4.5, r: 0.3, R: 10 };
+function circ(C) {
+  const par = {}, f = a => { par[a] = par[a] || a; return par[a] === a ? a : (par[a] = f(par[a])); };
+  C.wires.forEach(w => { par[f(w[0])] = f(w[1]); });
+  const gnd = f(C.pile.m), pl = f(C.pile.p), out = { cc: false, lum: {}, I: {} };
+  if (pl === gnd) { out.cc = true; return out; }
+  const L = C.lamps.map(l => ({ id: l.id, a: f(l.a), b: f(l.b) })), nodes = [...new Set([pl, ...L.flatMap(l => [l.a, l.b])])].filter(n => n !== gnd), ix = {};
+  nodes.forEach((n, i) => ix[n] = i);
+  const N = nodes.length, G = Array.from({ length: N }, () => new Array(N + 1).fill(0));
+  const add = (a, b, g) => { const i = ix[a], j = ix[b]; if (i !== undefined) G[i][i] += g; if (j !== undefined) G[j][j] += g; if (i !== undefined && j !== undefined) { G[i][j] -= g; G[j][i] -= g; } };
+  nodes.forEach((n, i) => G[i][i] += 1e-9);
+  add(pl, gnd, 1 / EL.r); G[ix[pl]][N] += EL.E / EL.r;
+  L.forEach(l => { if (l.a !== l.b) add(l.a, l.b, 1 / EL.R); });
+  for (let c = 0; c < N; c++) { let m = c; for (let r = c + 1; r < N; r++) if (Math.abs(G[r][c]) > Math.abs(G[m][c])) m = r; [G[c], G[m]] = [G[m], G[c]]; for (let r = 0; r < N; r++) if (r !== c) { const k = G[r][c] / G[c][c]; for (let q = c; q <= N; q++) G[r][q] -= k * G[c][q]; } }
+  const V = n => n === gnd ? 0 : G[ix[n]][N] / G[ix[n]][ix[n]];
+  if (V(pl) < 0.3 * EL.E) out.cc = true;
+  const Pref = Math.pow(EL.E / (EL.R + EL.r), 2) * EL.R;
+  L.forEach(l => { const i = Math.abs(V(l.a) - V(l.b)) / EL.R; out.I[l.id] = i; out.lum[l.id] = i * i * EL.R / Pref; });
+  return out;
+}
+
+function loopWhile(el, fn) { let lt = 0; const st = ts => { if (!document.body.contains(el)) return; const dt = lt ? Math.min(0.1, (ts - lt) / 1000) : 0; lt = ts; fn(dt); requestAnimationFrame(st); }; requestAnimationFrame(st); }
+/* ---------- carnet de manipulation du vrai matériel (étapes cochées, observations non notées) · utilise keep() et xst() de l'app ---------- */
+function carnet(el, key, C0) {
+  const X = xst(); X[key] = X[key] || { s: {}, o: {} };
+  const paint = () => {
+    const C = X[key];
+    el.innerHTML = `${C0.warn ? `<div class="box warn"><p class="lab">⚠ Sécurité</p><p>${nb(C0.warn)}</p></div>` : ""}
+      <p class="hl">🔧 Le montage, étape par étape</p><div class="ck">${C0.steps.map((m, i) => `<button type="button" class="opt" data-ck="${i}" aria-pressed="${!!C.s[i]}"><span class="k" style="border-radius:6px">${C.s[i] ? "✓" : i + 1}</span><span>${nb(m)}</span></button>`).join("")}</div>
+      <p class="hl">👀 Ce que j'observe en vrai <span class="ctag">non noté</span></p>${C0.obs.map((o, i) => `<div class="obs"><p>${nb(o.q)}</p><div class="seg" role="radiogroup">${o.o.map((t, j) => `<button type="button" role="radio" data-ob="${i}" data-j="${j}" aria-checked="${C.o[i] === j}">${t}</button>`).join("")}</div></div>`).join("")}
+      ${C0.panne && C0.panne(C) ? `<div class="box err"><p class="lab">🛠 Ça ne marche pas ? Vérifie dans l'ordre</p><ul class="ul">${C0.fix.map(x => `<li>${nb(x)}</li>`).join("")}</ul></div>` : ""}
+      <div class="row"><button type="button" class="btn ghost" data-nomat aria-pressed="${!!C.nm}">${C.nm ? "✓ " : ""}Pas de matériel aujourd'hui : je fais le montage sur le banc virtuel (étape suivante)</button></div>`;
+    $$("[data-ck]", el).forEach(b => b.onclick = () => { const i = +b.dataset.ck; C.s[i] = !C.s[i]; keep(); paint(); const n = $(`[data-ck="${i}"]`, el); if (n) n.focus(); });
+    $$("[data-ob]", el).forEach(b => b.onclick = () => { C.o[+b.dataset.ob] = +b.dataset.j; keep(); paint(); const n = $(`[data-ob="${b.dataset.ob}"][data-j="${b.dataset.j}"]`, el); if (n) n.focus(); });
+    $("[data-nomat]", el).onclick = () => { C.nm = !C.nm; keep(); paint(); $("[data-nomat]", el).focus(); };
+  };
+  paint();
+}
+function carnetDone(key, C0) { const C = xst()[key] || { s: {}, o: {} }; if (C.nm) return { ok: true, msg: "Pas de matériel : tu feras le montage sur le banc virtuel." }; const a = C0.steps.filter((m, i) => C.s[i]).length, b = C0.obs.filter((o, i) => C.o[i] !== undefined).length; return { ok: a === C0.steps.length && b === C0.obs.length, msg: `${a}/${C0.steps.length} étapes du montage cochées · ${b}/${C0.obs.length} observations notées.` }; }
+
 /* ===== 5e EIST · Mission 8 · Défaillance technique · Activités 2 et 3 · Le sens du courant (moteur, DEL) : carnets du vrai matériel, bancs virtuels, schémas (utilise elc_kit.js) ===== */
 Store.key = "eist5-sens-courant-v1";
 const WID = {}, LIVE = {};
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
 const xst = () => S.x;
-function loopWhile(el, fn) { let lt = 0; const st = ts => { if (!document.body.contains(el)) return; const dt = lt ? Math.min(0.1, (ts - lt) / 1000) : 0; lt = ts; fn(dt); requestAnimationFrame(st); }; requestAnimationFrame(st); }
 
 /* ---------- résolution d'un circuit simple : fils et interrupteur fermé relient les bornes ; on cherche les chemins de la borne + à la borne − à travers les récepteurs (une DEL ne se traverse que de son anode, borne b, vers sa cathode, borne a) ---------- */
 function solveG(parts, wires) {
@@ -1092,23 +1136,6 @@ function solveG(parts, wires) {
   return out;
 }
 
-/* ---------- carnet de manipulation du vrai matériel (étapes cochées, observations non notées) ---------- */
-function carnet(el, key, C0) {
-  const X = xst(); X[key] = X[key] || { s: {}, o: {} };
-  const paint = () => {
-    const C = X[key];
-    el.innerHTML = `${C0.warn ? `<div class="box warn"><p class="lab">⚠ Sécurité</p><p>${nb(C0.warn)}</p></div>` : ""}
-      <p class="hl">🔧 Le montage, étape par étape</p><div class="ck">${C0.steps.map((m, i) => `<button type="button" class="opt" data-ck="${i}" aria-pressed="${!!C.s[i]}"><span class="k" style="border-radius:6px">${C.s[i] ? "✓" : i + 1}</span><span>${nb(m)}</span></button>`).join("")}</div>
-      <p class="hl">👀 Ce que j'observe en vrai <span class="ctag">non noté</span></p>${C0.obs.map((o, i) => `<div class="obs"><p>${nb(o.q)}</p><div class="seg" role="radiogroup">${o.o.map((t, j) => `<button type="button" role="radio" data-ob="${i}" data-j="${j}" aria-checked="${C.o[i] === j}">${t}</button>`).join("")}</div></div>`).join("")}
-      ${C0.panne && C0.panne(C) ? `<div class="box err"><p class="lab">🛠 Ça ne marche pas ? Vérifie dans l'ordre</p><ul class="ul">${C0.fix.map(x => `<li>${nb(x)}</li>`).join("")}</ul></div>` : ""}
-      <div class="row"><button type="button" class="btn ghost" data-nomat aria-pressed="${!!C.nm}">${C.nm ? "✓ " : ""}Pas de matériel aujourd'hui : je fais le montage sur le banc virtuel (étape suivante)</button></div>`;
-    $$("[data-ck]", el).forEach(b => b.onclick = () => { const i = +b.dataset.ck; C.s[i] = !C.s[i]; keep(); paint(); const n = $(`[data-ck="${i}"]`, el); if (n) n.focus(); });
-    $$("[data-ob]", el).forEach(b => b.onclick = () => { C.o[+b.dataset.ob] = +b.dataset.j; keep(); paint(); const n = $(`[data-ob="${b.dataset.ob}"][data-j="${b.dataset.j}"]`, el); if (n) n.focus(); });
-    $("[data-nomat]", el).onclick = () => { C.nm = !C.nm; keep(); paint(); $("[data-nomat]", el).focus(); };
-  };
-  paint();
-}
-function carnetDone(key, C0) { const C = xst()[key] || { s: {}, o: {} }; if (C.nm) return { ok: true, msg: "Pas de matériel : tu feras le montage sur le banc virtuel." }; const a = C0.steps.filter((m, i) => C.s[i]).length, b = C0.obs.filter((o, i) => C.o[i] !== undefined).length; return { ok: a === C0.steps.length && b === C0.obs.length, msg: `${a}/${C0.steps.length} étapes du montage cochées · ${b}/${C0.obs.length} observations notées.` }; }
 const CM = { steps: ["Je prends 1 pile, 1 interrupteur, 1 moteur avec son hélice et 3 fils.", "Je relie la borne + de la pile à l'interrupteur, l'interrupteur au moteur, puis le moteur à la borne − de la pile.", "Je ferme l'interrupteur et je regarde le sens de rotation de l'hélice (de face).", "J'ouvre l'interrupteur, je retourne la pile : j'échange les deux fils sur ses bornes.", "Je ferme l'interrupteur et je regarde de nouveau l'hélice."],
   obs: [{ q: "Premier montage : vue de face, l'hélice tourne…", o: ["dans le sens des aiguilles d'une montre ↻", "dans le sens inverse ↺", "elle ne tourne pas"] }, { q: "Pile retournée : l'hélice tourne…", o: ["dans le même sens", "dans l'autre sens", "elle ne tourne pas"] }],
   panne: C => C.o[0] === 2 || C.o[1] === 2, fix: ["L'interrupteur est-il bien fermé ?", "Chaque pince est-elle serrée sur une borne ?", "Les fils forment-ils une seule boucle, de la borne + à la borne − ?", "Lance l'hélice d'une pichenette : certains petits moteurs démarrent mal.", "Toujours rien ? Demande une autre pile au professeur."],
