@@ -103,7 +103,7 @@ details.th.empty .num{background:transparent;border:2px dashed var(--line);color
 .sumtxt h2{font-size:1.2rem;color:var(--ink)}
 .sumtxt .cnt{display:block;margin-top:3px}
 .chev{flex:0 0 auto;font-size:1.3rem;color:var(--c);transition:transform .2s}
-details.th[open] .chev{transform:rotate(180deg)}
+details.th[open]>summary .chev{transform:rotate(180deg)}
 details.th.empty .chev{color:var(--muted)}
 .thbody{padding:6px 16px 18px}
 .thlink{display:inline-block;font-size:.85rem;font-weight:700;color:var(--c);padding:12px 0 4px}
@@ -123,6 +123,18 @@ li.vide .chead h3{color:var(--muted);font-weight:600}
 .disc.svt{background:var(--svt)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .disc{color:#0b171b}:root:not([data-theme="light"]) .disc.techno{background:#f0a35c}}
 .later{font-size:.82rem;color:var(--muted);margin:2px 0 0}
+/* chapitre repliable */
+details.ch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 10px 4px 0;border-radius:12px}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary .chead{flex:1;min-width:0}
+details.ch>summary .chev{font-size:1.15rem}
+details.ch[open]>summary .chev{transform:rotate(180deg)}
+.etat{font-family:var(--f-body);font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap}
+details.ch[open] .etat-f,details.ch:not([open]) .etat-o{display:none}
+.encours{font-family:var(--f-body);font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:var(--focus);color:#1a1a1a}
+@media (hover:hover){details.ch>summary:hover{background:var(--cs)}}
+.plis{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pbtn{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--c);background:var(--surface);color:var(--c);font:700 .85rem var(--f-body);cursor:pointer}
 .clink{display:inline-block;font-size:.82rem;font-weight:700;color:var(--c);padding:10px 0 0}
 .year{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:12px 16px;margin-top:18px}
 .year h2{font-size:1.05rem;margin-bottom:4px}
@@ -133,7 +145,7 @@ li.vide .chead h3{color:var(--muted);font-weight:600}
 footer{color:var(--muted);font-size:.8rem;padding:34px 0 calc(30px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
-<body class="c-eist">
+<body class="c-eist" data-page="5e" data-en-cours="court-circuit">
 <header class="top">
   <div class="wrap">
     <div class="brand">
@@ -152,7 +164,8 @@ footer{color:var(--muted);font-size:.8rem;padding:34px 0 calc(30px + env(safe-ar
 <p class="msg" id="msg" role="status" aria-live="polite"></p>
 <section class="year"><h2>Toute l'année</h2><div class="grid"><a class="card" href="automatismes.html"><span class="tag">Automatismes</span><h4>Mes automatismes de 5e</h4><p>45 séances de 5 minutes, corrigées, avec documents animés et révision.</p><span class="go">Ouvrir →</span></a></div></section>
 <section class="theme"><div class="thead"><h2>Sommaire · Missions et chapitres</h2></div><div class="toc"><a class="tile empty" href="#mission-1"><span class="lbl">Mission 1</span><b>Le système solaire · Les voyages dans l&#x27;espace …</b><ul class="dots" aria-hidden="true"><li class="" title="Chapitre 1 · Le système solaire">1</li><li class="" title="Chapitre 2 · Les voyages dans l&#x27;espace">2</li><li class="" title="Chapitre 3 · Les sources de lumière">3</li><li class="" title="Chapitre 4 · La gestion de projet">4</li></ul><span class="cnt">À venir</span></a><a class="tile empty" href="#mission-2"><span class="lbl">Mission 2</span><b>Devenir astronaute</b><ul class="dots" aria-hidden="true"><li class="" title="Chapitre 1 · Devenir astronaute">1</li></ul><span class="cnt">À venir</span></a><a class="tile empty" href="#mission-3"><span class="lbl">Mission 3</span><b>Le corps humain en impesanteur · Le mouvement et sa commande</b><ul class="dots" aria-hidden="true"><li class="" title="Chapitre 1 · Le corps humain en impesanteur">1</li><li class="" title="Chapitre 2 · Le mouvement et sa commande">2</li></ul><span class="cnt">À venir</span></a><a class="tile" href="#mission-4"><span class="lbl">Mission 4</span><b>Charger la fusée</b><ul class="dots" aria-hidden="true"><li class="on" title="Chapitre 1 · Les micro-organismes">1</li><li class="on" title="Chapitre 2 · Masse et volume">2</li><li class="on" title="Chapitre 3 · Les changements d&#x27;état">3</li><li class="" title="Chapitre 4 · Les micro-organismes et la santé">4</li></ul><span class="cnt">5 activités</span></a><a class="tile" href="#mission-5"><span class="lbl">Mission 5</span><b>Le décollage · Le mouvement …</b><ul class="dots" aria-hidden="true"><li class="on" title="Chapitre 1 · Le décollage">1</li><li class="on" title="Chapitre 2 · Le mouvement">2</li><li class="on" title="Chapitre 3 · Signaux lumineux : le système Soleil-Terre-Lune">3</li><li class="" title="Chapitre 4 · Les sources et conversions d&#x27;énergie">4</li></ul><span class="cnt">7 activités</span></a><a class="tile" href="#mission-6"><span class="lbl">Mission 6</span><b>Tempête de sable</b><ul class="dots" aria-hidden="true"><li class="on" title="Chapitre 1 · L&#x27;énergie éolienne">1</li><li class="on" title="Chapitre 2 · La programmation">2</li></ul><span class="cnt">3 activités</span></a><a class="tile" href="#mission-7"><span class="lbl">Mission 7</span><b>Nourrir les marsonautes</b><ul class="dots" aria-hidden="true"><li class="" title="Chapitre 1 · Nourrir les marsonautes">1</li><li class="on" title="Chapitre 2 · La nutrition des végétaux">2</li><li class="on" title="Chapitre 3 · La reproduction des êtres vivants">3</li></ul><span class="cnt">5 activités</span></a><a class="tile c-pc" href="#mission-8"><span class="lbl">Mission 8</span><b>Défaillance technique</b><ul class="dots" aria-hidden="true"><li class="on" title="Chapitre 1 · L&#x27;énergie et ses conversions : les circuits électriques">1</li></ul><span class="cnt">3 activités</span></a><a class="tile" href="#mission-9"><span class="lbl">Mission 9</span><b>Panne de courant au labo</b><ul class="dots" aria-hidden="true"><li class="on" title="Chapitre 1 · Les dangers de l&#x27;électricité : le court-circuit">1</li><li class="" title="Chapitre 2 · La respiration des animaux">2</li></ul><span class="cnt">1 activité</span></a><a class="tile empty" href="#mission-10"><span class="lbl">Mission 10</span><b>La digestion</b><ul class="dots" aria-hidden="true"><li class="" title="Chapitre 1 · La digestion">1</li></ul><span class="cnt">À venir</span></a><a class="tile empty" href="#mission-11"><span class="lbl">Mission 11</span><b>La circulation sanguine</b><ul class="dots" aria-hidden="true"><li class="" title="Chapitre 1 · La circulation sanguine">1</li></ul><span class="cnt">À venir</span></a><a class="tile empty" href="#mission-12"><span class="lbl">Mission 12</span><b>Les volcans de Mars</b><ul class="dots" aria-hidden="true"><li class="" title="Chapitre 1 · Les volcans de Mars">1</li></ul><span class="cnt">À venir</span></a><a class="tile empty" href="#mission-13"><span class="lbl">Mission 13</span><b>Les signaux lumineux</b><ul class="dots" aria-hidden="true"><li class="" title="Chapitre 1 · Les signaux lumineux">1</li></ul><span class="cnt">À venir</span></a></div><p class="cnt">Pastille pleine : chapitre avec des activités · pointillés : à venir.</p></section>
-<details class="th empty" id="mission-1"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>1</span></span><span class="sumtxt"><h2>Le système solaire · Les voyages dans l&#x27;espace …</h2><span class="cnt">Activités à venir · 4 chapitres</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<div class="plis"><button class="pbtn" id="ouvrir" type="button">Tout déplier</button><button class="pbtn" id="fermer" type="button">Tout replier</button></div>
+<details class="th empty" id="mission-1" data-k="mission-1"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>1</span></span><span class="sumtxt"><h2>Le système solaire · Les voyages dans l&#x27;espace …</h2><span class="cnt">Activités à venir · 4 chapitres</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <ol class="chaps">
 <li id="systeme-solaire" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3>Le système solaire</h3></div>
 <p class="later">Activités à venir</p>
@@ -168,14 +181,14 @@ footer{color:var(--muted);font-size:.8rem;padding:34px 0 calc(30px + env(safe-ar
 </li>
 </ol>
 </div></details>
-<details class="th empty" id="mission-2"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>2</span></span><span class="sumtxt"><h2>Devenir astronaute</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th empty" id="mission-2" data-k="mission-2"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>2</span></span><span class="sumtxt"><h2>Devenir astronaute</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <ol class="chaps">
 <li id="devenir-astronaute" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3>Devenir astronaute</h3></div>
 <p class="later">Activités à venir</p>
 </li>
 </ol>
 </div></details>
-<details class="th empty" id="mission-3"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>3</span></span><span class="sumtxt"><h2>Le corps humain en impesanteur · Le mouvement et sa commande</h2><span class="cnt">Activités à venir · 2 chapitres</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th empty" id="mission-3" data-k="mission-3"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>3</span></span><span class="sumtxt"><h2>Le corps humain en impesanteur · Le mouvement et sa commande</h2><span class="cnt">Activités à venir · 2 chapitres</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <ol class="chaps">
 <li id="impesanteur" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3>Le corps humain en impesanteur</h3></div>
 <p class="later">Activités à venir</p>
@@ -185,124 +198,124 @@ footer{color:var(--muted);font-size:.8rem;padding:34px 0 calc(30px + env(safe-ar
 </li>
 </ol>
 </div></details>
-<details class="th" id="mission-4" open><summary><span class="num" aria-hidden="true"><small>Mission</small><span>4</span></span><span class="sumtxt"><h2>Charger la fusée</h2><span class="cnt">5 activités · 3 chapitres sur 4</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th" id="mission-4" data-k="mission-4"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>4</span></span><span class="sumtxt"><h2>Charger la fusée</h2><span class="cnt">5 activités · 3 chapitres sur 4</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <a class="thlink" href="mission-4/">Page du mission →</a>
 <div class="chap"><h3>Pour toute la mission</h3><div class="grid">
 <a class="card" href="mission-4/revision-mission-4.html"><span class="tag">Révision</span><h4>Mission 4 : l&#x27;entraînement de l&#x27;équipage (révision)</h4><p>Particules d&#x27;eau animées, quatre scènes de changements d&#x27;état, balance et bouteille au congélateur, TP virtuel de solidification en temps réel, graphique à construire, microscope, boîte de Petri, bouclier anti-microbes et enquête du pique-nique. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a>
 </div></div>
 <ol class="chaps">
-<li id="micro-organismes" class=""><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 2 activités</span><h3>Les micro-organismes</h3></div>
+<li id="micro-organismes"><details class="ch" data-k="micro-organismes"><summary><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 2 activités</span><h3>Les micro-organismes</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-4/micro-organismes/echiquier-bacteries.html"><span class="tag">Défi</span><h4>Un repas, des bactéries… et des maths</h4><p>Le défi de l&#x27;échiquier : la multiplication des bactéries en animation.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-4/micro-organismes/bacteria-chessboard.html" hreflang="en"><span class="tag">English · DNL</span><h4 lang="en">A meal, some bacteria… and maths</h4><p>Version anglaise du défi de l&#x27;échiquier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-4/micro-organismes/">Page du chapitre →</a>
+<a class="clink" href="mission-4/micro-organismes/">Page du chapitre →</a></details>
 </li>
-<li id="masse-volume" class=""><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 1 activité</span><h3><span class="disc ">PC</span>Masse et volume</h3></div>
+<li id="masse-volume"><details class="ch" data-k="masse-volume"><summary><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 1 activité</span><h3><span class="disc ">PC</span>Masse et volume</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-4/masse-volume/masse-et-volume.html"><span class="tag">Labo · exercices animés</span><h4>⚡ Le labo de mesure : masse et volume</h4><p>Les 15 exercices de la feuille en expériences : seringue, éprouvettes à la loupe, déplacement d&#x27;eau, balance et tare, défi chrono, tableau de conversion, lingots, huile et glaçons, roche qui éclate. Version guidée ou experte.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-4/masse-volume/">Page du chapitre →</a>
+<a class="clink" href="mission-4/masse-volume/">Page du chapitre →</a></details>
 </li>
-<li id="changements-etat" class=""><span class="cnum" aria-hidden="true">3</span><div class="chead"><span class="lbl">Chapitre 3 · 1 activité</span><h3><span class="disc ">PC</span>Les changements d&#x27;état</h3></div>
+<li id="changements-etat"><details class="ch" data-k="changements-etat"><summary><span class="cnum" aria-hidden="true">3</span><div class="chead"><span class="lbl">Chapitre 3 · 1 activité</span><h3><span class="disc ">PC</span>Les changements d&#x27;état</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-4/changements-etat/ebullition-eau.html"><span class="tag">TP virtuel</span><h4>Quand l&#x27;eau se met à bouillir</h4><p>TP 3 : chauffer l&#x27;eau, relever la température, tracer et interpréter la courbe.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-4/changements-etat/">Page du chapitre →</a>
+<a class="clink" href="mission-4/changements-etat/">Page du chapitre →</a></details>
 </li>
 <li id="microbes-sante" class="vide"><span class="cnum" aria-hidden="true">4</span><div class="chead"><span class="lbl">Chapitre 4</span><h3>Les micro-organismes et la santé</h3></div>
 <p class="later">Activités à venir</p>
 </li>
 </ol>
 </div></details>
-<details class="th" id="mission-5" open><summary><span class="num" aria-hidden="true"><small>Mission</small><span>5</span></span><span class="sumtxt"><h2>Le décollage · Le mouvement …</h2><span class="cnt">7 activités · 3 chapitres sur 4</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th" id="mission-5" data-k="mission-5"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>5</span></span><span class="sumtxt"><h2>Le décollage · Le mouvement …</h2><span class="cnt">7 activités · 3 chapitres sur 4</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <a class="thlink" href="mission-5/">Page du mission →</a>
 <div class="chap"><h3>Pour toute la mission</h3><div class="grid">
 <a class="card" href="mission-5/revision-mission-5.html"><span class="tag">Révision</span><h4>Mission 5 : la check-list avant le décollage (révision)</h4><p>Centrifugeuse, prélèvements de sang, schéma des échanges sang-cerveau, décollage vu depuis le sol ou depuis le siège, radar du rover, traces de mobiles, retour de la capsule, rover et fusée en technologie, phases de la Lune. Code de lancement à trouver et fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a>
 </div></div>
 <ol class="chaps">
-<li id="decollage" class=""><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 1 activité</span><h3>Le décollage</h3></div>
+<li id="decollage"><details class="ch" data-k="decollage"><summary><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 1 activité</span><h3>Le décollage</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-5/decollage/decollage-corps-humain.html"><span class="tag">Mission Mars</span><h4>Le décollage et le corps humain</h4><p>Quels effets une forte accélération a-t-elle sur le corps des astronautes ?</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-5/decollage/">Page du chapitre →</a>
+<a class="clink" href="mission-5/decollage/">Page du chapitre →</a></details>
 </li>
-<li id="mouvement" class=""><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 3 activités</span><h3><span class="disc ">PC</span>Le mouvement</h3></div>
+<li id="mouvement"><details class="ch" data-k="mouvement"><summary><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 3 activités</span><h3><span class="disc ">PC</span>Le mouvement</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-5/mouvement/vitesses-mouvements.html"><span class="tag">Activités 2 et 3</span><h4>Vitesses et mouvements</h4><p>Relier des vitesses, piloter un rover, lire le vol d&#x27;une fusée : accéléré, uniforme ou ralenti ?</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-5/mouvement/construire-une-fusee.html"><span class="tag">Activité 4 · Technologie</span><h4>Construire une fusée</h4><p>Légender une fusée, relier fonctions et solutions techniques, puis tester ses fusées à l&#x27;atelier de lancement.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-5/mouvement/building-a-rocket-dnl.html"><span class="tag">Activité 4 · DNL anglais</span><h4>Building a rocket (Science in English)</h4><p>Version DNL anglais de l&#x27;activité 4 : mots-clés avec prononciation, légende d&#x27;une fusée, fonctions et solutions techniques, atelier de lancement, glossaire de mission.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-5/mouvement/">Page du chapitre →</a>
+<a class="clink" href="mission-5/mouvement/">Page du chapitre →</a></details>
 </li>
-<li id="soleil-terre-lune" class=""><span class="cnum" aria-hidden="true">3</span><div class="chead"><span class="lbl">Chapitre 3 · 2 activités</span><h3>Signaux lumineux : le système Soleil-Terre-Lune</h3></div>
+<li id="soleil-terre-lune"><details class="ch" data-k="soleil-terre-lune"><summary><span class="cnum" aria-hidden="true">3</span><div class="chead"><span class="lbl">Chapitre 3 · 2 activités</span><h3>Signaux lumineux : le système Soleil-Terre-Lune</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-5/soleil-terre-lune/phases-de-la-lune.html"><span class="tag">Activité 5 · Physique-chimie</span><h4>Pourquoi la Lune change-t-elle d&#x27;apparence ?</h4><p>Le trajet de la lumière, un simulateur de lunaison, le schéma Soleil-Terre-Lune à compléter et la vue depuis l&#x27;espace. Deux versions : guidée ou experte. Bilan à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-5/soleil-terre-lune/phases-of-the-moon-dnl.html"><span class="tag">Activité 5 · DNL anglais</span><h4>Why does the Moon look different every night? (Science in English)</h4><p>Version DNL anglais de l&#x27;activité 5 : labo de la lumière, simulateur de lunaison, vue depuis l&#x27;espace, glossaire de mission. Deux versions : guidée ou experte (cadres de phrase).</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-5/soleil-terre-lune/">Page du chapitre →</a>
+<a class="clink" href="mission-5/soleil-terre-lune/">Page du chapitre →</a></details>
 </li>
 <li id="energie" class="vide"><span class="cnum" aria-hidden="true">4</span><div class="chead"><span class="lbl">Chapitre 4</span><h3>Les sources et conversions d&#x27;énergie</h3></div>
 <p class="later">Activités à venir</p>
 </li>
 </ol>
 </div></details>
-<details class="th" id="mission-6" open><summary><span class="num" aria-hidden="true"><small>Mission</small><span>6</span></span><span class="sumtxt"><h2>Tempête de sable</h2><span class="cnt">3 activités · 2 chapitres sur 2</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th" id="mission-6" data-k="mission-6"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>6</span></span><span class="sumtxt"><h2>Tempête de sable</h2><span class="cnt">3 activités · 2 chapitres sur 2</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <a class="thlink" href="mission-6/">Page du mission →</a>
 <ol class="chaps">
-<li id="energie-eolienne" class=""><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 1 activité</span><h3><span class="disc ">PC</span>L&#x27;énergie éolienne</h3></div>
+<li id="energie-eolienne"><details class="ch" data-k="energie-eolienne"><summary><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 1 activité</span><h3><span class="disc ">PC</span>L&#x27;énergie éolienne</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-6/energie-eolienne/eolienne-sur-mars.html"><span class="tag">Activité 1</span><h4>Peut-on utiliser l&#x27;énergie éolienne sur Mars ?</h4><p>Soufflerie, double échelle m/s ↔ km/h, la même éolienne sur Terre et sur Mars, puis le paragraphe argumenté (j&#x27;observe que, or, donc). Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-6/energie-eolienne/">Page du chapitre →</a>
+<a class="clink" href="mission-6/energie-eolienne/">Page du chapitre →</a></details>
 </li>
-<li id="programmation" class=""><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 2 activités</span><h3><span class="disc techno">Techno</span>La programmation</h3></div>
+<li id="programmation"><details class="ch" data-k="programmation"><summary><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 2 activités</span><h3><span class="disc techno">Techno</span>La programmation</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-6/programmation/decouvrir-thymio.html"><span class="tag">Activité 2</span><h4>Découvrir la programmation avec le robot Thymio</h4><p>Les pièces du robot sous quatre angles, capteurs et actionneurs, instructions SI… ALORS…, les modes rouge, violet, vert et jaune à décoder, puis le robot nettoyeur à programmer jusqu&#x27;aux panneaux solaires. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-6/programmation/programmer-thymio.html"><span class="tag">Activité 3</span><h4>Créer son programme avec le robot Thymio</h4><p>Un Thymio virtuel et un éditeur de blocs « lorsque… alors… » : lire les programmes préenregistrés, réussir les cinq défis de la fiche validés par un robot-testeur, puis faire traverser seul le labyrinthe au robot jusqu&#x27;aux panneaux solaires. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-6/programmation/">Page du chapitre →</a>
+<a class="clink" href="mission-6/programmation/">Page du chapitre →</a></details>
 </li>
 </ol>
 </div></details>
-<details class="th" id="mission-7" open><summary><span class="num" aria-hidden="true"><small>Mission</small><span>7</span></span><span class="sumtxt"><h2>Nourrir les marsonautes</h2><span class="cnt">5 activités · 2 chapitres sur 3</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th" id="mission-7" data-k="mission-7"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>7</span></span><span class="sumtxt"><h2>Nourrir les marsonautes</h2><span class="cnt">5 activités · 2 chapitres sur 3</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <a class="thlink" href="mission-7/">Page du mission →</a>
 <ol class="chaps">
 <li id="nourrir-marsonautes" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3>Nourrir les marsonautes</h3></div>
 <p class="later">Activités à venir</p>
 </li>
-<li id="nutrition-vegetaux" class=""><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 2 activités</span><h3>La nutrition des végétaux</h3></div>
+<li id="nutrition-vegetaux"><details class="ch" data-k="nutrition-vegetaux"><summary><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 2 activités</span><h3>La nutrition des végétaux</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-7/nutrition-vegetaux/glucose-lumiere.html"><span class="tag">Activité 1</span><h4>Les végétaux fabriquent-ils du glucose à la lumière ?</h4><p>Une plante à la lumière et à l&#x27;obscurité, des perles de glucose qui forment l&#x27;amidon, trois tubes d&#x27;eau iodée, le TP virtuel de la feuille au cache noir et un protocole à critiquer, puis le raisonnement dans un ordre judicieux. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-7/nutrition-vegetaux/trajet-amidon.html"><span class="tag">Activité 2</span><h4>Le trajet de l&#x27;amidon dans la plante</h4><p>Un plant de pomme de terre à l&#x27;eau iodée, trois pots dans la serre (feuilles, sans feuilles, obscurité), deux sèves à prélever et analyser, un céleri dans l&#x27;eau colorée, le schéma des deux sèves à colorier et le voyage de l&#x27;amidon jusqu&#x27;au tubercule, puis le raisonnement. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-7/nutrition-vegetaux/">Page du chapitre →</a>
+<a class="clink" href="mission-7/nutrition-vegetaux/">Page du chapitre →</a></details>
 </li>
-<li id="reproduction" class=""><span class="cnum" aria-hidden="true">3</span><div class="chead"><span class="lbl">Chapitre 3 · 3 activités</span><h3>La reproduction des êtres vivants</h3></div>
+<li id="reproduction"><details class="ch" data-k="reproduction"><summary><span class="cnum" aria-hidden="true">3</span><div class="chead"><span class="lbl">Chapitre 3 · 3 activités</span><h3>La reproduction des êtres vivants</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-7/reproduction/reproduction-plantes.html"><span class="tag">Activité 3</span><h4>Comment les végétaux se reproduisent-ils ?</h4><p>Le plant de pomme de terre à la loupe (appareils végétatif et reproducteur), le cycle de la pomme de terre à remettre dans l&#x27;ordre, la fleur de la pollinisation au fruit, la course graine contre tubercule dans la serre martienne et des graines à faire germer sur Mars. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-7/reproduction/cycle-mouche.html"><span class="tag">Activité 4</span><h4>Comment la mouche se reproduit-elle et se développe-t-elle ?</h4><p>Les quatre stades de la mouche à la loupe, le cycle de la fiche à compléter (reproduction et métamorphose), deux semaines dans l&#x27;élevage de la base, l&#x27;expérience de Redi (d&#x27;où viennent les asticots ?) et la fécondation dans l&#x27;eau ou dans l&#x27;air (accouplement, fécondation interne). Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-7/reproduction/reproduction-poule.html"><span class="tag">Activité 5</span><h4>Comment s&#x27;effectue la fécondation en milieu aérien ?</h4><p>L&#x27;appareil reproducteur de la poule et du coq à la loupe, le voyage de l&#x27;ovule jusqu&#x27;à la ponte (étapes 1 à 4 de la formation de l&#x27;œuf), le bon moment pour la fécondation, le mystère du poulailler sans coq (mirage des œufs), 21 jours dans la couveuse et la comparaison avec la chienne (ovipares, vivipares). Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-7/reproduction/">Page du chapitre →</a>
+<a class="clink" href="mission-7/reproduction/">Page du chapitre →</a></details>
 </li>
 </ol>
 </div></details>
-<details class="th c-pc" id="mission-8" open><summary><span class="num" aria-hidden="true"><small>Mission</small><span>8</span></span><span class="sumtxt"><h2>Défaillance technique</h2><span class="cnt">3 activités · 1 chapitre sur 1</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th c-pc" id="mission-8" data-k="mission-8"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>8</span></span><span class="sumtxt"><h2>Défaillance technique</h2><span class="cnt">3 activités · 1 chapitre sur 1</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <a class="thlink" href="mission-8/">Page du mission →</a>
 <ol class="chaps">
-<li id="circuits-electriques" class=""><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 3 activités</span><h3>L&#x27;énergie et ses conversions : les circuits électriques</h3></div>
+<li id="circuits-electriques"><details class="ch" data-k="circuits-electriques"><summary><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 3 activités</span><h3>L&#x27;énergie et ses conversions : les circuits électriques</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-8/circuits-electriques/circuit-electrique-simple.html"><span class="tag">Activité 1 · Physique-chimie · avec le vrai matériel</span><h4>Comment construire et schématiser un circuit électrique ?</h4><p>Le matériel à la loupe, le montage en vrai avec un carnet de manipulation, un banc virtuel pour vérifier (interrupteur, fil retiré, court-circuit), le memory des symboles normalisés, deux schémas à construire et quatre modules en panne à dépanner. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-8/circuits-electriques/sens-du-courant.html"><span class="tag">Activités 2 et 3 · Physique-chimie · avec le vrai matériel</span><h4>Le courant électrique a-t-il un sens ?</h4><p>Un moteur à hélice puis une DEL, en vrai avec un carnet de manipulation et sur un banc virtuel où l&#x27;on retourne la pile ; hypothèse sur le sens du courant, DEL passante ou non passante, flèches de courant sur deux schémas, le voyant du tableau de bord. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="mission-8/circuits-electriques/serie-derivation.html"><span class="tag">Activités 4 et 5 · Physique-chimie · avec le vrai matériel</span><h4>Comment brancher deux lampes : en série ou en dérivation ?</h4><p>Le schéma à construire (puis à tester sous tension), deux lampes en vrai avec un carnet de manipulation, un banc virtuel qui calcule l&#x27;éclat des lampes et où l&#x27;on dévisse une lampe, le défi du circuit en dérivation, les boucles à compter et l&#x27;éclairage du couloir du module. Deux versions : guidée ou experte. Fiche mémo et schéma bilan à recopier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-8/circuits-electriques/">Page du chapitre →</a>
+<a class="clink" href="mission-8/circuits-electriques/">Page du chapitre →</a></details>
 </li>
 </ol>
 </div></details>
-<details class="th" id="mission-9" open><summary><span class="num" aria-hidden="true"><small>Mission</small><span>9</span></span><span class="sumtxt"><h2>Panne de courant au labo</h2><span class="cnt">1 activité · 1 chapitre sur 2</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th" id="mission-9" data-k="mission-9" open><summary><span class="num" aria-hidden="true"><small>Mission</small><span>9</span></span><span class="sumtxt"><h2>Panne de courant au labo</h2><span class="cnt">1 activité · 1 chapitre sur 2</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <a class="thlink" href="mission-9/">Page du mission →</a>
 <ol class="chaps">
-<li id="court-circuit" class=""><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 1 activité</span><h3>Les dangers de l&#x27;électricité : le court-circuit</h3></div>
+<li id="court-circuit"><details class="ch" data-k="court-circuit" open><summary><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1 · 1 activité</span><h3>Les dangers de l&#x27;électricité : le court-circuit<span class="encours">En cours</span></h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="mission-9/court-circuit/court-circuit.html"><span class="tag">Activité 1 · Physique-chimie · avec le vrai matériel</span><h4>Qu&#x27;est-ce qu&#x27;un court-circuit, et pourquoi est-il dangereux ?</h4><p>Une lampe court-circuitée en vrai avec un carnet de manipulation, un banc virtuel avec jauge d&#x27;intensité, le schéma à construire, l&#x27;expérience du professeur avec la laine d&#x27;acier, l&#x27;enquête sur la panne du labo et les bons réflexes de sécurité. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="mission-9/court-circuit/">Page du chapitre →</a>
+<a class="clink" href="mission-9/court-circuit/">Page du chapitre →</a></details>
 </li>
 <li id="respiration" class="vide"><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2</span><h3>La respiration des animaux</h3></div>
 <p class="later">Activités à venir</p>
 </li>
 </ol>
 </div></details>
-<details class="th empty" id="mission-10"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>10</span></span><span class="sumtxt"><h2>La digestion</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th empty" id="mission-10" data-k="mission-10"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>10</span></span><span class="sumtxt"><h2>La digestion</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <ol class="chaps">
 <li id="digestion" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3>La digestion</h3></div>
 <p class="later">Activités à venir</p>
 </li>
 </ol>
 </div></details>
-<details class="th empty" id="mission-11"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>11</span></span><span class="sumtxt"><h2>La circulation sanguine</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th empty" id="mission-11" data-k="mission-11"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>11</span></span><span class="sumtxt"><h2>La circulation sanguine</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <ol class="chaps">
 <li id="circulation" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3>La circulation sanguine</h3></div>
 <p class="later">Activités à venir</p>
 </li>
 </ol>
 </div></details>
-<details class="th empty" id="mission-12"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>12</span></span><span class="sumtxt"><h2>Les volcans de Mars</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th empty" id="mission-12" data-k="mission-12"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>12</span></span><span class="sumtxt"><h2>Les volcans de Mars</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <ol class="chaps">
 <li id="volcans-mars" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3>Les volcans de Mars</h3></div>
 <p class="later">Activités à venir</p>
 </li>
 </ol>
 </div></details>
-<details class="th empty" id="mission-13"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>13</span></span><span class="sumtxt"><h2>Les signaux lumineux</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
+<details class="th empty" id="mission-13" data-k="mission-13"><summary><span class="num" aria-hidden="true"><small>Mission</small><span>13</span></span><span class="sumtxt"><h2>Les signaux lumineux</h2><span class="cnt">Activités à venir · 1 chapitre</span></span><span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">
 <ol class="chaps">
 <li id="signaux-lumineux" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3><span class="disc ">PC</span>Les signaux lumineux</h3></div>
 <p class="later">Activités à venir</p>
@@ -326,8 +339,22 @@ footer{color:var(--muted);font-size:.8rem;padding:34px 0 calc(30px + env(safe-ar
     var fail=function(){msg.textContent="Lien de cette page : "+u;};
     try{navigator.clipboard.writeText(u).then(done,fail);}catch(e){fail();}
   };
+  /* sections repliables : état mémorisé par page, remis à zéro quand le chapitre en cours change */
+  var PK="portail-svt-plis-v1",pg=document.body.getAttribute("data-page")||location.pathname,cur=document.body.getAttribute("data-en-cours")||"",plis={};
+  try{var all=JSON.parse(localStorage.getItem(PK)||"{}");if(all[pg]&&all[pg].cur===cur)plis=all[pg].etat||{};}catch(e){}
+  function savePlis(){try{var all=JSON.parse(localStorage.getItem(PK)||"{}");all[pg]={cur:cur,etat:plis};localStorage.setItem(PK,JSON.stringify(all));}catch(e){}}
+  var ds=document.querySelectorAll("details[data-k]");
+  for(var i=0;i<ds.length;i++){(function(d){var k=d.getAttribute("data-k");
+    if(Object.prototype.hasOwnProperty.call(plis,k))d.open=!!plis[k];
+    d.addEventListener("toggle",function(){plis[k]=d.open;savePlis();});})(ds[i]);}
+  function setAll(v){for(var i=0;i<ds.length;i++){if(!ds[i].classList.contains("empty"))ds[i].open=v;}}
+  var bo=document.getElementById("ouvrir"),bf=document.getElementById("fermer");
+  if(bo)bo.onclick=function(){setAll(true);};
+  if(bf)bf.onclick=function(){setAll(false);};
   function openHash(){try{var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;
-    var d=el.tagName==="DETAILS"?el:el.closest("details");if(d&&!d.open)d.open=true;}catch(e){}}
+    var inner=el.tagName==="LI"?el.querySelector("details.ch"):null;if(inner)inner.open=true;
+    for(var d=el;d;d=d.parentElement){if(d.tagName==="DETAILS"&&!d.open)d.open=true;}
+    el.scrollIntoView();}catch(e){}}
   window.addEventListener("hashchange",openHash);openHash();
   applyFs();
 })();

@@ -103,7 +103,7 @@ details.th.empty .num{background:transparent;border:2px dashed var(--line);color
 .sumtxt h2{font-size:1.2rem;color:var(--ink)}
 .sumtxt .cnt{display:block;margin-top:3px}
 .chev{flex:0 0 auto;font-size:1.3rem;color:var(--c);transition:transform .2s}
-details.th[open] .chev{transform:rotate(180deg)}
+details.th[open]>summary .chev{transform:rotate(180deg)}
 details.th.empty .chev{color:var(--muted)}
 .thbody{padding:6px 16px 18px}
 .thlink{display:inline-block;font-size:.85rem;font-weight:700;color:var(--c);padding:12px 0 4px}
@@ -123,6 +123,18 @@ li.vide .chead h3{color:var(--muted);font-weight:600}
 .disc.svt{background:var(--svt)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .disc{color:#0b171b}:root:not([data-theme="light"]) .disc.techno{background:#f0a35c}}
 .later{font-size:.82rem;color:var(--muted);margin:2px 0 0}
+/* chapitre repliable */
+details.ch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 10px 4px 0;border-radius:12px}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary .chead{flex:1;min-width:0}
+details.ch>summary .chev{font-size:1.15rem}
+details.ch[open]>summary .chev{transform:rotate(180deg)}
+.etat{font-family:var(--f-body);font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap}
+details.ch[open] .etat-f,details.ch:not([open]) .etat-o{display:none}
+.encours{font-family:var(--f-body);font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:var(--focus);color:#1a1a1a}
+@media (hover:hover){details.ch>summary:hover{background:var(--cs)}}
+.plis{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pbtn{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--c);background:var(--surface);color:var(--c);font:700 .85rem var(--f-body);cursor:pointer}
 .clink{display:inline-block;font-size:.82rem;font-weight:700;color:var(--c);padding:10px 0 0}
 .year{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:12px 16px;margin-top:18px}
 .year h2{font-size:1.05rem;margin-bottom:4px}
@@ -133,7 +145,7 @@ li.vide .chead h3{color:var(--muted);font-weight:600}
 footer{color:var(--muted);font-size:.8rem;padding:34px 0 calc(30px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
-<body class="c-eist">
+<body class="c-eist" data-page="5e/mission-7" data-en-cours="reproduction">
 <header class="top">
   <div class="wrap">
     <div class="brand">
@@ -150,17 +162,17 @@ footer{color:var(--muted);font-size:.8rem;padding:34px 0 calc(30px + env(safe-ar
 </header>
 <main class="wrap">
 <p class="msg" id="msg" role="status" aria-live="polite"></p>
-<ol class="chaps">
+<div class="plis"><button class="pbtn" id="ouvrir" type="button">Tout déplier</button><button class="pbtn" id="fermer" type="button">Tout replier</button></div><ol class="chaps">
 <li id="nourrir-marsonautes" class="vide"><span class="cnum" aria-hidden="true">1</span><div class="chead"><span class="lbl">Chapitre 1</span><h3>Nourrir les marsonautes</h3></div>
 <p class="later">Activités à venir</p>
 </li>
-<li id="nutrition-vegetaux" class=""><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 2 activités</span><h3>La nutrition des végétaux</h3></div>
+<li id="nutrition-vegetaux"><details class="ch" data-k="nutrition-vegetaux"><summary><span class="cnum" aria-hidden="true">2</span><div class="chead"><span class="lbl">Chapitre 2 · 2 activités</span><h3>La nutrition des végétaux</h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="nutrition-vegetaux/glucose-lumiere.html"><span class="tag">Activité 1</span><h4>Les végétaux fabriquent-ils du glucose à la lumière ?</h4><p>Une plante à la lumière et à l&#x27;obscurité, des perles de glucose qui forment l&#x27;amidon, trois tubes d&#x27;eau iodée, le TP virtuel de la feuille au cache noir et un protocole à critiquer, puis le raisonnement dans un ordre judicieux. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="nutrition-vegetaux/trajet-amidon.html"><span class="tag">Activité 2</span><h4>Le trajet de l&#x27;amidon dans la plante</h4><p>Un plant de pomme de terre à l&#x27;eau iodée, trois pots dans la serre (feuilles, sans feuilles, obscurité), deux sèves à prélever et analyser, un céleri dans l&#x27;eau colorée, le schéma des deux sèves à colorier et le voyage de l&#x27;amidon jusqu&#x27;au tubercule, puis le raisonnement. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="nutrition-vegetaux/">Page du chapitre →</a>
+<a class="clink" href="nutrition-vegetaux/">Page du chapitre →</a></details>
 </li>
-<li id="reproduction" class=""><span class="cnum" aria-hidden="true">3</span><div class="chead"><span class="lbl">Chapitre 3 · 3 activités</span><h3>La reproduction des êtres vivants</h3></div>
+<li id="reproduction"><details class="ch" data-k="reproduction" open><summary><span class="cnum" aria-hidden="true">3</span><div class="chead"><span class="lbl">Chapitre 3 · 3 activités</span><h3>La reproduction des êtres vivants<span class="encours">En cours</span></h3></div><span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span><span class="chev" aria-hidden="true">▾</span></summary>
 <div class="grid"><a class="card" href="reproduction/reproduction-plantes.html"><span class="tag">Activité 3</span><h4>Comment les végétaux se reproduisent-ils ?</h4><p>Le plant de pomme de terre à la loupe (appareils végétatif et reproducteur), le cycle de la pomme de terre à remettre dans l&#x27;ordre, la fleur de la pollinisation au fruit, la course graine contre tubercule dans la serre martienne et des graines à faire germer sur Mars. Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="reproduction/cycle-mouche.html"><span class="tag">Activité 4</span><h4>Comment la mouche se reproduit-elle et se développe-t-elle ?</h4><p>Les quatre stades de la mouche à la loupe, le cycle de la fiche à compléter (reproduction et métamorphose), deux semaines dans l&#x27;élevage de la base, l&#x27;expérience de Redi (d&#x27;où viennent les asticots ?) et la fécondation dans l&#x27;eau ou dans l&#x27;air (accouplement, fécondation interne). Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a><a class="card" href="reproduction/reproduction-poule.html"><span class="tag">Activité 5</span><h4>Comment s&#x27;effectue la fécondation en milieu aérien ?</h4><p>L&#x27;appareil reproducteur de la poule et du coq à la loupe, le voyage de l&#x27;ovule jusqu&#x27;à la ponte (étapes 1 à 4 de la formation de l&#x27;œuf), le bon moment pour la fécondation, le mystère du poulailler sans coq (mirage des œufs), 21 jours dans la couveuse et la comparaison avec la chienne (ovipares, vivipares). Deux versions : guidée ou experte. Fiche mémo à recopier.</p><span class="go">Ouvrir →</span></a></div>
-<a class="clink" href="reproduction/">Page du chapitre →</a>
+<a class="clink" href="reproduction/">Page du chapitre →</a></details>
 </li>
 </ol>
 <footer><p>Aucun compte, aucune collecte de données : la progression reste sur l'appareil de l'élève. Les données simulées sont signalées dans chaque activité.</p><p data-signature><b>Mr Moreira · Vauban Luxembourg</b></p></footer>
@@ -180,8 +192,22 @@ footer{color:var(--muted);font-size:.8rem;padding:34px 0 calc(30px + env(safe-ar
     var fail=function(){msg.textContent="Lien de cette page : "+u;};
     try{navigator.clipboard.writeText(u).then(done,fail);}catch(e){fail();}
   };
+  /* sections repliables : état mémorisé par page, remis à zéro quand le chapitre en cours change */
+  var PK="portail-svt-plis-v1",pg=document.body.getAttribute("data-page")||location.pathname,cur=document.body.getAttribute("data-en-cours")||"",plis={};
+  try{var all=JSON.parse(localStorage.getItem(PK)||"{}");if(all[pg]&&all[pg].cur===cur)plis=all[pg].etat||{};}catch(e){}
+  function savePlis(){try{var all=JSON.parse(localStorage.getItem(PK)||"{}");all[pg]={cur:cur,etat:plis};localStorage.setItem(PK,JSON.stringify(all));}catch(e){}}
+  var ds=document.querySelectorAll("details[data-k]");
+  for(var i=0;i<ds.length;i++){(function(d){var k=d.getAttribute("data-k");
+    if(Object.prototype.hasOwnProperty.call(plis,k))d.open=!!plis[k];
+    d.addEventListener("toggle",function(){plis[k]=d.open;savePlis();});})(ds[i]);}
+  function setAll(v){for(var i=0;i<ds.length;i++){if(!ds[i].classList.contains("empty"))ds[i].open=v;}}
+  var bo=document.getElementById("ouvrir"),bf=document.getElementById("fermer");
+  if(bo)bo.onclick=function(){setAll(true);};
+  if(bf)bf.onclick=function(){setAll(false);};
   function openHash(){try{var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;
-    var d=el.tagName==="DETAILS"?el:el.closest("details");if(d&&!d.open)d.open=true;}catch(e){}}
+    var inner=el.tagName==="LI"?el.querySelector("details.ch"):null;if(inner)inner.open=true;
+    for(var d=el;d;d=d.parentElement){if(d.tagName==="DETAILS"&&!d.open)d.open=true;}
+    el.scrollIntoView();}catch(e){}}
   window.addEventListener("hashchange",openHash);openHash();
   applyFs();
 })();

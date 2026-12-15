@@ -14,6 +14,12 @@ Emplacement d'une activité : <niveau>/[<thème>/[<chapitre>/]]<fichier>.
 Une activité peut aussi pointer vers une app rangée ailleurs sur le site, sans la copier :
 clé « chemin » (chemin depuis la racine du site, par exemple « 2nde/theme-1/metabolisme/tp-elodee.html »).
 Le script s'arrête si un fichier annoncé dans le catalogue est absent.
+
+Sections repliables : sur la page d'un niveau, chaque thème et chaque chapitre (avec activités) se replie.
+Par défaut, seul le chapitre en cours est ouvert (badge « En cours »), dans son thème ouvert.
+Chapitre en cours : clé « en_cours » du niveau (identifiant du chapitre, ex. "en_cours": "ch3-diversite-evolution"),
+sinon le dernier chapitre qui contient des activités. Ce que l'élève ouvre ou ferme est mémorisé sur son appareil
+(localStorage « portail-svt-plis-v1 ») et oublié dès que le chapitre en cours change.
 """
 import html, json, os, sys
 
@@ -123,7 +129,7 @@ details.th.empty .num{background:transparent;border:2px dashed var(--line);color
 .sumtxt h2{font-size:1.2rem;color:var(--ink)}
 .sumtxt .cnt{display:block;margin-top:3px}
 .chev{flex:0 0 auto;font-size:1.3rem;color:var(--c);transition:transform .2s}
-details.th[open] .chev{transform:rotate(180deg)}
+details.th[open]>summary .chev{transform:rotate(180deg)}
 details.th.empty .chev{color:var(--muted)}
 .thbody{padding:6px 16px 18px}
 .thlink{display:inline-block;font-size:.85rem;font-weight:700;color:var(--c);padding:12px 0 4px}
@@ -143,6 +149,18 @@ li.vide .chead h3{color:var(--muted);font-weight:600}
 .disc.svt{background:var(--svt)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .disc{color:#0b171b}:root:not([data-theme="light"]) .disc.techno{background:#f0a35c}}
 .later{font-size:.82rem;color:var(--muted);margin:2px 0 0}
+/* chapitre repliable */
+details.ch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 10px 4px 0;border-radius:12px}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary .chead{flex:1;min-width:0}
+details.ch>summary .chev{font-size:1.15rem}
+details.ch[open]>summary .chev{transform:rotate(180deg)}
+.etat{font-family:var(--f-body);font-size:.7rem;font-weight:700;color:var(--muted);white-space:nowrap}
+details.ch[open] .etat-f,details.ch:not([open]) .etat-o{display:none}
+.encours{font-family:var(--f-body);font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:var(--focus);color:#1a1a1a}
+@media (hover:hover){details.ch>summary:hover{background:var(--cs)}}
+.plis{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pbtn{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--c);background:var(--surface);color:var(--c);font:700 .85rem var(--f-body);cursor:pointer}
 .clink{display:inline-block;font-size:.82rem;font-weight:700;color:var(--c);padding:10px 0 0}
 .year{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:12px 16px;margin-top:18px}
 .year h2{font-size:1.05rem;margin-bottom:4px}
@@ -168,15 +186,29 @@ JS = """
     var fail=function(){msg.textContent="Lien de cette page : "+u;};
     try{navigator.clipboard.writeText(u).then(done,fail);}catch(e){fail();}
   };
+  /* sections repliables : état mémorisé par page, remis à zéro quand le chapitre en cours change */
+  var PK="portail-svt-plis-v1",pg=document.body.getAttribute("data-page")||location.pathname,cur=document.body.getAttribute("data-en-cours")||"",plis={};
+  try{var all=JSON.parse(localStorage.getItem(PK)||"{}");if(all[pg]&&all[pg].cur===cur)plis=all[pg].etat||{};}catch(e){}
+  function savePlis(){try{var all=JSON.parse(localStorage.getItem(PK)||"{}");all[pg]={cur:cur,etat:plis};localStorage.setItem(PK,JSON.stringify(all));}catch(e){}}
+  var ds=document.querySelectorAll("details[data-k]");
+  for(var i=0;i<ds.length;i++){(function(d){var k=d.getAttribute("data-k");
+    if(Object.prototype.hasOwnProperty.call(plis,k))d.open=!!plis[k];
+    d.addEventListener("toggle",function(){plis[k]=d.open;savePlis();});})(ds[i]);}
+  function setAll(v){for(var i=0;i<ds.length;i++){if(!ds[i].classList.contains("empty"))ds[i].open=v;}}
+  var bo=document.getElementById("ouvrir"),bf=document.getElementById("fermer");
+  if(bo)bo.onclick=function(){setAll(true);};
+  if(bf)bf.onclick=function(){setAll(false);};
   function openHash(){try{var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;
-    var d=el.tagName==="DETAILS"?el:el.closest("details");if(d&&!d.open)d.open=true;}catch(e){}}
+    var inner=el.tagName==="LI"?el.querySelector("details.ch"):null;if(inner)inner.open=true;
+    for(var d=el;d;d=d.parentElement){if(d.tagName==="DETAILS"&&!d.open)d.open=true;}
+    el.scrollIntoView();}catch(e){}}
   window.addEventListener("hashchange",openHash);openHash();
   applyFs();
 })();
 """
 
 
-def page(title, desc, depth, couleur, crumbs, kick, h1, body, cache=False):
+def page(title, desc, depth, couleur, crumbs, kick, h1, body, cache=False, plis=None):
     up = "../" * depth
     crumb_html = ""
     if crumbs:
@@ -194,7 +226,7 @@ def page(title, desc, depth, couleur, crumbs, kick, h1, body, cache=False):
 <link rel="icon" href="{FAVICON}">
 <style>{CSS}</style>
 </head>
-<body class="c-{couleur}">
+<body class="c-{couleur}"{plis_attr(plis)}>
 <header class="top">
   <div class="wrap">
     <div class="brand">
@@ -221,6 +253,25 @@ def page(title, desc, depth, couleur, crumbs, kick, h1, body, cache=False):
 
 
 ROBOTS = '\n<meta name="robots" content="noindex, nofollow">'
+
+
+def plis_attr(plis):
+    """plis = (identifiant de page, chapitre en cours) pour la mémoire des sections repliables."""
+    return f' data-page="{E(plis[0])}" data-en-cours="{E(plis[1] or "")}"' if plis else ""
+
+
+def chap_en_cours(n, themes=None):
+    """Chapitre ouvert par défaut : clé « en_cours » du niveau (identifiant de chapitre),
+    sinon le dernier chapitre qui contient des activités (dans l'ordre du catalogue)."""
+    themes = n["themes"] if themes is None else themes
+    ids = [c["id"] for t in themes for c in t["chapitres"] if chap_count(c)]
+    if n.get("en_cours") in ids:
+        return n["en_cours"]
+    return ids[-1] if ids else None
+
+
+BOUTONS_PLIS = ('<div class="plis"><button class="pbtn" id="ouvrir" type="button">Tout déplier</button>'
+                '<button class="pbtn" id="fermer" type="button">Tout replier</button></div>')
 
 
 def card(a, href):
@@ -327,7 +378,7 @@ def theme_tile(n, t):
             + f'<span class="cnt">{cnt}</span></a>')
 
 
-def chapters_list(n, t, rel_theme, depth):
+def chapters_list(n, t, rel_theme, depth, cur=None):
     mot = n.get("mot_chapitre", "Chapitre")
     out = ['<ol class="chaps">']
     for c in t["chapitres"]:
@@ -335,20 +386,28 @@ def chapters_list(n, t, rel_theme, depth):
         k = chap_count(c)
         lab = f"{num}" if "." in num else f"{mot} {num}"
         rc = f'{rel_theme}{c["id"]}/'
-        out.append(f'<li id="{c["id"]}" class="{"" if k else "vide"}"><span class="cnum" aria-hidden="true">{E(num)}</span>'
-                   f'<div class="chead"><span class="lbl">{E(lab)}{" · " + plural(k, "activité") if k else ""}</span>'
-                   f'<h3>{disc_html(disc)}{E(nom)}</h3></div>')
         if k:
+            ec = c["id"] == cur
+            badge = '<span class="encours">En cours</span>' if ec else ""
+            out.append(f'<li id="{c["id"]}"><details class="ch" data-k="{c["id"]}"{" open" if ec else ""}><summary>'
+                       f'<span class="cnum" aria-hidden="true">{E(num)}</span>'
+                       f'<div class="chead"><span class="lbl">{E(lab)} · {plural(k, "activité")}</span>'
+                       f'<h3>{disc_html(disc)}{E(nom)}{badge}</h3></div>'
+                       f'<span class="etat" aria-hidden="true"><span class="etat-o">Replier</span><span class="etat-f">Voir</span></span>'
+                       f'<span class="chev" aria-hidden="true">▾</span></summary>')
             out.append('<div class="grid">' + "".join(card(a, href(a, f'{rc}{a.get("fichier", "")}', depth)) for a in c["activites"]) + "</div>")
-            out.append(f'<a class="clink" href="{rc}">Page du chapitre →</a>')
+            out.append(f'<a class="clink" href="{rc}">Page du chapitre →</a></details>')
         else:
+            out.append(f'<li id="{c["id"]}" class="vide"><span class="cnum" aria-hidden="true">{E(num)}</span>'
+                       f'<div class="chead"><span class="lbl">{E(lab)}</span>'
+                       f'<h3>{disc_html(disc)}{E(nom)}</h3></div>')
             out.append('<p class="later">Activités à venir</p>')
         out.append("</li>")
     out.append("</ol>")
     return "\n".join(out)
 
 
-def theme_inner(n, t, rel_theme, depth):
+def theme_inner(n, t, rel_theme, depth, cur=None):
     out = []
     if t.get("activites"):
         mot = theme_label(n, t)[0]
@@ -356,11 +415,11 @@ def theme_inner(n, t, rel_theme, depth):
         out += [card(a, href(a, f'{rel_theme}{a.get("fichier", "")}', depth)) for a in t["activites"]]
         out.append("</div></div>")
     if t["chapitres"]:
-        out.append(chapters_list(n, t, rel_theme, depth))
+        out.append(chapters_list(n, t, rel_theme, depth, cur))
     return "\n".join(out)
 
 
-def theme_block(n, t, rel_theme, depth=1):
+def theme_block(n, t, rel_theme, depth=1, cur=None):
     """Section repliable d'un thème sur la page du niveau."""
     mot, num, nom = theme_label(n, t)
     k = theme_count(t)
@@ -370,13 +429,15 @@ def theme_block(n, t, rel_theme, depth=1):
         cnt = plural(k, "activité") + (f" · {pleins} chapitre{'s' if pleins > 1 else ''} sur {len(t['chapitres'])}" if t["chapitres"] else "")
     else:
         cnt = "Activités à venir" + (f" · {plural(len(t['chapitres']), 'chapitre')}" if t["chapitres"] else "")
-    out = [f'<details class="th{tc}{"" if k else " empty"}" id="{t["id"]}"{" open" if k else ""}>'
+    # ouvert par défaut : le thème du chapitre en cours (ou tous les thèmes remplis s'il n'y a aucun chapitre en cours)
+    ouvert = k and (cur is None or any(c["id"] == cur for c in t["chapitres"]))
+    out = [f'<details class="th{tc}{"" if k else " empty"}" id="{t["id"]}" data-k="{t["id"]}"{" open" if ouvert else ""}>'
            f'<summary><span class="num" aria-hidden="true"><small>{E(mot)}</small><span>{E(num)}</span></span>'
            f'<span class="sumtxt"><h2>{E(nom or mot + " " + num)}</h2><span class="cnt">{cnt}</span></span>'
            f'<span class="chev" aria-hidden="true">▾</span></summary><div class="thbody">']
     if k:
         out.append(f'<a class="thlink" href="{rel_theme}">Page du {E(mot.lower())} →</a>')
-    out.append(theme_inner(n, t, rel_theme, depth))
+    out.append(theme_inner(n, t, rel_theme, depth, cur))
     out.append("</div></details>")
     return "\n".join(out)
 
@@ -470,12 +531,16 @@ def main():
             body.append(f'<section class="theme"><div class="thead"><h2>Sommaire · {E(" / ".join(m + "s" for m in mots))} et chapitres</h2></div>'
                         f'<div class="toc">{"".join(theme_tile(n, t) for t in n["themes"])}</div>'
                         '<p class="cnt">Pastille pleine : chapitre avec des activités · pointillés : à venir.</p></section>')
-            body += [theme_block(n, t, f'{t["id"]}/') for t in n["themes"]]
+            cur = chap_en_cours(n)
+            if pleins:
+                body.append(BOUTONS_PLIS)
+            body += [theme_block(n, t, f'{t["id"]}/', 1, cur) for t in n["themes"]]
         if not pleins and not n.get("transversal"):
             body.insert(0, '<div class="box soon"><span class="ic" aria-hidden="true">🗓️</span><div><b>Les activités arrivent bientôt.</b></div></div>')
         cache = bool(n.get("cache"))
         written.append(write(f"{lid}/index.html", page(n["titre"], n["sous"], 1, col, [(home, "../")],
-                                                        n["sous"], n["titre"], "\n".join(body), cache)))
+                                                        n["sous"], n["titre"], "\n".join(body), cache,
+                                                        (lid, chap_en_cours(n)))))
 
         # ---------- thèmes et chapitres ----------
         court = n.get("court", n["titre"])
@@ -483,10 +548,12 @@ def main():
             tdir = f'{lid}/{t["id"]}'
             mot, num, nom = theme_label(n, t)
             tcol = t.get("couleur", col)
+            tcur = chap_en_cours(n, [t])
             written.append(write(f"{tdir}/index.html", page(f'{theme_title(n, t)} · {court}', n["sous"], 2, tcol,
                                                              [(home, "../../"), (court, "../")],
                                                              f'{court} · {mot} {num}', nom or f"{mot} {num}",
-                                                             theme_inner(n, t, "", 2), cache)))
+                                                             (BOUTONS_PLIS if len([c for c in t["chapitres"] if chap_count(c)]) > 1 else "")
+                                                             + theme_inner(n, t, "", 2, tcur), cache, (tdir, tcur))))
             ouverts = [c for c in t["chapitres"] if chap_count(c)]
             for i, c in enumerate(ouverts):
                 cdir = f'{tdir}/{c["id"]}'
