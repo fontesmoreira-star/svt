@@ -35,9 +35,11 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 <!-- plan:debut (généré par outils/generer_pages.py, ne pas modifier à la main) -->
 ## Plan du site
 
-### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 25 activités
+### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 27 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 5e](https://fontesmoreira-star.github.io/svt/5e/automatismes.html)
+- 📌 **Toute l'année** · [Seul sur Mars : vrai ou pas vrai ?](https://fontesmoreira-star.github.io/svt/5e/seul-sur-mars-fiche-1.html)
+- 📌 **Toute l'année** · [Seul sur Mars : le retour](https://fontesmoreira-star.github.io/svt/5e/seul-sur-mars-fiche-2.html)
 - ▫️ **Mission 1 · Le système solaire · Les voyages dans l'espace …** · à venir
   - ▫️ Chapitre 1 · Le système solaire · à venir
   - ▫️ Chapitre 2 · Les voyages dans l'espace · à venir
