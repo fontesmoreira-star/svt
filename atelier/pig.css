@@ -1,0 +1,11 @@
+/* ---------- 5e EIST · Mission 9 · Activités 2 et 3 · Les végétaux jaunis (complète lune.css et chloro.css) ---------- */
+.bst{font-weight:700;margin:.5rem 0;min-height:1.4em}
+.hl{font-weight:800;margin:.6rem 0 .3rem}
+[data-leaf][aria-pressed="true"],[data-lame][aria-pressed="true"],[data-obj][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+[data-lame],[data-st]{white-space:normal;line-height:1.2;text-align:left}
+.pbar{display:inline-block;vertical-align:middle;width:min(7rem,30vw);height:14px;border-radius:7px;background:var(--surface-2);border:1.5px solid var(--line);overflow:hidden}
+.pbar i{display:block;height:100%}
+.resf svg,.bilfig svg{max-width:26rem}
+.bilfig{background:#fff;border-radius:12px;padding:.3rem;max-width:22rem}
+.mfig svg{max-width:36rem;margin:0 auto}
+input[type=range]{accent-color:var(--accent)}

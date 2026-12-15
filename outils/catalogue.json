@@ -341,6 +341,18 @@
        ]
       },
       {
+       "id": "vegetaux-jaunis",
+       "titre": "Dégât n°1 : les végétaux jaunis",
+       "activites": [
+        {
+         "fichier": "vegetaux-jaunis.html",
+         "tag": "Activités 2 et 3",
+         "titre": "Pourquoi les végétaux du labo ont-ils jauni ?",
+         "desc": "La chromatographie d'une feuille verte et d'une feuille jaunie (protocole de la fiche, dépôt qui trempe à éviter), la serre de la base pendant la panne (bac éclairé témoin, pigments jour après jour), puis une feuille d'élodée au microscope virtuel (mise au point ×40, ×100, ×400, grains verts à pointer, élodée jaunie et oignon). Deux versions : guidée ou experte. Fiche mémo et schéma des deux bandes à recopier."
+        }
+       ]
+      },
+      {
        "id": "respiration",
        "titre": "La respiration des animaux"
       }

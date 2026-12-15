@@ -35,7 +35,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 <!-- plan:debut (généré par outils/generer_pages.py, ne pas modifier à la main) -->
 ## Plan du site
 
-### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 27 activités
+### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 28 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 5e](https://fontesmoreira-star.github.io/svt/5e/automatismes.html)
 - 📌 **Toute l'année** · [Seul sur Mars : vrai ou pas vrai ?](https://fontesmoreira-star.github.io/svt/5e/seul-sur-mars-fiche-1.html)
@@ -95,7 +95,9 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 - 📂 **Mission 9 · Panne de courant au labo** · [page](https://fontesmoreira-star.github.io/svt/5e/mission-9/)
   - 📁 **Chapitre 1 · Les dangers de l'électricité : le court-circuit**
     - [Qu'est-ce qu'un court-circuit, et pourquoi est-il dangereux ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/court-circuit/court-circuit.html) · Activité 1 · Physique-chimie · avec le vrai matériel
-  - ▫️ Chapitre 2 · La respiration des animaux · à venir
+  - 📁 **Chapitre 2 · Dégât n°1 : les végétaux jaunis**
+    - [Pourquoi les végétaux du labo ont-ils jauni ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/vegetaux-jaunis/vegetaux-jaunis.html) · Activités 2 et 3
+  - ▫️ Chapitre 3 · La respiration des animaux · à venir
 - ▫️ **Mission 10 · La digestion** · à venir
   - ▫️ Chapitre 1 · La digestion · à venir
 - ▫️ **Mission 11 · La circulation sanguine** · à venir
