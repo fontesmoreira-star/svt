@@ -46,7 +46,7 @@ function treeSVG(W, F, o) {
     const isL = n === L; g += `<circle cx="${f1(px)}" cy="${f1(py)}" r="${isL ? 9 : n.par ? 4.5 : 8}" style="fill:${ORA};stroke:${isL ? INK : "none"};stroke-width:${isL ? 3 : 0}"/>`;
     if (n.lab && o.labs !== false) labs += sX(px + 6, py - 6, n.lab, "start", tk * 0.9, `font-weight="800" style="fill:#7a2e8e;paint-order:stroke;stroke:${BG};stroke-width:4px"`); };
   draw(TREE);
-  labs += sX(x0 - F * 0.3, Y(TREE) - F * 0.7, "Ancêtre commun", "start", tk * 0.85, `font-weight="800" style="paint-order:stroke;stroke:${BG};stroke-width:4px"`);
+  labs += sX(x0 - F * 0.3, Y(TREE) - F * 0.7, "LUCA, ancêtre commun", "start", tk * 0.85, `font-weight="800" style="paint-order:stroke;stroke:${BG};stroke-width:4px"`);
   LEAVES.forEach(l => { const y = Y(l), on = l === o.a ? HA : l === o.b ? HB : null;
     g += `<g data-leaf="${l.k}" role="button" tabindex="0" aria-label="${esc(l.nm)}" style="cursor:pointer"><rect x="${f1(x1 - 4)}" y="${f1(y - rh / 2 + 2)}" width="${f1(W - x1)}" height="${f1(rh - 4)}" rx="8" style="fill:${on ? (on === HA ? "#d7efe0" : "#eadcf3") : "transparent"};stroke:${on || "transparent"};stroke-width:2"/>`;
     g += `<polygon points="${f1(x1 - 2)},${f1(y - 5)} ${f1(x1 + 6)},${f1(y)} ${f1(x1 - 2)},${f1(y + 5)}" style="fill:${col(l)}"/>`;
@@ -93,6 +93,6 @@ WID.temps = el => {
   const fig = liveSVG($(".figbox", el), (W, F) => treeSVG(W, F, { cut: Math.max(0.0001, cutOf(p)), labs: false }));
   const upd = () => { fig.draw(); const c = cutOf(p), left = NODES.filter(n => n.d < c).length;
     if (p >= 0.999) { X.tp = 1; keep(); }
-    $(".readout", el).innerHTML = nb(p >= 0.999 ? "Toutes les lignées se rejoignent en <b>un seul ancêtre commun</b>." : p <= 0 ? "Aujourd'hui : tous les groupes et leurs ancêtres communs." : `On remonte le temps… ancêtres communs encore visibles : <b>${left}</b>.`); };
+    $(".readout", el).innerHTML = nb(p >= 0.999 ? "Toutes les lignées se rejoignent en <b>un seul ancêtre commun</b> : LUCA." : p <= 0 ? "Aujourd'hui : tous les groupes et leurs ancêtres communs." : `On remonte le temps… ancêtres communs encore visibles : <b>${left}</b>.`); };
   animCtl($("[data-ctl]", el), 8000, v => { p = v; if (document.body.contains(el)) upd(); });
 };

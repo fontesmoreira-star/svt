@@ -3,7 +3,7 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 URL="file:///home/claude/svt/3e/vivant-evolution/ch3-diversite-evolution/arbre-du-vivant.html"
 D="test/arb6/"
-G={"p1":["a1","a2"],"p2":["b1"],"p3":["c1"]}
+G={"p1":["a1","a2"],"p2":["b1","b2"],"p3":["c1"]}
 BADTXT="Je pense que c'est comme ça parce que c'est logique et que tout le monde le sait bien, il suffit de regarder un peu pour voir ce qui se passe vraiment dans la vie de tous les jours à la maison."
 BADTXT=BADTXT+" "+BADTXT
 GET="""id=>{const it=ITEMS[id].it;return it.parts.map(p=>{const a=typeof p.ans==='function'?p.ans():p.ans;return {t:p.t,a:p.a,ans:a,rows:p.rows?p.rows.map(r=>r.a):null,rn:p.rows?p.rows.map(r=>(r.o||p.choices||[]).length):null,n:p.o?p.o.length:(p.choices?p.choices.length:0),model:p.model||null,w:p.ans&&p.ans[0]}})}"""

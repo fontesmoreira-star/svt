@@ -3,10 +3,10 @@
    Aucun contenu des DS « évolution » n'est repris : ni le sigle LUCA, ni sa signification, ni ses caractères (questions des DS 2024 et 2025). */
 const PROBLEM = "Comment tous les êtres vivants, actuels et fossiles, sont-ils apparentés ?";
 const gap = `<span class="gap">………</span>`;
-const HOME = { slug: "arbre-du-vivant", short: "L'arbre du vivant", last: "c1", lastG: "p3", lastK: 0, dur: "environ 35 minutes",
+const HOME = { slug: "arbre-du-vivant", short: "L'arbre du vivant", last: "c1", lastG: "p3", lastK: 0, dur: "environ 45 minutes",
   kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 6", title: "Lire l'arbre du vivant",
   intro: "Dans les activités 3 et 5, tu as construit de petits arbres de parenté : les primates, les oiseaux et les dinosaures. Les scientifiques ont réuni tous les groupes d'êtres vivants, actuels et éteints, dans un seul grand arbre : l'arbre du vivant. Apprends à le lire.",
-  lab: "Le problème à résoudre", goal: "Objectif : lire l'arbre du vivant pour trouver des parentés, puis comprendre ce qu'il dit de l'origine des êtres vivants.",
+  lab: "Le problème à résoudre", goal: "Objectif : lire l'arbre du vivant pour trouver des parentés, puis comprendre ce qu'il dit de l'origine des êtres vivants et faire le portrait de LUCA, leur ancêtre commun.",
   fact: "On estime qu'il existe près de 9 millions d'espèces d'eucaryotes sur Terre, mais moins de 2 millions ont été décrites et nommées par les scientifiques.",
   parts: "Les trois parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 6 · LIRE L'ARBRE DU VIVANT\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
@@ -20,8 +20,11 @@ const myPairs = () => Object.keys(xst().pairs || {}).map(p => p.split("+").map(k
 
 const DOCA = { title: "Doc 4 · L'arbre du vivant (extrait)", html: `<p>${nb("On peut réunir dans un arbre de parenté tous les groupes d'organismes vivants, actuels et éteints, classés selon leur parenté : c'est l'arbre du vivant. Il traduit l'origine commune de tous les êtres vivants à partir d'un ancêtre commun (inconnu). Cet arbre est une représentation de l'évolution.")}</p><p class="lead">${nb("Archées : organismes unicellulaires qui ressemblent à des bactéries et vivent souvent dans des milieux extrêmes (sources chaudes, geysers…).")}</p>` };
 
+const DOCL = { title: "Document · Ce que partagent tous les êtres vivants", html: `<p>${nb("Bactérie, champignon, chêne, méduse ou être humain : tous les êtres vivants actuels sont formés d'au moins une cellule. Chaque cellule est limitée par une membrane, contient du cytoplasme où se déroulent les réactions chimiques de la vie (le métabolisme), et possède de l'ADN, qui porte l'information génétique.")}</p><p>${nb("En revanche, beaucoup d'êtres vivants n'ont ni noyau (les bactéries, les archées), ni chlorophylle (les animaux, les champignons), ni plusieurs cellules.")}</p><p>${nb("Les scientifiques ont nommé l'ancêtre commun de tous les êtres vivants LUCA : Last Universal Common Ancestor, c'est-à-dire « dernier ancêtre commun universel ». On n'en a aucun fossile.")}</p>` };
+
 const BIL = ["Toutes les espèces vivant actuellement sur la Terre, ainsi que toutes les espèces fossiles, sont <u>apparentées</u>.",
-  "Elles auraient un <u>ancêtre commun</u> très ancien, inconnu : c'est l'<u>origine commune</u> de tous les êtres vivants.",
+  "Elles auraient un <u>ancêtre commun</u> très ancien, que l'on nomme <u>LUCA</u> (Last Universal Common Ancestor, « dernier ancêtre commun universel ») : c'est l'<u>origine commune</u> de tous les êtres vivants.",
+  "LUCA était probablement une <u>cellule</u> simple, constituée : d'<u>ADN</u> (son information génétique), d'une <u>membrane</u> qui la limite, et de <u>cytoplasme</u>, où se déroule son <u>métabolisme</u>.",
   "On peut alors tracer l'<u>arbre du vivant</u>, qui regroupe tous les organismes vivants, actuels et éteints. Il est une représentation de l'<u>évolution</u>.",
   "Lire l'arbre : chaque <u>nœud</u> est un ancêtre commun. Deux groupes sont d'autant plus proches parents que leur dernier ancêtre commun est <u>récent</u> (proche des extrémités des branches).",
   "Exemples : les champignons sont plus proches parents des animaux que des plantes ; les oiseaux font partie du groupe des dinosaures, les plus proches parents des crocodiliens."];
@@ -64,15 +67,24 @@ const GROUPS = [
         rows: [{ txt: "Toutes les espèces actuelles et fossiles sont apparentées.", a: 0 }, { txt: "On connaît le fossile de l'ancêtre commun de tous les êtres vivants.", a: 1 }, { txt: "Un ancêtre commun est une espèce qui vit encore aujourd'hui.", a: 1 }, { txt: "Les oiseaux sont placés dans l'arbre parmi les dinosaures.", a: 0 }] },
       { t: "choice", c: "conn", label: "L'arbre du vivant est une représentation…", o: ["de l'évolution", "de la classification par ordre alphabétique", "de la taille des êtres vivants"], a: 0 }],
     hints: ["Laisse l'animation aller jusqu'au bout et lis la phrase sous les boutons.", "Le doc 4 dit que l'ancêtre commun est « inconnu ». Souviens-toi de l'activité 5 pour les oiseaux.", "Un seul ancêtre commun · vrai, faux, faux, vrai · de l'évolution."],
-    corr: "En remontant le temps, toutes les lignées se rejoignent en un seul ancêtre commun, inconnu : toutes les espèces actuelles et fossiles sont apparentées. Un ancêtre commun n'est pas une espèce actuelle. Les oiseaux sont placés parmi les dinosaures (activité 5). L'arbre du vivant est une représentation de l'évolution." }] },
+    corr: "En remontant le temps, toutes les lignées se rejoignent en un seul ancêtre commun, inconnu : toutes les espèces actuelles et fossiles sont apparentées. Un ancêtre commun n'est pas une espèce actuelle. Les oiseaux sont placés parmi les dinosaures (activité 5). L'arbre du vivant est une représentation de l'évolution." },
+  { id: "b2", lvl: "mid", title: "Portrait de LUCA", docs: [DOCL],
+    parts: [
+      { t: "choice", c: "lire", label: "LUCA, c'est…", o: ["le dernier ancêtre commun à tous les êtres vivants", "le premier poisson", "une bactérie qui vit encore aujourd'hui"], a: 0 },
+      { t: "rows", c: "rais", label: "Un caractère présent chez TOUS les êtres vivants a sans doute été hérité de LUCA. LUCA possédait-il probablement…", choices: ["Oui", "Non"],
+        rows: [{ txt: "de l'ADN", a: 0 }, { txt: "une membrane", a: 0 }, { txt: "du cytoplasme (siège du métabolisme)", a: 0 }, { txt: "un noyau", a: 1 }, { txt: "de la chlorophylle", a: 1 }, { txt: "plusieurs cellules", a: 1 }] },
+      { t: "choice", c: "rais", label: "Pourquoi pense-t-on que LUCA n'avait pas de noyau ?", o: ["Parce que les bactéries et les archées n'en ont pas : ce caractère n'est pas partagé par tous", "Parce qu'on a retrouvé son fossile", "Parce que le noyau est apparu chez les champignons"], a: 0 }],
+    hints: ["Relis le document : que partagent TOUS les êtres vivants ?", "Un caractère qui manque à un seul grand groupe n'était sans doute pas chez LUCA.", "Dernier ancêtre commun · oui, oui, oui, non, non, non · bactéries et archées sans noyau."],
+    corr: "LUCA est le dernier ancêtre commun de tous les êtres vivants. Tous les êtres vivants ont de l'ADN, une membrane et du cytoplasme (où se déroule le métabolisme) : LUCA les possédait sans doute. Le noyau, la chlorophylle et le fait d'avoir plusieurs cellules manquent à de nombreux groupes : LUCA ne les avait sans doute pas. LUCA était donc probablement une cellule simple." }] },
+
 
 { id: "p3", n: 3, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le texte de ta fiche, puis la fiche mémo · environ 8 minutes.",
   items: [
   { id: "c1", lvl: "easy", title: "Le texte à compléter", recop: true,
-    parts: [{ t: "rows", c: "conn", label: "Choisis le mot qui complète chaque phrase.", choices: ["apparentées", "ancêtre commun", "arbre du vivant", "évolution", "récent"],
-      rows: [{ txt: "Toutes les espèces vivant actuellement sur la Terre ainsi que toutes les espèces fossiles sont ………", a: 0 }, { txt: "Elles auraient un ……… très ancien.", a: 1 }, { txt: "On peut alors tracer l'………, qui regroupe tous les organismes vivants, actuels et éteints.", a: 2 }, { txt: "Cet arbre est une représentation de l'………", a: 3 }, { txt: "Deux groupes sont d'autant plus proches parents que leur dernier ancêtre commun est ………", a: 4 }] }],
-    hints: ["Relis le doc 4.", "Pense à la partie 1 : où se trouve le dernier ancêtre commun de deux proches parents ?", "apparentées · ancêtre commun · arbre du vivant · évolution · récent."],
-    corr: "Toutes les espèces actuelles et fossiles sont apparentées. Elles auraient un ancêtre commun très ancien. On peut alors tracer l'arbre du vivant, une représentation de l'évolution. Deux groupes sont d'autant plus proches parents que leur dernier ancêtre commun est récent. Recopie la fiche mémo dans ton cahier." }] }
+    parts: [{ t: "rows", c: "conn", label: "Choisis le mot qui complète chaque phrase.", choices: ["apparentées", "ancêtre commun", "LUCA", "ADN", "membrane", "cytoplasme", "arbre du vivant", "évolution", "récent"],
+      rows: [{ txt: "Toutes les espèces vivant actuellement sur la Terre ainsi que toutes les espèces fossiles sont ………", a: 0 }, { txt: "Elles auraient un ……… très ancien…", a: 1 }, { txt: "… que l'on nomme ………", a: 2 }, { txt: "Il était probablement constitué d'………, …", a: 3 }, { txt: "… d'une ……… …", a: 4 }, { txt: "… et de ……… (siège du métabolisme).", a: 5 }, { txt: "On peut alors tracer l'………, qui regroupe tous les organismes vivants, actuels et éteints.", a: 6 }, { txt: "Cet arbre est une représentation de l'………", a: 7 }, { txt: "Deux groupes sont d'autant plus proches parents que leur dernier ancêtre commun est ………", a: 8 }] }],
+    hints: ["Relis le doc 4.", "Pense à la partie 1 : où se trouve le dernier ancêtre commun de deux proches parents ?", "apparentées · ancêtre commun · LUCA · ADN · membrane · cytoplasme · arbre du vivant · évolution · récent."],
+    corr: "Toutes les espèces actuelles et fossiles sont apparentées. Elles auraient un ancêtre commun très ancien, LUCA, probablement constitué d'ADN, d'une membrane et de cytoplasme. On peut alors tracer l'arbre du vivant, une représentation de l'évolution. Deux groupes sont d'autant plus proches parents que leur dernier ancêtre commun est récent. Recopie la fiche mémo dans ton cahier." }] }
 ];
 const RAPPEL = { id: "r0", lvl: "easy", title: "Échauffement : souviens-toi des activités 3 et 5",
   parts: [
@@ -111,13 +123,24 @@ b1: { parts: [tpTask,
       model: "Je vois qu'en remontant les branches de l'arbre, toutes les lignées se rejoignent les unes après les autres, jusqu'à un seul ancêtre commun, inconnu. J'en déduis que tous les êtres vivants, actuels et fossiles, sont apparentés : ils ont une origine commune." }],
   hints: ["Laisse l'animation aller jusqu'au bout.", "Où finissent toutes les lignées quand on remonte le temps ?", "Les lignées se rejoignent → un seul ancêtre commun → tous apparentés."],
   corr: "En remontant le temps, toutes les lignées se rejoignent en un seul ancêtre commun, inconnu : tous les êtres vivants, actuels et fossiles, sont apparentés. C'est leur origine commune. Les oiseaux sont placés parmi les dinosaures." },
+b2: { parts: [
+    { t: "word", c: "conn", label: `L'ancêtre commun de tous les êtres vivants se nomme ${gap}.`, ans: ["LUCA", "luca"] },
+    { t: "redac", c: "rais", min: 30, label: "Explique comment on peut dire de quoi était probablement constitué LUCA, alors qu'on n'en a aucun fossile.",
+      crit: [{ g: "vois", lab: "Tous les êtres vivants actuels ont de l'ADN, une membrane et du cytoplasme", re: [/adn/, /membrane/, /cytoplasme|metabolisme/] },
+        { g: "sais", lab: "Un caractère partagé par tous a été hérité d'un ancêtre commun", re: [/herit|transm|ancetre commun|luca/] },
+        { g: "deduis", lab: "Tu en déduis que LUCA possédait ces caractères, mais pas ceux qui manquent à certains groupes (noyau, chlorophylle)", re: [/luca|ancetre/, /noyau|chlorophylle|pas tous|manque|simple/] }],
+      model: "Je vois que tous les êtres vivants actuels possèdent de l'ADN, une membrane et du cytoplasme. Je sais qu'un caractère partagé par tous a été hérité de leur ancêtre commun. J'en déduis que LUCA possédait sans doute de l'ADN, une membrane et du cytoplasme ; il n'avait sans doute pas de noyau ni de chlorophylle, qui manquent à de nombreux groupes comme les bactéries." }],
+  hints: ["Relis le document : que partagent TOUS les êtres vivants ?", "Un caractère partagé par tous vient d'un ancêtre commun.", "LUCA · ADN, membrane, cytoplasme chez tous → hérités de LUCA ; pas le noyau, absent chez les bactéries."],
+  corr: "LUCA. Tous les êtres vivants ont de l'ADN, une membrane et du cytoplasme : ces caractères ont été hérités de leur ancêtre commun, LUCA. Le noyau et la chlorophylle manquent à de nombreux groupes : LUCA ne les avait sans doute pas." },
 c1: { parts: [
     { t: "word", c: "conn", label: `Toutes les espèces vivant actuellement sur la Terre, ainsi que toutes les espèces fossiles, sont ${gap}.`, ans: ["apparentées", "apparentees", "apparentés", "parentes"] },
     { t: "word", c: "conn", label: `Elles auraient un ${gap} très ancien.`, ans: ["ancêtre commun", "ancetre commun"] },
+    { t: "word", c: "conn", label: `Cet ancêtre commun universel se nomme ${gap}.`, ans: ["LUCA", "luca"] },
+    { t: "list", c: "conn", label: "Cite les trois éléments qui constituaient probablement LUCA.", need: [{ re: /adn|genetique/ }, { re: /membrane/ }, { re: /cytoplasme|metabolisme/ }], ph: "élément 1, élément 2, élément 3", model: "de l'ADN, une membrane, du cytoplasme" },
     { t: "word", c: "conn", label: `On peut alors tracer l'${gap}, qui regroupe tous les organismes vivants, actuels et éteints.`, ans: ["arbre du vivant", "arbre de parenté", "arbre"] },
     { t: "word", c: "conn", label: `Cet arbre est une représentation de l'${gap}.`, ans: ["évolution", "evolution"] },
     { t: "word", c: "conn", label: `Deux groupes sont d'autant plus proches parents que leur dernier ancêtre commun est ${gap}.`, ans: ["récent", "recent"] }],
-  hints: ["Relis le doc 4.", "Pense à la partie 1 : où se trouve le dernier ancêtre commun de deux proches parents ?", "apparentées · ancêtre commun · arbre du vivant · évolution · récent."] }
+  hints: ["Relis le doc 4.", "Pense à la partie 1 : où se trouve le dernier ancêtre commun de deux proches parents ?", "apparentées · ancêtre commun · LUCA · ADN, membrane, cytoplasme · arbre du vivant · évolution · récent."] }
 };
 [RAPPEL, ...GROUPS.flatMap(g => g.items)].forEach(it => { if (EXPERT[it.id]) it.L = EXPERT[it.id]; });
 const RESUME = `Le problème : ${PROBLEM}\n${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
