@@ -620,7 +620,15 @@
      "chapitres": [
       {
        "id": "ch4-microbes-sante",
-       "titre": "Chapitre 4 · Le monde microbien et la santé"
+       "titre": "Chapitre 4 · Le monde microbien et la santé",
+       "activites": [
+        {
+         "fichier": "diversite-microbes.html",
+         "tag": "Activité 1",
+         "titre": "La diversité des micro-organismes",
+         "desc": "Zoom de l'œil nu au microscope électronique, fiches de cinq micro-organismes et tableau de comparaison qui se remplit, conversions d'unités, micro-organismes utiles ou dangereux, puis le bilan. Deux versions : guidée ou exigeante."
+        }
+       ]
       }
      ]
     },

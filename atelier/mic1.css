@@ -1,0 +1,25 @@
+/* ---------- 3e SVT · Chapitre 4 · Activité 1 · La diversité des micro-organismes ---------- */
+.doc > .db > *{min-width:0}
+.zsel button,.msel button{font-size:.85rem}
+.msel .fvu{color:var(--ok);font-weight:800}
+.fiche{display:grid;gap:.6rem;margin-top:.5rem}
+.fh{border-left:6px solid var(--hc);padding:.2rem .7rem;border-radius:6px;background:var(--surface-2)}
+.fh .fn{margin:0;font-size:1.25rem;font-weight:800}
+.fh .fe{margin:0;color:var(--muted);font-size:.9rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem}
+.fgrid figure{margin:0;border:1.5px solid var(--line);border-radius:12px;padding:.45rem .55rem;background:var(--surface);display:grid;gap:.25rem;align-content:start}
+.fgrid figcaption{font-weight:800;font-size:.9rem}
+.fgrid figure p{margin:0 0 .2rem;font-size:.92rem;font-weight:700}
+svg.mini{width:100%;max-width:16rem;height:auto;display:block;margin:auto}
+.htab td,.htab th{font-size:.84rem;vertical-align:top;padding:.4rem .45rem}
+.htab{min-width:0}
+.tcards{display:grid;gap:.5rem}
+.tcard{border:1.5px solid var(--line);border-left:6px solid var(--hc,var(--line));border-radius:10px;padding:.4rem .6rem;background:var(--surface);font-size:.9rem;color:var(--ink)}
+.tcard p{margin:.1rem 0}
+.tcard .tcn{font-weight:800;font-size:1rem}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;margin-top:.5rem}
+.tri .tb{display:grid;gap:.25rem;text-align:left;cursor:pointer;font:inherit;min-height:44px}
+.tri .tb .ic{font-size:1.6rem}
+.tri .tb .tw{font-size:.86rem;color:var(--muted)}
+.tri .tb[aria-pressed="true"]{border-left-color:var(--ok)}
+.tri .tb[aria-pressed="true"] .tw{color:var(--ink);font-weight:700}
