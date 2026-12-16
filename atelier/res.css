@@ -1,0 +1,40 @@
+/* ---------- Terminale ES · 3.2 · Activité 3 : pratiques humaines et évolution d'espèces indésirables (complète mouv.css, lune.css et simc.css) ---------- */
+.hw{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+.hw > *{min-width:0}
+.hw .seg{display:flex;flex-wrap:wrap}
+.hw .seg button{white-space:normal;line-height:1.25;flex:1 1 auto;min-width:0}
+.pseg button{flex:1 1 9rem}
+.figbox svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.rlegend{font-size:.9rem;color:var(--muted);margin:.2rem 0;display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
+.rlegend > span{white-space:nowrap}
+.dot{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;vertical-align:-.12rem;margin-right:.15rem}
+.dot.ds{background:#2f78c4}.dot.dr{background:#e0761b;border-radius:3px}.dot.dr.dia{transform:rotate(45deg) scale(.85)}
+.dot.dn{background:transparent;border:3px solid #c0282d}.dot.dk{background:#5b3a1e}
+table.t.pvt{width:100%;font-size:.9rem}
+table.t.pvt caption,table.t.blk caption{caption-side:top;text-align:left;font-weight:700;color:var(--muted);padding:.2rem 0}
+table.t.blk{width:100%;font-size:.88rem}
+table.t.blk tr:nth-child(odd) th{background:var(--surface-2)}
+table.t.blk th[scope=row]{text-align:left;white-space:nowrap}
+/* affiche de campagne */
+.affiche{border:3px solid var(--accent);border-radius:16px;padding:1rem;background:var(--surface);display:grid;gap:.6rem}
+.affiche.agr{border-color:#4f9a3a}
+.aff-k{margin:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.aff-t{margin:0;font-size:1.25rem;font-weight:800;line-height:1.25}
+.aff-s{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;font-size:.88rem}
+.aff-s span:nth-child(odd){background:var(--surface-2);border-radius:999px;padding:.25rem .6rem}
+.aff-m{margin:0;padding-left:1.2rem;display:grid;gap:.3rem;font-weight:600}
+.aff-v{margin:0;color:var(--muted);font-style:italic}
+/* schéma en boucle (type « loop », repris de mch.css) */
+.loopd{position:relative;display:grid;gap:.2rem;padding-left:2.4rem}
+.loopd::before{content:"";position:absolute;left:.75rem;top:1.5rem;bottom:1.5rem;width:1.2rem;border:3px solid var(--accent);border-right:0;border-radius:16px 0 0 16px}
+.loopd .lhead{position:absolute;left:1.5rem;top:.78rem;color:var(--accent);font-size:1rem;line-height:1.45rem;font-weight:800}
+.lslot{min-height:52px;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);padding:.55rem .8rem;display:flex;gap:.6rem;align-items:center;text-align:left;color:var(--ink);font-size:.95rem;width:100%}
+.lslot.fixed{border-style:solid;border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.lslot.filled{border-style:solid;border-color:var(--accent)}
+.lslot.is-ok{border-color:var(--ok);background:var(--ok-soft)} .lslot.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.lslot .n{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--muted);color:var(--muted);font-size:.9rem}
+.lslot .tag{margin-left:auto;font-weight:800;flex:none}
+.larr{text-align:center;font-weight:800;color:var(--accent);line-height:1.1}
+.bank{display:grid;gap:.45rem;margin-top:.5rem}
+.bank .order-item{border-style:solid}
+.lret{font-weight:700;color:var(--accent);font-size:.92rem;padding:.2rem 0 0}
