@@ -1,0 +1,8 @@
+/* ---------- 3e SVT · Chapitre 4 · Activité 2 · Les barrières naturelles ---------- */
+.doc > .db > *{min-width:0}
+.tsel button,.csel button,.psel button{font-size:.85rem}
+.corpsbox{display:flex;justify-content:center;margin-top:.5rem}
+svg.corps{width:100%;max-width:24rem;height:auto;display:block;touch-action:manipulation}
+svg.corps .hit{cursor:pointer}
+svg.corps .hit:focus-visible{outline:3px solid var(--accent,#2f6fd0)}
+.readout .bad{color:var(--bad,#c0392b);font-weight:700}

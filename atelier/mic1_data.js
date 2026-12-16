@@ -8,7 +8,7 @@ const HOME = { slug: "diversite-microbes", short: "La diversité des micro-organ
   kicker: "Chapitre 4 · Le monde microbien et la santé · Activité 1", title: "Un monde invisible",
   intro: "Sur ta peau, dans ta bouche, dans l'air, dans l'eau, sur ton téléphone : des milliards d'êtres vivants trop petits pour être vus à l'œil nu. On les appelle les micro-organismes, ou microbes. Tu vas les observer à différents grossissements, les comparer dans un tableau, puis découvrir que la plupart ne sont pas dangereux.",
   lab: "Le problème à résoudre", goal: "Objectif : montrer la grande diversité des micro-organismes (taille, forme, milieu de vie), en complétant le tableau de comparaison.",
-  fact: "Ton intestin abrite à peu près autant de bactéries que ton corps compte de cellules : environ 40 000 milliards !",
+  fact: "Ton corps héberge environ 100 000 milliards de bactéries, surtout dans ton tube digestif : bien plus que de cellules !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 1 · LA DIVERSITÉ DES MICRO-ORGANISMES\n3e SVT · Chapitre 4 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Convertir, calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, comparer", repr: "Compléter un tableau" },

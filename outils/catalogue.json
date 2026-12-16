@@ -627,6 +627,12 @@
          "tag": "Activité 1",
          "titre": "La diversité des micro-organismes",
          "desc": "Zoom de l'œil nu au microscope électronique, fiches de cinq micro-organismes et tableau de comparaison qui se remplit, conversions d'unités, micro-organismes utiles ou dangereux, puis le bilan. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "barrieres-naturelles.html",
+         "tag": "Activité 2",
+         "titre": "Les barrières naturelles",
+         "desc": "Schéma du corps à colorier (peau, muqueuses) avec les voies d'entrée des micro-organismes, tapis roulant des bronches avec ou sans tabac, bactéries amies qui occupent la place, puis le bilan. Deux versions : guidée ou exigeante."
         }
        ]
       }
