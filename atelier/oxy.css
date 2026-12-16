@@ -1,0 +1,22 @@
+/* ---------- 5e EIST · Mission 9 · Activité 4 · À quoi sert la chlorophylle ? (complète lune.css, chloro.css et pig.css) ---------- */
+[data-sit][aria-pressed="true"],[data-e][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.encg{display:grid;gap:.6rem;margin-top:.6rem}
+@media (min-width:760px){.encg{grid-template-columns:1fr 1fr}}
+.encf{border:1.5px solid var(--line);border-radius:12px;padding:.4rem .7rem .6rem;margin:0;min-width:0;display:grid;gap:.35rem}
+.encf legend{font-weight:800;padding:0 .3rem}
+.encf .row{flex-wrap:wrap;gap:.35rem;align-items:center}
+.encf .btn{min-height:48px;padding:.3rem .7rem}
+.chart svg{margin-top:.3rem}
+.rd{font-weight:700}
+.stairs{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.stairs li{display:flex;align-items:center;gap:.6rem;border:2px solid var(--line);border-radius:10px;padding:.35rem .7rem;background:var(--surface-2);font-weight:700;max-width:calc(100% - 0rem)}
+@media (max-width:520px){.stairs li{margin-left:0!important}}
+.stairs .sn{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:#fff;flex:none}
+.carnet{border-left:5px solid var(--key);background:var(--key-soft);border-radius:10px;padding:.5rem .9rem;display:grid;gap:.4rem}
+.carnet p{margin:0;line-height:1.5}
+.tagc{display:inline-block;font-size:.85rem;font-weight:800;border-radius:999px;padding:.05rem .6rem;background:var(--accent);color:#fff;margin-right:.3rem}
+.q1{color:#1f6fb2;font-weight:800}.q2{color:#2e8b3a;font-weight:800}.q3{color:#7b3fa0;font-weight:800}.q4{color:#c25e00;font-weight:800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q1{color:#7cc0ff}:root:not([data-theme="light"]) .q2{color:#7fd58a}:root:not([data-theme="light"]) .q3{color:#d1a6f0}:root:not([data-theme="light"]) .q4{color:#ffb066}}
+:root[data-theme="dark"] .q1{color:#7cc0ff}:root[data-theme="dark"] .q2{color:#7fd58a}:root[data-theme="dark"] .q3{color:#d1a6f0}:root[data-theme="dark"] .q4{color:#ffb066}
+.bilfig svg{max-width:100%}
+.bilfig{max-width:34rem;background:var(--surface)}
