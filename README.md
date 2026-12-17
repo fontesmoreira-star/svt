@@ -196,7 +196,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - ▫️ Chapitre 4 · Agents pathogènes et maladies vectorielles · à venir
   - ▫️ Chapitre 5 · Microbiote humain et santé · à venir
 
-### [Terminale · Enseignement scientifique](https://fontesmoreira-star.github.io/svt/terminale/) · 17 activités
+### [Terminale · Enseignement scientifique](https://fontesmoreira-star.github.io/svt/terminale/) · 18 activités
 
 - 📂 **Thème 1 · Science, climat et société** · [page](https://fontesmoreira-star.github.io/svt/terminale/theme-1/)
   - 📌 [Fiches Atmosphère et climat](https://fontesmoreira-star.github.io/svt/terminale/theme-1/fiches-atmosphere-climat.html)
@@ -229,6 +229,8 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - ▫️ 3.3 · L'évolution humaine · à venir
   - ▫️ 3.4 · Les modèles démographiques · à venir
   - ▫️ 3.5 · De la machine de Turing à l'intelligence artificielle · à venir
+  - 📁 **3.3 · L'évolution humaine**
+    - [Activité 1 · La place de l'Homme parmi les primates](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-3-evolution-humaine/place-homme-primates.html) · Activité · 2 versions
 
 ### [PrépaSup](https://fontesmoreira-star.github.io/svt/prepasup/) · 1 activité
 

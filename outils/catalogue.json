@@ -1063,6 +1063,18 @@
       {
        "id": "3-5-intelligence-artificielle",
        "titre": "3.5 De la machine de Turing à l'intelligence artificielle"
+      },
+      {
+       "id": "3-3-evolution-humaine",
+       "titre": "3.3 L'évolution humaine",
+       "activites": [
+        {
+         "fichier": "place-homme-primates.html",
+         "tag": "Activité · 2 versions",
+         "titre": "Activité 1 · La place de l'Homme parmi les primates",
+         "desc": "Phylogène virtuel (collection Archontes) : matrice de 9 espèces et 5 caractères à remplir d'après leurs fiches, choix de l'extragroupe, états dérivés à colorier, matrice en escalier, arbre construit espèce par espèce, caractères et groupes (primates, singes, hominoïdes) placés en direct, animation de l'histoire de l'arbre, classification emboîtée et zoom sur les hominoïdes. Version guidée ou exigeante."
+        }
+       ]
       }
      ]
     }

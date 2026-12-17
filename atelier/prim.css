@@ -1,0 +1,48 @@
+/* ---------- Terminale ES · 3.3 · Activité 1 : la place de l'Homme parmi les primates (complète mouv.css, lune.css, simc.css et place3.css) ---------- */
+.hw{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+.hw > *{min-width:0}
+.hw .seg{display:flex;flex-wrap:wrap}
+.hw .seg button{white-space:normal;line-height:1.25;flex:1 1 auto;min-width:0}
+.pseg button{flex:1 1 8rem}
+.figbox svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.sm{font-size:.88rem}
+.muted{color:var(--muted)}
+.nodel{list-style:none;margin:0;padding:0;display:grid;gap:.2rem;font-size:.88rem;color:var(--muted)}
+/* matrice */
+.mxc.given{border-style:solid;background:var(--surface-2);color:var(--ink);opacity:.85;cursor:default}
+.mxc.og{display:grid;place-items:center;background:var(--info-soft);color:var(--ink);border:1.5px solid var(--info);cursor:default}
+table.mx.pol thead th:first-child{width:20%}
+table.mx.pol thead th:nth-last-child(2){width:9%}
+table.mx.pol thead th:last-child{width:12%}
+table.mx.pol th[scope=row]{padding:0 .3rem;text-align:left;font-size:.85rem}
+tr.ogr th,tr.ogr td.pcnt{background:var(--info-soft)}
+.pname{font-weight:800}
+.pname.ogn{color:var(--info)}
+.pname.is-bad{color:var(--bad)}
+.pcnt{font-weight:800;text-align:center}
+.mvz{display:flex;gap:.25rem;justify-content:center}
+.mv{min-width:48px;min-height:48px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;font-weight:800;touch-action:manipulation}
+.mv:disabled{opacity:.35}
+.mv:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.mxcard.ogc{border-color:var(--info);background:var(--info-soft)}
+.phead{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.phead .pname{flex:1 1 auto}
+.phead .pcnt{font-size:.85rem;color:var(--muted)}
+/* construction de l'arbre */
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;padding:.2rem .8rem;touch-action:manipulation}
+.chip.placed{background:var(--surface-2);color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);box-shadow:0 0 0 2px var(--accent)}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.figbox .nd{cursor:pointer}
+.figbox .nd:focus{outline:none}
+.figbox .nd:focus-visible circle{stroke:var(--warn);stroke-width:4}
+.bdinfo .lab{margin:0}
+.bdinfo p{margin:.15rem 0}
+.stcap{margin:0;min-height:4.5em}
+/* zoom hominoïdes */
+table.t.zt{width:100%;font-size:.85rem}
+table.t.zt th,table.t.zt td{padding:.3rem .3rem;text-align:center}
+table.t.zt tbody th{text-align:left}
+table.t.zt tr.zsel{background:var(--accent-soft)}
+@media (max-width:560px){table.t.zt{font-size:.75rem}}
