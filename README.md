@@ -194,7 +194,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - ▫️ Chapitre 4 · Agents pathogènes et maladies vectorielles · à venir
   - ▫️ Chapitre 5 · Microbiote humain et santé · à venir
 
-### [Terminale · Enseignement scientifique](https://fontesmoreira-star.github.io/svt/terminale/) · 16 activités
+### [Terminale · Enseignement scientifique](https://fontesmoreira-star.github.io/svt/terminale/) · 17 activités
 
 - 📂 **Thème 1 · Science, climat et société** · [page](https://fontesmoreira-star.github.io/svt/terminale/theme-1/)
   - 📌 [Fiches Atmosphère et climat](https://fontesmoreira-star.github.io/svt/terminale/theme-1/fiches-atmosphere-climat.html)
@@ -223,6 +223,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Activité 2 · Des traces de l'évolution dans notre anatomie](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-2-evolution-grille-lecture/traces-evolution-anatomie.html) · Activité · 2 versions
     - [Activité 3 · Pratiques humaines et évolution d'espèces indésirables](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-2-evolution-grille-lecture/pratiques-humaines-resistances.html) · Activité · 2 versions
     - [Activité 4 · Des mycoses résistantes](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-2-evolution-grille-lecture/mycoses-resistantes.html) · Activité · 2 versions
+    - [Activité 5 · Faudra-t-il refaire le vaccin chaque année ?](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-2-evolution-grille-lecture/vaccin-evolution-virus.html) · Activité · 2 versions
   - ▫️ 3.3 · L'évolution humaine · à venir
   - ▫️ 3.4 · Les modèles démographiques · à venir
   - ▫️ 3.5 · De la machine de Turing à l'intelligence artificielle · à venir
