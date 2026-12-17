@@ -3,7 +3,7 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 URL="file:///home/claude/svt/3e/corps-sante/ch4-microbes-sante/devenir-bacteries.html"
 D="test/inf3/"
-G={"p1":["a1"],"p2":["b1","b2"],"p3":["c1"]}
+G={"p1":["a1"],"p2":["b1","b2"],"p3":["v1"],"p4":["c1"]}
 BADTXT="Je pense que c'est comme ça parce que c'est logique et que tout le monde le sait bien, il suffit de regarder un peu pour voir ce qui se passe vraiment dans la vie de tous les jours à la maison."
 BADTXT=BADTXT+" "+BADTXT
 GET="""id=>{const it=ITEMS[id].it;return it.parts.map(p=>{const a=typeof p.ans==='function'?p.ans():p.ans;return {t:p.t,a:p.a,ans:a,rows:p.rows?p.rows.map(r=>r.a):null,rn:p.rows?p.rows.map(r=>(r.o||p.choices||[]).length):null,n:p.o?p.o.length:(p.choices?p.choices.length:0),model:p.model||null,w:p.ans&&p.ans[0]}})}"""
@@ -47,6 +47,8 @@ async def task(pg,iid):
     if iid=="b1":
         for i in range(6): await w.locator('[data-a="plus"]').click()
         await w.screenshot(path=D+"f-division.png")
+    if iid=="v1":
+        for i in range(4): await w.locator(f'[data-vs="{i}"]').click(); await pg.wait_for_timeout(60); await w.screenshot(path=D+f"f-virus{i}.png")
     if iid=="b2":
         for t,f in ((37,1),(20,1),(4,1),(60,1),(37,0)):
             await w.locator(f'[data-t="{t}"]').click(); await w.locator(f'[data-f="{f}"]').click(); await w.locator('[data-a="run"]').click(); await pg.wait_for_timeout(3800)

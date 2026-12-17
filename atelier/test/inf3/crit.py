@@ -2,7 +2,8 @@
 import asyncio
 from playwright.async_api import async_playwright
 URL="file:///home/claude/svt/3e/corps-sante/ch4-microbes-sante/devenir-bacteries.html?version=exigeante"
-T={"a1":["Les bacilles sont seulement au niveau de la plaie, pas dans le sang ni dans le visage, et ils augmentent de + a +++. Ils fabriquent des toxines qui agissent sur les nerfs. Ce sont les toxines qui provoquent les contractions.",
+T={"v1":["Le virus entre dans une cellule hote et s'y multiplie, la cellule fabrique de nouveaux virus. Puis la cellule meurt et libere les virus qui infectent d'autres cellules. Le nombre de virus augmente tres vite jusqu'a 60 000.","Après la contamination le virus pénètre dans une cellule de la lèvre, il se reproduit dedans, la cellule éclate et les virus vont dans les cellules voisines : c'est l'infection virale."],
+   "a1":["Les bacilles sont seulement au niveau de la plaie, pas dans le sang ni dans le visage, et ils augmentent de + a +++. Ils fabriquent des toxines qui agissent sur les nerfs. Ce sont les toxines qui provoquent les contractions.",
          "On trouve les bactéries que dans la plaie où elles se multiplient. Les toxines du tétanos vont jusqu'aux muscles et les font se contracter."],
    "b1":["Les bacteries se divisent en deux toutes les 20 min donc leur nombre double et augmente tres vite.",
          "Une bactérie donne deux bactéries toutes les 20 minutes, en trois semaines elles deviennent très nombreuses."],

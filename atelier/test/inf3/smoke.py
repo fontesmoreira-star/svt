@@ -12,7 +12,7 @@ async def main():
                 pg=await ctx.new_page(); errs=[]
                 pg.on("pageerror",lambda e:errs.append(str(e))); pg.on("console",lambda m: errs.append(m.text) if m.type=="error" else None)
                 await pg.goto(URL+"?version="+ver+"#accueil"); await pg.wait_for_timeout(300)
-                for v in ["accueil","p1","p2","p3","bilan"]:
+                for v in ["accueil","p1","p2","p3","p4","bilan"]:
                     await pg.goto(URL+"?version="+ver+"#"+v); await pg.reload(); await pg.wait_for_timeout(350)
                     n=await pg.locator(".stepper button").count()
                     for i in range(max(n,1)):

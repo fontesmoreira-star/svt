@@ -94,3 +94,39 @@ WID.culture = el => {
   $$("[data-f]", el).forEach(b => b.onclick = () => { food = +b.dataset.f; sel(); });
   press(el, "t", t); press(el, "f", food); fig.draw(); rd();
 };
+
+/* ======================= 4 · Le virus de l'herpès dans les cellules (doc 4) ======================= */
+const VSTEPS = ["1 · Le virus se fixe", "2 · Il entre", "3 · Il se multiplie", "4 · Libération"];
+const VTXT = ["Un virus de l'herpès se fixe sur la membrane d'une cellule de la muqueuse des lèvres.", "Il pénètre dans la cellule : c'est sa cellule hôte.", "À l'intérieur, la cellule hôte fabrique de nombreux nouveaux virus.", "La cellule meurt et libère les nouveaux virus, qui vont infecter d'autres cellules : c'est l'infection virale."];
+WID.virus = el => {
+  const X = xst(); X.vs = X.vs || {}; let st = typeof X.vst === "number" ? X.vst : 0;
+  el.innerHTML = `<p class="lead">${nb("Suis, étape par étape, ce que devient un virus de l'herpès après être entré dans le corps.")}</p>
+    <div class="seg vsel" role="group" aria-label="Étapes">${VSTEPS.map((l, i) => `<button type="button" data-vs="${i}">${l}</button>`).join("")}</div>
+    <div class="figbox"></div><p class="readout" aria-live="polite"></p>`;
+  const vir = (x, y, r) => { let g = `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" style="fill:#c0392b;stroke:#5a1010;stroke-width:.8"/>`; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g += `<line x1="${f1(x + Math.cos(a) * r)}" y1="${f1(y + Math.sin(a) * r)}" x2="${f1(x + Math.cos(a) * r * 1.5)}" y2="${f1(y + Math.sin(a) * r * 1.5)}" style="stroke:#5a1010;stroke-width:1"/>`; } return g; };
+  const fig = liveSVG($(".figbox", el), (W, F) => {
+    const H = F * 11, tk = TK(F) * 0.85, cw = (W - F * 2) / 3, cy = H * 0.6, ch = H * 0.62, r = F * 0.32;
+    let g = `<rect x="0" y="0" width="${W}" height="${f1(H)}" rx="10" style="fill:#f7f1e6"/>` + sX(F * 0.6, F * 1.3, "Cellules de la muqueuse des lèvres", "start", tk);
+    for (let i = 0; i < 3; i++) { const x = F + i * cw, dead = st === 3 && i === 1;
+      g += `<rect x="${f1(x + F * 0.15)}" y="${f1(cy - ch / 2)}" width="${f1(cw - F * 0.3)}" height="${f1(ch)}" rx="12" style="fill:${dead ? "#e5dccd" : "#f6cfc0"};stroke:#9c6b5a;stroke-width:1.5;${dead ? "stroke-dasharray:5 4" : ""}"/><circle cx="${f1(x + cw / 2)}" cy="${f1(cy + ch * 0.18)}" r="${f1(F * 0.8)}" style="fill:${dead ? "#cfc4b2" : "#c98b7a"}"/>`; }
+    const xc = F + cw * 1.5, top = cy - ch / 2;
+    if (st === 0) g += vir(xc, top - r * 1.2, r);
+    if (st === 1) g += vir(xc, top + ch * 0.25, r);
+    if (st === 2) for (let j = 0; j < 12; j++) g += vir(xc - cw * 0.3 + (j % 4) * cw * 0.2, top + ch * 0.15 + Math.floor(j / 4) * F * 0.9, r * 0.8);
+    if (st === 3) for (let j = 0; j < 10; j++) { const a = -Math.PI * (0.1 + 0.8 * j / 9); g += vir(xc + Math.cos(a) * cw * (0.45 + (j % 2) * 0.2), cy - ch * 0.1 + Math.sin(a) * ch * 0.55, r * 0.8); }
+    if (st === 3) g += sX(xc, cy + ch * 0.45, "cellule morte", "middle", tk * 0.85);
+    return `<svg viewBox="0 0 ${W} ${f1(H)}" width="${W}" height="${f1(H)}" role="img" aria-label="${esc(VSTEPS[st] + " : " + VTXT[st])}">${g}</svg>`;
+  });
+  const upd = () => { X.vst = st; X.vs[st] = 1; keep(); press(el, "vs", st); fig.draw(); $(".readout", el).innerHTML = nb(`<b>${VSTEPS[st]}</b> : ${VTXT[st]} Étapes vues : <b>${Object.keys(X.vs).length}/4</b>.`); };
+  $$("[data-vs]", el).forEach(b => b.onclick = () => { st = +b.dataset.vs; upd(); });
+  upd();
+};
+/* doc 5 : nombre de virus au cours du temps (valeurs lues sur le document, approximatives) */
+const D5 = [[0, 50], [1, 2000], [2, 30000], [3, 60000], [4, 40000], [5, 25000], [6, 22000], [7, 18000]];
+const doc5SVG = () => { const W = 360, H = 230, L = 52, R = 345, T = 14, B = 196, yv = v => B - (B - T) * Math.log10(v) / 5, xv = d => L + (R - L) * d / 7;
+  let g = "";
+  [1, 10, 100, 1000, 10000, 100000].forEach(v => { g += `<line x1="${L}" y1="${f1(yv(v))}" x2="${R}" y2="${f1(yv(v))}" style="stroke:#ddd"/><text x="${L - 5}" y="${f1(yv(v) + 4)}" text-anchor="end" style="font-size:11px;fill:${INK}">${fmt(v)}</text>`; });
+  for (let d = 0; d <= 7; d++) g += `<text x="${f1(xv(d))}" y="${B + 15}" text-anchor="middle" style="font-size:11px;fill:${INK}">${d}</text>`;
+  g += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:${INK}"/><line x1="${L}" y1="${T}" x2="${L}" y2="${B}" style="stroke:${INK}"/><text x="${R}" y="${H - 2}" text-anchor="end" style="font-size:11px;fill:${INK}">Temps (jours)</text>`;
+  g += `<path d="${D5.map(([d, v], i) => `${i ? "L" : "M"}${f1(xv(d))},${f1(yv(v))}`).join("")}" style="fill:none;stroke:#c0392b;stroke-width:2.5"/>` + D5.map(([d, v]) => `<circle cx="${f1(xv(d))}" cy="${f1(yv(v))}" r="3" style="fill:#c0392b"/>`).join("");
+  return `<svg viewBox="0,0,${W},${H}" style="width:100%;max-width:28rem;height:auto;display:block" role="img" aria-label="Nombre de virus au cours du temps : environ 50 au départ, 60 000 au jour 3, puis environ 18 000 au jour 7">${g}</svg>`; };

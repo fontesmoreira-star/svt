@@ -154,7 +154,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - 📁 **Chapitre 4 · Le monde microbien et la santé**
     - [La diversité des micro-organismes](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/diversite-microbes.html) · Activité 1
     - [Les barrières naturelles](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/barrieres-naturelles.html) · Activité 2
-    - [Le devenir des bactéries dans le corps](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/devenir-bacteries.html) · Activité 3
+    - [Le devenir des micro-organismes dans le corps](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/devenir-bacteries.html) · Activité 3
 - ▫️ **Thème 3 · La planète Terre, l'environnement et l'action humaine** · à venir
 
 ### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 16 activités
