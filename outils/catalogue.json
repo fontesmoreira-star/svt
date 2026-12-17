@@ -1079,6 +1079,12 @@
          "tag": "Activité · 2 versions",
          "titre": "Activité 1 · La place de l'Homme parmi les primates",
          "desc": "Phylogène virtuel (collection Archontes) : matrice de 9 espèces et 5 caractères à remplir d'après leurs fiches, choix de l'extragroupe, états dérivés à colorier, matrice en escalier, arbre construit espèce par espèce, caractères et groupes (primates, singes, hominoïdes) placés en direct, animation de l'histoire de l'arbre, classification emboîtée et zoom sur les hominoïdes. Version guidée ou exigeante."
+        },
+        {
+         "fichier": "homme-chimpanze-bipedie.html",
+         "tag": "Activité · 2 versions",
+         "titre": "Activité 2 · Comparons les squelettes de l'Homme et du chimpanzé",
+         "desc": "Comparateur de squelettes (six zones avec zoom), puis modèles de la tête en équilibre (trou occipital), de la posture (colonne, bassin) et de la marche (fémurs obliques), et mesure de deux volumes crâniens : les caractères de la bipédie et l'encéphalisation."
         }
        ]
       }
