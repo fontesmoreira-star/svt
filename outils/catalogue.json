@@ -1019,6 +1019,12 @@
          "tag": "Activité · 2 versions",
          "titre": "Activité 3 · Pratiques humaines et évolution d'espèces indésirables",
          "desc": "Boîte de Petri simulée (mutations au hasard, sélection par l'antibiotique), frise des antibiotiques et des premières résistances (CDC), 15 saisons de lutte contre le doryphore selon la stratégie de traitement, épidémie dans un champ en monoculture ou en variétés mélangées, puis deux affiches de sensibilisation (patients, agriculteurs). Version guidée ou exigeante."
+        },
+        {
+         "fichier": "mycoses-resistantes.html",
+         "tag": "Activité · 2 versions",
+         "titre": "Activité 4 · Des mycoses résistantes",
+         "desc": "Voyage des spores d'Aspergillus fumigatus du champ aux poumons (patient immunodéprimé, souche sensible ou résistante), masses de triazoles au champ et à l'hôpital, sol simulé de 1970 à 2060 (mutation et sélection selon le milieu), régulation par les nématodes, confrontation de deux champignons en boîte (données de la fiche) et plan de lutte de l'agriculteur. Version guidée ou exigeante."
         }
        ]
       },

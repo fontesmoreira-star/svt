@@ -1,0 +1,7 @@
+/* ---------- Terminale ES · 3.2 · Activité 4 : des mycoses résistantes (complète mouv.css, lune.css, simc.css et res.css) ---------- */
+.cyl{margin:0;padding-left:1.6rem;display:grid;gap:.3rem;font-size:.95rem;color:var(--muted)}
+.cyl li.on{color:var(--ink)}
+.cyl li::marker{font-weight:800;color:var(--accent)}
+.hw .opts .opt svg{vertical-align:middle}
+.hw .rlegend > span{white-space:normal}
+table.t.blk caption{white-space:normal}
