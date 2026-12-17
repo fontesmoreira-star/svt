@@ -35,7 +35,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 <!-- plan:debut (généré par outils/generer_pages.py, ne pas modifier à la main) -->
 ## Plan du site
 
-### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 30 activités
+### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 31 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 5e](https://fontesmoreira-star.github.io/svt/5e/automatismes.html)
 - 📌 **Toute l'année** · [Seul sur Mars : vrai ou pas vrai ?](https://fontesmoreira-star.github.io/svt/5e/seul-sur-mars-fiche-1.html)
@@ -101,6 +101,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - ▫️ Chapitre 3 · La respiration des animaux · à venir
   - 📁 **Chapitre 4 · Dégât n°2 : les animaux de l'élevage**
     - [Comment la souris modifie-t-elle l'air qui l'entoure ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/respiration/respiration-souris.html) · Activité 5 · ExAO virtuelle
+    - [Comment le dioxygène arrive-t-il jusqu'aux organes de la souris ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/respiration/organes-respiratoires-souris.html) · Activité 6
 - ▫️ **Mission 10 · La digestion** · à venir
   - ▫️ Chapitre 1 · La digestion · à venir
 - ▫️ **Mission 11 · La circulation sanguine** · à venir
