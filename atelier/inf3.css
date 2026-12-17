@@ -1,0 +1,6 @@
+/* ---------- 3e SVT · Chapitre 4 · Activité 3 · Le devenir des bactéries dans le corps ---------- */
+.doc > .db > *{min-width:0}
+.dsel button,.tsel button,.fsel button{font-size:.85rem}
+.btnrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.gtab td,.gtab th{font-size:.84rem;padding:.3rem .45rem;text-align:center;white-space:nowrap}
+.fsel{margin-top:.35rem}
