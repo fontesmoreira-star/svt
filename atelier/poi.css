@@ -1,0 +1,4 @@
+/* ---------- 5e EIST · Mission 9 · Activité 8 · La respiration du poisson ---------- */
+.worg,.dz{flex-wrap:wrap;gap:.4rem}
+[data-w][aria-pressed="true"]{border-color:#1f6fb2;background:#dcecfb;color:#0d3a66;box-shadow:0 0 0 2px #1f6fb2 inset}
+[data-z][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
