@@ -1,0 +1,4 @@
+/* ---------- 5e EIST · Mission 9 · Activité 7 · Les organes respiratoires d'un insecte ---------- */
+.gorg{flex-wrap:wrap;gap:.4rem}
+[data-z][aria-pressed="true"],[data-gas][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+[data-g][aria-pressed="true"]{border-color:#555;background:var(--surface-2);box-shadow:0 0 0 2px #555 inset}
