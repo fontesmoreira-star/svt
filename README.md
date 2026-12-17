@@ -35,7 +35,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 <!-- plan:debut (généré par outils/generer_pages.py, ne pas modifier à la main) -->
 ## Plan du site
 
-### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 29 activités
+### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 30 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 5e](https://fontesmoreira-star.github.io/svt/5e/automatismes.html)
 - 📌 **Toute l'année** · [Seul sur Mars : vrai ou pas vrai ?](https://fontesmoreira-star.github.io/svt/5e/seul-sur-mars-fiche-1.html)
@@ -99,6 +99,8 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Pourquoi les végétaux du labo ont-ils jauni ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/vegetaux-jaunis/vegetaux-jaunis.html) · Activités 2 et 3
     - [À quoi sert la chlorophylle des végétaux verts ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/vegetaux-jaunis/chlorophylle-dioxygene.html) · Activité 4 · Démarche d'investigation
   - ▫️ Chapitre 3 · La respiration des animaux · à venir
+  - 📁 **Chapitre 4 · Dégât n°2 : les animaux de l'élevage**
+    - [Comment la souris modifie-t-elle l'air qui l'entoure ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/respiration/respiration-souris.html) · Activité 5 · ExAO virtuelle
 - ▫️ **Mission 10 · La digestion** · à venir
   - ▫️ Chapitre 1 · La digestion · à venir
 - ▫️ **Mission 11 · La circulation sanguine** · à venir

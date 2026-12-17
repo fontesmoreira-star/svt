@@ -1,0 +1,5 @@
+/* ---------- 5e EIST · Mission 9 · Activité 5 · La souris et l'air (complète lune.css, chloro.css, pig.css et oxy.css) ---------- */
+[data-o][aria-pressed="true"],[data-lamp][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.legend i.dash{width:1.6rem;height:.35rem;border-radius:2px;background:repeating-linear-gradient(90deg,#2471a3 0 8px,transparent 8px 12px)!important}
+.tb2{display:grid;gap:.5rem}
+@media (min-width:640px){.tb2{grid-template-columns:1fr 1fr;align-items:start}}
