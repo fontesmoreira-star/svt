@@ -675,6 +675,12 @@
          "tag": "Activité 3",
          "titre": "Le devenir des micro-organismes dans le corps",
          "desc": "Le bacille du tétanos jour après jour et ses toxines, une bactérie qui se divise toutes les 20 minutes, cultures à différentes températures, le virus de l'herpès dans ses cellules hôtes, comparaison bactérie/virus, puis le bilan. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "antibiotiques-entrainement.html",
+         "tag": "Activité 4 · entraînement",
+         "titre": "Les antibiotiques",
+         "desc": "Deux prélèvements au microscope, un antibiotique testé sur des bactéries et sur des virus, l'antibiogramme de Hugo à mesurer, la résistance et le bon usage des antibiotiques, puis le bilan. Deux versions : guidée ou exigeante."
         }
        ]
       }
