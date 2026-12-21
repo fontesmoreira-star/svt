@@ -416,12 +416,12 @@ h4{font-size:1rem}
 .duo{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));margin-top:.5rem}
 .duo figure{margin:0;display:grid;gap:.25rem}.duo figcaption{font-weight:800;font-size:.9rem}
 .duo svg{width:100%;height:auto}
-.gauge{display:grid;grid-template-columns:1fr;gap:.25rem;margin:.4rem 0;padding:.55rem .75rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
-.gauge .gl{font-weight:800;font-size:.92rem}
-.gauge .gb{display:block;height:14px;border-radius:999px;background:var(--line);overflow:hidden}
-.gauge .gb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3fa34d,#f5b301 60%,#d0021b);transition:width .3s}
-.gauge .gv{font-size:.9rem}
-.gauge.hot{border-color:#d0021b}.gauge.hot .gv{color:#d0021b;font-weight:800}
+.ijauge{display:grid;grid-template-columns:1fr;gap:.25rem;margin:.4rem 0;padding:.55rem .75rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.ijauge .gl{font-weight:800;font-size:.92rem}
+.ijauge .gb{display:block;height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.ijauge .gb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3fa34d,#f5b301 60%,#d0021b);transition:width .3s}
+.ijauge .gv{font-size:.9rem}
+.ijauge.hot{border-color:#d0021b}.ijauge.hot .gv{color:#d0021b;font-weight:800}
 
 </style>
 <script>
@@ -530,6 +530,19 @@ function fuzzy(input, answers) {
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function shuffle(a, seed) { const r = a.slice(); let x = seed || (Math.random() * 1e9) | 0; for (let i = r.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) & 0x7fffffff; const j = x % (i + 1); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+/* ---------- QCM : ordre d'affichage propre à chaque élève ----------
+   Graine tirée une fois et gardée avec la progression (S.sd) : même ordre après un rechargement, ordre différent chez le voisin.
+   La correction suit toujours l'indice d'origine. Les propositions « aucun… », « les deux… », « je ne sais pas » restent en dernier. */
+const PIN = /^(<[^>]+>)*\s*(aucun|les deux|les trois|toutes?\b.*(réponses|propositions)|je ne sais|on ne peut pas|none|both|neither|all of|i don't know|we cannot)/i;
+function qorder(S, key, o) {
+  if (!S.sd) { S.sd = 1 + Math.floor(Math.random() * 2147483646); Store.save(S); }
+  let a = S.sd >>> 0; for (const c of key) a = Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0;
+  const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const idx = o.map((_, i) => i), pin = idx.filter(i => PIN.test(String(o[i]))), r = idx.filter(i => !pin.includes(i));
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r.concat(pin);
+}
 
 /* ---------- affichage : taille, thème, projection ---------- */
 const Display = {
@@ -1706,7 +1719,7 @@ function renderPart(it, k, root) {
   const okc = r ? (r.ok ? "is-ok" : "is-bad") : "";
   if (p.t === "num") h += `<div class="row"><input id="${pid}" class="inp ${okc}" inputmode="decimal" autocomplete="off" aria-labelledby="${pid}-l" value="${esc(v || "")}"><span class="unit">${p.unit || ""}</span></div>`;
   if (p.t === "word") h += `<div class="row"><input id="${pid}" class="inp wide ${okc}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="${pid}-l" value="${esc(v || "")}" style="max-width:22rem"></div>`;
-  if (p.t === "choice") h += `<div class="opts" role="radiogroup" aria-labelledby="${pid}-l">${(HOME.mix ? order(id + "c" + k, p.o.length) : p.o.map((_, j) => j)).map((j, pos) => { const o = p.o[j]; let cls = "", t = ""; if (checked && v === j) { cls = j === p.a ? "is-ok" : "is-bad"; t = j === p.a ? "✓ Juste" : "✗ Faux"; } return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === j}" data-j="${j}"><span class="k">${"ABCD"[pos]}</span><span>${o}</span>${t ? `<span class="tag">${t}</span>` : ""}</button>`; }).join("")}</div>`;
+  if (p.t === "choice") h += `<div class="opts" role="radiogroup" aria-labelledby="${pid}-l">${qorder(S, id + "c" + k, p.o).map((j, pos) => { const o = p.o[j]; let cls = "", t = ""; if (checked && v === j) { cls = j === p.a ? "is-ok" : "is-bad"; t = j === p.a ? "✓ Juste" : "✗ Faux"; } return `<button type="button" class="opt ${cls}" role="radio" aria-checked="${v === j}" data-j="${j}"><span class="k">${"ABCDEFGH"[pos]}</span><span>${o}</span>${t ? `<span class="tag">${t}</span>` : ""}</button>`; }).join("")}</div>`;
   if (p.t === "multi") h += `<div class="opts" role="group" aria-labelledby="${pid}-l">${p.o.map((o, j) => { const on = (v || []).includes(j); return `<button type="button" class="opt" aria-pressed="${on}" aria-checked="${on}" data-j="${j}"><span class="k" style="border-radius:6px">${on ? "✓" : ""}</span><span>${o}</span></button>`; }).join("")}</div>`;
   if (p.t === "match") {
     const cur = v || {}, used = Object.values(cur), ord = order(id + k, p.rows.length); let sel = box._sel; if (sel === undefined || cur[sel] !== undefined) sel = p.rows.findIndex((r, i) => cur[i] === undefined);
