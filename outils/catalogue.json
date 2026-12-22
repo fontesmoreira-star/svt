@@ -396,8 +396,20 @@
     },
     {
      "id": "mission-10",
-     "titre": "Mission 10",
+     "titre": "Mission 10 · Un malaise sur Mars",
      "chapitres": [
+      {
+       "id": "malaise",
+       "titre": "Le malaise du marsonaute : la glycémie",
+       "activites": [
+        {
+         "fichier": "malaise-glycemie.html",
+         "tag": "Activité 1 · Enquête sur documents",
+         "titre": "Quelle est la cause du malaise du marsonaute ?",
+         "desc": "Un marsonaute fait un malaise après une sortie extravéhiculaire : les cinq constantes à mesurer à l'infirmerie, trois hypothèses à éliminer, la glycémie de deux marsonautes enregistrée pendant la matinée (avec ou sans petit-déjeuner, lecture au toucher), le simulateur d'effort (muscle, glucose et jauge de glycémie, collation), puis le diagnostic et le traitement. Deux versions : guidée ou experte. Fiche mémo et graphique à recopier."
+        }
+       ]
+      },
       {
        "id": "digestion",
        "titre": "La digestion"

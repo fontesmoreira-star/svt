@@ -35,7 +35,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 <!-- plan:debut (généré par outils/generer_pages.py, ne pas modifier à la main) -->
 ## Plan du site
 
-### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 33 activités
+### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 34 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 5e](https://fontesmoreira-star.github.io/svt/5e/automatismes.html)
 - 📌 **Toute l'année** · [Seul sur Mars : vrai ou pas vrai ?](https://fontesmoreira-star.github.io/svt/5e/seul-sur-mars-fiche-1.html)
@@ -104,8 +104,10 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Comment le dioxygène arrive-t-il jusqu'aux organes de la souris ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/respiration/organes-respiratoires-souris.html) · Activité 6
     - [Comment le dioxygène arrive-t-il jusqu'aux organes d'un insecte ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/respiration/organes-respiratoires-insecte.html) · Activité 7
     - [Comment le poisson prélève-t-il le dioxygène dans l'eau ?](https://fontesmoreira-star.github.io/svt/5e/mission-9/respiration/respiration-poisson.html) · Activité 8
-- ▫️ **Mission 10 · La digestion** · à venir
-  - ▫️ Chapitre 1 · La digestion · à venir
+- 📂 **Mission 10 · Un malaise sur Mars** · [page](https://fontesmoreira-star.github.io/svt/5e/mission-10/)
+  - 📁 **Chapitre 1 · Le malaise du marsonaute : la glycémie**
+    - [Quelle est la cause du malaise du marsonaute ?](https://fontesmoreira-star.github.io/svt/5e/mission-10/malaise/malaise-glycemie.html) · Activité 1 · Enquête sur documents
+  - ▫️ Chapitre 2 · La digestion · à venir
 - ▫️ **Mission 11 · La circulation sanguine** · à venir
   - ▫️ Chapitre 1 · La circulation sanguine · à venir
 - ▫️ **Mission 12 · Les volcans de Mars** · à venir
