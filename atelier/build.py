@@ -171,7 +171,7 @@ APPS = {
       root="3e/vivant-evolution/ch2-transmission", eyebrow="3e SVT · Génétique · Révision du chapitre",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les simulations sont des modèles simplifiés, signalés par ⚠. Lycée Français Vauban · SVT 3e."),
   "meiose-cellules-reproductrices": dict(title="La méiose · Activité 10", h1="Reconstituer les étapes de la méiose",
-      sub="Observe une cellule qui donne quatre cellules reproductrices, complète le schéma, joue à la loterie des chromosomes et remplis le tableau de croisement.", js=["kit.js", "meio_widgets.js", "meio_data.js", "meio.js"], css=["svt.css", "mouv.css", "mitose.css", "meio.css"],
+      sub="Observe une cellule qui donne quatre cellules reproductrices, complète le schéma, joue à la loterie des chromosomes et remplis le tableau de croisement.", js=["kit.js", "meio_widgets.js", "meio_atelier.js", "meio_data.js", "meio.js"], css=["svt.css", "mouv.css", "mitose.css", "meio.css", "meio_atelier.css"],
       root="3e/vivant-evolution/ch2-transmission", eyebrow="3e SVT · Génétique · Activité 10",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les animations sont des modèles simplifiés. Lycée Français Vauban · SVT 3e."),
   "apparition-nouveau-caractere": dict(title="Activité 1 · L'apparition d'un nouveau caractère", h1="L'apparition d'un nouveau caractère chez un être vivant",

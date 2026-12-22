@@ -45,7 +45,8 @@ const GROUPS = [
   { id: "a3", lvl: "hard", title: "Défi · Reconstituer les étapes",
     parts: [{ t: "order", c: "conn", label: "Touche les six images dans l'ordre, de la cellule de départ aux quatre cellules reproductrices.", keys: ["d0", "d1", "d2", "d3", "d4", "d5"], alts: ["Une cellule, chromosomes en fils fins dans le noyau", "Chromosomes en X rangés par paires au milieu", "Les chromosomes de chaque paire s'écartent", "Deux cellules, chromosomes en X alignés", "Les chromatides s'écartent dans les deux cellules", "Quatre cellules à chromosomes simples"] }],
     hints: ["Commence par la cellule seule, dont le noyau contient des fils fins.", "Méiose I : les paires se rangent, puis se séparent, et l'on obtient 2 cellules. Méiose II : les chromatides se séparent, et l'on obtient 4 cellules.", "Fils fins → paires au milieu → paires qui s'écartent → 2 cellules → chromatides qui s'écartent → 4 cellules."],
-    corr: "Interphase (duplication), puis méiose I (les paires se rangent au milieu, puis se séparent : 2 cellules), puis méiose II (les chromatides se séparent : 4 cellules)." }] },
+    corr: "Interphase (duplication), puis méiose I (les paires se rangent au milieu, puis se séparent : 2 cellules), puis méiose II (les chromatides se séparent : 4 cellules).",
+    unlock: { title: "🔓 Atelier débloqué · Fais la méiose toi-même", w: "atelier", sim: "Modèle simplifié" } }] },
 
 { id: "p2", n: 2, icon: "🧩", tab: "Schéma", title: "Le schéma bilan : de 1 cellule à 4 cellules", sub: "Complète le schéma de ta fiche : il se dessine d'après tes choix.",
   items: [
