@@ -681,6 +681,12 @@
          "tag": "Activité 4 · entraînement",
          "titre": "Les antibiotiques",
          "desc": "Deux prélèvements au microscope, un antibiotique testé sur des bactéries et sur des virus, l'antibiogramme de Hugo à mesurer, la résistance et le bon usage des antibiotiques, puis le bilan. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "asepsie-antisepsie.html",
+         "tag": "Activité 5",
+         "titre": "Asepsie et antisepsie",
+         "desc": "Une opération préparée comme Pasteur en 1878, des doigts sur gélose avant et après savon ou alcool, le tri asepsie / antisepsie et la blessure de Quentin, puis le bilan. Deux versions : guidée ou exigeante."
         }
        ]
       }

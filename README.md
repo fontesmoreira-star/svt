@@ -124,7 +124,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Devenir adulte : la puberté](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/devenir-adulte.html) · Séance animée · 45 min
     - [Maîtriser la reproduction, se protéger](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/maitriser-reproduction.html) · Séance animée · 45 min
 
-### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 25 activités
+### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 26 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 3e](https://fontesmoreira-star.github.io/svt/3e/automatismes.html)
 - 📌 **Toute l'année** · [¿Podemos vivir en Marte ? · Misión Base Marciana](https://fontesmoreira-star.github.io/svt/3e/3e_svt_dnl_espa_ol_podemos_vivir_en_marte.html)
@@ -157,6 +157,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Les barrières naturelles](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/barrieres-naturelles.html) · Activité 2
     - [Le devenir des micro-organismes dans le corps](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/devenir-bacteries.html) · Activité 3
     - [Les antibiotiques](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/antibiotiques-entrainement.html) · Activité 4 · entraînement
+    - [Asepsie et antisepsie](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/asepsie-antisepsie.html) · Activité 5
 - ▫️ **Thème 3 · La planète Terre, l'environnement et l'action humaine** · à venir
 
 ### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 17 activités
