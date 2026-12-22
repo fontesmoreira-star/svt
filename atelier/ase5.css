@@ -1,0 +1,9 @@
+/* ---------- 3e SVT · Chapitre 4 · Activité 5 · Asepsie et antisepsie ---------- */
+.doc > .db > *{min-width:0}
+.gsel button{font-size:.85rem}
+.chir{display:grid;gap:.5rem;margin:.5rem 0}
+.crow{border:1.5px solid var(--line);border-radius:12px;padding:.45rem .6rem;background:var(--surface)}
+.crow .cn{margin:0 0 .3rem;font-weight:800}
+.crow .seg button{font-size:.85rem;text-align:left}
+.btnrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+blockquote.q{margin:0;padding:.3rem .7rem;border-left:4px solid var(--line);font-style:italic}
