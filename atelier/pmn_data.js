@@ -71,6 +71,7 @@ const GROUPS = [
   items: [
   { id: "b1", lvl: "mid", title: "Dans une alvéole", docs: [DOCA], live: "alv", liveTitle: "Schéma de la fiche · les cases se remplissent",
     widget: { title: "Une alvéole pulmonaire et son vaisseau sanguin", w: "alv", sim: "Valeurs du document de la fiche (viaSVT)" },
+    unlock: { title: "🔓 Simulateur débloqué · Pilote les poumons", w: "pilote", sim: "Valeurs simulées" },
     parts: [tAl, rAlv,
       { t: "choice", c: "exp", label: "Dans quel sens passe le dioxygène ?", o: ["De l'alvéole vers le sang", "Du sang vers l'alvéole", "Il ne passe pas"], a: 0, no: { 1: "Le sang sort plus riche en dioxygène qu'il n'est entré : d'où vient ce dioxygène ?", 2: "Le sang passe de 15 % à 20 % : il a bien reçu du dioxygène." } },
       { t: "choice", c: "exp", label: "Et le dioxyde de carbone ?", o: ["Du sang vers l'alvéole, puis il est rejeté avec l'air expiré", "De l'alvéole vers le sang", "Il reste dans l'alvéole"], a: 0 },

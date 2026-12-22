@@ -1,0 +1,17 @@
+/* ===== « Pilote les poumons » (pmn_pilote.js) ===== */
+.pibox{position:relative;border-radius:14px;overflow:hidden;background:#fff}
+.pibox canvas{display:block;width:100%}
+.pig{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:baseline;font-weight:700}
+.pig b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.pib{grid-column:1/-1;position:relative;height:1.1rem;border-radius:.55rem;border:1.5px solid var(--line);background:var(--surface);overflow:hidden}
+.pib i{display:block;height:100%;background:#d62828}
+.pib u{position:absolute;top:0;bottom:0;left:47.6%;width:3px;background:var(--ink)}
+.picar{display:grid;gap:.55rem;border-top:1.5px solid var(--line);padding-top:.7rem}
+.picar .inds{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+.picar .inds li{display:flex;gap:.6rem;align-items:flex-start}
+.picar .inds li.piq{display:grid;gap:.5rem;border-left:4px solid var(--accent);padding-left:.8rem}
+.picar .inds .bx{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;border:2px solid var(--muted);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.picar .inds li.done .bx{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.picar .inds .st{color:var(--muted);font-size:.9rem;font-weight:700}
+@media (max-width:560px){.pilt .t th,.pilt .t td{padding:.35rem .3rem;font-size:.8rem}}
+@media (max-width:380px){.pilt .t th,.pilt .t td{padding:.35rem .18rem;font-size:.74rem}}
