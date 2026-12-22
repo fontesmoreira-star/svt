@@ -63,7 +63,7 @@ const GROUPS = [
       { t: "rows", c: "rais", label: "Vrai ou faux ?", choices: ["Vrai", "Faux"], rows: [{ txt: "Le Soleil éclaire toujours une moitié de la Lune.", a: 0 }, { txt: "Les phases de la Lune sont dues à l'ombre de la Terre.", a: 1 }, { txt: "L'apparence de la Lune dépend de l'endroit d'où on l'observe.", a: 0 }] }],
     hints: ["Sur le schéma, le Soleil éclaire tout depuis la gauche.", "Quelle que soit la position de la Lune, quelle moitié est tournée vers le Soleil ?", "Les quatre dessins sont identiques : la moitié gauche, tournée vers le Soleil, est éclairée. L'ombre de la Terre n'y est pour rien (c'est une éclipse, un phénomène rare)."],
     corr: "Depuis l'espace, à l'endroit d'où l'on regarde le schéma, on voit toujours la moitié gauche de la Lune éclairée : c'est la moitié tournée vers le Soleil. Les quatre dessins sont identiques. Depuis la Terre, on voit, selon la position de la Lune, une partie plus ou moins grande de cette moitié éclairée : l'apparence de la Lune dépend du référentiel. Les phases ne sont pas dues à l'ombre de la Terre.",
-    unlock: { title: "🔓 Animation débloquée · Depuis l'espace et depuis la Terre", w: "espace", sim: "Modèle simplifié" } }] },
+    unlock: { title: "🔓 Scène débloquée · Depuis l'espace et depuis la Terre", w: "lune3d", sim: "Modèle simplifié" } }] },
 
 { id: "p3", n: 3, icon: "🚀", tab: "Mission", title: "Prêt à lire le ciel ?", sub: "Une situation nouvelle, puis le bilan à recopier · environ 10 minutes.",
   items: [

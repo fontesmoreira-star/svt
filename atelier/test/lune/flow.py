@@ -83,8 +83,9 @@ async def main():
                 if await pg.locator("#hypo .pfb").count(): print("   hypo:",await pg.locator("#hypo .pfb").inner_text())
                 if await pg.locator(".unlockz").count():
                     print("   unlock:",(await pg.locator(".unl .dh").inner_text()).replace("\n"," "))
+                    d3=await pg.locator(".unlockz .l3c").count()  # scène 3D, ou animation 2D si le navigateur n'a pas WebGL (tests détaillés : scene.py)
                     for wk in [1,2,4]:
-                        await pg.locator(f'.unlockz [data-wk="{wk}"]').click(); await pg.wait_for_timeout(150)
+                        await pg.locator(f'.unlockz [data-go="{7*wk%28}"]' if d3 else f'.unlockz [data-wk="{wk}"]').click(); await pg.wait_for_timeout(150)
                         await pg.locator(".unlockz").screenshot(path=D+f"f-{VER}-unl-w{wk}.png"); print("   ",wk,(await pg.locator(".unlockz .readout").inner_text())[:130])
                 if iid=="c1": assert await pg.locator(".after .recop").count()==1, "bilan à recopier affiché en fin d'activité"
                 await pg.screenshot(path=D+f"f-{VER}-{iid}.png",full_page=True)

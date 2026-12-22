@@ -35,7 +35,7 @@ APPS = {
       root="3e/vivant-evolution/ch1-information-genetique", eyebrow="3e SVT · Génétique · Révision du chapitre 1",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les schémas sont simplifiés. Lycée Français Vauban · SVT 3e."),
   "phases-de-la-lune": dict(title="Les phases de la Lune", h1="Pourquoi la Lune change-t-elle d'apparence ?",
-      sub="Le trajet de la lumière, un simulateur de lunaison, le schéma Soleil-Terre-Lune et la vue depuis l'espace. Deux versions : guidée ou experte.", js=["kit.js", "lune_widgets.js", "lune_data.js", "lune.js"], css=["mouv.css", "lune.css"],
+      sub="Le trajet de la lumière, un simulateur de lunaison, le schéma Soleil-Terre-Lune et la vue depuis l'espace. Deux versions : guidée ou experte.", js=["kit.js", "three_svt.js", "lune_widgets.js", "lune3d.js", "lune_data.js", "lune.js"], css=["mouv.css", "lune.css", "lune3d.css"],
       root="5e/mission-5/soleil-terre-lune", eyebrow="5e EIST · Mission 5 · Physique-chimie · Activité 5",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les animations sont des modèles simplifiés. Lycée Français Vauban · EIST 5e."),
   "phases-of-the-moon-dnl": dict(title="Phases of the Moon (DNL)", h1="Why does the Moon look different every night?", lang="en", en=["lune_en.json", "pomme_en.json"], en_files=["lune_widgets.js", "lune.js"],

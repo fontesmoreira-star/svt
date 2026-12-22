@@ -1,0 +1,25 @@
+/* ===== Scène Soleil-Terre-Lune en 3D (lune3d.js) ===== */
+.l3box{position:relative;border-radius:14px;overflow:hidden;background:#0b1a2c}
+.l3c{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.l3c:active{cursor:grabbing}
+.l3c:focus-visible{outline:3px solid var(--focus,#f2b705);outline-offset:-3px;border-radius:14px}
+.l3s{display:block;width:100%;border-radius:14px}
+.l3lab{position:absolute;inset:0;pointer-events:none}
+.l3lab span{position:absolute;transform:translateX(-50%);color:#f2f6fb;font-weight:800;font-size:.86rem;line-height:1.2;white-space:nowrap;text-shadow:0 0 4px #0b1a2c,0 0 4px #0b1a2c,0 0 8px #0b1a2c}
+.l3lab [data-l="sol"]{color:#ffd86b} .l3lab [data-l="omb"]{color:#cfc2ff}
+.l3tour{position:absolute;right:.5rem;top:.5rem;display:flex;gap:.4rem}
+.l3tour .btn{min-width:48px;min-height:48px;padding:0;background:#16304d;color:#f2f6fb;border-color:#5f7f9f;font-size:1.3rem}
+.l3st{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.3rem}
+.l3st button{display:grid;justify-items:center;gap:.15rem;min-height:56px;padding:.35rem 0;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.l3st button:disabled{opacity:.45;cursor:default}
+.l3st i{width:1.35rem;height:1.35rem;border-radius:50%;border:1.5px solid var(--ink);background:transparent}
+.l3st .pl i{background:#f6e7a1} .l3st .ec i{background:#7a2411;box-shadow:inset 0 0 0 3px #c4583a}
+.l3st .ec{border-color:#b5482a}
+.l3car{display:grid;gap:.55rem;border-top:1.5px solid var(--line);padding-top:.7rem}
+@media (max-width:560px){.l3st{grid-template-columns:repeat(6,minmax(0,1fr))}.l3w .seg{display:grid;grid-template-columns:1fr 1fr}.l3w .seg button{padding:.3rem .4rem}}
+.l3car .inds{display:grid;gap:.4rem;margin:0;padding:0;list-style:none}
+.l3car .inds li{display:flex;gap:.6rem;align-items:flex-start}
+.l3car .inds .bx{flex:none;width:1.5rem;height:1.5rem;border-radius:6px;border:2px solid var(--muted);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.l3car .inds li.done .bx{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.l3car .inds .st{color:var(--muted);font-size:.9rem;font-weight:700}
+.l3box.sm .l3lab span{font-size:.74rem}
