@@ -270,7 +270,7 @@ function renderBilan(m) {
     <div class="panel"><h3>Recommencer</h3><p class="lead">Efface toutes les réponses de cette activité sur cet appareil.</p><div class="row"><button class="btn ghost" type="button" id="reset">Tout effacer</button></div></div></section>`;
   const gd = $("#goD2"); if (gd) gd.onclick = () => { S.step.p2 = 1; save(); go("p2"); };
   renderBilanTools($("#bt"), bilanText, name => `<p class="kicker">Bilan à montrer au professeur</p><h2>${esc(name || "Élève")}</h2><p>Construire une fusée · ${today()}</p>${GROUPS.map(g => { const s = gScore(g); return `<div class="line"><span>${g.icon} ${gName(g)}</span><b class="num">${s.done ? s.pts + "/" + s.max : "—"} <span style="font-weight:400">(${s.done}/${s.n} étapes)</span></b></div>`; }).join("")}<div class="line"><span><b>Total (premier essai)</b></span><b class="num">${T.pts}/${T.max}</b></div><div class="line"><span>Questions ratées au premier essai</span><b class="num">${ms.length}</b></div><div class="line"><span>Bilan à recopier</span><b>${recopReady() ? "✓ débloqué" : "pas encore"}</b></div>`, "construire-une-fusee");
-  armButton($("#reset"), "Tout effacer", "Confirmer l'effacement ?", () => { S.it = {}; S.step = {}; save(); go("accueil"); });
+  armButton($("#reset"), "Tout effacer", "Confirmer l'effacement ?", () => { S.it = {}; S.step = {}; S.x = {}; save(); go("accueil"); });
 }
 
 /* ---------- démarrage ---------- */

@@ -23,7 +23,7 @@ APPS = {
       root="5e/mission-5/mouvement", eyebrow="5e EIST · Mission 5 · Physique-chimie · Le mouvement",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les animations sont des modèles simplifiés. Lycée Français Vauban · EIST 5e."),
   "construire-une-fusee": dict(title="Construire une fusée", h1="S'informer et raisonner pour construire une fusée",
-      sub="Légende une vraie fusée, relie chaque fonction à sa solution, puis teste tes fusées à l'atelier.", js=["kit.js", "fusee_widgets.js", "fusee_data.js", "fusee.js"], css=["mouv.css", "fusee.css"],
+      sub="Légende une vraie fusée, relie chaque fonction à sa solution, puis teste tes fusées à l'atelier.", js=["kit.js", "fusee_widgets.js", "fusee_phys.js", "fusee_data.js", "fusee.js"], css=["mouv.css", "fusee.css"],
       root="5e/mission-5/mouvement", eyebrow="5e EIST · Mission 5 · Technologie · Activité 4",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les données simulées portent la mention ⚠ Valeurs simulées. Lycée Français Vauban · EIST 5e."),
   "building-a-rocket-dnl": dict(title="Building a rocket (DNL)", h1="Find out and reason to build a rocket", lang="en", en=["fusee_en.json", "pomme_en.json"], en_files=["fusee_widgets.js", "fusee.js"],

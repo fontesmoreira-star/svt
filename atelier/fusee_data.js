@@ -36,7 +36,8 @@ const GROUPS = [
       { t: "rows", c: "mod", label: "Fais des essais en changeant un seul élément à la fois. Que constates-tu ?", choices: ["Elle monte plus haut", "Elle vole droit", "Rien ne change"], rows: [{ txt: "Quand on ajoute des ailerons, surtout…", a: 1 }, { txt: "Quand on remplace le sommet plat par une coiffe pointue…", a: 0 }, { txt: "Quand on prend un grand réservoir…", a: 0 }] },
       { t: "num", c: "mod", label: "Quelle est la plus grande altitude que tu peux atteindre ?", unit: "m", ans: 80, tol: 0.5, err: [[v => v === 100, "100 m est le haut de l'échelle. Lis l'altitude affichée après le vol."], [v => v < 80, "Une autre fusée monte plus haut : change encore un élément."]] }],
     hints: ["Lance d'abord la fusée de départ, puis change un seul bouton et relance.", "Regarde le tableau « Mes essais » : il garde tous tes résultats.", "Meilleure fusée : coiffe pointue, avec ailerons, grand réservoir. Elle atteint 80 m."],
-    corr: "Les ailerons stabilisent la fusée : elle vole droit. La coiffe pointue limite les frottements de l'air : la fusée monte plus haut. Un grand réservoir contient plus de carburant : elle monte plus haut. La meilleure fusée atteint 80 m." },
+    corr: "Les ailerons stabilisent la fusée : elle vole droit. La coiffe pointue limite les frottements de l'air : la fusée monte plus haut. Un grand réservoir contient plus de carburant : elle monte plus haut. La meilleure fusée atteint 80 m.",
+    unlock: { title: "🔓 Simulation débloquée · Le bureau d'études", w: "bureau", sim: SIMUL } },
   { id: "c2", lvl: "hard", title: "Défi · Dépanner une fusée",
     parts: [
       { t: "choice", c: "rais", label: "Une minifusée décolle, puis part de travers en tournant sur elle-même. Quelle fonction technique n'est pas remplie ?", o: ["Contenir le carburant", "Stabiliser la fusée et corriger sa trajectoire", "Éjecter les gaz de combustion"], a: 1 },
