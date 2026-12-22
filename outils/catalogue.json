@@ -1117,6 +1117,12 @@
          "tag": "Activité · 2 versions",
          "titre": "Activité 2 · Comparons les squelettes de l'Homme et du chimpanzé",
          "desc": "Comparateur de squelettes (six zones avec zoom), puis modèles de la tête en équilibre (trou occipital), de la posture (colonne, bassin) et de la marche (fémurs obliques), et mesure de deux volumes crâniens : les caractères de la bipédie et l'encéphalisation."
+        },
+        {
+         "fichier": "analyses-genetiques-hominoides.html",
+         "tag": "Activité · 2 versions",
+         "titre": "Activité 3 · Préciser la parenté de l'Homme avec les grands singes : analyses génétiques",
+         "desc": "Comparaison de séquences façon Anagène (différences à repérer sur un extrait réel), matrice de ressemblance de cinq hominoïdes, horloge moléculaire, arbre construit par regroupements, puis vérification avec 53 fragments d'ADN et leurs incertitudes. Version guidée ou exigeante."
         }
        ]
       }

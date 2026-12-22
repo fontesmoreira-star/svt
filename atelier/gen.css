@@ -1,0 +1,29 @@
+/* ---------- Terminale ES · 3.3 · Activité 3 : analyses génétiques (complète prim.css) ---------- */
+/* alignement : une colonne = une position, Homme en haut, l'autre espèce en bas */
+.sqleg{font-size:.9rem}
+.sqz{container-type:inline-size}
+.sqg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.3rem}
+@container (max-width:560px){.sqg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sqc{position:relative;display:grid;justify-items:center;align-content:center;min-height:62px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:1.05rem;line-height:1.3;padding:.1rem;touch-action:manipulation}
+.sqc.on{border-color:var(--c2);box-shadow:inset 0 0 0 2px var(--c2);background:var(--warn-soft)}
+.sqc.is-bad{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad);background:var(--bad-soft)}
+.sqc i{position:absolute;right:.3rem;top:.05rem;font-style:normal;font-size:.8rem;color:var(--c2)}
+.sqc.is-bad i{color:var(--bad)}
+.sqc:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+/* matrice de ressemblance */
+table.gm{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+table.gm th{background:var(--surface-2);border-radius:6px;padding:.35rem .2rem;font-size:.85rem;line-height:1.15;overflow-wrap:anywhere}
+table.gm th[scope=row]{text-align:left}
+table.gm td{height:52px;text-align:center;font-weight:800;border-radius:6px;padding:0;border:1.5px solid var(--line)}
+table.gm td.blk{background:var(--muted);opacity:.35;border-color:transparent}
+table.gm td.dg{color:var(--muted)}
+table.gm td.last{border-color:var(--accent);background:var(--accent-soft)}
+.gmc{width:100%;min-height:50px;border:0;border-radius:6px;background:var(--accent-soft);color:var(--ink);font-weight:800;touch-action:manipulation}
+table.gm caption{caption-side:top;text-align:left;font-size:.85rem;font-weight:700;color:var(--muted);padding:.1rem 0 .3rem}
+@media (max-width:560px){table.gm{border-spacing:2px}table.gm th{font-size:.55rem;padding:.3rem 0;letter-spacing:-.02em;text-align:center}table.gm th[scope=row]{text-align:center}table.gm td{font-size:.85rem}.gm .pu{display:none}
+.hw table.t th,.hw table.t td{font-size:.8rem;padding:.3rem .35rem;overflow-wrap:anywhere}}
+.gmbar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.gmbar i{display:block;height:100%;width:0;background:var(--accent)}
+.hw input[type=range]{width:100%;min-height:44px}
+.chip:disabled{opacity:.7;cursor:default}
+.stcap{min-height:4.5em}
