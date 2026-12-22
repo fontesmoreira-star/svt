@@ -16,7 +16,7 @@ async def main():
         pg.on("pageerror",lambda e:errs.append(str(e))); pg.on("console",lambda m: errs.append(m.text) if m.type=="error" else None)
         await pg.goto(URL+"#accueil"); await pg.wait_for_timeout(300)
         await item(pg,"p1",0); w=pg.locator("#wz")
-        await w.locator('.mk[data-z="tro"] circle').nth(1).click(); await pg.wait_for_timeout(150)
+        await w.locator('[data-zb="tro"]').click(); await pg.wait_for_timeout(1500); await pg.wait_for_timeout(150)
         await pg.screenshot(path=D+f"w-{tag}-a1z.png",full_page=True)
         for k in ["boi","col","bas","fem","pie"]: await w.locator(f'[data-zb="{k}"]').click()
         print("a1:",await pg.locator("[data-task]").first.inner_text())

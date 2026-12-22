@@ -7,3 +7,47 @@
 table.t.zt.bz td{text-align:left}
 .hw input[type=range]{width:100%;min-height:44px}
 .wkctl,.brctl{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* ---------- améliorations v2 : ostéologie 3D Three.js, biomécanique Canvas 2D, laboratoire crânien ---------- */
+.bip-card{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);display:grid;min-width:0}
+.bip-hd{display:flex;justify-content:space-between;align-items:center;gap:.45rem;padding:.45rem .75rem;background:var(--surface-2);font-size:.84rem;font-weight:800;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.bip-hd .bip-sub{font-weight:600;color:var(--muted);font-size:.8rem}
+.bip-stage3d{position:relative;width:100%;height:clamp(320px,52vw,440px);background:radial-gradient(ellipse at 50% 35%,#1a3a44 0%,#0b1a20 68%,#061014 100%);touch-action:none;cursor:grab;user-select:none;overflow:hidden}
+.bip-stage3d:active{cursor:grabbing}
+.bip-stage3d canvas{display:block;width:100%;height:100%}
+.bip-hud-tl{position:absolute;left:.55rem;top:.5rem;display:flex;flex-wrap:wrap;gap:.35rem;pointer-events:none;z-index:2;max-width:58%}
+.bip-badge{background:rgba(8,22,27,.82);color:#e8f6f8;border:1px solid rgba(130,220,230,.28);border-radius:999px;padding:.18rem .6rem;font-size:.74rem;font-weight:700;backdrop-filter:blur(6px)}
+.bip-badge.acc{background:rgba(10,106,118,.92);border-color:#7ce4ee;color:#fff}
+.bip-hud-bl{position:absolute;left:.55rem;bottom:.48rem;pointer-events:none;z-index:2;background:rgba(8,22,27,.72);color:#c2dce0;border-radius:8px;padding:.18rem .5rem;font-size:.72rem;font-weight:600;backdrop-filter:blur(4px)}
+.bip-hud-tr{position:absolute;right:.5rem;top:.45rem;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem;z-index:3;max-width:55%}
+.bip-cbtn{min-height:34px;min-width:34px;padding:0 .5rem;border-radius:8px;border:1px solid rgba(160,220,230,.32);background:rgba(10,28,34,.82);color:#eaf6f8;font-size:.74rem;font-weight:700;backdrop-filter:blur(6px);transition:background .15s,border-color .15s}
+.bip-cbtn:hover{border-color:#7ce4ee;background:rgba(16,64,76,.92)}
+.bip-cbtn[aria-pressed="true"]{background:#55c1cc;color:#052228;border-color:#55c1cc}
+.bip-pins{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.bip-pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #7ce4ee;background:rgba(8,26,32,.88);color:#fff;font-size:.76rem;font-weight:800;display:grid;place-items:center;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.45);transition:transform .15s,background .15s,border-color .15s;padding:0}
+.bip-pin:hover{transform:translate(-50%,-50%) scale(1.16)}
+.bip-pin.is-sel{background:#55c1cc;color:#042026;border-color:#fff;transform:translate(-50%,-50%) scale(1.22);box-shadow:0 0 0 4px rgba(85,193,204,.38)}
+.bip-pin.is-seen{border-color:#62d495}
+.bip-sp-labels{position:absolute;inset:auto 0 2.05rem;display:flex;justify-content:space-around;pointer-events:none;z-index:2;padding:0 1rem}
+.bip-splab{background:rgba(8,22,27,.72);color:#e6f4f6;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.12rem .55rem;font-size:.74rem;font-weight:800;letter-spacing:.02em}
+.bip-cvwrap{position:relative;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.bip-cv{display:block;width:100%;height:auto;touch-action:pan-y}
+.bip-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.5rem}
+.bip-mcard{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.48rem .65rem;display:grid;gap:.24rem;min-width:0}
+.bip-mlab{font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bip-mval{font-size:1.08rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bip-gbar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.bip-gfill{display:block;height:100%;border-radius:999px;transition:width .25s ease,background .25s ease}
+.bip-walkgrid{display:grid;gap:.65rem;min-width:0}
+@media (min-width:680px){.bip-walkgrid{grid-template-columns:1.1fr 1fr;align-items:stretch}}
+.bip-walkgrid .bip-card{display:flex;flex-direction:column}
+.bip-walkgrid .bip-cv{flex:1 1 auto}
+.bip-presets{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.bip-presets .btn.sm{min-height:42px;padding:0 .68rem;font-size:.84rem}
+.bip-zoom-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem}
+.bip-zoom-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.45rem;font-size:.88rem}
+.bip-zoom-cmp > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.45rem .65rem}
+.bip-zoom-cmp b{color:var(--accent);display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.15rem}
+.bip-brain-cmp{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:center;padding:.6rem .75rem;background:var(--surface-2);border:1.5px solid var(--accent);border-radius:12px}
+.bip-ftbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;padding:.4rem .7rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);background:var(--surface-2)}
+@media (max-width:560px){.bip-hud-tr{max-width:72%}.bip-cbtn{font-size:.7rem;padding:0 .4rem;min-height:32px;min-width:30px}.bip-stage3d{height:320px}}
