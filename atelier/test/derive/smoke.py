@@ -4,7 +4,7 @@ URL="file:///home/claude/svt/2nde/theme-1/forces-evolutives/derive-genetique.htm
 D="test/derive/"
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(args=["--no-sandbox"])
+        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox","--use-gl=swiftshader","--enable-unsafe-swiftshader"])
         for name,(w,h,dark) in {"ipad":(820,1180,False),"phone":(390,844,True),"land":(1180,820,False)}.items():
             ctx=await b.new_context(viewport={"width":w,"height":h},color_scheme="dark" if dark else "light",device_scale_factor=1)
             pg=await ctx.new_page(); errs=[]

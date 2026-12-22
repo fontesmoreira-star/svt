@@ -1,10 +1,8 @@
-/* ===== 2nde SVT · Thème 1 · Chapitre 3 · Activité 4 « La dérive génétique » : simulations =====
-   1. Une petite population (10 individus) génération après génération : chaque descendant reçoit deux allèles tirés au hasard
-      parmi ceux des parents (modèle de Wright-Fisher), animation des tirages et courbe de fréquence.
-   2. Simulateur de génétique des populations (inspiré du « Population Genetics Explorer » de HHMI BioInteractive) :
-      effectif 10 à 10 000, 100 générations, 1 ou 10 simulations, courbes, tableau et résumé par effectif.
-   3. Goulot d'étranglement (guépard) : six allèles d'un gène, crise démographique de 10 générations, allèles perdus.
-   Toutes les valeurs sont simulées (tirages aléatoires) et signalées ⚠. */
+/* ===== 2nde SVT · Thème 1 · Chapitre 3 · Activité 4 « La dérive génétique » : simulations v2 =====
+   1. Petite population (10 individus, Wright-Fisher) : animation des tirages + retour sonore WebAudio optionnel.
+   2. Simulateur de génétique des populations (HHMI) : 10 à 10 000 individus, 100 générations.
+   3. Goulot d'étranglement (guépard) : entonnoir en verre 3D Three.js avec 100 billes-allèles animées
+      qui traversent le rétrécissement de la crise (avec repli 2D hors-ligne). */
 Store.key = "svt2-derive-genetique-v1";
 const WID = {}, LIVE = {};
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
@@ -27,12 +25,29 @@ function tween(ms, onT, done) { if (RMO) { onT(1); if (done) done(); return; } l
 const pct = v => fmt(Math.round(v * 10) / 10);
 const sw = c => `<span class="sq" style="background:${c}"></span>`;
 
-/* ---------- tirages aléatoires ---------- */
+/* ---------- tirages aléatoires & chargeur Three.js ---------- */
 const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 function binom(n, p) { if (p <= 0) return 0; if (p >= 1) return n; if (n <= 2000) { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < p) k++; return k; } return cl(Math.round(n * p + Math.sqrt(n * p * (1 - p)) * gauss()), 0, n); }
-/* génération suivante (Wright-Fisher) : 2N copies du gène tirées au hasard dans le pool des parents */
 const nextFreq = (p, N) => binom(2 * N, p) / (2 * N);
 function multiNext(P, N) { const n = 2 * N; let rest = n, acc = 1; const out = P.map((p, i) => { if (i === P.length - 1) return rest; const k = acc > 0 ? binom(rest, cl(p / acc, 0, 1)) : 0; rest -= k; acc -= p; return k; }); return out.map(k => k / n); }
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+function loadThree() { return Promise.resolve(window.THREE || null); }   /* three_pop.js, intégré à la page (hors ligne) */
+
+/* ---------- retour sonore discret (WebAudio) pour les tirages d'allèles ---------- */
+let _ac = null;
+function playTone(freq, dur, vol) {
+  try {
+    _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (_ac.resume) { const p = _ac.resume(); if (p && p.catch) p.catch(() => {}); }
+    const now = _ac.currentTime, osc = _ac.createOscillator(), g = _ac.createGain();
+    osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(vol || 0.09, now);
+    g.gain.exponentialRampToValueAtTime(0.0008, now + (dur || 0.14));
+    osc.connect(g); g.connect(_ac.destination);
+    osc.start(now); osc.stop(now + (dur || 0.14) + 0.02);
+  } catch (e) {}
+}
 
 /* ---------- graphique commun (fréquence en % au fil des générations) ---------- */
 function frame(W, H, F, o) {
@@ -48,7 +63,7 @@ function frame(W, H, F, o) {
 const pathOf = (arr, X, Y, n) => arr.slice(0, n === undefined ? arr.length : n).map((v, i) => (i ? "L" : "M") + N1(X(i)) + "," + N1(Y(v))).join("");
 
 /* =====================================================================
-   1. Une petite population, génération après génération
+   1. Une petite population, génération après génération (traînées + son)
    ===================================================================== */
 const AC = ["var(--c1)", "var(--c2)"], AN = ["A1", "A2"], NU = 10;
 const enc = pop => pop.map(([a, b]) => a + "" + b).join(""), dec = s => Array.from({ length: s.length / 2 }, (_, i) => [+s[2 * i], +s[2 * i + 1]]);
@@ -60,9 +75,9 @@ function urLayout(W, F) {
   const pos = (blkI, i) => { const c = i % cols, r = Math.floor(i / cols), x0 = 6 + c * cw, y0 = blkI * (blk + F * .6) + lab + r * ch; return { x0, y0, cx: x0 + cw / 2, cw, ch, al: [[x0 + cw / 2 - cw * .14, y0 + ch * .34], [x0 + cw / 2 + cw * .14, y0 + ch * .34]] }; };
   return { cols, rows, cw, ch, lab, blk, H: 2 * blk + F * .6 + 4, pos };
 }
-function indiv(P, gen, k, F, ghost) {
+function indiv(P, gen, k, F, ghost, hl) {
   const s = s14(F), bw = Math.max(9, P.cw * .13), bh = P.ch * .46, y = P.y0 + P.ch * .1;
-  let g = `<rect x="${N1(P.x0 + 4)}" y="${N1(P.y0 + 3)}" width="${N1(P.cw - 8)}" height="${N1(P.ch - 6)}" rx="10" style="fill:var(--surface);stroke:var(--line);stroke-width:1.5${ghost ? ";opacity:.45" : ""}"/>`;
+  let g = `<rect x="${N1(P.x0 + 4)}" y="${N1(P.y0 + 3)}" width="${N1(P.cw - 8)}" height="${N1(P.ch - 6)}" rx="10" style="fill:var(--surface);stroke:${hl ? "var(--accent)" : "var(--line)"};stroke-width:${hl ? 2.5 : 1.5}${ghost ? ";opacity:.45" : ""}"/>`;
   if (!gen) return g;
   gen.forEach((a, j) => { const [cx] = P.al[j]; g += `<rect x="${N1(cx - bw / 2)}" y="${N1(y)}" width="${N1(bw)}" height="${N1(bh)}" rx="${N1(bw / 2)}" style="fill:var(--surface-2);stroke:var(--ink);stroke-width:1.2"/><rect x="${N1(cx - bw / 2 + 1)}" y="${N1(y + bh * .28)}" width="${N1(bw - 2)}" height="${N1(bh * .26)}" style="fill:${AC[a]}"/>`; });
   g += tx(P.cx, P.y0 + P.ch * .84, gen.map(a => AN[a]).join(" "), { s: s * .86, c: "var(--ink)" });
@@ -70,17 +85,34 @@ function indiv(P, gen, k, F, ghost) {
 }
 WID.urne = host => {
   const x = xst(); x.ur = x.ur || {}; if (!x.ur.g || !x.ur.g.length) x.ur.g = [pop50()]; x.ur.nf = x.ur.nf || 0; x.ur.fx = x.ur.fx || [];
-  let fly = null, busy = false;
+  let fly = null, busy = false, snd = true;
   host.innerHTML = `<div class="mleg">${sw(AC[0])}allèle A1${sw(AC[1])}allèle A2<span>Chaque individu porte deux exemplaires du gène (deux chromosomes homologues).</span></div><div class="figbox ur-p"></div>
-    <div class="row"><button type="button" class="btn" data-ug="1">▶ Génération suivante</button><button type="button" class="btn ghost" data-ug="10">⏩ 10 générations</button><button type="button" class="btn ghost" data-ur>↺ Nouvelle population (50 %)</button></div>
+    <div class="row"><button type="button" class="btn" data-ug="1">▶ Génération suivante</button><button type="button" class="btn ghost" data-ug="10">⏩ 10 générations</button><button type="button" class="btn ghost" data-ur>↺ Nouvelle population (50 %)</button><button type="button" class="btn ghost sm" data-usnd aria-pressed="true">🔊 Son</button></div>
     <p class="readout ur-ro" aria-live="polite"></p><div class="figbox ur-c"></div><div class="ur-t"></div><div class="ur-k"></div>`;
+  const bSnd = $("[data-usnd]", host);
+  bSnd.onclick = () => { snd = !snd; bSnd.textContent = snd ? "🔊 Son" : "🔇 Muet"; bSnd.setAttribute("aria-pressed", String(snd)); };
+
   const fp = liveSVG($(".ur-p", host), (W, F) => {
     const Lo = urLayout(W, F), G = x.ur.g, n = G.length, par = n > 1 ? dec(G[n - 2]) : null, kid = dec(G[n - 1]), s = s14(F);
     let g = tx(6, Lo.lab * .62, n > 1 ? `Parents (gén. ${n - 2}) · A1 = ${pct(countA1(G[n - 2]) / 20 * 100)} %` : (W < 560 ? "Parents : à la reproduction" : "Parents : ils apparaîtront ici à la première reproduction"), { s, a: "start", c: n > 1 ? "var(--ink)" : "var(--muted)" });
     g += tx(6, Lo.blk + F * .6 + Lo.lab * .62, `${n > 1 ? "Descendants" : "Individus"} (gén. ${n - 1}) · A1 = ${pct(countA1(G[n - 1]) / 20 * 100)} %`, { s, a: "start" });
-    for (let i = 0; i < NU; i++) { g += indiv(Lo.pos(0, i), par ? par[i] : null, i, F, !par); g += indiv(Lo.pos(1, i), fly && fly.t < 1 ? null : kid[i], i, F); }
-    if (fly) fly.src.forEach((src, k) => { const t = cl(fly.t * 1.6 - (k / 20) * .6, 0, 1); if (t <= 0) return; const a = Lo.pos(0, Math.floor(src / 2)).al[src % 2], b = Lo.pos(1, Math.floor(k / 2)).al[k % 2], e = ez(t);
-      g += `<circle cx="${N1(LP(a[0], b[0], e))}" cy="${N1(LP(a[1], b[1], e) - Math.sin(Math.PI * e) * 14)}" r="${N1(Math.max(6, F * .32))}" style="fill:${AC[kid[Math.floor(k / 2)][k % 2]]};stroke:var(--ink);stroke-width:1.2"/>`; });
+    const activePar = new Set();
+    if (fly) fly.src.forEach((src, k) => { const t = cl(fly.t * 1.6 - (k / 20) * .6, 0, 1); if (t > 0 && t < 1) activePar.add(Math.floor(src / 2)); });
+    for (let i = 0; i < NU; i++) {
+      const doneKid = !fly || cl(fly.t * 1.6 - ((2 * i + 1) / 20) * .6, 0, 1) >= 1;
+      g += indiv(Lo.pos(0, i), par ? par[i] : null, i, F, !par, activePar.has(i));
+      g += indiv(Lo.pos(1, i), doneKid ? kid[i] : null, i, F, false, !doneKid && fly && cl(fly.t * 1.6 - (2 * i / 20) * .6, 0, 1) > 0);
+    }
+    if (fly) fly.src.forEach((src, k) => {
+      const t = cl(fly.t * 1.6 - (k / 20) * .6, 0, 1); if (t <= 0 || t >= 1) return;
+      const a = Lo.pos(0, Math.floor(src / 2)).al[src % 2], b = Lo.pos(1, Math.floor(k / 2)).al[k % 2], e = ez(t);
+      const col = AC[kid[Math.floor(k / 2)][k % 2]];
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 26;
+      const px = (1 - e) * (1 - e) * a[0] + 2 * (1 - e) * e * mx + e * e * b[0];
+      const py = (1 - e) * (1 - e) * a[1] + 2 * (1 - e) * e * my + e * e * b[1];
+      g += `<path d="M${N1(a[0])},${N1(a[1])} Q${N1(mx)},${N1(my)} ${N1(px)},${N1(py)}" style="fill:none;stroke:${col};stroke-width:2;opacity:.45;stroke-dasharray:4 3"/>`;
+      g += `<circle cx="${N1(px)}" cy="${N1(py)}" r="${N1(Math.max(6.5, F * .34))}" style="fill:${col};stroke:var(--ink);stroke-width:1.4"/>`;
+    });
     return svgW(W, Lo.H, `Génération ${n - 1} : ${countA1(G[n - 1])} allèles A1 sur 20.`, g);
   });
   const fc = liveSVG($(".ur-c", host), (W, F) => {
@@ -95,19 +127,39 @@ WID.urne = host => {
     $(".ur-t", host).innerHTML = `<details class="tbl"><summary>Tableau des fréquences</summary><div class="fit"><table class="t"><thead><tr><th>Génération</th><th>Allèles A1 (sur 20)</th><th>Fréquence de A1</th><th>Fréquence de A2</th></tr></thead><tbody>${G.map((s, i) => { const n = countA1(s); return `<tr><td>${i}</td><td>${n}</td><td>${pct(n / 20 * 100)} %</td><td>${pct(100 - n / 20 * 100)} %</td></tr>`; }).join("")}</tbody></table></div></details>`;
     $(".ur-k", host).innerHTML = `<p class="task ${x.ur.nf ? "is-ok" : ""}">${x.ur.nf ? "✓" : "○"} Allèle fixé dans ${x.ur.nf} population(s)${x.ur.fx.length ? ` · génération(s) de fixation : ${x.ur.fx.join(", ")}` : ""}</p>`;
   };
-  const step = anim => {
+  const step = () => {
     const G = x.ur.g, par = dec(G[G.length - 1]), all = par.flat(), src = Array.from({ length: 20 }, () => Math.floor(Math.random() * 20)), kid = Array.from({ length: NU }, (_, i) => [all[src[2 * i]], all[src[2 * i + 1]]]), s = enc(kid);
     const wasFixed = urFix(G[G.length - 1]) >= 0;
     G.push(s); if (G.length > 400) G.splice(1, G.length - 400);
-    if (!wasFixed && urFix(s) >= 0) { x.ur.nf++; x.ur.fx.push(G.length - 1); }
-    keep(); return { src };
+    const justFixed = !wasFixed && urFix(s) >= 0;
+    if (justFixed) { x.ur.nf++; x.ur.fx.push(G.length - 1); }
+    keep(); return { src, kid, justFixed };
   };
   const refresh = () => { fp.draw(); fc.draw(); ro(); };
   const lock = b => { busy = b; $$("[data-ug],[data-ur]", host).forEach(e => e.disabled = b); };
   $$("[data-ug]", host).forEach(b => b.onclick = () => {
     if (busy) return; const n = +b.dataset.ug;
-    if (n === 1) { lock(true); const { src } = step(); fly = { src, t: 0 }; tween(1500, t => { fly.t = t; fp.draw(); }, () => { fly = null; refresh(); lock(false); }); }
-    else { lock(true); let k = 0; const go = () => { step(); refresh(); if (++k < n) setTimeout(go, RMO ? 0 : 160); else lock(false); }; go(); }
+    if (n === 1) {
+      lock(true); const { src, kid, justFixed } = step(); fly = { src, t: 0 }; let played = -1;
+      tween(1450, t => {
+        fly.t = t; fp.draw();
+        if (snd && !RMO) {
+          const idx = Math.floor(t * 10);
+          if (idx > played && idx < 10) { played = idx; const a = kid[idx][0]; playTone(a === 0 ? 523 : 349, 0.08, 0.055); }
+        }
+      }, () => {
+        fly = null; refresh(); lock(false);
+        if (snd && justFixed && !RMO) { playTone(659, 0.25, 0.09); setTimeout(() => playTone(784, 0.35, 0.09), 110); }
+      });
+    } else {
+      lock(true); let k = 0;
+      const go = () => {
+        const { kid, justFixed } = step(); refresh();
+        if (snd && !RMO) { const p = countA1(enc(kid)) / 20; playTone(320 + p * 360, 0.07, 0.05); if (justFixed) setTimeout(() => playTone(784, 0.3, 0.08), 90); }
+        if (++k < n) setTimeout(go, RMO ? 0 : 150); else lock(false);
+      };
+      go();
+    }
   });
   $("[data-ur]", host).onclick = () => { if (busy) return; x.ur.g = [pop50()]; keep(); refresh(); };
   refresh();
@@ -160,17 +212,155 @@ WID.simA = mkSim([10], 10);
 WID.simB = mkSim([10, 100, 1000, 10000], 10000);
 
 /* =====================================================================
-   3. Goulot d'étranglement : le guépard
+   3. Goulot d'étranglement : le guépard (Entonnoir 3D Three.js + billes)
    ===================================================================== */
 const GLC = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b"], GL0 = [.3, .24, .18, .13, .09, .06], GLT = 60, GLA = 20, GLB = 30, GLN = 10000;
 function runGoulot(c) { const T = [GL0.slice()]; let P = GL0.slice(); for (let g = 1; g <= GLT; g++) { P = multiNext(P, g > GLA && g <= GLB ? c : GLN); T.push(P.map(v => Math.round(v * 10000) / 10000)); } return T; }
 const nAl = P => P.filter(v => v > 0).length;
+
 WID.goulot = host => {
   const x = xst(); x.gl = x.gl || {}; x.gl.k = x.gl.k || {};
   let c = 5, tr = x.gl.last && x.gl.last.c === 5 ? x.gl.last.T : null, t = tr ? 1 : 0;
   host.innerHTML = `<div class="mleg">${GLC.map((col, i) => `<span>${sw(col)}allèle ${String.fromCharCode(65 + i)}</span>`).join("")}</div>
     <div><b>Effectif pendant la crise</b> (générations 21 à 30) ${segH("Effectif pendant la crise", [[5, "5 guépards"], [50, "50 guépards"], [500, "500 guépards"]], 5, "gc")}</div>
-    <div class="figbox gl-f"></div><div class="figbox gl-n"></div><div class="row animctl"></div><p class="cap"><span class="simw">⚠ Modèle simplifié, valeurs simulées</span> : avant et après la crise, la population compte 10 000 guépards.</p><p class="readout gl-ro" aria-live="polite"></p><div class="gl-t"></div><div class="gl-k"></div>`;
+    <div class="gl3-card">
+      <div class="gl3-hd"><span>🧪 Modèle 3D du goulot d'étranglement</span><span data-gl3-st style="color:var(--accent)">6/6 allèles</span></div>
+      <div class="gl3-stage" data-gl3><span class="gl3-badge" data-gl3-bdg>Vue 3D · glisse pour tourner</span><span class="gl3-pill" data-gl3-pill>Gén. 0</span></div>
+    </div>
+    <div class="row animctl"></div>
+    <div class="figbox gl-f"></div><div class="figbox gl-n"></div><p class="cap"><span class="simw">⚠ Modèle simplifié, valeurs simulées</span> : avant et après la crise, la population compte 10 000 guépards. Chaque bille colorée représente un allèle ; observe lesquelles parviennent à franchir le goulot !</p><p class="readout gl-ro" aria-live="polite"></p><div class="gl-t"></div><div class="gl-k"></div>`;
+
+  const glStage = $("[data-gl3]", host), glBdg = $("[data-gl3-bdg]", host), glPill = $("[data-gl3-pill]", host), glSt = $("[data-gl3-st]", host);
+
+  /* --- Entonnoir / sablier 3D Three.js avec 96 billes colorées dynamiques --- */
+  function mountBottleneck3D(THREE) {
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { mountBottleneckFallback(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    glStage.insertBefore(renderer.domElement, glStage.firstChild);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1.8, 0.1, 50);
+    const resize = () => {
+      const w = Math.max(240, glStage.clientWidth || 480), h = Math.max(220, glStage.clientHeight || 280);
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    };
+    resize();
+
+    scene.add(new THREE.HemisphereLight(0xeef6ff, 0x16222c, 0.95));
+    const d1 = new THREE.DirectionalLight(0xffffff, 1.5); d1.position.set(4, 6, 5); scene.add(d1);
+    const d2 = new THREE.DirectionalLight(0x55c1cc, 0.7); d2.position.set(-5, -2, -4); scene.add(d2);
+
+    const vesselGroup = new THREE.Group(); scene.add(vesselGroup);
+    const matGlass = new THREE.MeshPhysicalMaterial({
+      color: 0xdaf0f7, roughness: 0.12, metalness: 0.05, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false
+    });
+    const matRing = new THREE.MeshStandardMaterial({ color: 0xff6b6b, emissive: 0xc0392b, emissiveIntensity: 0.35, roughness: 0.3 });
+
+    let glassMesh = null, neckRing = null, builtNeck = -1;
+    const neckRadiusFor = cr => cr <= 5 ? 0.22 : cr <= 50 ? 0.48 : 0.88;
+    const radiusAtY = (y, nr) => {
+      /* y in [-1.85, 1.85] : large en haut (1.35), goulot au centre (nr), large en bas (1.35) */
+      const u = Math.min(1, Math.abs(y) / 1.85);
+      return nr + (1.32 - nr) * Math.pow(u, 1.55);
+    };
+    const buildGlass = nr => {
+      if (glassMesh) { vesselGroup.remove(glassMesh); glassMesh.geometry.dispose(); }
+      if (neckRing) { vesselGroup.remove(neckRing); neckRing.geometry.dispose(); }
+      const pts = [];
+      for (let i = 0; i <= 32; i++) {
+        const y = -1.85 + (i / 32) * 3.7;
+        pts.push(new THREE.Vector2(radiusAtY(y, nr), y));
+      }
+      glassMesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 40), matGlass);
+      vesselGroup.add(glassMesh);
+      neckRing = new THREE.Mesh(new THREE.TorusGeometry(nr + 0.04, 0.032, 10, 40), matRing);
+      neckRing.rotation.x = Math.PI / 2;
+      vesselGroup.add(neckRing);
+      builtNeck = nr;
+    };
+    buildGlass(neckRadiusFor(c));
+
+    /* 96 billes-allèles colorées */
+    const NBALLS = 96;
+    const ballGeo = new THREE.SphereGeometry(0.11, 14, 12);
+    const mats = GLC.map(hex => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.25, metalness: 0.15 }));
+    const mr = rng(314);
+    const balls = Array.from({ length: NBALLS }, (_, i) => {
+      const m = new THREE.Mesh(ballGeo, mats[i % 6]);
+      scene.add(m);
+      return { mesh: m, ang: mr() * Math.PI * 2, radF: 0.2 + mr() * 0.68, slot: i / NBALLS, sp: 0.6 + mr() * 0.8, ph: mr() * 6.28 };
+    });
+
+    /* Assignation des couleurs selon un vecteur de fréquences P (somme = 1) */
+    const colorOfSlot = (P, idx) => {
+      let acc = 0; const u = (idx + 0.5) / NBALLS;
+      for (let k = 0; k < 6; k++) { acc += P[k]; if (u <= acc || k === 5) return k; }
+      return 0;
+    };
+
+    let yaw = 0.4, pitch = 0.25, drag = false, px = 0, py = 0, tAnim = 0, lt = 0;
+    glStage.addEventListener("pointerdown", e => { drag = true; px = e.clientX; py = e.clientY; glStage.setPointerCapture?.(e.pointerId); });
+    glStage.addEventListener("pointermove", e => { if (!drag) return; yaw -= (e.clientX - px) * 0.009; pitch = cl(pitch + (e.clientY - py) * 0.007, -0.45, 0.95); px = e.clientX; py = e.clientY; });
+    glStage.addEventListener("pointerup", () => drag = false);
+    glStage.addEventListener("pointercancel", () => drag = false);
+    const roObs = window.ResizeObserver ? new ResizeObserver(resize) : null;
+    if (roObs) roObs.observe(glStage);
+
+    const tick = ts => {
+      if (!document.body.contains(host)) { if (roObs) roObs.disconnect(); renderer.dispose(); return; }
+      const dt = lt ? Math.min(0.05, (ts - lt) / 1000) : 0.016; lt = ts; tAnim += dt;
+      if (!drag && !RMO) yaw += dt * 0.3;
+
+      const nr = neckRadiusFor(c);
+      if (Math.abs(nr - builtNeck) > 0.01) buildGlass(nr);
+
+      const gen = tr ? Math.round(t * GLT) : 0;
+      const inCrisis = tr && gen > GLA && gen <= GLB;
+      matRing.emissiveIntensity = inCrisis ? (0.8 + 0.6 * Math.sin(tAnim * 9)) : 0.2;
+
+      /* Distribution haute (avant crise) et distribution courante (après crise) */
+      const Ptop = GL0, Pcur = tr ? tr[gen] : GL0;
+      const fallProg = tr ? cl((t * GLT - 12) / 36, 0, 1) : 0;
+
+      balls.forEach((b, i) => {
+        /* Chaque bille glisse du haut vers le bas à mesure que la crise avance */
+        const local = cl((fallProg * 1.45) - b.slot * 0.45, 0, 1);
+        const y = LP(1.55 - b.slot * 1.1, -1.6 + b.slot * 1.15, ez(local)) + Math.sin(tAnim * 1.6 + b.ph) * 0.04;
+        const maxR = Math.max(0.06, radiusAtY(y, nr) - 0.14);
+        const r = Math.min(maxR, b.radF * maxR);
+        const a = b.ang + tAnim * b.sp * (Math.abs(y) < 0.4 ? 1.5 : 0.45);
+        b.mesh.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+        /* Avant le col : couleurs d'origine (6 allèles) ; après le col : fréquences survivantes tr[gen] */
+        const colIdx = y > 0.08 ? colorOfSlot(Ptop, i) : colorOfSlot(Pcur, i);
+        b.mesh.material = mats[colIdx];
+      });
+
+      const dist = 6.2;
+      camera.position.set(dist * Math.cos(pitch) * Math.cos(yaw), dist * Math.sin(pitch), dist * Math.cos(pitch) * Math.sin(yaw));
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function mountBottleneckFallback() {
+    glBdg.textContent = "Schéma du goulot (2D)";
+    const drawFb = () => {
+      const old = $("svg", glStage); if (old) old.remove();
+      const gen = tr ? Math.round(t * GLT) : 0, Pcur = tr ? tr[gen] : GL0;
+      const nw = c <= 5 ? 28 : c <= 50 ? 64 : 118;
+      const div = document.createElement("div");
+      div.innerHTML = `<svg viewBox="0 0 420 260"><path d="M90,15 L330,15 L${210 + nw / 2},130 L330,245 L90,245 L${210 - nw / 2},130 Z" fill="rgba(218,240,247,0.16)" stroke="#7cc6d6" stroke-width="2.5"/>
+        ${GLC.map((col, k) => `<circle cx="${135 + k * 30}" cy="58" r="11" fill="${col}"/>`).join("")}
+        ${Pcur.map((v, k) => v > 0 ? `<circle cx="${135 + k * 30}" cy="205" r="${(7 + v * 16).toFixed(1)}" fill="${GLC[k]}"/>` : "").join("")}
+      </svg>`;
+      glStage.insertBefore(div.firstChild, glStage.firstChild);
+    };
+    host._glFb = drawFb; drawFb();
+  }
+
   const fa = liveSVG($(".gl-f", host), (W, F) => {
     const H = cl(W * .55, F * 11, F * 15), fr = frame(W, H, F, { gx: GLT, yl: "Fréquence (%)", top: 2.2, xs: 10 }), s = fr.s, n = tr ? Math.round(t * GLT) : -1;
     let g = `<rect x="${N1(fr.X(GLA))}" y="${N1(fr.T)}" width="${N1(fr.X(GLB) - fr.X(GLA))}" height="${N1(fr.ph)}" style="fill:var(--bad-soft)"/>` + fr.g;
@@ -188,6 +378,14 @@ WID.goulot = host => {
   });
   const info = () => {
     const n = tr ? Math.round(t * GLT) : -1;
+    const alNow = n >= 0 ? nAl(tr[n]) : 6;
+    glSt.textContent = `${alNow}/6 allèles présents`;
+    glSt.style.color = alNow <= 3 ? "var(--bad)" : alNow <= 5 ? "var(--warn)" : "var(--ok)";
+    glPill.textContent = n < 0 ? `Col : ${c} guépards` : `Gén. ${n} · ${n > GLA && n <= GLB ? c : nfmt(10000)} ind.`;
+    glBdg.className = "gl3-badge" + (n > GLA && n <= GLB ? " crise" : "");
+    glBdg.textContent = n > GLA && n <= GLB ? `⚠ Crise : seulement ${c} guépards !` : "Vue 3D · glisse pour tourner";
+    host._glFb?.();
+
     $(".gl-ro", host).innerHTML = nb(n < 0 ? "Lance la simulation : la population traverse une crise de 10 générations." : n < GLA ? `Génération ${n} : 10 000 guépards, ${nAl(tr[n])} allèles présents.` : n <= GLB ? `Génération ${n} : <b>crise</b>, seulement ${c} guépards. Allèles présents : <b>${nAl(tr[n])}</b>.` : `Génération ${n} : de nouveau 10 000 guépards. Allèles présents : <b>${nAl(tr[n])}</b> sur 6 au départ.`);
     $(".gl-t", host).innerHTML = tr && n >= 0 ? `<div class="fit"><table class="t"><thead><tr><th>Génér.</th><th>Effectif</th><th>Allèles présents</th><th>Allèles perdus</th></tr></thead><tbody>${[0, GLA, GLB, GLT].filter(g => g <= n).map(g => `<tr><td>${g}</td><td class="nw">${g > GLA && g <= GLB ? c : nfmt(10000)}</td><td>${nAl(tr[g])}</td><td>${tr[g].map((v, k) => v > 0 ? "" : String.fromCharCode(65 + k)).filter(Boolean).join(", ") || "aucun"}</td></tr>`).join("")}</tbody></table></div>` : "";
     const K = x.gl.k;
@@ -205,5 +403,7 @@ WID.goulot = host => {
   ready = true;
   $('.animctl [data-a="run"]', host).setAttribute("aria-label", "Lancer la simulation de la crise");
   bindSeg(host, "gc", k => { c = +k; tr = null; t = 0; ctl.set(0); all(); });
-  if (tr) { t = 0; const keepT = tr; ctl.set(1); if (!tr) tr = keepT; } all();
+  if (tr) { t = 0; const keepT = tr; ctl.set(1); if (!tr) tr = keepT; }
+  loadThree().then(THREE => { if (!document.body.contains(host)) return; if (THREE) mountBottleneck3D(THREE); else mountBottleneckFallback(); });
+  all();
 };

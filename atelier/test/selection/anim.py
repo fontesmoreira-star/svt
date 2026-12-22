@@ -14,6 +14,7 @@ async def main():
             await wz.locator(".fnd").screenshot(path=D+f"a-{name}-setup.png")
             await wz.locator("[data-go]").click(); await pg.wait_for_timeout(300)
             for _ in range(4):
+                if await pg.evaluate("S.x.jeu.ph")=="end": break   # extinction : fin normale
                 await wz.locator("[data-st]").click(); await pg.wait_for_timeout(900)
                 await wz.locator(".jeu-main").screenshot(path=D+f"a-{name}-mort.png"); await pg.wait_for_timeout(1500)
             await pg.goto(URL+"#p2"); await pg.reload(); await pg.wait_for_timeout(400)
@@ -21,7 +22,7 @@ async def main():
             await pg.locator("#wz [data-p10]").click(); await pg.wait_for_timeout(1500)
             for _ in range(2): await pg.locator("#wz [data-p10]").click(); await pg.wait_for_timeout(1500)
             await pg.locator("#wz [data-p1]").click(); await pg.wait_for_timeout(1300)
-            await pg.locator("#wz .phf").screenshot(path=D+f"a-{name}-oiseaux.png")
+            await pg.locator("#wz .phal-box").screenshot(path=D+f"a-{name}-oiseaux.png")
             print(name,errs); await ctx.close()
         await b.close()
 asyncio.run(main())

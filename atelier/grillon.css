@@ -1,0 +1,62 @@
+/* ---------- 2nde SVT · Chapitre 3 · Activité 6 · Le chant des grillons ---------- */
+.simw{color:var(--warn);font-weight:700}
+.readout{margin:0;font-size:.95rem;min-height:1.5em}
+.mleg{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.9rem;color:var(--muted);margin:.2rem 0}
+.mleg span{display:inline-flex;align-items:center;gap:.35rem}
+.sq{display:inline-block;width:1rem;height:1rem;border-radius:4px;vertical-align:-.15rem;margin-right:.3rem;flex:none}
+.mleg .sq{margin-right:0}
+.task{border-radius:12px;background:var(--surface-2);padding:.6rem .8rem;font-weight:700;font-size:.92rem;border:1.5px dashed var(--line)}
+.task.is-ok{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.doc .ul{margin:0}
+.figbox{width:100%;touch-action:manipulation}
+.figbox svg{display:block}
+.fit table.t{table-layout:fixed}
+.fit table.t td,.fit table.t th{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;padding:.35rem .45rem}
+@media (max-width:560px){.fit table.t{font-size:.82rem}}
+.db .seg{display:flex}
+.db .seg button{flex:1 1 auto;padding:0 .6rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+details.tbl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+/* comparateur de séquences */
+.gg-top{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;background:#1f2f4a;color:#eaf1fb;border-radius:10px;padding:.45rem .8rem}
+.gg-logo{font-weight:800;font-size:1.05rem}.gg-logo b{color:#ffd166}
+.gg-path{font-size:.82rem;opacity:.9}
+/* studio son, saison, graphiques */
+.sl{display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:center}
+.sl input[type=range]{flex:1 1 220px;min-height:44px}
+.sim-set{display:grid;gap:.35rem;border:1.5px solid var(--line);border-radius:12px;padding:.5rem .8rem;background:var(--surface)}
+.sim-set .seg{display:flex;flex-wrap:wrap;margin-top:.25rem}
+.sim-set .seg button{flex:1 1 40%}
+.trks{display:grid;gap:.8rem}
+.trk{border:1.5px solid var(--line);border-radius:12px;padding:.55rem .7rem;background:var(--surface);display:grid;gap:.35rem}
+.trk-h{align-items:center}
+.trk [data-tr]{cursor:crosshair}
+.btn.sm{font-size:.85rem}
+.alg{display:grid;gap:.8rem}
+@media (min-width:640px){.alg{grid-template-columns:1fr 1fr}}
+.db .seg{flex-wrap:wrap}
+.db .seg button{min-height:48px;line-height:1.2}
+.trk [data-tr] svg{overflow:hidden}
+/* ---------- améliorations v2 : 3D Three.js, cages sonorisées, studio ralenti, prairie Canvas 2D ---------- */
+.strid-box{position:relative;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#0e1b14}
+.strid-stage{position:relative;width:100%;height:330px;touch-action:none;cursor:grab;user-select:none}
+.strid-stage:active{cursor:grabbing}
+.strid-stage canvas,.strid-stage svg{display:block;width:100%;height:100%}
+.strid-hud{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.strid-pin{position:absolute;transform:translate(-50%,-100%);background:rgba(14,27,20,.88);color:#eef7f0;border:1.5px solid #f0b45a;border-radius:999px;padding:.18rem .55rem;font-size:.78rem;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:opacity .2s}
+.strid-pin::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-top-color:#f0b45a}
+.strid-pin.fem{border-color:#7cc97f}.strid-pin.fem::after{border-top-color:#7cc97f}
+.strid-badge{position:absolute;left:.65rem;top:.6rem;background:rgba(14,27,20,.78);color:#eef7f0;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.2rem .6rem;font-size:.76rem;font-weight:700;pointer-events:none;backdrop-filter:blur(6px)}
+.strid-ctrl{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.stu-bar{display:grid;gap:.55rem}
+@media (min-width:640px){.stu-bar{grid-template-columns:1fr 1fr;align-items:end}}
+.pulse-dot{display:inline-flex;align-items:center;gap:.3rem;margin-left:auto;font-size:.82rem;font-weight:800;padding:.18rem .55rem;border-radius:999px;background:var(--surface-2);color:var(--muted);font-variant-numeric:tabular-nums;transition:background .08s,color .08s}
+.pulse-dot.on{background:#f0b45a;color:#1d1a17}
+.prairie-wrap{display:grid;gap:.7rem}
+@media (min-width:640px){.prairie-wrap{grid-template-columns:1fr 1fr}}
+.prairie-card{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.prairie-hd{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.45rem .7rem;background:var(--surface-2);font-size:.88rem;font-weight:800;flex-wrap:wrap}
+.prairie-cv{display:block;width:100%;height:230px}
+.prairie-stats{display:flex;justify-content:space-between;gap:.4rem;padding:.4rem .7rem;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.cg-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+

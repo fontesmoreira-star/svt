@@ -33,3 +33,20 @@ details.tbl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;
 .jeu-g .seg{display:flex;flex-wrap:wrap}
 .jeu-g .seg button{flex:1 1 22%;min-width:5.5rem}
 .mleg svg{display:inline-block;vertical-align:middle}
+
+/* ---------- améliorations v2 : Toudou 3D Three.js, biome animé, phalène Canvas 2D + mode chasse ---------- */
+.t3d-card{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);display:grid}
+.t3d-hd{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.45rem .75rem;background:var(--surface-2);font-size:.86rem;font-weight:800;flex-wrap:wrap}
+.t3d-stage{position:relative;width:100%;height:245px;background:radial-gradient(circle at 50% 42%,#243a2b,#0f1a13);touch-action:none;cursor:grab;user-select:none}
+.t3d-stage:active{cursor:grabbing}
+.t3d-stage canvas,.t3d-stage svg{display:block;width:100%;height:100%}
+.t3d-badge{position:absolute;left:.6rem;top:.55rem;background:rgba(15,26,19,.8);color:#eaf6ee;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.18rem .58rem;font-size:.74rem;font-weight:700;pointer-events:none}
+.jarena{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid var(--line)}
+.jarena-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.jarena .jpop{position:relative;z-index:1;padding:.25rem}
+.phal-box{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#2f2b27}
+.phal-cv{display:block;width:100%;height:300px;touch-action:manipulation}
+.phal-cv.hunt{cursor:crosshair}
+.phal-hud{position:absolute;left:.6rem;top:.55rem;right:.6rem;display:flex;justify-content:space-between;gap:.4rem;pointer-events:none;flex-wrap:wrap}
+.phal-pill{background:rgba(18,16,14,.82);color:#f4f0e6;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.2rem .62rem;font-size:.78rem;font-weight:800;backdrop-filter:blur(5px)}
+.phal-pill.hunt{background:rgba(173,35,24,.92);border-color:#ffd166}

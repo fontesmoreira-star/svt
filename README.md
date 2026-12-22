@@ -159,7 +159,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Les antibiotiques](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/antibiotiques-entrainement.html) · Activité 4 · entraînement
 - ▫️ **Thème 3 · La planète Terre, l'environnement et l'action humaine** · à venir
 
-### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 16 activités
+### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 17 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 2nde](https://fontesmoreira-star.github.io/svt/2nde/automatismes.html)
 - 📂 **Thème 1 · La Terre, la vie et l'organisation du vivant** · [page](https://fontesmoreira-star.github.io/svt/2nde/theme-1/)
@@ -183,7 +183,8 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [La dérive génétique : quand le hasard modifie les populations](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/derive-genetique.html) · Activité 4 · logiciel de simulation
     - [La sélection naturelle : survivre un million d'années](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/selection-naturelle.html) · Activité 5 · jeu de simulation
     - [La sélection naturelle chez l'être humain : drépanocytose et paludisme](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/drepanocytose-paludisme.html) · Activité 5.1 · logiciel et simulation
-  - ▫️ Chapitre 6 · Communication intra-spécifique et sélection sexuelle · à venir
+  - 📁 **Chapitre 6 · Communication intra-spécifique et sélection sexuelle**
+    - [Le chant des grillons : communiquer au péril de sa vie](https://fontesmoreira-star.github.io/svt/2nde/theme-1/communication-selection-sexuelle/chant-des-grillons.html) · Activité 6 · TP virtuels et studio son
 - ▫️ **Thème 2 · Les enjeux contemporains de la planète** · à venir
   - ▫️ Chapitre 1 · L'érosion, processus et conséquences · à venir
   - ▫️ Chapitre 2 · Sédimentation et milieux de sédimentation · à venir

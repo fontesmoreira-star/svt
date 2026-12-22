@@ -26,3 +26,14 @@ details.tbl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;
 .sim-set .seg{margin-top:.3rem}
 td.nw{white-space:nowrap}
 .sim-set .seg button{flex:1 1 40%}
+
+/* ---------- améliorations v2 : goulot 3D Three.js + son de tirage Wright-Fisher ---------- */
+.gl3-card{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);display:grid}
+.gl3-hd{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.45rem .75rem;background:var(--surface-2);font-size:.86rem;font-weight:800;flex-wrap:wrap}
+.gl3-stage{position:relative;width:100%;height:280px;background:radial-gradient(circle at 50% 45%,#182936,#0b131b);touch-action:none;cursor:grab;user-select:none}
+.gl3-stage:active{cursor:grabbing}
+.gl3-stage canvas,.gl3-stage svg{display:block;width:100%;height:100%}
+.gl3-badge{position:absolute;left:.6rem;top:.55rem;background:rgba(11,19,27,.82);color:#e9f4f5;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.18rem .58rem;font-size:.75rem;font-weight:700;pointer-events:none}
+.gl3-badge.crise{background:rgba(173,35,24,.92);border-color:#ffd166;color:#fff}
+.gl3-pill{position:absolute;right:.6rem;top:.55rem;background:rgba(11,19,27,.82);color:#ffd166;border:1px solid rgba(255,209,102,.35);border-radius:999px;padding:.18rem .58rem;font-size:.76rem;font-weight:800;pointer-events:none;font-variant-numeric:tabular-nums}
+.btn.sm{font-size:.85rem}

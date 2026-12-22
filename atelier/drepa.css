@@ -39,3 +39,23 @@ table.sqb mark{background:#ffd166;color:#1b1b1b;border-radius:3px;padding:0 .1re
 .sim-set .seg{display:flex;flex-wrap:wrap;margin-top:.25rem}
 .sim-set .seg button{flex:1 1 40%}
 .ctf rect[data-bd]{cursor:pointer}
+
+/* ---------- améliorations v2 : hématie 3D Three.js, capillaire Canvas 2D, rideau carte, mutation ---------- */
+.drepa-lab{display:grid;gap:.75rem}
+@media (min-width:720px){.drepa-lab{grid-template-columns:1fr 1.15fr;align-items:stretch}}
+.d-card{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.d-hd{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.42rem .7rem;background:var(--surface-2);font-size:.84rem;font-weight:800;flex-wrap:wrap}
+.d-stage{position:relative;width:100%;height:260px;background:radial-gradient(circle at 50% 45%,#2c0f15,#120608);touch-action:none;cursor:grab;user-select:none;flex:1 1 auto}
+.d-stage:active{cursor:grabbing}
+.d-stage canvas,.d-stage svg{display:block;width:100%;height:100%}
+.d-badge{position:absolute;left:.55rem;top:.5rem;background:rgba(18,6,8,.8);color:#fce9e6;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.18rem .55rem;font-size:.74rem;font-weight:700;pointer-events:none;backdrop-filter:blur(5px)}
+.d-badge.warn{background:rgba(173,35,24,.92);border-color:#ffd166;color:#fff;animation:dpulse 1.2s ease-in-out infinite}
+@keyframes dpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.d-cv{display:block;width:100%;height:260px;flex:1 1 auto}
+.d-ft{padding:.38rem .7rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35rem}
+.mut-banner{background:var(--warn-soft);border:1.5px solid var(--warn);color:var(--ink);border-radius:10px;padding:.5rem .75rem;font-size:.9rem;font-weight:700;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.mut-banner b{color:var(--warn)}
+table.sqb mark{animation:mflash .9s ease}
+@keyframes mflash{0%{transform:scale(1.25);box-shadow:0 0 0 5px rgba(255,209,102,.65)}100%{transform:scale(1);box-shadow:none}}
+.curtain-bar{display:flex;align-items:center;gap:.6rem;font-size:.86rem;font-weight:700;padding:.2rem 0}
+.curtain-bar input[type=range]{flex:1 1 auto;min-height:44px}
