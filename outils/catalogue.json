@@ -407,6 +407,12 @@
          "tag": "Activité 1 · Enquête sur documents",
          "titre": "Quelle est la cause du malaise du marsonaute ?",
          "desc": "Un marsonaute fait un malaise après une sortie extravéhiculaire : les cinq constantes à mesurer à l'infirmerie, trois hypothèses à éliminer, la glycémie de deux marsonautes enregistrée pendant la matinée (avec ou sans petit-déjeuner, lecture au toucher), le simulateur d'effort (muscle, glucose et jauge de glycémie, collation), puis le diagnostic et le traitement. Deux versions : guidée ou experte. Fiche mémo et graphique à recopier."
+        },
+        {
+         "fichier": "aliments-glucose-amidon.html",
+         "tag": "Activité 2 · TP virtuel",
+         "titre": "Que manger pour récupérer après une hypoglycémie ?",
+         "desc": "Le labo des aliments : l'eau iodée et la liqueur de Fehling (à chauffer) sur trois témoins, puis sur sept aliments de la réserve, les règles de sécurité, le mystère de la banane verte et de la banane mûre (l'amidon formé de glucose), puis la glycémie de Tom après un jus de raisin, du pain ou de l'eau (lecture au toucher) et les conseils du médecin. Deux versions : guidée ou experte. Fiche mémo et tableau à recopier."
         }
        ]
       },

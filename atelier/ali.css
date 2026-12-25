@@ -1,0 +1,4 @@
+/* ---------- 5e EIST · Mission 10 · Activité 2 · Le labo des aliments ---------- */
+.smp,.rea,.rfo{flex-wrap:wrap;gap:.4rem}
+[data-s][aria-pressed="true"],[data-f][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+.rea .btn:disabled{opacity:.45}

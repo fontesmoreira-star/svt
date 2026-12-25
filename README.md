@@ -35,7 +35,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 <!-- plan:debut (généré par outils/generer_pages.py, ne pas modifier à la main) -->
 ## Plan du site
 
-### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 34 activités
+### [5e EIST](https://fontesmoreira-star.github.io/svt/5e/) · 35 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 5e](https://fontesmoreira-star.github.io/svt/5e/automatismes.html)
 - 📌 **Toute l'année** · [Seul sur Mars : vrai ou pas vrai ?](https://fontesmoreira-star.github.io/svt/5e/seul-sur-mars-fiche-1.html)
@@ -107,6 +107,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
 - 📂 **Mission 10 · Un malaise sur Mars** · [page](https://fontesmoreira-star.github.io/svt/5e/mission-10/)
   - 📁 **Chapitre 1 · Le malaise du marsonaute : la glycémie**
     - [Quelle est la cause du malaise du marsonaute ?](https://fontesmoreira-star.github.io/svt/5e/mission-10/malaise/malaise-glycemie.html) · Activité 1 · Enquête sur documents
+    - [Que manger pour récupérer après une hypoglycémie ?](https://fontesmoreira-star.github.io/svt/5e/mission-10/malaise/aliments-glucose-amidon.html) · Activité 2 · TP virtuel
   - ▫️ Chapitre 2 · La digestion · à venir
 - ▫️ **Mission 11 · La circulation sanguine** · à venir
   - ▫️ Chapitre 1 · La circulation sanguine · à venir
