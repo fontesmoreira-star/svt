@@ -162,7 +162,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Asepsie et antisepsie](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/asepsie-antisepsie.html) · Activité 5
 - ▫️ **Thème 3 · La planète Terre, l'environnement et l'action humaine** · à venir
 
-### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 17 activités
+### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 18 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 2nde](https://fontesmoreira-star.github.io/svt/2nde/automatismes.html)
 - 📂 **Thème 1 · La Terre, la vie et l'organisation du vivant** · [page](https://fontesmoreira-star.github.io/svt/2nde/theme-1/)
@@ -188,6 +188,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [La sélection naturelle chez l'être humain : drépanocytose et paludisme](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/drepanocytose-paludisme.html) · Activité 5.1 · logiciel et simulation
   - 📁 **Chapitre 6 · Communication intra-spécifique et sélection sexuelle**
     - [Le chant des grillons : communiquer au péril de sa vie](https://fontesmoreira-star.github.io/svt/2nde/theme-1/communication-selection-sexuelle/chant-des-grillons.html) · Activité 6 · TP virtuels et studio son
+    - [Du cuivre près des mésanges bleues](https://fontesmoreira-star.github.io/svt/2nde/theme-1/communication-selection-sexuelle/mesanges-cuivre.html) · Activité 7 · enquête et simulateur
 - ▫️ **Thème 2 · Les enjeux contemporains de la planète** · à venir
   - ▫️ Chapitre 1 · L'érosion, processus et conséquences · à venir
   - ▫️ Chapitre 2 · Sédimentation et milieux de sédimentation · à venir

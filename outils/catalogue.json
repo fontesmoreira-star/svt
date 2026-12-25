@@ -859,6 +859,12 @@
          "tag": "Activité 6 · TP virtuels et studio son",
          "titre": "Le chant des grillons : communiquer au péril de sa vie",
          "desc": "Grillon en 3D (élytres, râpe et grattoir), cages d'observation sonorisées, studio son inspiré d'Audacity pour écouter au ralenti et mesurer trois chants, une saison en prairie (chanteurs et silencieux face aux prédateurs), nourriture et chant, deux espèces à comparer, puis simulateur de sélection sexuelle (paon). Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "mesanges-cuivre.html",
+         "tag": "Activité 7 · enquête et simulateur",
+         "titre": "Du cuivre près des mésanges bleues",
+         "desc": "Expertise en Corse : quatre carnets de terrain, un capteur UV pour voir comme une mésange, dix couples à former au hasard ou selon la couleur, distances et différenciation génétique, pigments d'une plume face aux métaux lourds, simulateur d'usine et balance des arguments pour rendre un avis. Deux versions : guidée ou exigeante."
         }
        ]
       }
@@ -1346,6 +1352,12 @@
          "tag": "En classe · Activité 6 · TP virtuels et studio son",
          "titre": "Le chant des grillons : communiquer au péril de sa vie",
          "desc": "Grillon en 3D (élytres, râpe et grattoir), cages d'observation sonorisées, studio son inspiré d'Audacity pour écouter au ralenti et mesurer trois chants, une saison en prairie (chanteurs et silencieux face aux prédateurs), nourriture et chant, deux espèces à comparer, puis simulateur de sélection sexuelle (paon). Deux versions : guidée ou exigeante."
+        },
+        {
+         "chemin": "2nde/theme-1/communication-selection-sexuelle/mesanges-cuivre.html",
+         "tag": "En classe · Activité 7 · enquête et simulateur",
+         "titre": "Du cuivre près des mésanges bleues",
+         "desc": "Expertise en Corse : quatre carnets de terrain, un capteur UV pour voir comme une mésange, dix couples à former au hasard ou selon la couleur, distances et différenciation génétique, pigments d'une plume face aux métaux lourds, simulateur d'usine et balance des arguments pour rendre un avis. Deux versions : guidée ou exigeante."
         }
        ]
       }
