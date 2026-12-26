@@ -181,7 +181,7 @@ details .inner{padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.9rem}
 .pips{display:flex;gap:.3rem;flex-wrap:wrap}
 .pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--pc);display:block}
 .pips i.on{background:var(--pc)}
-.ctrls{display:grid;grid-template-columns:1fr 2fr;gap:.6rem}
+.ctrls{display:flex;flex-wrap:wrap;gap:.6rem}.ctrls .btn{min-width:0;overflow-wrap:anywhere}.ctrls #prev{flex:1 1 5rem}.ctrls #next,.ctrls #toq{flex:2 1 9rem}
 .ctrls .btn{min-height:60px}
 .replay{justify-self:start;min-height:48px;font:inherit;font-size:.8rem;font-weight:bold;padding:.2rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--pc);cursor:pointer}
 .qcard{border:4px solid var(--pc);border-radius:14px;padding:1rem;background:var(--surface);display:flex;flex-direction:column;gap:.8rem}
