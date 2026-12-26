@@ -853,6 +853,12 @@
          "tag": "Activité 7 · enquête et simulateur",
          "titre": "Du cuivre près des mésanges bleues",
          "desc": "Expertise en Corse : quatre carnets de terrain, un capteur UV pour voir comme une mésange, dix couples à former au hasard ou selon la couleur, distances et différenciation génétique, pigments d'une plume face aux métaux lourds, simulateur d'usine et balance des arguments pour rendre un avis. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "seance-travail-epinoche.html",
+         "tag": "Séance de travail · tout le chapitre",
+         "titre": "L'épinoche, un poisson pour tout le chapitre",
+         "desc": "Une heure pour retravailler l'ensemble du chapitre 3 sur une situation nouvelle : filet dans trois milieux, radiographies comparées, crise biologique dans une colonne de roches, dérive dans cinq lacs, sélection des plaques en lac et en mer (données réelles du lac Loberg, en Alaska), ventre rouge du mâle, deux espèces qui fusionnent au lac Enos, puis carte du chapitre. Plan de révision avec un lien vers chaque activité à refaire. Deux versions : guidée ou exigeante."
         }
        ]
       }
@@ -1346,6 +1352,12 @@
          "tag": "En classe · Activité 7 · enquête et simulateur",
          "titre": "Du cuivre près des mésanges bleues",
          "desc": "Expertise en Corse : quatre carnets de terrain, un capteur UV pour voir comme une mésange, dix couples à former au hasard ou selon la couleur, distances et différenciation génétique, pigments d'une plume face aux métaux lourds, simulateur d'usine et balance des arguments pour rendre un avis. Deux versions : guidée ou exigeante."
+        },
+        {
+         "chemin": "2nde/theme-1/biodiversite/seance-travail-epinoche.html",
+         "tag": "En classe · Séance de travail · tout le chapitre",
+         "titre": "L'épinoche, un poisson pour tout le chapitre",
+         "desc": "Une heure pour retravailler l'ensemble du chapitre 3 sur une situation nouvelle : filet dans trois milieux, radiographies comparées, crise biologique dans une colonne de roches, dérive dans cinq lacs, sélection des plaques en lac et en mer (données réelles du lac Loberg, en Alaska), ventre rouge du mâle, deux espèces qui fusionnent au lac Enos, puis carte du chapitre. Plan de révision avec un lien vers chaque activité à refaire. Deux versions : guidée ou exigeante."
         }
        ]
       }

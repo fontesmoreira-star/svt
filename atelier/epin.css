@@ -1,0 +1,24 @@
+/* ---------- 2nde SVT · Chapitre 3 · Séance de travail · L'épinoche ---------- */
+.readout{margin:0;font-size:.95rem;min-height:1.5em}
+.mleg{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.9rem;color:var(--muted);margin:.2rem 0}
+.mleg span{display:inline-flex;align-items:center;gap:.35rem}
+.sq{display:inline-block;width:1rem;height:1rem;border-radius:4px;flex:none}
+.db .seg{display:flex;flex-wrap:wrap}
+.db .seg button{flex:1 1 auto;padding:0 .6rem}
+.db .fig,.db .ch{margin:.5rem 0}
+.db .fig{touch-action:manipulation}
+.carnet{border:1.5px solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--surface);margin:.5rem 0}
+.bacg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2rem),1fr));gap:.5rem}
+.picb{min-height:120px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);display:grid;justify-items:center;align-content:center;gap:.15rem;font:inherit;font-weight:700;font-size:.88rem;padding:.4rem;text-align:center;cursor:pointer}
+.picb[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.picb svg{max-width:100%}
+.chipb{white-space:normal;text-align:left}
+.mrow .mv{max-width:56%;white-space:normal;line-height:1.25}
+.plan{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.5rem}
+.plan li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .9rem;border:1.5px solid var(--line);border-left-width:7px;border-radius:12px;padding:.55rem .8rem}
+.plan li.ok{border-left-color:var(--ok)}
+.plan li.no{border-left-color:var(--bad)}
+.plan a.btn{text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:560px){.db table.t{font-size:.84rem}.db table.t td,.db table.t th{padding:.35rem .4rem}}
+.db .lgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr))}
+@media (max-width:560px){.mrow{flex-wrap:wrap}.mrow .mn{flex:1 1 60%}.mrow .mv{flex:1 1 100%;max-width:none}}
