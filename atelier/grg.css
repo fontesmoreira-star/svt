@@ -1,0 +1,25 @@
+/* ---------- 3e SVT · Chapitre 1 · La grande révision de génétique ---------- */
+.doc > .db > *{min-width:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.gline{display:grid;gap:.3rem;margin:.4rem 0}
+.gline .gl{font-weight:800;font-size:.92rem;margin:0}
+.seg button,.btnrow button{touch-action:manipulation}
+.figbox [role=button]{cursor:pointer;touch-action:manipulation}
+.figbox [role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.7rem}
+/* tableau de croisement à toucher */
+.crossw{display:grid;grid-template-columns:minmax(5.2rem,1.1fr) 1fr 1fr;gap:.35rem;max-width:34rem;margin:.6rem 0}
+.crossw > *{border-radius:10px;min-height:64px;display:grid;place-items:center;text-align:center;font-size:.9rem;padding:.25rem;min-width:0}
+.crossw .co{background:var(--surface-2);font-weight:700;color:var(--muted)}
+.crossw button{border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
+.crossw button.gam{background:var(--accent-soft)}
+.crossw button .al{display:block;font-size:1.25rem}
+.crossw button.vide{border-style:dashed}
+/* défi éclair */
+.ecl{display:grid;gap:.6rem}
+.ecl .aff{font-weight:800;font-size:1.1rem;min-height:4.6em;display:grid;place-items:center;text-align:center;border:2px solid var(--line);border-radius:14px;padding:.7rem;background:var(--surface);margin:0}
+.ecl .tps{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.ecl .tps i{display:block;height:100%;background:var(--accent)}
+.ecl .ex{min-height:3.2em;margin:0}
+.ecl .ex.ok{color:var(--ok)} .ecl .ex.bad{color:var(--bad)}
+.journal{margin:.4rem 0 0;padding-left:1.2rem}

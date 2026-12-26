@@ -597,6 +597,12 @@
          "tag": "Révision · activités 1 à 10",
          "titre": "Je révise toute la génétique",
          "desc": "Jumeaux, clonage, TP de l'ADN, caryotypes, agglutination, allèles, mitose et méiose : des simulations à manipuler, puis une fiche de révision à recopier."
+        },
+        {
+         "fichier": "grande-revision-genetique.html",
+         "tag": "Grande révision · tout le chapitre",
+         "titre": "La grande révision de génétique",
+         "desc": "Zoom jusqu'au gène, caryotypes à ranger, allèles à placer, méiose, tableau de croisement, élevage de drosophiles, arbre généalogique, exercice type brevet et défi éclair, puis la fiche mémo. Deux versions : guidée ou exigeante."
         }
        ]
       },

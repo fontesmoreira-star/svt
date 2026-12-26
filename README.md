@@ -127,7 +127,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Devenir adulte : la puberté](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/devenir-adulte.html) · Séance animée · 45 min
     - [Maîtriser la reproduction, se protéger](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/maitriser-reproduction.html) · Séance animée · 45 min
 
-### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 25 activités
+### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 26 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 3e](https://fontesmoreira-star.github.io/svt/3e/automatismes.html)
 - 📌 **Toute l'année** · [¿Podemos vivir en Marte ? · Misión Base Marciana](https://fontesmoreira-star.github.io/svt/3e/3e_svt_dnl_espa_ol_podemos_vivir_en_marte.html)
@@ -143,6 +143,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Reconstituer les étapes de la méiose](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/meiose-cellules-reproductrices.html) · Activité 10
     - [Je révise les activités 1 à 6](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/revision-chapitre-1.html) · Révision · activités 1 à 6
     - [Je révise toute la génétique](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/revision-genetique-activites-1-10.html) · Révision · activités 1 à 10
+    - [La grande révision de génétique](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/grande-revision-genetique.html) · Grande révision · tout le chapitre
   - 📁 **Chapitre 2 · Diversité et évolution des êtres vivants**
     - [L'apparition d'un nouveau caractère](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/apparition-nouveau-caractere.html) · Activité 1
     - [Des comparaisons d'ADN](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/comparaisons-adn.html) · Activité 2
