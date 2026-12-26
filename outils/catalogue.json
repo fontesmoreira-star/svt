@@ -456,6 +456,7 @@
   },
   {
    "id": "4e",
+   "secondaire": true,
    "titre": "4e SVT",
    "sous": "Cycle 4",
    "couleur": "svt",
@@ -1126,6 +1127,7 @@
   },
   {
    "id": "prepasup",
+   "secondaire": true,
    "titre": "PrépaSup",
    "court": "PrépaSup",
    "sous": "Réussir son entrée dans le supérieur · atelier méthodologique post-bac (2 × 3 h)",
