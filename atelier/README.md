@@ -102,6 +102,7 @@ Types de `parts` : `num`, `word`, `choice`, `multi`, `rows`, `match`, `order`, `
 
 ## Publier
 1. Catalogue : ajouter l'activité dans `outils/catalogue.json` (`fichier`, ou `chemin` depuis la racine pour afficher une app déjà en ligne ailleurs). Toujours réécrire avec `json.dumps(c, ensure_ascii=False, indent=1)`.
+   2nde, thème 1 : toute la biodiversité est dans un seul chapitre, le 3 (`biodiversite`, « Biodiversité actuelle et passée »). Les activités 1 à 7 gardent leur adresse d'origine (`echelles-biodiversite/`, `biodiversite-temps/`, `forces-evolutives/`, `communication-selection-sexuelle/`) et y sont affichées par `chemin` ; les nouvelles vont dans `2nde/theme-1/biodiversite/`.
 2. `python3 outils/generer_pages.py`
 3. `git pull --ff-only`, commit, `git push origin HEAD:main`.
 4. Déploiement : `gh run list --repo fontesmoreira-star/svt --limit 1` (github.io n'est pas joignable depuis l'espace de travail).

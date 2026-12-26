@@ -177,17 +177,14 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [TP noté : l'action de l'amylase sur l'amidon](https://fontesmoreira-star.github.io/svt/2nde/theme-1/metabolisme/tp-amylase-amidon-note.html) · TP noté sur 10 · 8 + manipulation /2
     - [Potato and cellular respiration](https://fontesmoreira-star.github.io/svt/2nde/theme-1/metabolisme/potato-metabolism-dnl.html) · English · DNL
     - [Le métabolisme des cellules : la fiche animée](https://fontesmoreira-star.github.io/svt/2nde/theme-1/metabolisme/fiche-animee-metabolisme.html) · Fiche de révision animée
-  - 📁 **Chapitre 3 · Les échelles de la biodiversité**
+  - 📁 **Chapitre 3 · Biodiversité actuelle et passée**
     - [Espèce, parentés et échelles de la biodiversité](https://fontesmoreira-star.github.io/svt/2nde/theme-1/echelles-biodiversite/trois-echelles-biodiversite.html) · Activité · TP virtuels
     - [Species, relatives and the levels of biodiversity](https://fontesmoreira-star.github.io/svt/2nde/theme-1/echelles-biodiversite/biodiversity-levels-dnl.html) · English · DNL
-  - 📁 **Chapitre 4 · La biodiversité change au cours du temps**
     - [Comment la biodiversité a-t-elle évolué au cours du temps ?](https://fontesmoreira-star.github.io/svt/2nde/theme-1/biodiversite-temps/evolution-biodiversite-temps.html) · Activité 2 · logiciel et TP virtuels
     - [Décrire et comparer l'organisation des vertébrés](https://fontesmoreira-star.github.io/svt/2nde/theme-1/biodiversite-temps/organisation-vertebres.html) · Activité 3 · TP virtuels et logiciel de classification
-  - 📁 **Chapitre 5 · Les forces évolutives : sélection naturelle et dérive génétique**
     - [La dérive génétique : quand le hasard modifie les populations](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/derive-genetique.html) · Activité 4 · logiciel de simulation
     - [La sélection naturelle : survivre un million d'années](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/selection-naturelle.html) · Activité 5 · jeu de simulation
     - [La sélection naturelle chez l'être humain : drépanocytose et paludisme](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/drepanocytose-paludisme.html) · Activité 5.1 · logiciel et simulation
-  - 📁 **Chapitre 6 · Communication intra-spécifique et sélection sexuelle**
     - [Le chant des grillons : communiquer au péril de sa vie](https://fontesmoreira-star.github.io/svt/2nde/theme-1/communication-selection-sexuelle/chant-des-grillons.html) · Activité 6 · TP virtuels et studio son
     - [Du cuivre près des mésanges bleues](https://fontesmoreira-star.github.io/svt/2nde/theme-1/communication-selection-sexuelle/mesanges-cuivre.html) · Activité 7 · enquête et simulateur
 - ▫️ **Thème 2 · Les enjeux contemporains de la planète** · à venir

@@ -796,78 +796,60 @@
        ]
       },
       {
-       "id": "echelles-biodiversite",
-       "titre": "Les échelles de la biodiversité",
+       "id": "biodiversite",
+       "titre": "Biodiversité actuelle et passée",
        "activites": [
         {
-         "fichier": "trois-echelles-biodiversite.html",
+         "chemin": "2nde/theme-1/echelles-biodiversite/trois-echelles-biodiversite.html",
          "tag": "Activité · TP virtuels",
          "titre": "Espèce, parentés et échelles de la biodiversité",
          "desc": "Séance d'une heure : croisements de canards (notion d'espèce), groupes emboîtés et arbre de parenté, portraits, exploration d'un lac, d'une forêt et d'un champ. Deux versions au choix : guidée, ou lycée (réponses rédigées et argumentées, un calcul)."
         },
         {
-         "fichier": "biodiversity-levels-dnl.html",
+         "chemin": "2nde/theme-1/echelles-biodiversite/biodiversity-levels-dnl.html",
          "lang": "en",
          "tag": "English · DNL",
          "titre": "Species, relatives and the levels of biodiversity",
          "desc": "Version DNL anglais de l'activité 1 (B1) : mêmes TP virtuels (croisements de canards et d'équidés, groupes emboîtés et arbre de parenté, portraits, lac, forêt et champ), mots-clés anglais-français avec prononciation, glossaire et « Can I do it? » dans le bilan, question de vocabulaire. Deux versions : guidée ou exigeante (réponses rédigées en anglais « I see → I know → so »)."
-        }
-       ]
-      },
-      {
-       "id": "biodiversite-temps",
-       "titre": "La biodiversité change au cours du temps",
-       "activites": [
+        },
         {
-         "fichier": "evolution-biodiversite-temps.html",
+         "chemin": "2nde/theme-1/biodiversite-temps/evolution-biodiversite-temps.html",
          "tag": "Activité 2 · logiciel et TP virtuels",
          "titre": "Comment la biodiversité a-t-elle évolué au cours du temps ?",
          "desc": "Machine à remonter le temps (forêt de Guadeloupe, Crétacé, Jurassique, Carbonifère), foraminifères à la loupe binoculaire de part et d'autre de la limite K/T, carotte de roches en temps réel (iridium, magnétite, Deccan), grandes crises sur 540 Ma, causes de l'érosion de la biodiversité, Amazonie comparée au Luxembourg, de la téosinte au maïs. Deux versions : guidée ou exigeante."
         },
         {
-         "fichier": "organisation-vertebres.html",
+         "chemin": "2nde/theme-1/biodiversite-temps/organisation-vertebres.html",
          "tag": "Activité 3 · TP virtuels et logiciel de classification",
          "titre": "Décrire et comparer l'organisation des vertébrés",
          "desc": "Carpe et grenouille : pôles et axes de polarité à nommer, animal à plier pour trouver le plan de symétrie, radiographie virtuelle (comparée à une roussette au squelette cartilagineux), tête, tronc et queue à délimiter, crâne, colonne et membres par rapport aux axes. Logiciel de classification inspiré de Phylogène : membres antérieurs de la mésange, de l'oreillard, de la tortue et de la grenouille à colorier, puis à aligner et à comparer avec l'aile d'un papillon. Deux versions : guidée ou exigeante."
-        }
-       ]
-      },
-      {
-       "id": "forces-evolutives",
-       "titre": "Les forces évolutives : sélection naturelle et dérive génétique",
-       "activites": [
+        },
         {
-         "fichier": "derive-genetique.html",
+         "chemin": "2nde/theme-1/forces-evolutives/derive-genetique.html",
          "tag": "Activité 4 · logiciel de simulation",
          "titre": "La dérive génétique : quand le hasard modifie les populations",
          "desc": "Une population de 10 individus génération après génération (tirages au hasard des allèles transmis), puis un simulateur de génétique des populations inspiré de HHMI : 10 simulations avec 10 puis 10 000 individus, courbes, tableaux et résumé par effectif. Défi du guépard : goulot d'étranglement en 3D (billes-allèles à travers un sablier) et allèles perdus. Vocabulaire français-anglais (DNL). Deux versions : guidée ou exigeante."
         },
         {
-         "fichier": "selection-naturelle.html",
+         "chemin": "2nde/theme-1/forces-evolutives/selection-naturelle.html",
          "tag": "Activité 5 · jeu de simulation",
          "titre": "La sélection naturelle : survivre un million d'années",
          "desc": "Jeu de survie : trois fondateurs d'une espèce imaginaire à observer en 3D (pelage, silhouette, pattes, cou) face à un million d'années d'événements tirés au hasard, journal et courbes des allèles. Vague de froid à la loupe (compter, calculer des fréquences), puis la phalène du bouleau de 1848 à 2000 : oiseaux prédateurs, écorces noircies puis éclaircies, mode chasse de 10 secondes. Comparaison jeu/réalité et définition de la sélection naturelle. Deux versions : guidée ou exigeante."
         },
         {
-         "fichier": "drepanocytose-paludisme.html",
+         "chemin": "2nde/theme-1/forces-evolutives/drepanocytose-paludisme.html",
          "tag": "Activité 5.1 · logiciel et simulation",
          "titre": "La sélection naturelle chez l'être humain : drépanocytose et paludisme",
          "desc": "Comparateur de séquences inspiré de Geniegen2 (chaînes β et allèles HbA / HbS : une substitution, GAG → GTG, Glu → Val), globule rouge en 3D et capillaire animé, faucilles quand le dioxygène baisse (trois génotypes), carte de l'Afrique comparant paludisme et allèle HbS, simulateur de sélection sur 100 générations avec ou sans paludisme. Deux versions : guidée ou exigeante."
-        }
-       ]
-      },
-      {
-       "id": "communication-selection-sexuelle",
-       "titre": "Communication intra-spécifique et sélection sexuelle",
-       "activites": [
+        },
         {
-         "fichier": "chant-des-grillons.html",
+         "chemin": "2nde/theme-1/communication-selection-sexuelle/chant-des-grillons.html",
          "tag": "Activité 6 · TP virtuels et studio son",
          "titre": "Le chant des grillons : communiquer au péril de sa vie",
          "desc": "Grillon en 3D (élytres, râpe et grattoir), cages d'observation sonorisées, studio son inspiré d'Audacity pour écouter au ralenti et mesurer trois chants, une saison en prairie (chanteurs et silencieux face aux prédateurs), nourriture et chant, deux espèces à comparer, puis simulateur de sélection sexuelle (paon). Deux versions : guidée ou exigeante."
         },
         {
-         "fichier": "mesanges-cuivre.html",
+         "chemin": "2nde/theme-1/communication-selection-sexuelle/mesanges-cuivre.html",
          "tag": "Activité 7 · enquête et simulateur",
          "titre": "Du cuivre près des mésanges bleues",
          "desc": "Expertise en Corse : quatre carnets de terrain, un capteur UV pour voir comme une mésange, dix couples à former au hasard ou selon la couleur, distances et différenciation génétique, pigments d'une plume face aux métaux lourds, simulateur d'usine et balance des arguments pour rendre un avis. Deux versions : guidée ou exigeante."
@@ -1478,6 +1460,10 @@
   "3e/labo-agglutination.html": "3e/vivant-evolution/ch2-transmission/labo-agglutination.html",
   "3e/arbre-jean.html": "3e/vivant-evolution/ch2-transmission/arbre-jean.html",
   "tle/transferts-horizontaux.html": "terminale-spe/genetique-evolution/ch5-complexification-genomes/transferts-horizontaux.html",
-  "tle/index.html": "terminale-spe/"
+  "tle/index.html": "terminale-spe/",
+  "2nde/theme-1/echelles-biodiversite/index.html": "2nde/theme-1/biodiversite/",
+  "2nde/theme-1/biodiversite-temps/index.html": "2nde/theme-1/biodiversite/",
+  "2nde/theme-1/forces-evolutives/index.html": "2nde/theme-1/biodiversite/",
+  "2nde/theme-1/communication-selection-sexuelle/index.html": "2nde/theme-1/biodiversite/"
  }
 }
