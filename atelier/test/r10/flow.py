@@ -1,6 +1,6 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch2-transmission/revision-genetique-activites-1-10.html"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch1-information-genetique/revision-genetique-activites-1-10.html"
 G={"p1":["a1","a2"],"p2":["b1","b2"],"p3":["c1","c2"],"p4":["d1","d2","d3"],"p5":["e1","e2","e3"]}
 OK={"a1":["r010101","phenotype"],"a2":["T","r01011","hereditaires","c0"],"b1":["T","c0","c0","noyau"],"b2":["T","M0123","c0","c0"],"c1":["r010","2","c0","c0"],"c2":["r011","r010","23"],"d1":["r0321","c0","c0","c0"],"d2":["r03210","c0","recessif","genotype"],"d3":["r11001","c0","c0"],"e1":["r0110011","duplication"],"e2":["r101100"],"e3":["m01","G0213","1","c0"]}
 BAD={"a1":["r101010","genotype"],"a2":["T","r10100","transmises","c2"],"b1":["T","c1","c1","cytoplasme"],"b2":["T","M1032","c1","c1"],"c1":["r101","1","c1","c1"],"c2":["r100","r101","46"],"d1":["r1230","c1","c1","c1"],"d2":["r10000","c1","dominant","phenotype"],"d3":["r00110","c1","c1"],"e1":["r1001100","mitose"],"e2":["r010011"],"e3":["m02","G1032","2","c1"]}

@@ -2,7 +2,7 @@
 # aucune note ni correction côté élève, copie rendue, export .txt, espace professeur (code), décodage, rechargement.
 import asyncio, os, re, sys
 from playwright.async_api import async_playwright
-BASE="file:///home/claude/svt/3e/vivant-evolution/ch2-transmission/"
+BASE="file:///home/claude/svt/3e/vivant-evolution/ch1-information-genetique/"
 PIN=os.environ.get("PROF_PIN", "")  # code professeur : jamais écrit dans le dépôt public (PROF_PIN=… python3 test/note/flow.py)
 LEAK=re.compile(r"✗|✓ Juste|Faux|Attendu|attendu :|Exemple de réponse|/ ?10\b|Note|note provisoire")
 

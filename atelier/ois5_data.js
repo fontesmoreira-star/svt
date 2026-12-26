@@ -1,15 +1,15 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 5 · L'histoire des oiseaux : contenus =====
+/* ===== 3e SVT · Chapitre 2 · Activité 5 · L'histoire des oiseaux : contenus =====
    D'après la fiche « Activité 5 · Parenté des espèces et évolution » du professeur (tâche complexe, docs 1 à 4, aides), sa correction (lettre à Louis)
    et sa Fiche de révision. Aucun contenu des DS « évolution » n'est repris (ni crise biologique, ni matrice de caractères, ni pinsons). */
 const PROBLEM = "Les oiseaux actuels descendent-ils des dinosaures, ou des ancêtres des chauves-souris ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "histoire-des-oiseaux", short: "L'histoire des oiseaux", last: "e2", lastG: "p5", lastK: 1, dur: "environ 50 minutes",
-  kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 5", title: "Le moineau, un dinosaure ?",
+  kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 5", title: "Le moineau, un dinosaure ?",
   intro: "Louis feuillette son journal et tombe sur un dessin humoristique : un enfant lance des cailloux sur un moineau, et on lui apprend que ce moineau est « le descendant le plus direct des dinosaures ». Louis n'y croit pas : « Il me semblait pourtant que les oiseaux dérivaient des ancêtres des chauves-souris ! Une caricature, c'est souvent n'importe quoi. » Mène l'enquête avec les documents, puis rédige ta réponse à Louis.",
   lab: "Le problème à résoudre", goal: "Objectif : comparer des squelettes, l'histoire de la plume et des dates, puis rédiger une réponse argumentée à Louis au sujet de l'ancêtre des oiseaux.",
   fact: "Les plumes fossiles d'Anchiornis ont conservé des traces de leurs pigments : les chercheurs ont pu reconstituer ses couleurs, un plumage gris et noir, des ailes rayées de blanc et une crête rousse.",
   parts: "Les cinq parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 5 · L'HISTOIRE DES OISEAUX (PARENTÉ DES ESPÈCES ET ÉVOLUTION)\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
+  txt: "ACTIVITÉ 5 · L'HISTOIRE DES OISEAUX (PARENTÉ DES ESPÈCES ET ÉVOLUTION)\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations de documents", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter", com: "Communiquer : rédiger une réponse argumentée" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je réponds avec des choix et des mots à compléter, puis je construis ma réponse à Louis paragraphe par paragraphe." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes documents et manipulations, mais je calcule et je rédige : je vois → je sais → j'en déduis, jusqu'à ma lettre à Louis." } },

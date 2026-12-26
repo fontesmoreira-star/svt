@@ -1,7 +1,7 @@
 # Réponses d'élèves plausibles (version exigeante) : éléments repérés par les mots-clés de chaque réponse rédigée
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch3-diversite-evolution/lignee-humaine.html?version=exigeante"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch2-diversite-evolution/lignee-humaine.html?version=exigeante"
 T={"b1":["Les australopitheques et Homo habilis, les especes les plus anciennes, ont ete trouves seulement en Afrique. Homo erectus est sorti d'Afrique plus tard. Donc la lignee humaine est apparue en Afrique.",
          "Les premiers hominidés (Australopithèques, habilis) vivaient uniquement en Afrique, puis Homo sapiens a migré sur tous les continents. L'Afrique est donc le berceau de la lignée humaine."],
    "b2":["La bipedie est deja presente chez les australopitheques. Le volume du crane augmente de 450 cm3 a 1400 cm3 chez Homo sapiens. Les outils sont de plus en plus perfectionnes et Homo sapiens fait de l'art.",

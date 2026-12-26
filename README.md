@@ -13,7 +13,7 @@ Applications HTML autonomes (un fichier par activité, sans dépendance externe)
 | Terminale ES | `terminale/` | https://fontesmoreira-star.github.io/svt/terminale/ |
 | Terminale spé SVT | `terminale-spe/` | https://fontesmoreira-star.github.io/svt/terminale-spe/ |
 
-Chaque thème et chaque chapitre qui contient une activité a aussi sa propre page, par exemple `3e/vivant-evolution/ch2-transmission/`.
+Chaque thème et chaque chapitre qui contient une activité a aussi sa propre page, par exemple `3e/vivant-evolution/ch1-information-genetique/`.
 
 Aucune collecte de données : la progression reste dans le navigateur de l'élève, et le bilan ne sort que par une action de l'élève (téléchargement .txt, copie, écran « Montrer au professeur »).
 
@@ -127,40 +127,38 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Devenir adulte : la puberté](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/devenir-adulte.html) · Séance animée · 45 min
     - [Maîtriser la reproduction, se protéger](https://fontesmoreira-star.github.io/svt/4e/corps-sante/puberte-reproduction/maitriser-reproduction.html) · Séance animée · 45 min
 
-### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 26 activités
+### [3e SVT](https://fontesmoreira-star.github.io/svt/3e/) · 25 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 3e](https://fontesmoreira-star.github.io/svt/3e/automatismes.html)
 - 📌 **Toute l'année** · [¿Podemos vivir en Marte ? · Misión Base Marciana](https://fontesmoreira-star.github.io/svt/3e/3e_svt_dnl_espa_ol_podemos_vivir_en_marte.html)
 - 📂 **Thème 1 · Le vivant et son évolution** · [page](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/)
-  - 📁 **Chapitre 1 · L'information génétique**
-    - [Je révise le chapitre 1](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/revision-chapitre-1.html) · Révision · activités 1 à 6
-    - [Je révise toute la génétique](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/revision-genetique-activites-1-10.html) · Révision · activités 1 à 10
-  - 📁 **Chapitre 2 · La transmission de l'information génétique**
-    - [Enquête caryotypes](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/enquete-caryotypes.html) · Enquête · dossier 6
-    - [Labo d'agglutination](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/labo-agglutination.html) · Enquête · dossier 7
-    - [TP noté : le test d'agglutination](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/labo-agglutination-tp-note.html) · TP noté sur 10 · dossier 7
-    - [L'arbre de Jean](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/arbre-jean.html) · Enquête · dossier 8
-    - [Activité notée : l'arbre de Jean](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/arbre-jean-note.html) · Activité notée sur 10 · dossier 8
-    - [La multiplication cellulaire](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/multiplication-cellulaire.html) · Activité 9
-    - [Activité notée : la multiplication cellulaire](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/multiplication-cellulaire-note.html) · Activité notée sur 10 · activité 9
-    - [Reconstituer les étapes de la méiose](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/meiose-cellules-reproductrices.html) · Activité 10
-    - [Je révise toute la génétique](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-transmission/revision-genetique-activites-1-10.html) · Révision · activités 1 à 10
-  - 📁 **Chapitre 3 · Diversité et évolution des êtres vivants**
-    - [L'apparition d'un nouveau caractère](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/apparition-nouveau-caractere.html) · Activité 1
-    - [Des comparaisons d'ADN](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/comparaisons-adn.html) · Activité 2
-    - [La place de l'Homme dans l'évolution](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/place-de-l-homme.html) · Activité 3
-    - [L'histoire de la lignée humaine](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/lignee-humaine.html) · Activité 4
-    - [L'histoire des oiseaux](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/histoire-des-oiseaux.html) · Activité 5
-    - [L'arbre du vivant](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/arbre-du-vivant.html) · Activité 6
-    - [L'histoire de la vie sur Terre](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/histoire-de-la-vie.html) · Activité 7
-    - [Symbioses et co-évolution](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch3-diversite-evolution/symbioses-coevolution.html) · Activité 8 · entraînement
+  - 📁 **Chapitre 1 · L'information génétique et sa transmission**
+    - [Enquête caryotypes](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/enquete-caryotypes.html) · Enquête · dossier 6
+    - [Labo d'agglutination](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/labo-agglutination.html) · Enquête · dossier 7
+    - [TP noté : le test d'agglutination](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/labo-agglutination-tp-note.html) · TP noté sur 10 · dossier 7
+    - [L'arbre de Jean](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/arbre-jean.html) · Enquête · dossier 8
+    - [Activité notée : l'arbre de Jean](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/arbre-jean-note.html) · Activité notée sur 10 · dossier 8
+    - [La multiplication cellulaire](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/multiplication-cellulaire.html) · Activité 9
+    - [Activité notée : la multiplication cellulaire](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/multiplication-cellulaire-note.html) · Activité notée sur 10 · activité 9
+    - [Reconstituer les étapes de la méiose](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/meiose-cellules-reproductrices.html) · Activité 10
+    - [Je révise les activités 1 à 6](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/revision-chapitre-1.html) · Révision · activités 1 à 6
+    - [Je révise toute la génétique](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch1-information-genetique/revision-genetique-activites-1-10.html) · Révision · activités 1 à 10
+  - 📁 **Chapitre 2 · Diversité et évolution des êtres vivants**
+    - [L'apparition d'un nouveau caractère](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/apparition-nouveau-caractere.html) · Activité 1
+    - [Des comparaisons d'ADN](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/comparaisons-adn.html) · Activité 2
+    - [La place de l'Homme dans l'évolution](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/place-de-l-homme.html) · Activité 3
+    - [L'histoire de la lignée humaine](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/lignee-humaine.html) · Activité 4
+    - [L'histoire des oiseaux](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/histoire-des-oiseaux.html) · Activité 5
+    - [L'arbre du vivant](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/arbre-du-vivant.html) · Activité 6
+    - [L'histoire de la vie sur Terre](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/histoire-de-la-vie.html) · Activité 7
+    - [Symbioses et co-évolution](https://fontesmoreira-star.github.io/svt/3e/vivant-evolution/ch2-diversite-evolution/symbioses-coevolution.html) · Activité 8 · entraînement
 - 📂 **Thème 2 · Le corps humain et la santé** · [page](https://fontesmoreira-star.github.io/svt/3e/corps-sante/)
-  - 📁 **Chapitre 4 · Le monde microbien et la santé**
-    - [La diversité des micro-organismes](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/diversite-microbes.html) · Activité 1
-    - [Les barrières naturelles](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/barrieres-naturelles.html) · Activité 2
-    - [Le devenir des micro-organismes dans le corps](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/devenir-bacteries.html) · Activité 3
-    - [Les antibiotiques](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/antibiotiques-entrainement.html) · Activité 4 · entraînement
-    - [Asepsie et antisepsie](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch4-microbes-sante/asepsie-antisepsie.html) · Activité 5
+  - 📁 **Chapitre 3 · Le monde microbien et la santé**
+    - [La diversité des micro-organismes](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch3-microbes-sante/diversite-microbes.html) · Activité 1
+    - [Les barrières naturelles](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch3-microbes-sante/barrieres-naturelles.html) · Activité 2
+    - [Le devenir des micro-organismes dans le corps](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch3-microbes-sante/devenir-bacteries.html) · Activité 3
+    - [Les antibiotiques](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch3-microbes-sante/antibiotiques-entrainement.html) · Activité 4 · entraînement
+    - [Asepsie et antisepsie](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch3-microbes-sante/asepsie-antisepsie.html) · Activité 5
 - ▫️ **Thème 3 · La planète Terre, l'environnement et l'action humaine** · à venir
 
 ### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 19 activités

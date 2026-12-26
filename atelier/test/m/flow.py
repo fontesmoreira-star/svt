@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch2-transmission/multiplication-cellulaire.html"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch1-information-genetique/multiplication-cellulaire.html"
 G={"p1":["a1","a2"],"p2":["b1","b2","b3"],"p3":["c1","c2"],"p4":["d1","d2","d3"]}
 OK={"r0":["46","A.D.N.","c0"],"a1":["2","4","c1","4"],"a2":["s0.38","s0.5","s0.61","s0.73"],"b1":["O012345"],"b2":["r20314","c3"],"b3":["anaphase","profase","Télophase","metaphase"],
 "c1":["r010","8","14 h"],"c2":["c0","c1","c1"],"d1":["r0111"],"d2":["simples","duplication","doubles","deux","simples","identiques"],"d3":["46","92","8"]}

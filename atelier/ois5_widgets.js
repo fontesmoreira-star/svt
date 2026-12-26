@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 5 · L'histoire des oiseaux : squelettes, membre antérieur, plume, frise, ailes, lettre =====
+/* ===== 3e SVT · Chapitre 2 · Activité 5 · L'histoire des oiseaux : squelettes, membre antérieur, plume, frise, ailes, lettre =====
    D'après la fiche du professeur « Activité 5 · Parenté des espèces et évolution » (docs 1 à 4) et sa correction.
    Les dessins sont des schémas simplifiés (pas de reprise des images de la fiche). */
 Store.key = "svt3-evo-act5-v1";

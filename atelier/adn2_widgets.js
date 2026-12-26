@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants · Activité 2 · Des comparaisons d'ADN : simulations =====
+/* ===== 3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants · Activité 2 · Des comparaisons d'ADN : simulations =====
    D'après la fiche du professeur « Activité 2 : Des comparaisons d'ADN » (V2 + guide méthodologique). Les séquences sont simulées. */
 Store.key = "svt3-evo-act2-v1";
 const WID = {}, LIVE = {};

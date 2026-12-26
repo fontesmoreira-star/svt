@@ -536,25 +536,7 @@
      "chapitres": [
       {
        "id": "ch1-information-genetique",
-       "titre": "Chapitre 1 · L'information génétique",
-       "activites": [
-        {
-         "fichier": "revision-chapitre-1.html",
-         "tag": "Révision · activités 1 à 6",
-         "titre": "Je révise le chapitre 1",
-         "desc": "Caractères, hérédité, transfert de noyau, ADN et caryotypes, puis un exercice type brevet et les bilans à savoir."
-        },
-        {
-         "chemin": "3e/vivant-evolution/ch2-transmission/revision-genetique-activites-1-10.html",
-         "tag": "Révision · activités 1 à 10",
-         "titre": "Je révise toute la génétique",
-         "desc": "Jumeaux, clonage, TP de l'ADN, caryotypes, agglutination, allèles, mitose et méiose : des simulations à manipuler, puis une fiche de révision à recopier."
-        }
-       ]
-      },
-      {
-       "id": "ch2-transmission",
-       "titre": "Chapitre 2 · La transmission de l'information génétique",
+       "titre": "Chapitre 1 · L'information génétique et sa transmission",
        "activites": [
         {
          "fichier": "enquete-caryotypes.html",
@@ -605,6 +587,12 @@
          "desc": "Méiose animée et photographiée, schéma de 1 cellule à 4 cellules, loterie des chromosomes, tableau de croisement et bilan à recopier."
         },
         {
+         "fichier": "revision-chapitre-1.html",
+         "tag": "Révision · activités 1 à 6",
+         "titre": "Je révise les activités 1 à 6",
+         "desc": "Caractères, hérédité, transfert de noyau, ADN et caryotypes, puis un exercice type brevet et les bilans à savoir."
+        },
+        {
          "fichier": "revision-genetique-activites-1-10.html",
          "tag": "Révision · activités 1 à 10",
          "titre": "Je révise toute la génétique",
@@ -613,8 +601,8 @@
        ]
       },
       {
-       "id": "ch3-diversite-evolution",
-       "titre": "Chapitre 3 · Diversité et évolution des êtres vivants",
+       "id": "ch2-diversite-evolution",
+       "titre": "Chapitre 2 · Diversité et évolution des êtres vivants",
        "activites": [
         {
          "fichier": "apparition-nouveau-caractere.html",
@@ -673,8 +661,8 @@
      "titre": "Le corps humain et la santé",
      "chapitres": [
       {
-       "id": "ch4-microbes-sante",
-       "titre": "Chapitre 4 · Le monde microbien et la santé",
+       "id": "ch3-microbes-sante",
+       "titre": "Chapitre 3 · Le monde microbien et la santé",
        "activites": [
         {
          "fichier": "diversite-microbes.html",
@@ -1498,14 +1486,39 @@
   "5e/ebullition-eau.html": "5e/mission-4/changements-etat/ebullition-eau.html",
   "5e/echiquier-bacteries.html": "5e/mission-4/micro-organismes/echiquier-bacteries.html",
   "5e/bacteria-chessboard.html": "5e/mission-4/micro-organismes/bacteria-chessboard.html",
-  "3e/enquete-caryotypes.html": "3e/vivant-evolution/ch2-transmission/enquete-caryotypes.html",
-  "3e/labo-agglutination.html": "3e/vivant-evolution/ch2-transmission/labo-agglutination.html",
-  "3e/arbre-jean.html": "3e/vivant-evolution/ch2-transmission/arbre-jean.html",
+  "3e/enquete-caryotypes.html": "3e/vivant-evolution/ch1-information-genetique/enquete-caryotypes.html",
+  "3e/labo-agglutination.html": "3e/vivant-evolution/ch1-information-genetique/labo-agglutination.html",
+  "3e/arbre-jean.html": "3e/vivant-evolution/ch1-information-genetique/arbre-jean.html",
   "tle/transferts-horizontaux.html": "terminale-spe/genetique-evolution/ch5-complexification-genomes/transferts-horizontaux.html",
   "tle/index.html": "terminale-spe/",
   "2nde/theme-1/echelles-biodiversite/index.html": "2nde/theme-1/biodiversite/",
   "2nde/theme-1/biodiversite-temps/index.html": "2nde/theme-1/biodiversite/",
   "2nde/theme-1/forces-evolutives/index.html": "2nde/theme-1/biodiversite/",
-  "2nde/theme-1/communication-selection-sexuelle/index.html": "2nde/theme-1/biodiversite/"
+  "2nde/theme-1/communication-selection-sexuelle/index.html": "2nde/theme-1/biodiversite/",
+  "3e/vivant-evolution/ch2-transmission/enquete-caryotypes.html": "3e/vivant-evolution/ch1-information-genetique/enquete-caryotypes.html",
+  "3e/vivant-evolution/ch2-transmission/labo-agglutination.html": "3e/vivant-evolution/ch1-information-genetique/labo-agglutination.html",
+  "3e/vivant-evolution/ch2-transmission/labo-agglutination-tp-note.html": "3e/vivant-evolution/ch1-information-genetique/labo-agglutination-tp-note.html",
+  "3e/vivant-evolution/ch2-transmission/arbre-jean.html": "3e/vivant-evolution/ch1-information-genetique/arbre-jean.html",
+  "3e/vivant-evolution/ch2-transmission/arbre-jean-note.html": "3e/vivant-evolution/ch1-information-genetique/arbre-jean-note.html",
+  "3e/vivant-evolution/ch2-transmission/multiplication-cellulaire.html": "3e/vivant-evolution/ch1-information-genetique/multiplication-cellulaire.html",
+  "3e/vivant-evolution/ch2-transmission/multiplication-cellulaire-note.html": "3e/vivant-evolution/ch1-information-genetique/multiplication-cellulaire-note.html",
+  "3e/vivant-evolution/ch2-transmission/meiose-cellules-reproductrices.html": "3e/vivant-evolution/ch1-information-genetique/meiose-cellules-reproductrices.html",
+  "3e/vivant-evolution/ch2-transmission/revision-genetique-activites-1-10.html": "3e/vivant-evolution/ch1-information-genetique/revision-genetique-activites-1-10.html",
+  "3e/vivant-evolution/ch3-diversite-evolution/apparition-nouveau-caractere.html": "3e/vivant-evolution/ch2-diversite-evolution/apparition-nouveau-caractere.html",
+  "3e/vivant-evolution/ch3-diversite-evolution/comparaisons-adn.html": "3e/vivant-evolution/ch2-diversite-evolution/comparaisons-adn.html",
+  "3e/vivant-evolution/ch3-diversite-evolution/place-de-l-homme.html": "3e/vivant-evolution/ch2-diversite-evolution/place-de-l-homme.html",
+  "3e/vivant-evolution/ch3-diversite-evolution/lignee-humaine.html": "3e/vivant-evolution/ch2-diversite-evolution/lignee-humaine.html",
+  "3e/vivant-evolution/ch3-diversite-evolution/histoire-des-oiseaux.html": "3e/vivant-evolution/ch2-diversite-evolution/histoire-des-oiseaux.html",
+  "3e/vivant-evolution/ch3-diversite-evolution/arbre-du-vivant.html": "3e/vivant-evolution/ch2-diversite-evolution/arbre-du-vivant.html",
+  "3e/vivant-evolution/ch3-diversite-evolution/histoire-de-la-vie.html": "3e/vivant-evolution/ch2-diversite-evolution/histoire-de-la-vie.html",
+  "3e/vivant-evolution/ch3-diversite-evolution/symbioses-coevolution.html": "3e/vivant-evolution/ch2-diversite-evolution/symbioses-coevolution.html",
+  "3e/corps-sante/ch4-microbes-sante/diversite-microbes.html": "3e/corps-sante/ch3-microbes-sante/diversite-microbes.html",
+  "3e/corps-sante/ch4-microbes-sante/barrieres-naturelles.html": "3e/corps-sante/ch3-microbes-sante/barrieres-naturelles.html",
+  "3e/corps-sante/ch4-microbes-sante/devenir-bacteries.html": "3e/corps-sante/ch3-microbes-sante/devenir-bacteries.html",
+  "3e/corps-sante/ch4-microbes-sante/antibiotiques-entrainement.html": "3e/corps-sante/ch3-microbes-sante/antibiotiques-entrainement.html",
+  "3e/corps-sante/ch4-microbes-sante/asepsie-antisepsie.html": "3e/corps-sante/ch3-microbes-sante/asepsie-antisepsie.html",
+  "3e/vivant-evolution/ch2-transmission/index.html": "3e/vivant-evolution/ch1-information-genetique/",
+  "3e/vivant-evolution/ch3-diversite-evolution/index.html": "3e/vivant-evolution/ch2-diversite-evolution/",
+  "3e/corps-sante/ch4-microbes-sante/index.html": "3e/corps-sante/ch3-microbes-sante/"
  }
 }

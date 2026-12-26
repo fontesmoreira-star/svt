@@ -1,15 +1,15 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 5 · Asepsie et antisepsie : contenus =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 5 · Asepsie et antisepsie : contenus =====
    D'après la fiche « Activité 5 · Comment limiter les risques de contamination et d'infection » du professeur.
    Définitions : doc 6 de la fiche. */
 const PROBLEM = "Comment limiter les risques de contamination et d'infection ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "asepsie-antisepsie", short: "Asepsie et antisepsie", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
-  kicker: "Chapitre 4 · Le monde microbien et la santé · Activité 5", title: "Se protéger des microbes",
+  kicker: "Chapitre 3 · Le monde microbien et la santé · Activité 5", title: "Se protéger des microbes",
   intro: "Au XIXᵉ siècle, de très nombreux opérés mouraient d'une infection après leur opération. Louis Pasteur a compris pourquoi, et a donné des conseils aux chirurgiens. Découvre ses précautions, teste l'efficacité du savon et de l'alcool, puis classe les gestes que nous utilisons aujourd'hui.",
   lab: "Le problème à résoudre", goal: "Objectif : identifier les précautions qui limitent la contamination et l'infection, et distinguer l'asepsie de l'antisepsie.",
   fact: "En 1847, le médecin Ignace Semmelweis a fait chuter la mortalité des jeunes mères de 12 % à moins de 2 % en imposant simplement aux médecins de se laver les mains !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 5 · ASEPSIE ET ANTISEPSIE\n3e SVT · Chapitre 4 · Le monde microbien et la santé",
+  txt: "ACTIVITÉ 5 · ASEPSIE ET ANTISEPSIE\n3e SVT · Chapitre 3 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je manipule, puis je réponds avec des choix." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes manipulations, mais je calcule et je rédige : je vois → je sais → j'en déduis." } },

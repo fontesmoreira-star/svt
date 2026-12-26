@@ -1,15 +1,15 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 6 · L'arbre du vivant : contenus =====
+/* ===== 3e SVT · Chapitre 2 · Activité 6 · L'arbre du vivant : contenus =====
    D'après la fiche « Activité 6 · Lire l'arbre du vivant » du professeur (doc 4 et texte à compléter).
    Aucun contenu des DS « évolution » n'est repris : ni le sigle LUCA, ni sa signification, ni ses caractères (questions des DS 2024 et 2025). */
 const PROBLEM = "Comment tous les êtres vivants, actuels et fossiles, sont-ils apparentés ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "arbre-du-vivant", short: "L'arbre du vivant", last: "c1", lastG: "p3", lastK: 0, dur: "environ 45 minutes",
-  kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 6", title: "Lire l'arbre du vivant",
+  kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 6", title: "Lire l'arbre du vivant",
   intro: "Dans les activités 3 et 5, tu as construit de petits arbres de parenté : les primates, les oiseaux et les dinosaures. Les scientifiques ont réuni tous les groupes d'êtres vivants, actuels et éteints, dans un seul grand arbre : l'arbre du vivant. Apprends à le lire.",
   lab: "Le problème à résoudre", goal: "Objectif : lire l'arbre du vivant pour trouver des parentés, puis comprendre ce qu'il dit de l'origine des êtres vivants et faire le portrait de LUCA, leur ancêtre commun.",
   fact: "On estime qu'il existe près de 9 millions d'espèces d'eucaryotes sur Terre, mais moins de 2 millions ont été décrites et nommées par les scientifiques.",
   parts: "Les trois parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 6 · LIRE L'ARBRE DU VIVANT\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
+  txt: "ACTIVITÉ 6 · LIRE L'ARBRE DU VIVANT\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations d'un arbre", mod: "Observer, manipuler", calc: "Compter, calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je lis l'arbre et je réponds avec des choix et des mots à compléter." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Le même arbre, mais je compte, je complète sans aide et je rédige : je vois → je sais → j'en déduis." } },

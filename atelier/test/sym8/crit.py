@@ -1,7 +1,7 @@
 # Réponses d'élèves plausibles (version exigeante) : éléments repérés par les mots-clés de chaque réponse rédigée
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch3-diversite-evolution/symbioses-coevolution.html?version=exigeante"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch2-diversite-evolution/symbioses-coevolution.html?version=exigeante"
 T={"a2":["Apres 12 semaines l'algue seule et le champignon seul ont disparu (0 %) mais le lichen a grandi jusqu'a 38 %. L'algue fait la photosynthese et donne des sucres, le champignon donne l'eau et les sels mineraux. C'est une symbiose, chacun en profite.",
          "Seuls, l'algue et le champignon meurent sur le rocher. Ensemble, le lichen s'étend. L'algue apporte la matière organique et le champignon garde l'humidité. Ils ont besoin l'un de l'autre."],
    "b1":["Sans engrais le lot 2 avec bacteries pese 2,6 g alors que le temoin pese 0,4 g. Les nodosites sont seulement sur les racines du lot 2. Les bacteries donnent de l'azote a la plante, donc elle pousse bien sans engrais, presque autant que le lot 3.",

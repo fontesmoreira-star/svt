@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch2-transmission/revision-genetique-activites-1-10.html"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch1-information-genetique/revision-genetique-activites-1-10.html"
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--no-sandbox"])

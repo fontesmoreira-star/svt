@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants · Activité 1 · L'apparition d'un nouveau caractère : simulations =====
+/* ===== 3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants · Activité 1 · L'apparition d'un nouveau caractère : simulations =====
    D'après la fiche du professeur « Activité 1 : L'apparition d'un nouveau caractère chez un être vivant » (drosophile, transmission des mutations, Lamarck et Darwin).
    Tous les dessins sont des schémas redessinés (aucune image de manuel). */
 Store.key = "svt3-evo-act1-v1";

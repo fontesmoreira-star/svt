@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 2 · Des comparaisons d'ADN : contenus =====
+/* ===== 3e SVT · Chapitre 2 · Activité 2 · Des comparaisons d'ADN : contenus =====
    D'après la fiche « Activité 2 : Des comparaisons d'ADN » du professeur (version V2 + guide méthodologique) : document 1 (pourcentages
    d'information génétique en commun avec l'Homme), document 2 (Homme et chimpanzé), classement, arbre de parenté, bilan.
    Les DS « évolution » n'y sont pas repris : ni la question « arguments en faveur d'une parenté étroite de l'Homme et du chimpanzé »,
@@ -6,12 +6,12 @@
 const PROBLEM = "Qu'en est-il de l'ADN humain, comparé à celui des autres espèces ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "comparaisons-adn", short: "Des comparaisons d'ADN", last: "d1", lastG: "p4", lastK: 0, dur: "environ 50 minutes",
-  kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 2", title: "Que révèle l'ADN de l'Homme comparé à celui des autres êtres vivants ?",
+  kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 2", title: "Que révèle l'ADN de l'Homme comparé à celui des autres êtres vivants ?",
   intro: "Les mutations définissent des différences entre les allèles des différents individus. Pourtant, entre deux humains, ces différences sont très faibles au vu de tout le patrimoine génétique. Et entre l'Homme et les autres êtres vivants ?",
   lab: "Le problème à résoudre", goal: "Objectif : comparer des ADN, classer des êtres vivants selon le pourcentage d'information génétique qu'ils ont en commun avec l'Homme, construire un arbre de parenté, puis compléter le bilan.",
   fact: "L'ADN d'une cellule humaine compte environ 3 milliards de paires de lettres (A, T, C, G). 0,1 % de différences entre deux humains, cela représente déjà environ 3 millions de lettres différentes !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 2 · DES COMPARAISONS D'ADN\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
+  txt: "ACTIVITÉ 2 · DES COMPARAISONS D'ADN\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations de documents", mod: "Observer, manipuler", calc: "Calculer", repr: "Représenter des données", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je réponds avec des choix et des étiquettes, pas à pas." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes documents et manipulations, mais j'écris mes réponses, je calcule seul et je rédige mes explications : je vois → je sais → j'en déduis." } },

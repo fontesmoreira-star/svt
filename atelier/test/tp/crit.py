@@ -1,7 +1,7 @@
 # Réponses types d'élèves : vérifie les critères des réponses rédigées (attendu = liste de 0/1 par critère)
 import asyncio, json
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch2-transmission/labo-agglutination-tp-note.html"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch1-information-genetique/labo-agglutination-tp-note.html"
 CASES=[
  ("p1","j","Lucie est du groupe A car son sang agglutine avec l'anti-A.",[1]),
  ("p1","j","Ses globules rouges ont le marqueur A.",[1]),

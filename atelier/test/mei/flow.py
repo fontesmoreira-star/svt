@@ -1,6 +1,6 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch2-transmission/meiose-cellules-reproductrices.html"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch1-information-genetique/meiose-cellules-reproductrices.html"
 G={"p1":["a1","a2","a3"],"p2":["b1","b2"],"p3":["c1"],"p4":["d1","d2","d3"]}
 OK={"a1":["4","2","2","c0"],"a2":["S0.34","S0.43","S0.62","S0.73"],"a3":["O012345"],"b1":["r01101","r0132"],"b2":["92","23","46","c0"],"c1":["T","4","c0","c2"],"d1":["m01","m01","c0"],"d2":["G0123","4","c0"],"d3":["23","differents","au hasard","differentes"]}
 BAD={"a1":["2","4","4","c1"],"a2":["S0.43","S0.34","S0.73","S0.62"],"a3":["O102345"],"b1":["r10010","r0123"],"b2":["46","46","23","c1"],"c1":["T","2","c1","c0"],"d1":["m02","m2","c1"],"d2":["G1032","2","c1"],"d3":["46","identiques","en deux","identiques"]}

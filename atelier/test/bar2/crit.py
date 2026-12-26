@@ -1,7 +1,7 @@
 # Réponses d'élèves plausibles (version exigeante) : éléments repérés par les mots-clés de chaque réponse rédigée
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/corps-sante/ch4-microbes-sante/barrieres-naturelles.html?version=exigeante"
+URL="file:///home/claude/svt/3e/corps-sante/ch3-microbes-sante/barrieres-naturelles.html?version=exigeante"
 T={"a2":["Avec des cils qui battent les microbes sont evacues vers la gorge, mais avec les cils paralyses par le tabac ils restent sur les bronches. Le mucus piege les microbes. Donc le fumeur est moins bien protege, sa barriere marche mal.",
          "Dans l'animation, quand les cils bougent, le mucus remonte vers la gorge avec les microbes. Chez le fumeur les cils ne battent plus et les microbes s'accumulent. Le mucus colle les microbes. Il y a plus de risque d'être malade."],
    "b1":["Avec les bacteries amies aucune bacterie dangereuse ne s'installe (0 sur 6) alors que sans bacteries amies les 6 s'installent. Elles occupent la place et forment une barriere.",

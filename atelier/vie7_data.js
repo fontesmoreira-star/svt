@@ -1,16 +1,16 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 7 · L'histoire de la vie sur Terre : contenus =====
+/* ===== 3e SVT · Chapitre 2 · Activité 7 · L'histoire de la vie sur Terre : contenus =====
    D'après la fiche « Activité 7 » du professeur (doc 3 : frise ; doc 4 : ammonites ; question 4).
    Les questions 1 à 3 de la fiche (premiers êtres vivants, stromatolithes, cyanobactéries, crises biologiques) ne sont pas reprises :
    ce sont des questions des DS « évolution » 2024 et 2025. */
 const PROBLEM = "Comment la diversité des êtres vivants a-t-elle changé au cours de l'histoire de la Terre ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "histoire-de-la-vie", short: "L'histoire de la vie sur Terre", last: "c1", lastG: "p3", lastK: 0, dur: "environ 35 minutes",
-  kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 7", title: "Un voyage de 600 millions d'années",
+  kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 7", title: "Un voyage de 600 millions d'années",
   intro: "L'arbre du vivant (activité 6) montre que tous les êtres vivants sont apparentés. Mais quand les grands groupes sont-ils apparus, et que sont-ils devenus ? Voyage dans le temps sur la frise, puis suis l'histoire d'un groupe disparu : les ammonites.",
   lab: "Le problème à résoudre", goal: "Objectif : situer sur une frise l'apparition des grands groupes d'êtres vivants, puis décrire l'évolution d'un groupe à partir d'un graphique.",
   fact: "Certaines ammonites atteignaient près de 2 mètres de diamètre ! Leurs fossiles sont si fréquents et si caractéristiques de chaque époque qu'ils servent aux géologues à dater les roches.",
   parts: "Les trois parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 7 · L'HISTOIRE DE LA VIE SUR TERRE\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
+  txt: "ACTIVITÉ 7 · L'HISTOIRE DE LA VIE SUR TERRE\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations d'une frise ou d'un graphique", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je lis la frise et le graphique et je réponds avec des choix." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "La même frise et le même graphique, mais je calcule, je lis des valeurs et je rédige : je vois → je sais → j'en déduis." } },

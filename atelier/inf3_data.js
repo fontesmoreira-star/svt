@@ -1,15 +1,15 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 3 · Le devenir des bactéries dans le corps : contenus =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 3 · Le devenir des bactéries dans le corps : contenus =====
    D'après la fiche « Activité 3 · Le devenir des micro-organismes dans le corps humain » du professeur : questions 1 à 3 (docs 1 à 5).
    Version complète choisie par le professeur le 2026-12-17. */
 const PROBLEM = "Que deviennent les bactéries et les virus une fois les barrières de notre organisme franchies ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "devenir-bacteries", short: "Le devenir des micro-organismes", last: "c1", lastG: "p4", lastK: 0, dur: "environ 55 minutes",
-  kicker: "Chapitre 4 · Le monde microbien et la santé · Activité 3", title: "Une bactérie, puis des milliers",
+  kicker: "Chapitre 3 · Le monde microbien et la santé · Activité 3", title: "Une bactérie, puis des milliers",
   intro: "Dans l'activité 2, tu as vu qu'une blessure de la peau ouvre une porte aux micro-organismes. Une fois les barrières franchies (c'est la contamination), que se passe-t-il ? Tu vas suivre le bacille du tétanos après une blessure, regarder des bactéries se multiplier, chercher les conditions qui leur sont favorables, puis découvrir comment un virus, celui de l'herpès, se multiplie.",
   lab: "Le problème à résoudre", goal: "Objectif : expliquer comment évolue le nombre de bactéries après une contamination, trouver les conditions favorables à leur multiplication, puis expliquer ce que deviennent les virus dans l'organisme.",
   fact: "En 24 heures, si rien ne l'arrêtait, une seule bactérie qui se divise toutes les 20 minutes donnerait un nombre de bactéries à 22 chiffres !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 3 · LE DEVENIR DES MICRO-ORGANISMES DANS LE CORPS\n3e SVT · Chapitre 4 · Le monde microbien et la santé",
+  txt: "ACTIVITÉ 3 · LE DEVENIR DES MICRO-ORGANISMES DANS LE CORPS\n3e SVT · Chapitre 3 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, expliquer" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je manipule, puis je réponds avec des choix." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes manipulations, mais je calcule et je rédige : je vois → je sais → j'en déduis." } },

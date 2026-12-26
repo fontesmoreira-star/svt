@@ -1,16 +1,16 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 1 · La diversité des micro-organismes : contenus =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 1 · La diversité des micro-organismes : contenus =====
    D'après la fiche « Activité 1 · Observer et comparer des micro-organismes » du professeur (tableau, unités, bilan).
    Le DS du chapitre n'est pas repris : pas de définition à apprendre du mot « pathogène » (la colonne devient « Peut provoquer une maladie ? »),
    rien sur l'endroit où un virus se multiplie. */
 const PROBLEM = "Quels sont les différents micro-organismes qui nous entourent, et en quoi sont-ils différents ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "diversite-microbes", short: "La diversité des micro-organismes", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
-  kicker: "Chapitre 4 · Le monde microbien et la santé · Activité 1", title: "Un monde invisible",
+  kicker: "Chapitre 3 · Le monde microbien et la santé · Activité 1", title: "Un monde invisible",
   intro: "Sur ta peau, dans ta bouche, dans l'air, dans l'eau, sur ton téléphone : des milliards d'êtres vivants trop petits pour être vus à l'œil nu. On les appelle les micro-organismes, ou microbes. Tu vas les observer à différents grossissements, les comparer dans un tableau, puis découvrir que la plupart ne sont pas dangereux.",
   lab: "Le problème à résoudre", goal: "Objectif : montrer la grande diversité des micro-organismes (taille, forme, milieu de vie), en complétant le tableau de comparaison.",
   fact: "Ton corps héberge environ 100 000 milliards de bactéries, surtout dans ton tube digestif : bien plus que de cellules !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 1 · LA DIVERSITÉ DES MICRO-ORGANISMES\n3e SVT · Chapitre 4 · Le monde microbien et la santé",
+  txt: "ACTIVITÉ 1 · LA DIVERSITÉ DES MICRO-ORGANISMES\n3e SVT · Chapitre 3 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Convertir, calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, comparer", repr: "Compléter un tableau" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je réponds avec des choix et je remplis le tableau avec des boutons." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes observations, mais je convertis les unités et je rédige mes comparaisons." } },
@@ -83,7 +83,7 @@ const GROUPS = [
       { t: "choice", c: "rais", label: "On en déduit que…", o: ["la plupart des micro-organismes sont inoffensifs, voire utiles ; seuls certains provoquent des maladies", "tous les micro-organismes sont dangereux", "aucun micro-organisme ne provoque de maladie"], a: 0 },
       { t: "choice", c: "conn", label: "Les bactéries de notre intestin nous aident et nous leur fournissons un abri et de la nourriture. Cette association bénéfique pour les deux s'appelle…", o: ["une symbiose", "une maladie", "une infection"], a: 0 }],
     hints: ["Touche chaque carte et lis ce que fait le micro-organisme.", "Le pain et le yaourt n'existeraient pas sans micro-organismes.", "Utile : pain, yaourt, intestin · sans effet : mare · maladie : grippe, angine · la plupart inoffensifs · symbiose."],
-    corr: "Levures du pain, bactéries du yaourt et de l'intestin : utiles. Paramécies : sans effet sur nous. Virus de la grippe et streptocoque : provoquent une maladie. La plupart des micro-organismes sont inoffensifs, voire utiles ; avec les bactéries de l'intestin, nous vivons en symbiose (vu au chapitre 3)." }] },
+    corr: "Levures du pain, bactéries du yaourt et de l'intestin : utiles. Paramécies : sans effet sur nous. Virus de la grippe et streptocoque : provoquent une maladie. La plupart des micro-organismes sont inoffensifs, voire utiles ; avec les bactéries de l'intestin, nous vivons en symbiose (vu au chapitre 2)." }] },
 
 { id: "p4", n: 4, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 6 minutes.",
   items: [

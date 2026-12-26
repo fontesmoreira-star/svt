@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 4 · L'histoire de la lignée humaine : fiches « Homininés », frise, tableau =====
+/* ===== 3e SVT · Chapitre 2 · Activité 4 · L'histoire de la lignée humaine : fiches « Homininés », frise, tableau =====
    D'après la fiche du professeur « Activité 4 » (tableau à compléter avec le logiciel Homininés) et sa Fiche de révision.
    Les fiches des espèces remplacent le logiciel : valeurs arrondies, signalées comme ordres de grandeur. */
 Store.key = "svt3-evo-act4-v1";

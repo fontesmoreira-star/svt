@@ -1,4 +1,4 @@
-/* ---------- 3e SVT · Chapitre 3 · Activité 1 · L'apparition d'un nouveau caractère ---------- */
+/* ---------- 3e SVT · Chapitre 2 · Activité 1 · L'apparition d'un nouveau caractère ---------- */
 :root{--ovu:#f6d6dc;--spz:#dfe8f6;--hl:#ffe36e;--hl-ink:#1b1a12}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ovu:#5a3940;--spz:#2e3d55}}
 :root[data-theme="dark"]{--ovu:#5a3940;--spz:#2e3d55}

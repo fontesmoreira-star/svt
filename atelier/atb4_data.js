@@ -1,15 +1,15 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 4 (entraînement) · Les antibiotiques : contenus =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 4 (entraînement) · Les antibiotiques : contenus =====
    L'activité 4 du professeur (angine, test TDR, ordonnance, antibiogramme, lettre, notée sur 10) n'est pas reprise :
    autre cas (Hugo et Léa), autres documents, résultats simulés. */
 const PROBLEM = "Pourquoi un antibiotique soigne-t-il certaines maladies et pas d'autres, et comment choisir le bon ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "antibiotiques-entrainement", short: "Les antibiotiques", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
-  kicker: "Chapitre 4 · Le monde microbien et la santé · Activité 4 · Entraînement", title: "Antibiotiques : pour qui, lequel ?",
+  kicker: "Chapitre 3 · Le monde microbien et la santé · Activité 4 · Entraînement", title: "Antibiotiques : pour qui, lequel ?",
   intro: "Hugo a une otite, Léa une bronchite. Ils ont tous les deux de la fièvre. Pourtant, le médecin prescrit un antibiotique à Hugo, et seulement du repos à Léa. Mène l'enquête pour comprendre ce choix, puis aide le laboratoire à choisir le bon antibiotique pour Hugo.",
   lab: "Le problème à résoudre", goal: "Objectif : montrer qu'un antibiotique agit sur les bactéries mais pas sur les virus, lire un antibiogramme pour choisir le bon antibiotique, et comprendre pourquoi il faut les utiliser à bon escient.",
   fact: "La pénicilline, premier antibiotique, a été découverte par hasard en 1928 par Alexander Fleming : une moisissure avait tué les bactéries d'une de ses boîtes de culture !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 4 (ENTRAÎNEMENT) · LES ANTIBIOTIQUES\n3e SVT · Chapitre 4 · Le monde microbien et la santé",
+  txt: "ACTIVITÉ 4 (ENTRAÎNEMENT) · LES ANTIBIOTIQUES\n3e SVT · Chapitre 3 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Mesurer, calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je manipule, puis je réponds avec des choix." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes manipulations, mais je compare des valeurs et je rédige : je vois → je sais → j'en déduis." } },

@@ -1,4 +1,4 @@
-/* ---------- 3e SVT · Chapitre 3 · Activité 2 · Des comparaisons d'ADN ---------- */
+/* ---------- 3e SVT · Chapitre 2 · Activité 2 · Des comparaisons d'ADN ---------- */
 .doc > .db > *{min-width:0}
 /* document 1 : cartes des espèces */
 .spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr));gap:.5rem}

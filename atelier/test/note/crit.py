@@ -1,7 +1,7 @@
 # Réponses types d'élèves : vérifie le repérage des éléments attendus (attendu = 0/1 par critère) et que chaque réponse modèle les valide tous
 import asyncio
 from playwright.async_api import async_playwright
-BASE="file:///home/claude/svt/3e/vivant-evolution/ch2-transmission/"
+BASE="file:///home/claude/svt/3e/vivant-evolution/ch1-information-genetique/"
 CASES={
  ("arbre-jean-note.html","j7"):[
   ("Non l'avocat a tort. Jean est O/O car O est récessif. Chaque parent lui a donné un allèle O. Le père est B/O et la mère A/O.",[1,1,1,1]),

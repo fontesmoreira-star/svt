@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 6 · L'arbre du vivant : arbre interactif, remonter le temps =====
+/* ===== 3e SVT · Chapitre 2 · Activité 6 · L'arbre du vivant : arbre interactif, remonter le temps =====
    D'après la fiche « Activité 6 · Lire l'arbre du vivant » du professeur (doc 4 : l'arbre du vivant).
    L'arbre est redessiné (même topologie, moins de groupes) ; ses ancêtres communs ne sont pas datés. */
 Store.key = "svt3-evo-act6-v1";

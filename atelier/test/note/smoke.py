@@ -1,7 +1,7 @@
 # Chargement des deux activités notées : erreurs, débordements, captures de chaque partie (iPad portrait, iPad paysage, téléphone sombre)
 import asyncio, sys
 from playwright.async_api import async_playwright
-BASE="file:///home/claude/svt/3e/vivant-evolution/ch2-transmission/"
+BASE="file:///home/claude/svt/3e/vivant-evolution/ch1-information-genetique/"
 APPS={"jean":"arbre-jean-note.html","mito":"multiplication-cellulaire-note.html"}
 SIZES={"ipad":(820,1180,False),"land":(1180,820,False),"phone":(390,844,True)}
 async def main():

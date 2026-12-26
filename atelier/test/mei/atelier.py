@@ -1,7 +1,7 @@
 """Atelier de la méiose (meio_atelier.js) : comptes, dessin, gestes, clavier, reprise. BASE=file:///chemin/du/depot/ python3 test/mei/atelier.py"""
 import os, itertools
 from playwright.sync_api import sync_playwright
-B=os.environ.get("BASE","file:///home/claude/svt/"); U=B+"3e/vivant-evolution/ch2-transmission/meiose-cellules-reproductrices.html"
+B=os.environ.get("BASE","file:///home/claude/svt/"); U=B+"3e/vivant-evolution/ch1-information-genetique/meiose-cellules-reproductrices.html"
 CH=os.environ.get("CHROME"); D=os.environ.get("SHOTS","")
 def ouvrir(b,w=820,h=1180,**k):
     calm=k.pop("calm",True); c=b.new_context(viewport={"width":w,"height":h},reduced_motion="reduce" if calm else "no-preference",**k); pg=c.new_page(); pg.er=[]; pg.req=[]

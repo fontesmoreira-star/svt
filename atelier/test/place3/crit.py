@@ -1,7 +1,7 @@
 # Réponses d'élèves plausibles (version exigeante) : éléments repérés par les mots-clés de chaque réponse rédigée
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch3-diversite-evolution/place-de-l-homme.html?version=exigeante"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch2-diversite-evolution/place-de-l-homme.html?version=exigeante"
 T={"b1":["Le crocodile et le chat ont tous les deux un amnios mais pas le crapaud. Ils l'ont herite d'un ancetre commun. Donc le crocodile et le chat sont plus proches parents entre eux qu'avec le crapaud.",
          "Le chat et le crocodile partagent l'amnios donc leur ancêtre commun le possédait, il est plus récent que celui avec le crapaud."],
    "b3":["L'Homme est un vertebre car il a un squelette osseux, un tetrapode car il a des doigts, un amniote car il a un amnios et un mammifere car il a des poils et des mamelles.",

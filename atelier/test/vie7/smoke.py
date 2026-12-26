@@ -1,7 +1,7 @@
 # Chaque vue et chaque étape, en iPad portrait, téléphone sombre et iPad paysage : erreurs, débordements, captures
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch3-diversite-evolution/histoire-de-la-vie.html"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch2-diversite-evolution/histoire-de-la-vie.html"
 D="test/vie7/"
 async def main():
     async with async_playwright() as p:

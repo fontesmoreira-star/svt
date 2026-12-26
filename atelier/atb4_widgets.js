@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 4 (entraînement) · Les antibiotiques =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 4 (entraînement) · Les antibiotiques =====
    L'activité 4 du professeur (angine, lettre, notée sur 10) n'est pas reprise : ni ses patients, ni ses documents, ni ses données.
    Mêmes notions sur un autre cas (une otite et une bronchite). Résultats simulés. */
 Store.key = "svt3-mic-act4-v1";

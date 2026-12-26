@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 5 · Asepsie et antisepsie =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 5 · Asepsie et antisepsie =====
    D'après la fiche « Activité 5 · Comment limiter les risques de contamination et d'infection » du professeur (docs 1 à 6, bilan).
    Résultats simulés (ordres de grandeur). */
 Store.key = "svt3-mic-act5-v1";

@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 3 · Le devenir des bactéries dans le corps =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 3 · Le devenir des bactéries dans le corps =====
    D'après la fiche « Activité 3 · Le devenir des micro-organismes dans le corps humain » du professeur (docs 1, 2 et 3).
    La partie sur les virus (herpès, docs 4 et 5) n'est pas reprise : elle recoupe le DS du chapitre.
    Résultats de culture simulés (ordres de grandeur). */

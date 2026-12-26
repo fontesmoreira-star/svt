@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 1 · L'apparition d'un nouveau caractère chez un être vivant : contenus =====
+/* ===== 3e SVT · Chapitre 2 · Activité 1 · L'apparition d'un nouveau caractère chez un être vivant : contenus =====
    D'après la fiche « Activité 1 » du professeur (documents drosophile, transmission des mutations, textes de Lamarck et de Darwin, bilan à compléter).
    Les DS « évolution » n'y sont pas repris : ni leurs questions, ni leurs exemples (pinsons des Galápagos, matrices de caractères, pourcentages de ressemblance). */
 const PROBLEM = "Comment un nouveau caractère apparaît-il chez un être vivant ?";
@@ -8,12 +8,12 @@ const PARA = ["selon Lamarck, l'effort de la girafe allonge son cou pendant sa v
   "Lamarck a tort et Darwin a raison : des girafes naissent avec un cou plus long que les autres, et les famines conservent surtout celles-là, qui le transmettent à leurs descendants."];
 const LINK = ["J'observe que…", "Or…", "Donc…"];
 const HOME = { slug: "apparition-nouveau-caractere", short: "L'apparition d'un nouveau caractère", last: "d3", lastG: "p4", lastK: 2, dur: "environ 55 minutes",
-  kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 1", title: "D'où viennent les nouveaux caractères ?",
+  kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 1", title: "D'où viennent les nouveaux caractères ?",
   intro: "Dans un élevage, les drosophiles ne se ressemblent pas toutes : yeux rouges ou blancs, ailes longues ou courtes… Un jour, une mouche naît même avec quatre ailes ! Comment un nouveau caractère apparaît-il ? Et qui explique le mieux le long cou de la girafe : Lamarck ou Darwin ?",
   lab: "Le problème à résoudre", goal: "Objectif : préciser les éléments à la base de la diversité génétique de la drosophile, proposer une explication à l'origine de cette diversité, puis déterminer lequel des deux naturalistes, Lamarck ou Darwin, a raison.",
   fact: "En 1995, l'Américain Edward Lewis a reçu le prix Nobel de médecine, avec deux autres chercheurs, pour ses travaux sur les gènes qui contrôlent le développement de l'embryon. Il les a étudiés grâce à des drosophiles mutantes… dont certaines avaient quatre ailes.",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 1 · L'APPARITION D'UN NOUVEAU CARACTÈRE CHEZ UN ÊTRE VIVANT\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
+  txt: "ACTIVITÉ 1 · L'APPARITION D'UN NOUVEAU CARACTÈRE CHEZ UN ÊTRE VIVANT\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations de documents", mod: "Observer, manipuler", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je réponds avec des choix et des étiquettes, pas à pas, et je construis ma conclusion avec des morceaux de phrases." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes documents et manipulations, mais j'écris mes réponses et je rédige mes explications : je vois → je sais → j'en déduis." } },

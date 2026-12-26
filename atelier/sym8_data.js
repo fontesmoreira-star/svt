@@ -1,15 +1,15 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 8 (entraînement) · Symbioses et co-évolution : contenus =====
+/* ===== 3e SVT · Chapitre 2 · Activité 8 (entraînement) · Symbioses et co-évolution : contenus =====
    L'activité 8 du professeur (mycorhizes, lettre à Julie, notée sur 10) n'est pas reprise : ni ses documents, ni ses questions, ni ses réponses.
    Mêmes compétences sur d'autres associations. Définition de la co-évolution : Fiche de révision du professeur. */
 const PROBLEM = "Comment deux espèces différentes peuvent-elles vivre et évoluer ensemble en s'apportant des bénéfices ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "symbioses-coevolution", short: "Symbioses et co-évolution", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
-  kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 8 · Entraînement", title: "Vivre ensemble pour réussir",
+  kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 8 · Entraînement", title: "Vivre ensemble pour réussir",
   intro: "Sur les murs, les troncs et les rochers nus, on trouve souvent des taches vertes, grises ou orangées : des lichens. Ils poussent là où presque rien d'autre ne pousse. Quel est leur secret ? Tu vas découvrir des associations entre espèces très différentes, et t'entraîner à lire une expérience et à construire un schéma fonctionnel.",
   lab: "Le problème à résoudre", goal: "Objectif : montrer, à partir d'expériences, que deux espèces associées s'apportent des bénéfices, le représenter par un schéma fonctionnel, puis comprendre ce qu'est une co-évolution.",
   fact: "Certains lichens vivent plus de 4 000 ans ! Ils grandissent parfois de moins d'un millimètre par an.",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 8 (ENTRAÎNEMENT) · SYMBIOSES ET CO-ÉVOLUTION\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
+  txt: "ACTIVITÉ 8 (ENTRAÎNEMENT) · SYMBIOSES ET CO-ÉVOLUTION\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations d'une expérience", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter", repr: "Représenter : schéma fonctionnel" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je réponds avec des choix et je construis le schéma avec des étiquettes." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes expériences, mais je calcule et je rédige : je vois → je sais → j'en déduis." } },

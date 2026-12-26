@@ -1,16 +1,16 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 2 · Les barrières naturelles : contenus =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 2 · Les barrières naturelles : contenus =====
    D'après la fiche « Activité 2 · Les barrières naturelles de notre organisme » du professeur (schéma, docs 1, 2 et 4, bilan).
    Le DS du chapitre n'est pas repris : pas de définition à apprendre de « muqueuse » ni de « pathogène »,
    rien sur le franchissement des barrières ni sur la suite (contamination, infection). */
 const PROBLEM = "Comment notre organisme empêche-t-il les micro-organismes qui nous entourent d'entrer dans notre corps ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "barrieres-naturelles", short: "Les barrières naturelles", last: "c1", lastG: "p3", lastK: 0, dur: "environ 45 minutes",
-  kicker: "Chapitre 4 · Le monde microbien et la santé · Activité 2", title: "Les remparts de notre corps",
+  kicker: "Chapitre 3 · Le monde microbien et la santé · Activité 2", title: "Les remparts de notre corps",
   intro: "Dans l'activité 1, tu as vu que nous vivons entourés de micro-organismes : dans l'air que tu respires, sur ce que tu touches, dans ce que tu manges. Pourtant, tu n'es pas malade tout le temps. Ton corps possède des remparts : découvre où ils se trouvent et comment ils fonctionnent.",
   lab: "Le problème à résoudre", goal: "Objectif : repérer sur un schéma la peau, les muqueuses et les voies d'entrée des micro-organismes, puis expliquer comment ces barrières naturelles et nos bactéries amies nous protègent.",
   fact: "Chaque jour, les cils de tes bronches font remonter vers la gorge l'équivalent d'environ un demi-verre de mucus, que tu avales sans t'en rendre compte !",
   parts: "Les trois parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 2 · LES BARRIÈRES NATURELLES\n3e SVT · Chapitre 4 · Le monde microbien et la santé",
+  txt: "ACTIVITÉ 2 · LES BARRIÈRES NATURELLES\n3e SVT · Chapitre 3 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, expliquer", repr: "Compléter un schéma" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je complète le schéma, puis je réponds avec des choix." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Le même schéma et les mêmes animations, mais je calcule et je rédige : je vois → je sais → j'en déduis." } },

@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 8 (entraînement) · Symbioses et co-évolution =====
+/* ===== 3e SVT · Chapitre 2 · Activité 8 (entraînement) · Symbioses et co-évolution =====
    L'activité 8 du professeur (mycorhizes) est notée : cette app entraîne les mêmes compétences (extraire d'une expérience avec témoin,
    schéma fonctionnel des échanges, notion de co-évolution) sur d'autres associations : le lichen, les nodosités des légumineuses, l'orchidée de Darwin.
    Aucune question ni réponse de l'activité notée n'est reprise. Résultats d'expériences simulés, signalés ⚠. */

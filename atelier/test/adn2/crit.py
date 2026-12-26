@@ -1,7 +1,7 @@
 # Réponses d'élèves plausibles (version exigeante) : éléments repérés par les mots-clés de chaque réponse rédigée
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch3-diversite-evolution/comparaisons-adn.html?version=exigeante"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch2-diversite-evolution/comparaisons-adn.html?version=exigeante"
 T={"b1":["Les mammiferes sont les plus proches : le chimpanze a 98,8 % et la souris 90 %. Ensuite le poisson zebre a 85 %. La mouche (36 %) et la bacterie (7 %) sont les plus eloignes.",
          "Plus l'être vivant est différent de l'Homme, plus le pourcentage est bas : chimpanzé et souris (mammifères) sont en haut, puis le poisson zèbre qui est un vertébré, puis l'insecte et la bactérie qui ont les pourcentages les plus faibles."],
    "c1":["Au debut les deux especes ont le meme ADN car il vient de l'ancetre commun. Apres il y a des mutations qui s'accumulent avec le temps. Donc si l'ADN se ressemble beaucoup elles se sont separees il y a peu de temps et ont un ancetre commun recent.",

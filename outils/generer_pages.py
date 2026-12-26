@@ -17,7 +17,7 @@ Le script s'arrête si un fichier annoncé dans le catalogue est absent.
 
 Sections repliables : sur la page d'un niveau, chaque thème et chaque chapitre (avec activités) se replie.
 Par défaut, seul le chapitre en cours est ouvert (badge « En cours »), dans son thème ouvert.
-Chapitre en cours : clé « en_cours » du niveau (identifiant du chapitre, ex. "en_cours": "ch3-diversite-evolution"),
+Chapitre en cours : clé « en_cours » du niveau (identifiant du chapitre, ex. "en_cours": "ch2-diversite-evolution"),
 sinon le dernier chapitre qui contient des activités. Ce que l'élève ouvre ou ferme est mémorisé sur son appareil
 (localStorage « portail-svt-plis-v1 ») et oublié dès que le chapitre en cours change.
 """
@@ -583,7 +583,7 @@ def main():
         written.append(write(old, f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cette activité a déménagé</title><meta http-equiv="refresh" content="0; url={target}">
-<link rel="canonical" href="{target}"><script>location.replace("{target}"+location.hash);</script></head>
+<link rel="canonical" href="{target}"><script>location.replace("{target}"+location.search+location.hash);</script></head>
 <body style="font:20px system-ui;padding:24px"><p>Cette activité a changé d'adresse : <a href="{target}">ouvrir la nouvelle page</a>.</p></body></html>
 """))
 

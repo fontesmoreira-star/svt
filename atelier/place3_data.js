@@ -1,16 +1,16 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 3 · La place de l'Homme dans l'évolution : contenus =====
+/* ===== 3e SVT · Chapitre 2 · Activité 3 · La place de l'Homme dans l'évolution : contenus =====
    D'après la fiche « Activité 3 » du professeur (Phylogène : vertébrés puis primates) et sa correction (tableaux, boîtes, arbres, bilan).
    Les DS « évolution » n'y sont pas repris : aucune de leurs espèces (truite, grenouille, coq, cœlacanthe, lézard, souris, végétaux)
    ni de leurs matrices de caractères. */
 const PROBLEM = "Quelle est la place de l'Homme parmi les êtres vivants, puis parmi les mammifères ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "place-de-l-homme", short: "La place de l'Homme dans l'évolution", last: "d1", lastG: "p4", lastK: 0, dur: "environ 55 minutes",
-  kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 3", title: "Où se place l'Homme dans l'arbre du vivant ?",
+  kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 3", title: "Où se place l'Homme dans l'arbre du vivant ?",
   intro: "Le chimpanzé est notre plus proche parent. Pour connaître la place de l'Homme parmi tous les êtres vivants, on peut comparer son ADN avec celui des autres espèces. On peut aussi comparer leurs caractères et construire des groupes emboîtés ou des arbres de parenté : c'est ce que tu vas faire, comme avec le logiciel Phylogène.",
   lab: "Le problème à résoudre", goal: "Objectif : construire un tableau de caractères, des boîtes emboîtées et un arbre phylogénétique pour les vertébrés, puis pour les primates, et conclure.",
   fact: "Le tarsier, un petit primate d'Asie, a des yeux immenses : chacun est à peu près aussi gros que son cerveau !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 3 · LA PLACE DE L'HOMME DANS L'ÉVOLUTION\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
+  txt: "ACTIVITÉ 3 · LA PLACE DE L'HOMME DANS L'ÉVOLUTION\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations de documents", mod: "Observer, manipuler (outil numérique)", repr: "Représenter des données", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je réponds avec des choix et des étiquettes, pas à pas." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes tableaux, boîtes et arbres, mais j'écris mes réponses et je rédige mes justifications : je vois → je sais → j'en déduis." } },

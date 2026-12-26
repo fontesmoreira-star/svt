@@ -1,7 +1,7 @@
 # Chaque vue et chaque étape, en iPad portrait, téléphone sombre et iPad paysage : erreurs, débordements, captures
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/corps-sante/ch4-microbes-sante/asepsie-antisepsie.html"
+URL="file:///home/claude/svt/3e/corps-sante/ch3-microbes-sante/asepsie-antisepsie.html"
 D="test/ase5/"
 async def main():
     async with async_playwright() as p:

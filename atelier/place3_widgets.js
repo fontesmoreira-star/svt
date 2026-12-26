@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 3 · La place de l'Homme dans l'évolution : un « Phylogène » simplifié =====
+/* ===== 3e SVT · Chapitre 2 · Activité 3 · La place de l'Homme dans l'évolution : un « Phylogène » simplifié =====
    D'après la fiche du professeur (logiciel Phylogène, collections « Vertébrés collège » et « Primates collège ») et sa correction :
    tableau de caractères, boîtes emboîtées, arbre phylogénétique, groupes. */
 Store.key = "svt3-evo-act3-v1";

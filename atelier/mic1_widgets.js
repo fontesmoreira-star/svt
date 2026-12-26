@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 1 · La diversité des micro-organismes =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 1 · La diversité des micro-organismes =====
    D'après la fiche « Activité 1 · Observer et comparer des micro-organismes » du professeur (tableau, conversions d'unités, bilan).
    Dessins schématiques (pas de reprise du diaporama). Valeurs de taille : ordres de grandeur. */
 Store.key = "svt3-mic-act1-v1";

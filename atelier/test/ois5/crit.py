@@ -1,7 +1,7 @@
 # Réponses d'élèves plausibles (version exigeante) : éléments repérés par les mots-clés de chaque réponse rédigée
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch3-diversite-evolution/histoire-des-oiseaux.html?version=exigeante"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch2-diversite-evolution/histoire-des-oiseaux.html?version=exigeante"
 T={"b1":["Les deux ont un crane avec des grandes orbites, un long cou et les memes os dans les bras : humerus radius cubitus. Mais Anchiornis a des dents et une longue queue, l'oiseau a un bec et un brechet. Donc ils sont de la meme famille.",
          "Ressemblances : le cou, les pattes avec 3 doigts devant, les plumes. Différences : les dents et la queue. Ils ont un ancêtre commun, ils sont apparentés."],
    "c1":["Des petits dinosaures qui ne volaient pas avaient deja des plumes a la place des ecailles. Un caractere nouveau se transmet aux descendants. Donc les oiseaux ont herite les plumes des dinosaures, ils descendent d'eux.",

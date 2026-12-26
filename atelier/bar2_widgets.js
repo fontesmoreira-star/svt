@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 4 · Le monde microbien et la santé · Activité 2 · Les barrières naturelles =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 2 · Les barrières naturelles =====
    D'après la fiche « Activité 2 · Les barrières naturelles de notre organisme » du professeur (schéma à compléter, docs 2 et 4, bilan).
    Dessins schématiques ; les animations sont des modèles simplifiés. */
 Store.key = "svt3-mic-act2-v1";

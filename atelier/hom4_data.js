@@ -1,15 +1,15 @@
-/* ===== 3e SVT · Chapitre 3 · Activité 4 · L'histoire de la lignée humaine : contenus =====
+/* ===== 3e SVT · Chapitre 2 · Activité 4 · L'histoire de la lignée humaine : contenus =====
    D'après la fiche « Activité 4 » du professeur (introduction, tableau à compléter avec le logiciel Homininés) et sa Fiche de révision
    (caractères propres à l'Homme, principales espèces). Aucun contenu des DS « évolution » n'est repris. */
 const PROBLEM = "Comment la lignée humaine a-t-elle évolué depuis les Australopithèques jusqu'à Homo sapiens ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "lignee-humaine", short: "L'histoire de la lignée humaine", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
-  kicker: "Chapitre 3 · Diversité et évolution des êtres vivants · Activité 4", title: "Qui étaient nos ancêtres ?",
+  kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 4", title: "Qui étaient nos ancêtres ?",
   intro: "L'Homme partage avec le chimpanzé de nombreux caractères anatomiques. Mais leur ressemblance est plus profonde : comme les Hommes, les chimpanzés vivent en sociétés organisées, et leurs gènes sont identiques à près de 99 %. L'Homme possède cependant des caractères qui lui sont propres, apparus au cours de l'évolution. Remontons le temps avec cinq espèces de la lignée humaine.",
   lab: "Le problème à résoudre", goal: "Objectif : compléter le tableau de comparaison de cinq espèces de la lignée humaine, puis repérer ce qui a changé au cours du temps.",
   fact: "Lucy, l'Australopithèque le plus célèbre, doit son nom à une chanson des Beatles, « Lucy in the Sky with Diamonds », qui passait en boucle dans le campement des chercheurs le soir de sa découverte, en 1974.",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
-  txt: "ACTIVITÉ 4 · L'HISTOIRE DE LA LIGNÉE HUMAINE\n3e SVT · Chapitre 3 · Diversité et évolution des êtres vivants",
+  txt: "ACTIVITÉ 4 · L'HISTOIRE DE LA LIGNÉE HUMAINE\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations de documents", mod: "Observer, manipuler", repr: "Représenter des données", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je complète le tableau avec des étiquettes, pas à pas." },
     l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Le même tableau et les mêmes fiches, mais je calcule et je rédige mes explications : je vois → je sais → j'en déduis." } },

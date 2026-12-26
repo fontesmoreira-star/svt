@@ -1,7 +1,7 @@
 # Parcours complet générique : les réponses justes sont tirées des données de l'app (choix, nombres, modèles rédigés)
 import asyncio, sys, json
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/corps-sante/ch4-microbes-sante/antibiotiques-entrainement.html"
+URL="file:///home/claude/svt/3e/corps-sante/ch3-microbes-sante/antibiotiques-entrainement.html"
 D="test/atb4/"
 G={"p1":["a1","a2"],"p2":["b1"],"p3":["c1"],"p4":["d1"]}
 BADTXT="Je pense que c'est comme ça parce que c'est logique et que tout le monde le sait bien, il suffit de regarder un peu pour voir ce qui se passe vraiment dans la vie de tous les jours à la maison."

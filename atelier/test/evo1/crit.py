@@ -1,7 +1,7 @@
 # Réponses d'élèves plausibles (version exigeante) : éléments repérés par les mots-clés de chaque réponse rédigée
 import asyncio
 from playwright.async_api import async_playwright
-URL="file:///home/claude/svt/3e/vivant-evolution/ch3-diversite-evolution/apparition-nouveau-caractere.html?version=exigeante"
+URL="file:///home/claude/svt/3e/vivant-evolution/ch2-diversite-evolution/apparition-nouveau-caractere.html?version=exigeante"
 T={"a1":["Toutes les mouches ont le meme caryotype avec 4 paires de chromosomes et elles ont les memes genes au meme endroit. Mais les alleles sont differents, par exemple yeux rouges ou blancs.",
           "Elles ont les mêmes chromosomes et les mêmes gènes, mais pas les mêmes allèles, donc elles ont des caractères différents comme la couleur des yeux."],
    "b1":["La mouche a 4 ailes car le segment T3 est devenu comme le T2. C'est une mutation d'un gène qui a donné un nouvel allèle.",
