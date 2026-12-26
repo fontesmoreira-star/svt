@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 5 PC Électron Rush</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout : une colonne de lecture large, une question par écran, outils d'accessibilité en tête. Identité PC = bleu foncé. */
+:root{
+  --fs:24px;
+  --paper:#f6f8fc; --surface:#ffffff; --ink:#0f1d33; --muted:#3c4a63;
+  --pc:#163a7a; --pc-band:#163a7a; --pc-tint:#e4ecf9;
+  --line:#8796b2; --ok:#17602f; --ok-bg:#e1f2e6; --ko:#9e2418; --ko-bg:#fbe4df;
+  --focus:#c05a00; --data-bg:#eef3fb;
+  --font:Verdana,"Atkinson Hyperlegible",Arial,sans-serif;
+  --bw:2px;
+}
+:root[data-contrast="high"]{
+  --paper:#ffffff; --surface:#ffffff; --ink:#000000; --muted:#000000;
+  --pc:#002a80; --pc-band:#002a80; --pc-tint:#ffffff; --line:#000000;
+  --ok:#004d1a; --ok-bg:#ffffff; --ko:#8a0000; --ko-bg:#ffffff; --data-bg:#ffffff; --bw:3px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+    --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+    --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+  --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+  --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-contrast="high"]{
+    --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+    --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+    --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+  }
+}
+:root[data-theme="dark"][data-contrast="high"]{
+  --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+  --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+  --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+}
+
+html{font-size:var(--fs)}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.5;margin:0;overflow-wrap:break-word}
+*,*::before,*::after{box-sizing:border-box}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.band{height:12px;background:var(--pc-band)}
+header.top{background:var(--pc-tint);border-bottom:var(--bw) solid var(--pc)}
+header.top .wrap{padding-block:.6rem .7rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
+.subject{min-width:0}
+.subject b{display:block;color:var(--pc);font-size:1.15rem;letter-spacing:.06em;line-height:1.2}
+.subject span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.tool{min-height:48px;min-width:48px;padding:.2rem .6rem;font:inherit;font-size:.75rem;font-weight:bold;color:var(--pc);background:var(--surface);border:var(--bw) solid var(--pc);border-radius:10px;cursor:pointer}
+.tool[aria-pressed="true"]{outline:3px solid var(--pc);outline-offset:1px}
+
+main .wrap{padding-block:1.2rem 3rem;display:flex;flex-direction:column;gap:1rem}
+h1,h2{line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:1.4rem}
+h2{font-size:1.2rem}
+p{margin:0}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:1rem}
+.kicker{font-size:.8rem;font-weight:bold;color:var(--pc);letter-spacing:.05em;text-transform:uppercase}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3rem}
+
+.btn{min-height:56px;font:inherit;font-weight:bold;padding:.4rem 1.1rem;border-radius:12px;cursor:pointer;border:4px solid var(--pc);background:var(--pc-tint);color:var(--ink);text-align:center}
+.btn.ghost{background:var(--surface);color:var(--pc);border-width:var(--bw)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.7rem}
+.row .btn{flex:1 1 12rem}
+
+.progress{display:flex;flex-direction:column;gap:.35rem}
+.progress .lab{font-size:.8rem;font-weight:bold;color:var(--muted)}
+.bar{height:14px;border:2px solid var(--pc);border-radius:8px;overflow:hidden;background:var(--surface)}
+.bar i{display:block;height:100%;background:var(--pc-band)}
+
+.stem{font-size:1.05rem}
+.data{background:var(--data-bg);border:var(--bw) dashed var(--pc);border-radius:12px;padding:.7rem .9rem}
+.data .t{font-weight:bold;color:var(--pc);font-size:.85rem}
+.opts{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.opt{width:100%;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem .7rem;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:var(--bw) solid var(--line);border-radius:12px;padding:.5rem .8rem;cursor:pointer}
+.opt .L{grid-row:1 / span 2;width:2em;height:2em;display:grid;place-items:center;border:var(--bw) solid var(--pc);border-radius:8px;font-weight:bold;color:var(--pc)}
+.opt .txt{min-width:0;overflow-wrap:normal}
+.opt .mark{grid-column:2;font-size:.85rem;font-weight:bold}
+.opt[aria-pressed="true"]{border-width:4px;border-color:var(--pc);background:var(--pc-tint)}
+.opt[aria-pressed="true"] .L{border-width:4px;text-decoration:underline}
+.opt.good{border:4px solid var(--ok);background:var(--ok-bg)}
+.opt.bad{border:4px solid var(--ko);background:var(--ko-bg)}
+.opt.good .mark{color:var(--ok)} .opt.bad .mark{color:var(--ko)}
+.opt:disabled{cursor:default;opacity:1}
+.idk{align-self:flex-start;min-height:48px;font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}
+
+.fb{border-radius:12px;padding:.8rem 1rem;border:var(--bw) solid}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}
+.fb.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb .v{font-weight:bold;font-size:1.1rem}
+.fb.ok .v{color:var(--ok)} .fb.ko .v{color:var(--ko)}
+.fb .why{margin-top:.4rem}
+.step{display:block;margin-top:.25rem}
+sub,sup{font-size:.68em;line-height:0}
+.vec{display:inline-block;position:relative;padding-top:.35em;line-height:1}
+.vec::before{content:"";position:absolute;left:0;right:.15em;top:.05em;border-top:2px solid currentColor}
+.vec::after{content:"";position:absolute;right:0;top:-.12em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}
+.nw{white-space:nowrap}
+
+.total{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.total b{font-size:2.2rem;color:var(--pc);font-variant-numeric:tabular-nums}
+.parts{display:grid;gap:.7rem}
+.prt{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:center;border:var(--bw) solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--surface)}
+.prt .n{min-width:0;font-weight:bold}
+.prt .sc{font-weight:bold;font-variant-numeric:tabular-nums;color:var(--pc)}
+.prt .st{grid-column:1 / -1;font-size:.85rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.dots{letter-spacing:.12em;font-size:.95rem}
+.report{white-space:pre-wrap;font-family:var(--font);font-size:.8rem;line-height:1.45;background:var(--data-bg);border:2px solid var(--line);border-radius:12px;padding:.8rem;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;margin:0}
+.mail{overflow-wrap:anywhere;word-break:break-all;font-weight:bold;user-select:all;-webkit-user-select:all}
+.status{min-height:1.5em;font-weight:bold}
+details{border:var(--bw) solid var(--line);border-radius:12px;background:var(--surface)}
+summary{min-height:56px;padding:.7rem 1rem;cursor:pointer;font-weight:bold;color:var(--pc)}
+details .inner{padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.9rem}
+.rev{border-top:2px solid var(--line);padding-top:.7rem}
+.rev .h{font-weight:bold}
+.small{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+
+/* Dessins SVG (chronophotographies, vecteurs) partagés par toutes les apps */
+:root{--dz:#a8326e;--hl:#b85400;--floor:#5b6b86;--trail:#1f5fbf;--cone:#ffd35a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}}
+:root[data-theme="dark"]{--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}
+.t-ink{fill:var(--ink)} .t-muted{fill:var(--muted)} .t-pc{fill:var(--pc)} .t-hl{fill:var(--hl)} .t-ok{fill:var(--ok)} .t-ko{fill:var(--ko)} .t-dz{fill:var(--dz)}
+.s-ink{stroke:var(--ink);fill:none} .s-line{stroke:var(--line);fill:none} .s-floor{stroke:var(--floor);fill:none}
+.dz{stroke:var(--dz);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dzh{fill:var(--dz)}
+.pt{fill:var(--trail)} .pt2{fill:var(--hl)}
+.vecl{stroke:var(--hl);stroke-width:5;stroke-linecap:round;fill:none}
+.vech{fill:var(--hl)}
+.path{stroke:var(--trail);stroke-width:3;fill:none;stroke-dasharray:7 6}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:.3rem auto 0;font-family:var(--font)}
+
+/* Entraînement : une carte par étape, la suivante apparaît quand la précédente est réglée */
+.lvl{display:inline-flex;align-items:center;gap:.35rem;font-weight:bold;font-size:.85rem;border:2px solid var(--line);border-radius:999px;padding:.15rem .7rem;background:var(--surface)}
+.stepcard{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.8rem}
+.stepcard.cur{border:4px solid var(--pc)}
+.stepcard .sl{font-size:.8rem;font-weight:bold;color:var(--pc);text-transform:uppercase;letter-spacing:.05em}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.field input{font:inherit;font-size:1.05rem;min-height:56px;width:5em;max-width:100%;padding:.2rem .5rem;border:3px solid var(--pc);border-radius:10px;background:var(--paper);color:var(--ink)}
+.field input.e{width:3.6em}
+.field input:disabled{border-style:dashed;opacity:.9}
+.field .pw{display:inline-flex;align-items:flex-start;gap:.25rem}
+.field .pw .ten{font-size:1.05rem;padding-top:.7rem}
+.field .unit{font-weight:bold}
+.sign{min-width:48px;min-height:48px;font:inherit;font-weight:bold;border:2px solid var(--pc);border-radius:10px;background:var(--surface);color:var(--pc);cursor:pointer}
+.cls{display:flex;flex-direction:column;gap:.7rem}
+.clsrow{border:2px solid var(--line);border-radius:12px;padding:.6rem .7rem;display:flex;flex-direction:column;gap:.45rem}
+.clsrow .it{font-weight:bold;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}
+.clsrow .res{font-size:.85rem;font-weight:bold}
+.clsrow .res.ok{color:var(--ok)} .clsrow .res.ko{color:var(--ko)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{min-height:48px;font:inherit;font-size:.9rem;padding:.2rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{border:4px solid var(--pc);background:var(--pc-tint);font-weight:bold}
+.chip:disabled{cursor:default}
+.hints{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.hints li{border-left:6px solid var(--pc);background:var(--data-bg);padding:.45rem .7rem;border-radius:0 10px 10px 0}
+.hints b{color:var(--pc)}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.acts .btn{flex:1 1 9rem;min-height:52px;font-size:.9rem}
+.err{color:var(--ko);font-weight:bold;font-size:.9rem}
+.fix{border-radius:12px;padding:.8rem 1rem;border:var(--bw) solid var(--pc);background:var(--data-bg)}
+.fix .v{font-weight:bold}
+.tree{margin:.3rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.tree li{border-left:6px solid var(--pc);padding:.15rem .6rem}
+.sim{font-size:.8rem;color:var(--muted);font-style:normal}
+/* ===== Électron Rush : jeu, constructeur de configuration, tableau, boss ===== */
+:root{--elec:#1f8fff;--elec-d:#0b4fb3;--elec-glow:rgba(31,143,255,.5);--gold:#8a5600;--gold-bg:#fff3d6;--tilebg:#e4ecf9;--tilebd:#163a7a;--hl:#b85400}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--elec:#5fd0ff;--elec-d:#1d8fd6;--elec-glow:rgba(95,208,255,.55);--gold:#ffcf4d;--gold-bg:#3a2c0a;--tilebg:#1b2a46;--tilebd:#a9c6ff;--hl:#ffb066}}
+:root[data-theme="dark"]{--elec:#5fd0ff;--elec-d:#1d8fd6;--elec-glow:rgba(95,208,255,.55);--gold:#ffcf4d;--gold-bg:#3a2c0a;--tilebg:#1b2a46;--tilebd:#a9c6ff;--hl:#ffb066}
+.hud{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.hud span{display:inline-flex;align-items:center;gap:.3rem;font-weight:bold;font-size:.8rem;border:2px solid var(--line);border-radius:999px;padding:.15rem .7rem;background:var(--surface)}
+.hud .xp{border-color:var(--gold);color:var(--gold);background:var(--gold-bg)}
+.hud .combo{border-color:var(--ko);color:var(--ko)}
+.marquee{display:block;width:100%;height:auto;border-radius:16px}
+.orb{transform-origin:210px 78px;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bld{border:var(--bw) solid var(--line);border-radius:14px;padding:.7rem;display:flex;flex-direction:column;gap:.55rem;background:var(--paper)}
+.bld-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+.elcard{display:inline-flex;align-items:center;gap:.6rem;line-height:1.25}
+.elcard .sym{display:inline-grid;place-items:center;width:2.4em;height:2.4em;border-radius:10px;border:3px solid var(--tilebd);background:var(--tilebg);font-weight:bold;font-size:1.05rem}
+.bld .cnt{font-weight:bold;font-size:.9rem}
+.floor{border-top:2px dashed var(--line);padding-top:.45rem;display:flex;flex-direction:column;gap:.45rem}
+.floor .fl{font-size:.75rem;font-weight:bold;color:var(--muted)}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem}
+.sub .ssl{min-width:2.2em;font-weight:bold;color:var(--pc)}
+.sub .ful{font-size:.75rem;font-weight:bold;color:var(--ok)}
+.seats{display:grid;gap:5px;flex:1 1 auto;min-width:0}.seats6{grid-template-columns:repeat(6,minmax(34px,46px))}.seats2{grid-template-columns:repeat(2,minmax(34px,46px))}
+.seat{width:100%;aspect-ratio:1/1;min-height:34px;border-radius:50%;border:3px dashed var(--line);background:var(--surface);padding:0;cursor:pointer;font:inherit}
+.seat.on{border:3px solid var(--elec-d);background:radial-gradient(circle at 35% 35%,#ffffff 0 10%,var(--elec) 45%,var(--elec-d) 100%);box-shadow:0 0 12px var(--elec-glow)}
+.seat:disabled{cursor:default}
+.seat.new{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.cfgline{font-weight:bold}.cfgline .cfgv{color:var(--pc)}
+.bclr{align-self:flex-start;min-height:48px;font-size:.85rem}
+.ptab{display:grid;grid-template-columns:1.3rem repeat(8,minmax(0,1fr));gap:4px;margin:.2rem 0}
+.ptab .h{font-size:.62rem;font-weight:bold;color:var(--muted);text-align:center;align-self:end}
+.ptab .rh{font-size:.7rem;font-weight:bold;color:var(--muted);display:grid;place-items:center}
+.pc{aspect-ratio:1/1;min-width:0;min-height:38px;border-radius:9px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:bold;font-size:clamp(14px,3.8vw,1.05rem);padding:0;cursor:pointer;display:grid;place-items:center;line-height:1}
+.pc.void{border-style:dashed;opacity:.55}
+.pc.el{background:var(--tilebg);border-color:var(--tilebd)}
+.pc[aria-pressed="true"]{border:4px solid var(--pc);outline:3px solid var(--hl);outline-offset:1px}
+.pc.ok{border:4px solid var(--ok);background:var(--ok-bg)}
+.pc.bad{border:4px solid var(--ko);background:var(--ko-bg)}
+.pc:disabled{cursor:default;opacity:1}.pc.void:disabled{opacity:.55}
+.pc.land{animation:land .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes land{0%{transform:translateY(-60px) scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+.cfgprev{font-size:.95rem}
+.stepcard{position:relative}
+.xpf{position:absolute;right:12px;top:8px;font-weight:bold;color:var(--gold);font-size:1rem;animation:xpf 1.4s ease-out forwards;pointer-events:none}
+@keyframes xpf{0%{transform:translateY(10px);opacity:0}20%{opacity:1}100%{transform:translateY(-36px);opacity:0}}
+.boss{position:relative;overflow:hidden;border:var(--bw) solid var(--line);border-radius:14px;background:var(--surface);padding:.3rem}
+.boss svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;font-family:var(--font)}
+.gol{animation:bob 2.4s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.gol.shake{animation:shake .45s linear}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.gol.dodge{animation:dodge .6s ease-in-out}
+@keyframes dodge{0%,100%{transform:translateX(0)}40%{transform:translateX(34px)}}
+.gt rect{fill:var(--tilebg);stroke:var(--tilebd);stroke-width:2.5}
+.gt.fall{animation:fall 1s ease-in forwards;transform-box:fill-box;transform-origin:center}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(30px,170px) rotate(70deg);opacity:0}}
+.ghead rect{fill:var(--tilebg);stroke:var(--ko);stroke-width:3}
+.geye{fill:var(--hl)}
+.hp{fill:var(--ko)}.hp0{fill:none;stroke:var(--ko);stroke-width:2}
+.bubble{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.boom{animation:boom 1.1s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes boom{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.vict{animation:vict .8s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes vict{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.conf{position:absolute;top:-14px;width:10px;height:16px;border-radius:2px;animation:conf 2.4s ease-in forwards;pointer-events:none}
+@keyframes conf{to{transform:translateY(360px) rotate(540deg);opacity:.2}}
+.stars{display:flex;gap:.4rem;font-size:3rem;line-height:1;color:var(--gold)}
+.stars .st{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.stars .st.off{color:var(--line)}
+@media (prefers-reduced-motion:reduce){.seat.new,.pc.land,.xpf,.gol,.gol.shake,.gol.dodge,.stars .st,.vict,.orb{animation:none!important}.gt.fall,.boom,.conf,.xpf{display:none!important}}
+.horn{fill:var(--ko)}
+.geye{animation:glare 1.6s ease-in-out infinite alternate}
+@keyframes glare{from{opacity:.55}to{opacity:1}}
+.dmg{animation:dmg 1s ease-out forwards}
+@keyframes dmg{from{transform:translateY(0);opacity:1}to{transform:translateY(-30px);opacity:0}}
+.boss.hitflash{animation:hf .5s ease-out}
+@keyframes hf{0%{background:var(--ko-bg)}100%{background:var(--surface)}}
+@media (prefers-reduced-motion:reduce){.geye,.dmg,.boss.hitflash{animation:none!important}.dmg{display:none}}
+
+</style>
+<script>
+/* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
+(function(){
+  if(window.claude) return;
+  function save(o){
+    return new Promise(function(res,rej){
+      try{
+        var txt=(o&&o.data!=null)?String(o.data):"";
+        var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download=(o&&o.filename)||"bilan.txt"; a.style.display="none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url); a.remove();},15000);
+        res();
+      }catch(e){ rej({code:"failed"}); }
+    });
+  }
+  window.claude={use:function(name){
+    return name==="downloads" ? Promise.resolve({save:save}) : Promise.reject(new Error("indisponible"));
+  }};
+})();
+</script>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+<div class="subject"><b>PHYSIQUE-CHIMIE</b><span>2nde · Séance 5 · Électron Rush : la révision en jeu</span></div>
+<div class="tools" role="group" aria-label="Affichage">
+<button class="tool" id="fsMinus" type="button" aria-label="Texte plus petit">A−</button>
+<button class="tool" id="fsPlus" type="button" aria-label="Texte plus grand">A+</button>
+<button class="tool" id="hc" type="button" aria-pressed="false">Contraste +</button>
+<button class="tool" id="theme" type="button">Thème : auto</button>
+</div></div></header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+/* Les 18 premiers éléments (Z ≤ 18) et outils de configuration électronique */
+const ELS=[null,
+ {s:"H",n:"hydrogène",p:1,c:1},{s:"He",n:"hélium",p:1,c:18},
+ {s:"Li",n:"lithium",p:2,c:1},{s:"Be",n:"béryllium",p:2,c:2},{s:"B",n:"bore",p:2,c:13},{s:"C",n:"carbone",p:2,c:14},
+ {s:"N",n:"azote",p:2,c:15},{s:"O",n:"oxygène",p:2,c:16},{s:"F",n:"fluor",p:2,c:17},{s:"Ne",n:"néon",p:2,c:18},
+ {s:"Na",n:"sodium",p:3,c:1},{s:"Mg",n:"magnésium",p:3,c:2},{s:"Al",n:"aluminium",p:3,c:13},{s:"Si",n:"silicium",p:3,c:14},
+ {s:"P",n:"phosphore",p:3,c:15},{s:"S",n:"soufre",p:3,c:16},{s:"Cl",n:"chlore",p:3,c:17},{s:"Ar",n:"argon",p:3,c:18}];
+const SUBS=["1s","2s","2p","3s","3p"],CAPS=[2,2,6,2,6],COLS=[1,2,13,14,15,16,17,18];
+const SUPD="⁰¹²³⁴⁵⁶⁷⁸⁹";
+const supTxt=n=>String(n).split("").map(d=>SUPD[+d]).join("");
+function fill(z){const a=[0,0,0,0,0];let r=z;for(let i=0;i<5&&r>0;i++){a[i]=Math.min(CAPS[i],r);r-=a[i];}return a;}
+const cfgTxt=cnt=>cnt.map((v,i)=>v?SUBS[i]+supTxt(v):"").filter(Boolean).join(" ");
+const cfgHtml=cnt=>cnt.map((v,i)=>v?SUBS[i]+"<sup>"+v+"</sup>":"").filter(Boolean).join(" ");
+const cfgOf=z=>cfgHtml(fill(z));
+function zAt(p,ci){for(let z=1;z<=18;z++)if(ELS[z].p===p&&ELS[z].c===COLS[ci])return z;return 0;}
+const colIdx=c=>COLS.indexOf(c);
+
+const CONF={store:"s5-electron-rush-v1",game:true,unit:"Niveau",h1:"Séance 5 : Électron Rush",
+ lead:`<p>La révision du chapitre « configuration électronique et tableau périodique », en <b>4 niveaux</b> : l'immeuble des électrons, le tableau, les familles, puis le <b>boss final</b>. Durée : <b>25 minutes environ</b>. Ta progression est gardée sur cet appareil.</p>`,
+ head:"SÉANCE 5 — ÉLECTRON RUSH — PHYSIQUE-CHIMIE 2nde",sub:"Configuration électronique et tableau périodique",
+ subj:"Bilan Électron Rush séance 5 PC",file:"bilan-electron-rush-seance5.txt",
+ end:"Victoire : tu as terminé Électron Rush !",allGood:"Excellent : les 4 niveaux sont maîtrisés. Tu es prête pour le contrôle."};
+
+const PARTS=[
+ {n:1,title:"Niveau 1 · L'immeuble des électrons",cover:"Loge les électrons dans l'immeuble, <b>du bas vers le haut</b> : 1s → 2s → 2p → 3s → 3p. Un appartement <b>s</b> a 2 places, un appartement <b>p</b> en a 6. Touche une place pour la remplir.",
+  advice:"Avant de valider une configuration, fais les 2 vérifications : la somme des exposants vaut Z, et aucun appartement ne déborde (s ≤ 2, p ≤ 6) ni n'est sauté (3s avant 3p)."},
+ {n:2,title:"Niveau 2 · Le tableau",cover:"Pour placer un élément : la <b>ligne</b> (période) est le numéro n de la dernière couche ; la <b>case</b> dans la ligne est le nombre d'<b>électrons de valence</b>. Touche la bonne case.",
+  advice:"Ligne = n de la dernière couche (2p → ligne 2, 3p → ligne 3). Case dans la ligne = nombre d'électrons de valence. Et l'hélium va en colonne 18."},
+ {n:3,title:"Niveau 3 · Les familles",cover:"Électrons de valence = <b>tous</b> les électrons de la dernière couche. Une <b>famille</b> = une <b>colonne</b> : alcalins (colonne 1, sauf H), halogènes (colonne 17), gaz nobles (colonne 18).",
+  advice:"Compte tous les électrons de la dernière couche (s + p). Une famille, c'est une colonne, jamais une ligne. H n'est pas un alcalin ; He est un gaz noble."},
+ {n:4,title:"Niveau 4 · Le boss",boss:true,cover:"Le <b>Golem du tableau</b> est fait d'éléments. Chaque énigme résolue lui arrache un morceau : 6 énigmes, 6 points de vie. Pour répondre, touche l'élément dans le tableau.",
+  advice:"Transforme chaque indice en ligne ou en colonne : « n couches » → période n ; « x électrons de valence » → x-ième case de la ligne ; « couche pleine » → colonne 18."}
+];
+
+const G=z=>`<b>${cfgOf(z)}</b>`;
+const EX=[
+/* ===== NIVEAU 1 : L'IMMEUBLE ===== */
+{p:1,lvl:"F",title:"Le carbone",notion:"Écrire une configuration électronique dans l'ordre",
+ steps:[{kind:"build",z:6,q:"Loge les 6 électrons du carbone.",
+  hints:["Commence tout en bas : 1s prend 2 électrons.","Puis 2s (2 électrons). Il en reste 2.","Les 2 derniers vont en 2p."],
+  fix:"<b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>2</sup></b> : 2 + 2 + 2 = 6. Dernière couche n = 2 : 2s<sup>2</sup> 2p<sup>2</sup>, soit 4 électrons de valence."}]},
+{p:1,lvl:"F",title:"Le sodium",notion:"Écrire une configuration électronique dans l'ordre",
+ steps:[{kind:"build",z:11,q:"Loge les 11 électrons du sodium.",
+  hints:["Remplis complètement les étages 1 et 2 : 2 + 2 + 6 = 10 électrons.","Il reste 1 électron pour l'étage 3.","Il va dans le premier appartement de l'étage 3 : 3s."],
+  fix:"<b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup></b> : 2 + 2 + 6 + 1 = 11. Un seul électron à l'étage 3 : 1 électron de valence."}]},
+{p:1,lvl:"M",title:"L'aluminium",notion:"Écrire une configuration électronique dans l'ordre",
+ steps:[{kind:"build",z:13,q:"Loge les 13 électrons de l'aluminium.",
+  hints:["Étages 1 et 2 pleins : 10 électrons. Il en reste 3.","À l'étage 3, on remplit d'abord 3s (2 places).","Le dernier électron va en 3p."],
+  fix:"<b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>1</sup></b> : 2 + 2 + 6 + 2 + 1 = 13. Couche de valence : 3s<sup>2</sup> 3p<sup>1</sup>, soit 3 électrons."}]},
+{p:1,lvl:"M",title:"Le chlore",notion:"Ne pas sauter 3s, ne pas faire déborder 3p",
+ steps:[{kind:"build",z:17,q:"Loge les 17 électrons du chlore.",
+  hints:["Étages 1 et 2 pleins : 10 électrons. Il en reste 7 pour l'étage 3.","Ne saute pas 3s : il se remplit avant 3p (2 électrons).","Il reste 5 électrons pour 3p."],
+  fix:"<b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup></b>. Le piège : écrire 3p<sup>7</sup> en sautant 3s. Couche de valence : 3s<sup>2</sup> 3p<sup>5</sup>, soit 7 électrons."}]},
+{p:1,lvl:"D",title:"Chasse aux erreurs",notion:"Repérer une configuration fausse : débordement, sous-couche sautée, total ≠ Z",
+ doc:"Les 3 vérifications : ça déborde (s ≤ 2, p ≤ 6) ? une sous-couche est sautée ? la somme des exposants vaut Z ?",
+ steps:[{kind:"classify",q:"Chaque configuration est-elle correcte ? Sinon, quel est le problème&nbsp;?",opts:["correcte","ça déborde","une sous-couche est sautée","le total n'est pas Z"],
+  items:[{t:"Mg (Z = 12) : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>8</sup>",a:1},{t:"Ne (Z = 10) : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>",a:0},{t:"P (Z = 15) : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3p<sup>5</sup>",a:2},{t:"O (Z = 8) : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>",a:3},{t:"Si (Z = 14) : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>2</sup>",a:0}],
+  hints:["Fais les 3 vérifications pour chaque ligne, l'une après l'autre.","2p<sup>8</sup> : 8 électrons pour 6 places. Pour P, regarde l'étage 3 : où est 3s&nbsp;?","Pour O : additionne les exposants et compare à Z = 8."],
+  fix:"Mg : 2p<sup>8</sup> <b>déborde</b> (il faut 2p<sup>6</sup> 3s<sup>2</sup>). P : <b>3s est sauté</b> (il faut 3s<sup>2</sup> 3p<sup>3</sup>). O : <b>total 10</b> au lieu de 8 (il faut 2p<sup>4</sup>). Ne et Si : <b>correctes</b>."}]},
+
+/* ===== NIVEAU 2 : LE TABLEAU ===== */
+{p:2,lvl:"F",title:"Où est-il ? (1)",notion:"Placer un élément dans le tableau à partir de sa configuration",
+ doc:"Configuration : "+G(3),
+ steps:[{kind:"cell",z:3,show:[],q:"Touche la case de cet élément.",
+  hints:["La ligne (période) : quel est le plus grand n dans la configuration&nbsp;?","n = 2 → ligne 2. Électrons de valence : 2s<sup>1</sup> → 1.","Ligne 2, 1<sup>re</sup> case : colonne 1."],
+  fix:"Dernière couche n = 2 → <b>période 2</b>. 1 électron de valence → <b>colonne 1</b>. C'est le <b>lithium Li</b>."}]},
+{p:2,lvl:"F",title:"Où est-il ? (2)",notion:"Placer un élément dans le tableau à partir de sa configuration",
+ doc:"Configuration : "+G(15),
+ steps:[{kind:"cell",z:15,show:[3],q:"Touche la case de cet élément.",
+  hints:["Dernière couche : n = 3 → ligne 3.","Électrons de valence : 3s<sup>2</sup> 3p<sup>3</sup> → 2 + 3 = 5.","Ligne 3, 5<sup>e</sup> case : colonne 15."],
+  fix:"n = 3 → <b>période 3</b>. 3s<sup>2</sup> 3p<sup>3</sup> → 5 électrons de valence → <b>colonne 15</b>. C'est le <b>phosphore P</b>."}]},
+{p:2,lvl:"M",title:"Où est-il ? (3)",notion:"Période = numéro n de la dernière couche",
+ doc:"Configuration : "+G(7),
+ steps:[{kind:"cell",z:7,show:[3,15],q:"Touche la case de cet élément. Attention au piège !",
+  hints:["Quel est le plus grand n dans la configuration&nbsp;? Il n'y a pas de couche 3.","n = 2 → ligne 2. Électrons de valence : 2s<sup>2</sup> 2p<sup>3</sup> → 5.","Ligne 2, 5<sup>e</sup> case : colonne 15, juste au-dessus du phosphore."],
+  fix:"Dernière couche n = 2 → <b>période 2</b> (et pas 3 !). 5 électrons de valence → <b>colonne 15</b>. C'est l'<b>azote N</b>, juste au-dessus du phosphore : même famille, une couche de moins."}]},
+{p:2,lvl:"M",title:"Où est-il ? (4)",notion:"Placer un élément dans le tableau à partir de sa configuration",
+ doc:"Configuration : "+G(12),
+ steps:[{kind:"cell",z:12,show:[3,15,7],q:"Touche la case de cet élément.",
+  hints:["Dernière couche : n = 3 → ligne 3.","Électrons de valence : 3s<sup>2</sup> → 2.","Ligne 3, 2<sup>e</sup> case : colonne 2."],
+  fix:"n = 3 → <b>période 3</b>. 3s<sup>2</sup> → 2 électrons de valence → <b>colonne 2</b>. C'est le <b>magnésium Mg</b>."}]},
+{p:2,lvl:"M",title:"Où est-il ? (5)",notion:"Placer un élément dans le tableau à partir de sa configuration",
+ doc:"Configuration : "+G(9),
+ steps:[{kind:"cell",z:9,show:[3,15,7,12],q:"Touche la case de cet élément.",
+  hints:["Dernière couche : n = 2 → ligne 2.","Électrons de valence : 2s<sup>2</sup> 2p<sup>5</sup> → 2 + 5 = 7.","Ligne 2, 7<sup>e</sup> case : colonne 17."],
+  fix:"n = 2 → <b>période 2</b>. 2s<sup>2</sup> 2p<sup>5</sup> → 7 électrons de valence → <b>colonne 17</b>. C'est le <b>fluor F</b>."}]},
+{p:2,lvl:"D",title:"Le cas spécial",notion:"Cas de l'hélium : couche pleine, colonne 18",
+ doc:"Configuration : "+G(2),
+ steps:[{kind:"cell",z:2,show:[3,15,7,12,9],q:"Touche la case de cet élément. C'est le piège du chapitre !",miss:"Pas cette case. Attention : pour cet élément, compter les électrons de valence ne suffit pas. Sa seule couche (n = 1) est <b>pleine</b> : avec quelle famille se range-t-il ?",
+  hints:["n = 1 → ligne 1. Cette ligne n'a que 2 cases.","Sa couche n = 1 est <b>pleine</b> avec 2 électrons, comme la couche externe des gaz nobles.","Il se range avec les gaz nobles : colonne 18."],
+  fix:"n = 1 → <b>période 1</b>. Sa couche est <b>pleine</b> (2 électrons) : il se range avec les <b>gaz nobles</b>, en <b>colonne 18</b>, et non en colonne 2. C'est l'<b>hélium He</b>."}]},
+
+/* ===== NIVEAU 3 : LES FAMILLES ===== */
+{p:3,lvl:"F",title:"Compte les électrons de valence",notion:"Électrons de valence = tous les électrons de la dernière couche",
+ doc:"Électrons de valence : <b>tous</b> les électrons de la dernière couche (s + p), pas seulement ceux de la dernière sous-couche.",
+ steps:[
+ {kind:"int",q:"Silicium Si : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> <b>3s<sup>2</sup> 3p<sup>2</sup></b>",a:4,unit:"électrons de valence",hints:["La dernière couche est n = 3 (en gras).","3s<sup>2</sup> 3p<sup>2</sup>.","2 + 2 = 4."],fix:"3s<sup>2</sup> 3p<sup>2</sup> → 2 + 2 = <b>4</b>."},
+ {kind:"int",q:"Oxygène O : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>4</sup>",a:6,unit:"électrons de valence",hints:["Dernière couche : n = 2.","2s<sup>2</sup> 2p<sup>4</sup>.","2 + 4."],fix:"2s<sup>2</sup> 2p<sup>4</sup> → 2 + 4 = <b>6</b> (et pas 4 : on compte aussi 2s)."},
+ {kind:"int",q:"Sodium Na : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>",a:1,unit:"électron de valence",hints:["Dernière couche : n = 3.","Que contient l'étage 3&nbsp;?","3s<sup>1</sup>."],fix:"Couche n = 3 : 3s<sup>1</sup> → <b>1</b> électron de valence."},
+ {kind:"int",q:"Argon Ar : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup>",a:8,unit:"électrons de valence",hints:["Dernière couche : n = 3.","3s<sup>2</sup> 3p<sup>6</sup>.","2 + 6."],fix:"3s<sup>2</sup> 3p<sup>6</sup> → <b>8</b> : la couche externe est pleine, c'est un gaz noble."}]},
+{p:3,lvl:"M",title:"Range-les dans leur famille",notion:"Familles chimiques : alcalins, halogènes, gaz nobles",
+ doc:"Alcalins : 1 électron de valence (sauf H) · Halogènes : 7 électrons de valence · Gaz nobles : couche externe pleine",
+ steps:[{kind:"classify",q:"Pour chaque élément, choisis sa famille.",opts:["alcalins","halogènes","gaz nobles","aucune des trois"],
+  items:[{t:"Na : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>",a:0},{t:"Cl : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup>",a:1},{t:"Ne : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>",a:2},{t:"H : 1s<sup>1</sup>",a:3},{t:"F : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>5</sup>",a:1},{t:"Mg : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup>",a:3}],
+  hints:["Pour chaque élément, compte d'abord les électrons de valence.","1 → alcalins (sauf H) ; 7 → halogènes ; couche pleine → gaz nobles.","H a 1 électron de valence, mais ce n'est pas un alcalin. Mg en a 2 : aucune des trois."],
+  fix:"Na : <b>alcalins</b>. Cl et F : <b>halogènes</b>. Ne : <b>gaz nobles</b>. H : <b>aucune</b> (il est en colonne 1, mais ce n'est pas un alcalin). Mg : <b>aucune des trois</b> (colonne 2)."}]},
+{p:3,lvl:"M",title:"Vrai ou faux ?",notion:"Famille = colonne, pas ligne",
+ steps:[
+ {kind:"choice",q:"« Deux éléments de la même <b>ligne</b> appartiennent à la même famille. »",opts:["Vrai","Faux"],a:1,hints:["Une famille, c'est une ligne ou une colonne&nbsp;?","Dans la ligne 2, il y a le lithium et le néon.","Ils n'ont pas du tout les mêmes propriétés."],fix:"<b>Faux</b> : une famille est une <b>colonne</b>. Dans une même ligne, on trouve un alcalin (Li) et un gaz noble (Ne)."},
+ {kind:"choice",q:"« Les gaz nobles sont très stables car leur couche externe est pleine. »",opts:["Vrai","Faux"],a:0,hints:["Combien d'électrons de valence pour Ne et Ar&nbsp;?","8 : la couche externe est saturée.","Une couche pleine rend l'atome très stable."],fix:"<b>Vrai</b> : couche externe pleine (2 pour He, 8 pour Ne et Ar) → ils ne réagissent presque pas."},
+ {kind:"choice",q:"« L'hydrogène est un alcalin, puisqu'il est dans la colonne 1. »",opts:["Vrai","Faux"],a:1,hints:["Repense au mémo : H est barré.","H est un gaz ; les alcalins sont des métaux.","C'est l'exception de la colonne 1."],fix:"<b>Faux</b> : H est en colonne 1, mais ce n'est <b>pas</b> un alcalin."},
+ {kind:"choice",q:"« Le sodium réagit violemment avec l'eau, comme le lithium. »",opts:["Vrai","Faux"],a:0,hints:["Li et Na sont-ils dans la même famille&nbsp;?","Oui : colonne 1, les alcalins.","Même famille = mêmes propriétés."],fix:"<b>Vrai</b> : même famille (alcalins) → mêmes propriétés chimiques."}]},
+{p:3,lvl:"D",title:"L'hélium, le rebelle",notion:"Cas de l'hélium : couche pleine, colonne 18",
+ doc:"Hélium He : 1s<sup>2</sup>",
+ steps:[
+ {kind:"int",q:"Combien d'électrons de valence a l'hélium&nbsp;?",a:2,unit:"électrons",hints:["Sa seule couche est n = 1.","1s<sup>2</sup>.","2."],fix:"1s<sup>2</sup> → <b>2</b> électrons de valence."},
+ {kind:"choice",q:"Pourquoi est-il en colonne 18 et pas en colonne 2&nbsp;?",opts:["Parce qu'il a 18 électrons","Parce que sa couche externe (n = 1) est pleine, comme celle des gaz nobles","Parce que c'est le plus léger des gaz","Par hasard : c'est une exception sans raison"],a:1,
+  hints:["Combien de places a la couche n = 1&nbsp;?","2 places : avec 2 électrons, elle est pleine.","Couche pleine = comportement de gaz noble."],fix:"La couche n = 1 n'a que 2 places : avec 2 électrons, elle est <b>pleine</b>. L'hélium est très stable, comme les gaz nobles : il est donc rangé avec eux, en colonne 18."}]},
+
+/* ===== NIVEAU 4 : LE BOSS ===== */
+{p:4,lvl:"F",title:"Énigme 1",notion:"Énigme : période et couche pleine",
+ doc:"« J'ai <b>2 couches</b> occupées et ma couche externe est <b>pleine</b>. Qui suis-je ? »",
+ steps:[{kind:"cell",all:true,z:10,q:"Touche l'élément qui répond à l'énigme.",hints:["2 couches occupées → période 2.","Couche externe pleine → colonne 18.","Période 2, colonne 18."],fix:"Période 2 + couche pleine → le <b>néon Ne</b> : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>."}]},
+{p:4,lvl:"M",title:"Énigme 2",notion:"Énigme : période et électrons de valence",
+ doc:"« Je suis dans la <b>3<sup>e</sup> période</b> et j'ai <b>2 électrons de valence</b>. Qui suis-je ? »",
+ steps:[{kind:"cell",all:true,z:12,q:"Touche l'élément qui répond à l'énigme.",hints:["3<sup>e</sup> période → ligne 3.","2 électrons de valence → 2<sup>e</sup> case de la ligne.","Ligne 3, colonne 2."],fix:"Ligne 3, 2<sup>e</sup> case → le <b>magnésium Mg</b> : … 3s<sup>2</sup>."}]},
+{p:4,lvl:"M",title:"Énigme 3",notion:"Énigme : configuration → position",
+ doc:"« Ma configuration se termine par <b>2p<sup>4</sup></b>. Qui suis-je ? »",
+ steps:[{kind:"cell",all:true,z:8,q:"Touche l'élément qui répond à l'énigme.",hints:["2p → dernière couche n = 2 → ligne 2.","Électrons de valence : 2s<sup>2</sup> 2p<sup>4</sup> → 6.","Ligne 2, 6<sup>e</sup> case : colonne 16."],fix:"1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>4</sup> → période 2, 6 électrons de valence → l'<b>oxygène O</b>."}]},
+{p:4,lvl:"D",title:"Énigme 4",notion:"Énigme : même famille, une couche de plus",
+ doc:"« J'ai autant d'électrons de valence que le <b>fluor</b>, mais <b>une couche de plus</b>. Qui suis-je ? »",
+ steps:[{kind:"cell",all:true,z:17,q:"Touche l'élément qui répond à l'énigme.",hints:["Même nombre d'électrons de valence que F → même colonne (17).","Une couche de plus que F (période 2) → période 3.","Période 3, colonne 17."],fix:"Même colonne que le fluor, une ligne plus bas → le <b>chlore Cl</b>, un autre halogène."}]},
+{p:4,lvl:"D",title:"Énigme 5",notion:"Énigme : le cas de l'hélium",
+ doc:"« Je suis un <b>gaz noble</b>, mais je n'ai que <b>2 électrons de valence</b>. Qui suis-je ? »",
+ steps:[{kind:"cell",all:true,z:2,q:"Touche l'élément qui répond à l'énigme.",hints:["Gaz noble → colonne 18.","Ne et Ar en ont 8. Lequel n'en a que 2&nbsp;?","Celui qui n'a qu'une couche : période 1."],fix:"L'<b>hélium He</b> : 1s<sup>2</sup>. Sa couche n = 1 est pleine avec 2 électrons."}]},
+{p:4,lvl:"M",title:"Énigme finale",notion:"Énigme : l'hydrogène n'est pas un alcalin",
+ doc:"« Je suis dans la <b>colonne 1</b>, mais je ne suis <b>pas un alcalin</b>. Qui suis-je ? »",
+ steps:[{kind:"cell",all:true,z:1,q:"Touche l'élément qui répond à l'énigme, et achève le Golem !",hints:["Colonne 1 : H, Li, Na.","Li et Na sont des alcalins.","Il reste celui de la période 1."],fix:"L'<b>hydrogène H</b> : il est en colonne 1, mais c'est un gaz, pas un alcalin."}]}
+];
+
+(function(){
+"use strict";
+const MAIL="fontes.moreira@gmail.com";
+const STORE=CONF.store,GAME=!!CONF.game,UNIT=CONF.unit||"Partie";
+const LET=["A","B","C","D","E"];
+const LV={F:"🟢 Facile",M:"🟡 Moyen",D:"🔴 Défi"};
+const NP=PARTS.length;
+
+/* ---------- outils texte ---------- */
+const SUPM={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","−":"⁻","-":"⁻","e":"ᵉ"};
+const SUBM={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","−":"₋"};
+const sup=t=>String(t).split("").map(c=>SUPM[c]||c).join("");
+const sub=t=>String(t).split("").map(c=>SUBM[c]||c).join("");
+function uni(h){h=String(h).replace(/<sup>(.*?)<\/sup>/g,(m,t)=>sup(t)).replace(/<sub>(.*?)<\/sub>/g,(m,t)=>sub(t));
+ const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim();}
+const fmt=x=>String(+x.toPrecision(6)).replace(".",",").replace("-","−");
+function parseNum(s){if(s===undefined||s===null)return NaN;s=String(s).replace(/\s/g,"").replace(/,/g,".").replace(/[−–]/g,"-");
+ if(s===""||!/^[-+]?\d*\.?\d+$/.test(s))return NaN;return Number(s);}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const docOf=x=>typeof x.doc==="function"?x.doc():x.doc;
+/* configuration tapée au clavier : « 1s2 2s2 2p6 » */
+const SUPN={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9"};
+function parseCfg(t){if(!t)return {toks:[],ok:false};const s=String(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>SUPN[c]).toLowerCase().replace(/\^/g,"");
+ const re=/([1-7])\s*([spdf])\s*(\d{1,2})/g;const toks=[];let m;while((m=re.exec(s)))toks.push([+m[1],m[2],+m[3]]);
+ const rest=s.replace(/([1-7])\s*([spdf])\s*(\d{1,2})/g,"").replace(/[\s,;.]+/g,"");return {toks,ok:toks.length>0&&rest===""};}
+const tokHtml=toks=>toks.map(([n,l,e])=>n+l+"<sup>"+e+"</sup>").join(" ");
+const tokTxt=toks=>toks.map(([n,l,e])=>n+l+sup(e)).join(" ");
+const expToks=z=>fill(z).map((v,i)=>v?[+SUBS[i][0],SUBS[i][1],v]:null).filter(Boolean);
+
+/* ---------- état ---------- */
+const fresh=()=>({started:false,done:false,e:0,intro:true,recap:null,t0:null,t1:null,R:{},xp:0,combo:0,best:0,xpp:{}});
+let st=fresh();
+let ui={fs:24,hc:false,theme:"auto",snd:true};
+let review=null,reviewRestore=null,fx={};
+function load(){try{const r=localStorage.getItem(STORE);if(r){const o=JSON.parse(r);if(o&&o.st)st=Object.assign(fresh(),o.st);if(o&&o.ui)ui=Object.assign(ui,o.ui);}}catch(e){}}
+function save(){if(review!==null)return;try{localStorage.setItem(STORE,JSON.stringify({st,ui}));}catch(e){}}
+const key=(e,s)=>e+"-"+s;
+function R(e,s){const k=key(e,s);if(!st.R[k])st.R[k]={done:false,tries:0,hints:0,pts:null,first:null,shown:false,val:null,last:null,msg:""};return st.R[k];}
+const ptsOf=s=>s.kind==="classify"?s.items.length:1;
+
+/* ---------- son (WebAudio, toujours déclenché par un clic) ---------- */
+let AC=null;
+const SND={ok:[[880,.07],[1320,.13]],ko:[[196,.12],[147,.2]],pop:[[620,.045]],land:[[392,.06],[262,.12]],hit:[[140,.07],[90,.2]],win:[[523,.1],[659,.1],[784,.1],[1046,.35]],lvl:[[659,.09],[784,.09],[988,.22]]};
+function snd(t){if(!GAME||!ui.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+ let tt=AC.currentTime+.01;const sq=t==="ko"||t==="hit";SND[t].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=sq?"square":"triangle";
+  o.frequency.setValueAtTime(f,tt);g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(sq?.05:.14,tt+.012);g.gain.exponentialRampToValueAtTime(.0001,tt+d);
+  o.connect(g);g.connect(AC.destination);o.start(tt);o.stop(tt+d+.03);tt+=d*.9;});}catch(e){}}
+
+/* ---------- affichage ---------- */
+const root=document.documentElement;
+const hostTheme=root.getAttribute("data-theme");
+if(GAME){const b=document.createElement("button");b.className="tool sndb";b.id="snd";b.type="button";document.querySelector(".tools").appendChild(b);
+ b.onclick=()=>{ui.snd=!ui.snd;applyUI();save();if(ui.snd)snd("ok");};}
+function applyUI(){
+ root.style.setProperty("--fs",ui.fs+"px");
+ if(ui.hc)root.setAttribute("data-contrast","high");else root.removeAttribute("data-contrast");
+ if(ui.theme==="light"||ui.theme==="dark")root.setAttribute("data-theme",ui.theme);
+ else{if(hostTheme)root.setAttribute("data-theme",hostTheme);else root.removeAttribute("data-theme");}
+ document.getElementById("hc").setAttribute("aria-pressed",ui.hc?"true":"false");
+ document.getElementById("theme").textContent="Thème : "+({auto:"auto",light:"clair",dark:"sombre"})[ui.theme];
+ const sb=document.getElementById("snd");if(sb){sb.textContent=ui.snd?"🔊 Son : oui":"🔇 Son : non";sb.setAttribute("aria-pressed",ui.snd?"true":"false");}
+}
+document.getElementById("fsMinus").onclick=()=>{ui.fs=Math.max(18,ui.fs-2);applyUI();save();};
+document.getElementById("fsPlus").onclick=()=>{ui.fs=Math.min(40,ui.fs+2);applyUI();save();};
+document.getElementById("hc").onclick=()=>{ui.hc=!ui.hc;applyUI();save();};
+document.getElementById("theme").onclick=()=>{ui.theme=({auto:"light",light:"dark",dark:"auto"})[ui.theme];applyUI();save();};
+
+const app=document.getElementById("app");
+function show(html,keep){const y=window.scrollY;app.innerHTML=html;
+ if(keep){window.scrollTo(0,y);return;}
+ window.scrollTo(0,0);const h=app.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
+function progress(){const n=st.e,T=EX.length;
+ return `<div class="progress"><span class="lab">Exercice ${Math.min(n+1,T)} sur ${T}</span><div class="bar" aria-hidden="true"><i style="width:${Math.round(n/T*100)}%"></i></div></div>`;}
+function hud(){if(!GAME)return "";const p=EX[Math.min(st.e,EX.length-1)].p;
+ return `<div class="hud" role="status" aria-label="Ton score de jeu"><span class="xp">⚡ ${st.xp} XP</span>${st.combo>=2?`<span class="combo">🔥 Combo ×${st.combo}</span>`:""}<span>${UNIT} ${p} / ${NP}</span></div>`;}
+function marquee(){return `<svg class="marquee" viewBox="0 0 420 156" aria-hidden="true"><defs><filter id="mq" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <rect width="420" height="156" rx="16" fill="#0b1530"/><ellipse cx="210" cy="78" rx="190" ry="56" fill="none" stroke="#24406e" stroke-width="2"/>
+ <g class="orb"><circle cx="20" cy="78" r="8" fill="#5fe1ff" filter="url(#mq)"/><circle cx="400" cy="78" r="8" fill="#ff6ec7" filter="url(#mq)"/></g>
+ <text x="210" y="74" font-size="46" font-weight="bold" text-anchor="middle" fill="none" stroke="#5fe1ff" stroke-width="2.4" filter="url(#mq)" font-family="Verdana,Arial,sans-serif">ÉLECTRON</text>
+ <text x="210" y="128" font-size="46" font-weight="bold" text-anchor="middle" fill="none" stroke="#ff6ec7" stroke-width="2.4" filter="url(#mq)" font-family="Verdana,Arial,sans-serif" letter-spacing="8">RUSH</text></svg>`;}
+
+function renderStart(){
+ const resume=st.started&&!st.done;
+ show(`${GAME?marquee():""}<h1>${CONF.h1}</h1>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.6rem">${CONF.lead}
+  <ul class="list">
+   <li>Chaque exercice a un niveau : 🟢 Facile, 🟡 Moyen ou 🔴 Défi.</li>
+   <li>Ton score compte ta <b>première</b> réponse. Ensuite, tu peux réessayer autant que tu veux.</li>
+   ${GAME?`<li>Juste du premier coup : <b>+10 XP</b> et ton <b>combo</b> 🔥 augmente. Juste après un nouvel essai : +5 XP.</li>`:""}
+   <li>Bloquée ? Prends un indice (3 par question), puis regarde la correction.</li>
+  </ul></div></div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Les ${NP} ${UNIT==="Niveau"?"niveaux":"parties"}</span>
+  <ol class="list">${PARTS.map(p=>`<li><b>${p.title.split(" · ")[1]}</b></li>`).join("")}</ol></div></div>
+ ${GAME?`<p class="small">Le son est ${ui.snd?"activé":"coupé"} : bouton « Son » en haut de la page.</p>`:""}
+ <div class="row"><button class="btn" id="go" type="button">${resume?"Reprendre (exercice "+(st.e+1)+")":(GAME?"Jouer !":"Commencer")}</button></div>`);
+ document.getElementById("go").onclick=()=>{if(!st.started){st.started=true;st.t0=Date.now();}save();route();};
+}
+function renderIntro(){
+ const p=PARTS[EX[st.e].p-1];const n=EX.filter(x=>x.p===p.n).length;
+ show(`${hud()}${progress()}<span class="kicker">${UNIT} ${p.n} sur ${NP}</span><h1>${p.title.split(" · ")[1]}</h1>
+ <div class="card"><p>${p.cover}</p></div><p>${n} ${p.boss?"énigmes":"exercice"+(n>1?"s":"")}.</p>
+ <div class="row"><button class="btn" id="go" type="button">${p.boss?"Affronter le boss !":"C'est parti"}</button></div>`);
+ document.getElementById("go").onclick=()=>{st.intro=false;save();route();};
+}
+const stars=(got,tot)=>{const q=pct(got,tot);return q>=90?3:(q>=70?2:1);};
+function renderRecap(){
+ const p=PARTS[st.recap-1],S=stats().find(x=>x.p.n===p.n),n=stars(S.got,S.tot);
+ show(`${hud()}<span class="kicker">${UNIT} ${p.n} sur ${NP} terminé</span><h1>${p.title.split(" · ")[1]} : bravo !</h1>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.6rem">
+  <div class="stars" aria-hidden="true">${[0,1,2].map(i=>`<span class="st${i<n?"":" off"}" style="animation-delay:${i*220}ms">★</span>`).join("")}</div>
+  <p><b>${n} étoile${n>1?"s":""} sur 3</b> · ${S.got}/${S.tot} au premier essai (${pct(S.got,S.tot)} %)</p>
+  <p>⚡ <b>+${st.xpp[p.n]||0} XP</b> dans ce ${UNIT.toLowerCase()} · 🔥 meilleur combo : ×${st.best}</p></div></div>
+ <div class="row"><button class="btn" id="go" type="button">${UNIT} suivant →</button></div>`);
+ document.getElementById("go").onclick=()=>{st.recap=null;save();route();};
+}
+
+/* ---------- le boss ---------- */
+const GT=[["Na",222,98,-12],["Cl",366,98,12],["Mg",272,152,0],["O",318,152,0],["Ar",272,106,0],["C",318,106,0]];
+function bossHtml(ei){
+ const x=EX[ei],items=EX.map((e,i)=>i).filter(i=>EX[i].p===x.p),tot=items.length;
+ const solved=items.filter(i=>R(i,0).done).length,hp=tot-solved;
+ const hit=fx.hit===ei,miss=fx.miss===ei,win=hp===0;
+ const shown=hit&&!win?hp+1:hp,firstVis=GT.length-shown;
+ const say=win?"Nooon… Tu m'as eu !":(hit?"Aïe ! Encore un morceau…":(miss?"Raté ! Hé hé…":["","Plus qu'un morceau…","Tu commences à m'énerver.","Pas mal… pour une débutante.","Tu ne trouveras jamais !","Grrr. Essaie un peu.","Je suis le Golem du tableau !"][Math.min(hp,6)]));
+ let tiles="";GT.forEach(([sy,tx,ty,rot],i)=>{if(i<firstVis)return;const falling=hit&&!win&&i===firstVis;
+  tiles+=`<g class="gt${falling?" fall":""}"${rot?` transform="rotate(${rot} ${tx+22} ${ty+22})"`:""}><rect x="${tx}" y="${ty}" width="44" height="44" rx="7"/><text x="${tx+22}" y="${ty+30}" font-size="20" font-weight="bold" text-anchor="middle" class="t-ink">${sy}</text></g>`;});
+ let golem=`<g class="gol${hit&&!win?" shake":""}${miss?" dodge":""}">${tiles}<g class="ghead"><polygon points="292,52 298,30 308,52" class="horn"/><polygon points="326,52 336,30 342,52" class="horn"/><rect x="290" y="50" width="54" height="52" rx="9"/>
+  <circle cx="306" cy="72" r="7" class="geye" filter="url(#bg)"/><circle cx="328" cy="72" r="7" class="geye" filter="url(#bg)"/><path d="M304 90 q13 ${win?"-8":"8"} 26 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g></g>`;
+ if(win){const parts=[[-120,-60,-200],[110,-70,220],[-90,90,160],[120,80,-180],[-30,-110,90],[40,120,-120],[0,-130,300]];
+  golem=`<g>${parts.map(([dx,dy,r],i)=>`<rect class="boom" x="${296+(i%3)*12}" y="${70+(i%2)*14}" width="20" height="20" rx="3" fill="var(--tilebg)" stroke="var(--ko)" stroke-width="2" style="--dx:${dx}px;--dy:${dy}px;--r:${r}deg;animation-delay:${i*40}ms"/>`).join("")}</g>
+   <g class="vict"><text x="300" y="140" font-size="36" font-weight="bold" text-anchor="middle" class="t-ok">VICTOIRE !</text></g>`;}
+ const hearts=Array.from({length:tot},(_,i)=>`<rect x="${14+i*28}" y="38" width="24" height="16" rx="4" class="${i<hp?"hp":"hp0"}"/>`).join("");
+ const dmg=hit&&!win?`<text x="250" y="96" font-size="26" font-weight="bold" class="t-ko dmg">−1</text>`:"";
+ const conf=win&&fx.win?Array.from({length:26},(_,i)=>`<span class="conf" style="left:${(i*37)%100}%;background:${["#ff6ec7","#5fe1ff","#ffcf4d","#8fe0a7"][i%4]};animation-delay:${(i%9)*90}ms"></span>`).join(""):"";
+ return `<div class="boss${hit?" hitflash":""}" aria-live="polite"><svg viewBox="0 0 420 214" role="img" aria-label="Le Golem du tableau : ${hp} point${hp>1?"s":""} de vie sur ${tot}">
+  <defs><filter id="bg" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <text x="14" y="26" font-size="20" font-weight="bold" class="t-ko">GOLEM DU TABLEAU</text>${hearts}
+  <text x="${22+tot*28}" y="52" font-size="20" font-weight="bold" class="t-ink">PV ${hp}/${tot}</text>
+  <path d="M24 70 h158 a10 10 0 0 1 10 10 v70 a10 10 0 0 1 -10 10 h-110 l-18 16 l2 -16 h-32 a10 10 0 0 1 -10 -10 v-70 a10 10 0 0 1 10 -10z" class="bubble"/>
+  <foreignObject x="18" y="73" width="172" height="84"><div xmlns="http://www.w3.org/1999/xhtml" style="font:bold 18px/1.2 Verdana,Arial,sans-serif;color:var(--ink);padding:3px 5px">${say}</div></foreignObject>
+  <line x1="206" y1="204" x2="414" y2="204" stroke="var(--line)" stroke-width="3"/>${golem}${dmg}</svg>${conf}</div>`;
+}
+/* ---------- saisies ---------- */
+function inputHtml(x,ei,si,s,r){
+ const dis=r.done?"disabled":"";const v=r.val||{};const id=`i${ei}-${si}`;
+ if(s.kind==="choice"){
+  return `<ul class="opts">${s.opts.map((o,k)=>{
+   let cls="opt",mark="";const sel=v.c===k;
+   if(r.done){if(k===s.a){cls+=" good";mark="✓ Bonne réponse";}else if(r.last&&r.last.c===k&&!r.last.ok){cls+=" bad";mark="✗ Ta réponse";}}
+   else if(r.last&&r.last.c===k&&!r.last.ok){cls+=" bad";mark="✗ Pas cette réponse";}
+   else if(sel)mark="◉ Choisie";
+   return `<li><button class="${cls}" type="button" data-act="pick" data-k="${k}" aria-pressed="${sel?"true":"false"}" ${dis}><span class="L" aria-hidden="true">${LET[k]}</span><span class="txt">${o}</span>${mark?`<span class="mark">${mark}</span>`:""}</button></li>`;}).join("")}</ul>`;
+ }
+ if(s.kind==="classify"){
+  const picks=v.p||[];const lc=r.last&&r.last.items;
+  return `<div class="cls">${s.items.map((it,j)=>{
+   let res="";
+   if(r.done)res=`<span class="res ok">✓ ${esc(uni(s.opts[it.a]))}</span>`;
+   else if(lc&&lc[j]!==undefined)res=lc[j]?`<span class="res ok">✓ juste</span>`:`<span class="res ko">✗ à changer</span>`;
+   return `<div class="clsrow"><div class="it"><span>${it.t}</span>${res}</div><div class="chips" role="group" aria-label="${esc(uni(it.t))}">${s.opts.map((o,k)=>`<button class="chip" type="button" data-act="cls" data-j="${j}" data-k="${k}" aria-pressed="${picks[j]===k?"true":"false"}" ${dis}>${o}</button>`).join("")}</div></div>`;}).join("")}</div>`;
+ }
+ if(s.kind==="int"||s.kind==="num"){
+  return `<div class="field"><input id="${id}" data-f="v" type="text" inputmode="decimal" autocomplete="off" value="${esc(v.v||"")}" ${dis} aria-label="Ta réponse">${s.unit?`<span class="unit">${s.unit}</span>`:""}</div>`;
+ }
+ if(s.kind==="build"){
+  const cnt=(v.cnt||[0,0,0,0,0]).slice(),tot=cnt.reduce((a,b)=>a+b,0),el=ELS[s.z],nf=fx.seat&&fx.seat.e===ei&&fx.seat.s===si?fx.seat:null;
+  const floors=[[3,[4,3]],[2,[2,1]],[1,[0]]];
+  return `<div class="bld">
+   <div class="bld-top"><span class="elcard"><span class="sym" aria-hidden="true">${el.s}</span><span><b>${el.n}</b><br>Z = ${s.z}</span></span>
+    <span class="cnt">Électrons placés : ${tot} / ${s.z}</span></div>
+   ${r.done?"":`<p class="small">On remplit <b>du bas vers le haut</b> ↑. Touche une place pour la remplir ; touche-la encore pour la vider.</p>`}
+   ${floors.map(([n,subs])=>`<div class="floor"><span class="fl">Étage n = ${n}</span>${subs.map(i=>{const full=cnt[i]===CAPS[i];
+    return `<div class="sub"><span class="ssl">${SUBS[i]}</span><span class="seats seats${CAPS[i]}" role="group" aria-label="${SUBS[i]} : ${cnt[i]} électron${cnt[i]>1?"s":""} sur ${CAPS[i]} places">${Array.from({length:CAPS[i]},(_,k)=>{const on=k<cnt[i],nw=nf&&nf.i===i&&k>=nf.from&&k<=nf.to;
+     return `<button class="seat${on?" on":""}${nw?" new":""}" type="button" data-act="seat" data-i="${i}" data-k="${k}" aria-pressed="${on?"true":"false"}" aria-label="${SUBS[i]}, place ${k+1}" ${dis}></button>`;}).join("")}</span>${full?`<span class="ful">✓ plein</span>`:""}</div>`;}).join("")}</div>`).join("")}
+   <p class="cfgline">Configuration : <span class="cfgv">${tot?cfgHtml(cnt):"…"}</span></p>
+   ${r.done?"":`<button class="btn ghost bclr" type="button" data-act="bclear">Tout vider</button>`}</div>`;
+ }
+ if(s.kind==="cell"){
+  const show=new Set(s.all?[...Array(18).keys()].map(i=>i+1):(s.show||[]));if(r.done)show.add(s.z);
+  const sel=v.cell,bad=r.last&&!r.last.ok&&!r.done?r.last.cell:null,landing=fx.land===ei;
+  let h=`<div class="ptab" role="group" aria-label="Tableau périodique : 3 lignes (périodes) et 8 colonnes"><span class="h" aria-hidden="true"></span>${COLS.map(c=>`<span class="h" aria-hidden="true">${c}</span>`).join("")}`;
+  for(let p=1;p<=3;p++){h+=`<span class="rh" aria-hidden="true">${p}</span>`;
+   for(let ci=0;ci<8;ci++){const z=zAt(p,ci),k=p+"-"+ci,vis=z&&show.has(z),isAns=r.done&&z===s.z;
+    const cls="pc"+(z?"":" void")+(vis?" el":"")+(isAns?" ok":"")+(bad===k?" bad":"")+(isAns&&landing?" land":"");
+    const lab=(vis?ELS[z].n+" "+ELS[z].s:(z?"case vide":"case qui n'existe pas"))+", période "+p+", colonne "+COLS[ci]+(sel===k?", choisie":"");
+    h+=`<button class="${cls}" type="button" data-act="cell" data-cell="${k}" aria-pressed="${sel===k?"true":"false"}" aria-label="${lab}" ${dis}>${bad===k?(vis?ELS[z].s+"✗":"✗"):(vis?ELS[z].s:(sel===k?"◉":""))}</button>`;}}
+  h+=`</div>`;
+  return h+(r.done?`<p class="small">${ELS[s.z].s} : ${ELS[s.z].n} · période ${ELS[s.z].p}, colonne ${ELS[s.z].c}.</p>`:`<p class="small">Colonnes : 1, 2, puis 13 à 18. Les cases en pointillés n'existent pas dans le vrai tableau.</p>`);
+ }
+ if(s.kind==="cfg"){
+  const P=parseCfg(v.v);
+  return `<div class="field"><input id="${id}" data-f="v" type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ex. : 1s2 2s2 2p6" value="${esc(v.v||"")}" ${dis} aria-label="Ta configuration, par exemple 1s2 2s2 2p6" style="width:100%;max-width:15em"></div>
+   <p class="cfgprev" aria-live="polite">Tu as écrit : <b data-prev="1">${P.ok?tokHtml(P.toks):"…"}</b></p>${r.done?"":`<p class="small">Tape les chiffres normalement : « 2p6 » s'affiche 2p<sup>6</sup>.</p>`}`;
+ }
+ return "";
+}
+function expected(s){
+ if(s.kind==="choice")return LET[s.a]+" ("+uni(s.opts[s.a])+")";
+ if(s.kind==="classify")return s.items.map(it=>uni(it.t)+" → "+uni(s.opts[it.a])).join(" ; ");
+ if(s.kind==="int"||s.kind==="num")return fmt(s.a)+(s.unit?" "+uni(s.unit):"");
+ if(s.kind==="build"||s.kind==="cfg")return cfgTxt(fill(s.z));
+ if(s.kind==="cell")return s.all?ELS[s.z].n+" "+ELS[s.z].s:"période "+ELS[s.z].p+", colonne "+ELS[s.z].c;
+ return "";
+}
+function stepHtml(x,ei,si,isCur){
+ const s=x.steps[si],r=R(ei,si),n=x.steps.length;
+ const hintsHtml=r.hints?`<ul class="hints">${s.hints.slice(0,r.hints).map((h,k)=>`<li><b>Indice ${k+1} :</b> ${h}</li>`).join("")}</ul>`:"";
+ let fb="";
+ if(r.done){
+  if(r.first===true)fb=`<div class="fb ok" role="status"><div class="v">✓ Juste du premier coup !</div><div class="why">${s.fix}</div></div>`;
+  else if(r.shown)fb=`<div class="fix" role="status"><div class="v">Correction</div><div class="why">${s.fix}</div></div>`;
+  else fb=`<div class="fb ok" role="status"><div class="v">✓ Juste ! (après un nouvel essai)</div><div class="why">${s.fix}</div></div>`;
+ }else if(r.msg){
+  fb=`<div class="${r.msgType==="err"?"err":"fb ko"}" role="status">${r.msgType==="err"?r.msg:`<div class="v">${r.msg}</div>`}</div>`;
+ }
+ const acts=r.done?"":`<div class="acts">
+  <button class="btn" type="button" data-act="check">Vérifier</button>
+  <button class="btn ghost" type="button" data-act="hint" ${r.hints>=3?"disabled":""}>${r.hints>=3?"Plus d'indice":"Indice "+(r.hints+1)+" sur 3"}</button>
+  ${r.tries>0?`<button class="btn ghost" type="button" data-act="showfix">Voir la correction</button>`:""}</div>`;
+ const xpf=GAME&&fx.xp&&fx.xp.e===ei&&fx.xp.s===si?`<span class="xpf" aria-hidden="true">+${fx.xp.n} XP</span>`:"";
+ return `<section class="stepcard${isCur&&!r.done?" cur":""}" data-e="${ei}" data-s="${si}" id="sc${si}">${xpf}
+  ${n>1?`<span class="sl">Question ${si+1} sur ${n}</span>`:""}
+  <p class="stem">${s.q}</p>${inputHtml(x,ei,si,s,r)}${hintsHtml}${fb}${acts}</section>`;
+}
+function curStep(ei){const x=EX[ei];for(let i=0;i<x.steps.length;i++){if(!R(ei,i).done)return i;}return x.steps.length;}
+function renderEx(keep){
+ const ei=st.e,x=EX[ei],p=PARTS[x.p-1],cs=curStep(ei),all=cs>=x.steps.length;
+ let steps="";for(let i=0;i<=Math.min(cs,x.steps.length-1);i++)steps+=stepHtml(x,ei,i,i===cs);
+ const last=ei===EX.length-1,doc=docOf(x);
+ show(`${hud()}${progress()}
+  <span class="kicker">${p.title}</span>
+  <div><span class="lvl">${LV[x.lvl]}</span></div>
+  <h2>Ex. ${ei+1} · ${x.title}</h2>
+  ${GAME&&p.boss?bossHtml(ei):""}
+  ${doc?`<div class="data"><div class="t">${p.boss?"Énigme":"Données"}</div><div>${doc}</div></div>`:""}
+  ${steps}
+  ${all?`<div class="row"><button class="btn" type="button" data-act="nextex">${last?"Voir mon bilan":(GAME&&EX[ei+1].p!==x.p?UNIT+" terminé →":"Exercice suivant →")}</button></div>`:""}`,keep);
+ fx={};
+}
+
+/* ---------- interactions ---------- */
+function refocus(sel,si){const c=document.getElementById("sc"+si);if(!c)return;const el=c.querySelector(sel);if(el)el.focus({preventScroll:true});}
+app.addEventListener("input",ev=>{
+ const t=ev.target;if(!t.dataset||!t.dataset.f)return;
+ const card=t.closest(".stepcard");if(!card)return;
+ const ei=+card.dataset.e,si=+card.dataset.s,r=R(ei,si);r.val=r.val||{};r.val[t.dataset.f]=t.value;
+ if(r.msgType==="err"){r.msg="";r.msgType="";const e=card.querySelector(".err");if(e)e.remove();}
+ if(EX[ei].steps[si].kind==="cfg"){const P=parseCfg(t.value),b=card.querySelector("[data-prev]");if(b)b.innerHTML=P.ok?tokHtml(P.toks):"…";}
+ save();
+});
+app.addEventListener("keydown",ev=>{
+ if(ev.key!=="Enter")return;const t=ev.target;if(!t.dataset||!t.dataset.f)return;
+ const card=t.closest(".stepcard");if(!card)return;const b=card.querySelector('[data-act="check"]');if(b){ev.preventDefault();b.click();}
+});
+app.addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-act]");if(!b)return;
+ const act=b.dataset.act;
+ if(act==="nextex")return nextEx();
+ const card=b.closest(".stepcard");if(!card)return;
+ const ei=+card.dataset.e,si=+card.dataset.s,s=EX[ei].steps[si],r=R(ei,si);
+ r.val=r.val||{};
+ if(act==="pick"){r.val.c=+b.dataset.k;r.msg="";save();renderEx(true);refocus(`[data-act="pick"][data-k="${b.dataset.k}"]`,si);return;}
+ if(act==="cls"){r.val.p=r.val.p||[];r.val.p[+b.dataset.j]=+b.dataset.k;r.msg="";save();renderEx(true);refocus(`[data-act="cls"][data-j="${b.dataset.j}"][data-k="${b.dataset.k}"]`,si);return;}
+ if(act==="seat"){const i=+b.dataset.i,k=+b.dataset.k,cnt=(r.val.cnt||[0,0,0,0,0]).slice(),old=cnt[i];cnt[i]=old>k?k:k+1;r.val.cnt=cnt;r.msg="";
+  fx.seat=cnt[i]>old?{e:ei,s:si,i,from:old,to:k}:null;if(cnt[i]>old)snd("pop");save();renderEx(true);refocus(`[data-act="seat"][data-i="${i}"][data-k="${k}"]`,si);return;}
+ if(act==="bclear"){r.val.cnt=[0,0,0,0,0];r.msg="";save();renderEx(true);return;}
+ if(act==="cell"){r.val.cell=b.dataset.cell;r.msg="";save();renderEx(true);refocus(`[data-cell="${b.dataset.cell}"]`,si);return;}
+ if(act==="hint"){if(r.hints<3)r.hints++;save();renderEx(true);return;}
+ if(act==="showfix"){r.done=true;r.shown=true;if(GAME)st.combo=0;afterDone(ei);save();renderEx(true);scrollToStep(si+1);return;}
+ if(act==="check"){check(ei,si,s,r);save();renderEx(true);if(r.done)scrollToStep(si+1);else scrollToStep(si);return;}
+});
+function scrollToStep(si){const c=document.getElementById("sc"+si)||app.querySelector("[data-act=nextex]");if(c)c.scrollIntoView({block:"nearest"});}
+function gain(p,n){st.xp+=n;st.xpp[p]=(st.xpp[p]||0)+n;}
+function afterDone(ei){const x=EX[ei];if(!GAME||!PARTS[x.p-1].boss)return;if(curStep(ei)<x.steps.length)return;
+ fx.hit=ei;const left=EX.filter((e,i)=>e.p===x.p&&!R(i,0).done).length;if(left===0){fx.win=true;setTimeout(()=>snd("win"),350);}else snd("hit");}
+
+function check(ei,si,s,r){
+ const v=r.val||{};let ok=false,pts=0,ans="";r.msgType="";r.why="";
+ if(s.kind==="choice"){
+  if(v.c===undefined||v.c===null){r.msg="Choisis d'abord une réponse.";r.msgType="err";return;}
+  ok=v.c===s.a;pts=ok?1:0;ans=LET[v.c]+" ("+uni(s.opts[v.c])+")";r.last={c:v.c,ok};
+ }else if(s.kind==="classify"){
+  const pk=v.p||[];
+  if(s.items.some((it,j)=>pk[j]===undefined||pk[j]===null)){r.msg="Choisis une réponse pour chaque ligne.";r.msgType="err";return;}
+  const res=s.items.map((it,j)=>pk[j]===it.a);pts=res.filter(Boolean).length;ok=pts===s.items.length;
+  ans=s.items.map((it,j)=>res[j]?null:uni(it.t)+" → "+uni(s.opts[pk[j]])).filter(Boolean).join(" ; ");
+  r.last={items:res};
+  if(r.first===null)r.firstExp=s.items.map((it,j)=>res[j]?null:uni(it.t)+" → "+uni(s.opts[it.a])).filter(Boolean).join(" ; ");
+ }else if(s.kind==="int"||s.kind==="num"){
+  const x=parseNum(v.v);
+  if(isNaN(x)){r.msg="Écris un nombre (avec une virgule si besoin, par exemple 2,5).";r.msgType="err";return;}
+  ok=s.kind==="int"?x===s.a:Math.abs(x-s.a)<=Math.max(1e-9,Math.abs(s.a)*(s.tol||0.02));pts=ok?1:0;ans=fmt(x)+(s.unit?" "+uni(s.unit):"");
+ }else if(s.kind==="build"){
+  const cnt=v.cnt||[0,0,0,0,0],exp=fill(s.z),tot=cnt.reduce((a,b)=>a+b,0);
+  if(!tot){r.msg="Place d'abord des électrons dans l'immeuble.";r.msgType="err";return;}
+  ok=cnt.every((c,i)=>c===exp[i]);pts=ok?1:0;ans=cfgTxt(cnt);
+  if(!ok)r.why=tot!==s.z?`Tu as placé ${tot} électron${tot>1?"s":""} : il en faut ${s.z}.`:"Le total est bon, mais l'ordre n'est pas respecté : on ne passe à l'appartement suivant que quand celui du dessous est plein (1s → 2s → 2p → 3s → 3p).";
+ }else if(s.kind==="cell"){
+  if(!v.cell){r.msg="Touche d'abord une case du tableau.";r.msgType="err";return;}
+  const [p,ci]=v.cell.split("-").map(Number),z=zAt(p,ci),E0=ELS[s.z];
+  ok=p===E0.p&&COLS[ci]===E0.c;pts=ok?1:0;ans=s.all?(z?ELS[z].n+" "+ELS[z].s:"case vide"):"période "+p+", colonne "+COLS[ci];r.last={cell:v.cell,ok};
+  if(!ok){if(s.all)r.why=(z?`Ce n'est pas ${ELS[z].n === "hélium"||ELS[z].n[0].match(/[aeéioh]/i)?"l'":"le "}${ELS[z].n}. `:"")+"Relis l'énigme, ou prends un indice.";
+   else if(s.miss)r.why=s.miss;
+   else r.why=p===E0.p?"Bonne ligne (période), mais pas la bonne colonne : compte les électrons de valence.":(COLS[ci]===E0.c?"Bonne colonne, mais pas la bonne ligne : la période, c'est le numéro n de la dernière couche.":"Ni la bonne ligne, ni la bonne colonne. Ligne = n de la dernière couche ; case = nombre d'électrons de valence.");
+   if(!z&&!s.all)r.why+=" Cette case n'existe pas : la période 1 ne contient que H et He.";}
+ }else if(s.kind==="cfg"){
+  const P=parseCfg(v.v);
+  if(!P.ok){r.msg="Écris la configuration comme ceci : 1s2 2s2 2p6 (sans autre caractère).";r.msgType="err";return;}
+  const ex=expToks(s.z);ok=P.toks.length===ex.length&&P.toks.every((t,i)=>t[0]===ex[i][0]&&t[1]===ex[i][1]&&t[2]===ex[i][2]);pts=ok?1:0;ans=tokTxt(P.toks);
+  if(!ok){const over=P.toks.some(([n,l,e])=>(l==="s"&&e>2)||(l==="p"&&e>6)),tot=P.toks.reduce((a,t)=>a+t[2],0);
+   r.why=over?"Une sous-couche déborde : s contient 2 électrons au maximum, p en contient 6.":(tot!==s.z?`Le total fait ${tot} électron${tot>1?"s":""} : il en faut ${s.z}.`:"L'ordre n'est pas respecté : 1s → 2s → 2p → 3s → 3p, et on ne commence une sous-couche que quand la précédente est pleine.");}
+ }
+ r.tries++;
+ const part=EX[ei].p;
+ if(r.first===null){r.first=ok;r.pts=pts;r.firstAns=ans;r.hintsBefore=r.hints;
+  if(GAME){const n=10*(s.kind==="classify"?pts:(ok?1:0));if(n){gain(part,n);fx.xp={e:ei,s:si,n};}if(ok){st.combo++;st.best=Math.max(st.best,st.combo);}else st.combo=0;}}
+ else if(ok&&GAME){gain(part,5);fx.xp={e:ei,s:si,n:5};}
+ if(ok){r.done=true;r.msg="";snd("ok");if(s.kind==="cell")fx.land=ei;afterDone(ei);}
+ else{r.msg="✗ "+(r.why||(s.kind==="classify"?"Pas encore tout juste. Change les lignes marquées « à changer », ou prends un indice.":"Pas encore. Relis la question, prends un indice ou réessaie."));
+  snd("ko");if(GAME&&PARTS[part-1].boss)fx.miss=ei;}
+}
+let nextEx=function(){
+ if(review!==null&&reviewRestore){reviewRestore();return;}
+ const prevP=EX[st.e].p;
+ if(st.e>=EX.length-1){st.done=true;st.t1=st.t1||Date.now();save();route();return;}
+ st.e++;const changed=EX[st.e].p!==prevP;st.intro=changed;if(GAME&&changed){st.recap=prevP;snd("lvl");}
+ save();route();
+};
+
+/* ---------- bilan ---------- */
+function stats(){return PARTS.map(p=>{let got=0,tot=0;EX.forEach((x,ei)=>{if(x.p!==p.n)return;x.steps.forEach((s,si)=>{tot+=ptsOf(s);const r=st.R[key(ei,si)];if(r&&r.pts)got+=r.pts;});});return {p,got,tot};});}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const level=(a,b)=>{const q=pct(a,b);return q>=80?"Acquis":(q>=50?"Fragile":"À revoir");};
+function fmtDate(t){const d=new Date(t);const z=n=>String(n).padStart(2,"0");return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} à ${z(d.getHours())}h${z(d.getMinutes())}`;}
+function misses(){const out=[];EX.forEach((x,ei)=>x.steps.forEach((s,si)=>{const r=st.R[key(ei,si)];if(!r||r.first!==true)out.push({ei,si,x,s,r});}));return out;}
+function advice(S){const w=S.slice().sort((a,b)=>pct(a.got,a.tot)-pct(b.got,b.tot))[0];
+ if(pct(w.got,w.tot)>=80)return CONF.allGood;return (UNIT==="Partie"?"Priorité à la ":"Priorité au ")+w.p.title.replace(UNIT,UNIT.toLowerCase())+". "+w.p.advice;}
+function bossBeaten(){const b=PARTS.find(p=>p.boss);if(!b)return null;return EX.every((x,i)=>x.p!==b.n||R(i,0).done);}
+function bilanText(){
+ const S=stats(),got=S.reduce((a,b)=>a+b.got,0),tot=S.reduce((a,b)=>a+b.tot,0);
+ const dur=st.t0&&st.t1?Math.max(1,Math.round((st.t1-st.t0)/60000)):null;
+ const hints=Object.values(st.R).reduce((a,r)=>a+(r.hints||0),0);
+ const T=[CONF.head,CONF.sub,"Élève : (écris ton prénom)","Fait le "+fmtDate(st.t1||Date.now())+(dur?" · durée : "+dur+" min":""),"",
+  "SCORE AU PREMIER ESSAI : "+got+"/"+tot+" ("+pct(got,tot)+" %)"];
+ S.forEach(s=>T.push(s.p.title+" : "+s.got+"/"+s.tot+" ("+pct(s.got,s.tot)+" %, "+level(s.got,s.tot)+(GAME?", "+"★".repeat(stars(s.got,s.tot))+"☆".repeat(3-stars(s.got,s.tot)):"")+")"));
+ if(GAME){T.push("XP : "+st.xp+" · meilleur combo : ×"+st.best);const b=bossBeaten();if(b!==null)T.push("Boss : "+(b?"vaincu ✓":"pas encore vaincu"));}
+ T.push("Indices utilisés : "+hints,"","PAR EXERCICE");
+ EX.forEach((x,ei)=>{let g=0,t=0,h=0;x.steps.forEach((s,si)=>{t+=ptsOf(s);const r=st.R[key(ei,si)];if(r){g+=r.pts||0;h+=r.hints||0;}});
+  T.push("Ex "+(ei+1)+" ["+({F:"Facile",M:"Moyen",D:"Défi"})[x.lvl]+"] "+uni(x.title)+" : "+g+"/"+t+(h?" · "+h+" indice"+(h>1?"s":""):""));});
+ const m=misses();
+ T.push("","ERREURS AU PREMIER ESSAI (1re réponse / attendu)");
+ if(!m.length)T.push("- Aucune !");
+ m.forEach(o=>{const lab="Ex "+(o.ei+1)+(o.x.steps.length>1?" q"+(o.si+1):"");
+  if(!o.r||o.r.first===null)T.push("- "+lab+" : pas de réponse (attendu "+expected(o.s)+")");
+  else T.push("- "+lab+" : "+o.r.firstAns+" / attendu "+(o.r.firstExp||expected(o.s))+(o.r.hintsBefore?" ("+o.r.hintsBefore+" indice"+(o.r.hintsBefore>1?"s":"")+" avant)":""));});
+ const notions=[...new Set(m.map(o=>o.x.notion))];
+ T.push("","NOTIONS À REVOIR");if(!notions.length)T.push("- Aucune !");notions.forEach(n=>T.push("- "+n));
+ T.push("","CONSEIL",uni(advice(S)));
+ return T.join("\n");
+}
+let dl=null;
+function renderEnd(){
+ const S=stats(),got=S.reduce((a,b)=>a+b.got,0),tot=S.reduce((a,b)=>a+b.tot,0);
+ const txt=bilanText(),m=misses(),notions=[...new Set(m.map(o=>o.x.notion))];
+ const wa="https://wa.me/?text="+encodeURIComponent(txt);
+ const gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(MAIL)+"&su="+encodeURIComponent(CONF.subj)+"&body="+encodeURIComponent(txt);
+ const bar=(a,b)=>{const k=Math.round(pct(a,b)/20);return "●".repeat(k)+"○".repeat(5-k);};
+ const bb=bossBeaten();
+ show(`<span class="kicker">Bilan</span><h1>${CONF.end}</h1>
+ <div class="card"><div class="total"><b>${got}/${tot}</b><span>au premier essai (${pct(got,tot)} %)</span></div>
+  ${GAME?`<p style="margin-top:.4rem">⚡ <b>${st.xp} XP</b> · 🔥 meilleur combo <b>×${st.best}</b>${bb!==null?` · ${bb?"🏆 boss vaincu":"boss pas encore vaincu"}`:""}</p>`:""}</div>
+ <div class="parts">${S.map(s=>{const n=stars(s.got,s.tot);return `<div class="prt"><span class="n">${s.p.title}</span><span class="sc">${s.got}/${s.tot}</span>
+  <span class="st">${GAME?`<span aria-label="${n} étoile${n>1?"s":""} sur 3">${"★".repeat(n)}${"☆".repeat(3-n)}</span>`:`<span class="dots" aria-hidden="true">${bar(s.got,s.tot)}</span>`}<b>${level(s.got,s.tot)}</b> (${pct(s.got,s.tot)} %)</span></div>`;}).join("")}</div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Notions à revoir</span>
+  ${notions.length?`<ul class="list">${notions.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:"<p>Aucune : tout était juste du premier coup !</p>"}</div></div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Conseil</span><p>${advice(S)}</p></div></div>
+ <h2>Envoie ton bilan à Mr Moreira</h2>
+ <div class="row">
+  <button class="btn" id="dl" type="button" hidden>Télécharger mon bilan</button>
+  <button class="btn" id="cp" type="button">Copier mon bilan</button>
+  <a class="btn ghost" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par WhatsApp</a>
+  <a class="btn ghost" href="${gm}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par Gmail</a>
+ </div>
+ <p class="status" id="msg" role="status" aria-live="polite"></p>
+ <p>Adresse de Mr Moreira :<br><span class="mail">${MAIL}</span></p>
+ <p class="small">Tu peux aussi sélectionner le texte ci-dessous et le copier.</p>
+ <pre class="report" id="rep">${esc(txt)}</pre>
+ <details><summary>Refaire un exercice</summary><div class="inner">
+  <p class="small">Ton score de premier essai ne change pas. Choisis l'exercice à revoir.</p>
+  <div class="row">${EX.map((x,i)=>`<button class="btn ghost" type="button" data-go="${i}" style="flex:1 1 100%">Ex. ${i+1} · ${x.title}</button>`).join("")}</div>
+ </div></details>
+ <details><summary>Tout recommencer</summary><div class="inner"><p>Attention : tes réponses seront effacées. Envoie ton bilan avant.</p>
+  <div class="row"><button class="btn ghost" id="rs" type="button">Oui, tout effacer et recommencer</button></div></div></details>`);
+ const msg=document.getElementById("msg");
+ document.getElementById("cp").onclick=()=>{
+  const fallback=()=>{const rg=document.createRange();rg.selectNodeContents(document.getElementById("rep"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rg);msg.textContent="Le texte est sélectionné : appuie sur « Copier ».";};
+  try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent="✓ Bilan copié. Colle-le dans un message.";},fallback);}catch(e){fallback();}
+ };
+ const db=document.getElementById("dl");if(dl)db.hidden=false;
+ db.onclick=async()=>{if(!dl)return;try{await dl.save({filename:CONF.file,data:txt});msg.textContent="✓ Bilan téléchargé.";}
+  catch(e){const c=e&&e.code;msg.textContent=c==="declined"?"Téléchargement annulé.":(c==="rate_limited"?"Patiente un instant puis réessaie.":"Le téléchargement ne marche pas ici : utilise « Copier » ou WhatsApp.");}};
+ app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{review=+b.dataset.go;renderReview();});
+ document.getElementById("rs").onclick=()=>{st=fresh();save();route();};
+}
+function renderReview(){
+ const ei=review;const tmp=fresh();tmp.started=true;tmp.e=ei;tmp.intro=false;tmp.xp=st.xp;tmp.best=st.best;
+ const backup=st;st=tmp;renderEx(false);
+ const back=document.createElement("div");back.className="row";
+ back.innerHTML=`<button class="btn ghost" type="button" id="backb">← Retour au bilan</button>`;app.appendChild(back);
+ const restore=()=>{st=backup;review=null;reviewRestore=null;save();route();};
+ document.getElementById("backb").onclick=restore;reviewRestore=restore;
+}
+function route(){
+ if(review!==null)return;
+ if(!st.started)return renderStart();
+ if(st.done)return renderEnd();
+ if(st.recap!==null&&st.recap!==undefined)return renderRecap();
+ if(st.intro)return renderIntro();
+ return renderEx(false);
+}
+load();applyUI();route();
+try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{dl=d;const b=document.getElementById("dl");if(b&&dl)b.hidden=false;}).catch(()=>{});}}catch(e){}
+})();
+
+</script>
+<footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>

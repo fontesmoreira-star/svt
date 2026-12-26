@@ -1457,6 +1457,36 @@
          "desc": "L'ascenseur, le pas chassé, le marathon, la lumière du Soleil et un vecteur vitesse à l'échelle."
         }
        ]
+      },
+      {
+       "id": "ch4-tableau-periodique",
+       "titre": "Chapitre 4 · Configuration électronique et tableau périodique",
+       "activites": [
+        {
+         "fichier": "seance-5-memo-anime.html",
+         "tag": "Séance 5 · Mémo animé",
+         "titre": "L'immeuble des électrons et le tableau qui se construit",
+         "desc": "Remplir 1s → 3p, les deux pièges (2p⁸, 3s sauté), placer un élément, les familles (sodium dans l'eau, enseigne au néon), la mission inverse."
+        },
+        {
+         "fichier": "seance-5-electron-rush.html",
+         "tag": "Séance 5 · Jeu de révision",
+         "titre": "Électron Rush",
+         "desc": "4 niveaux avec XP et combos : construire des configurations, placer les éléments, électrons de valence et familles, puis un boss final en 6 énigmes."
+        },
+        {
+         "fichier": "seance-5-qcm.html",
+         "tag": "Séance 5 · QCM",
+         "titre": "QCM de fin de séance 5",
+         "desc": "10 questions en 3 parties : configurations, position dans le tableau, valence et familles."
+        },
+        {
+         "fichier": "seance-5-devoir.html",
+         "tag": "Devoir maison",
+         "titre": "Devoir de la séance 5",
+         "desc": "Écrire soi-même les configurations au clavier, corriger une erreur, le chemin inverse et les gaz nobles."
+        }
+       ]
       }
      ]
     }

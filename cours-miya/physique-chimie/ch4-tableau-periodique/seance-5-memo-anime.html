@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 5 PC Mémo animé</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123d2a'/%3E%3Cpath d='M20 12c0 14 24 26 24 40M44 12c0 14-24 26-24 40' stroke='%236fcf97' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 22h18M23 42h18M27 32h10' stroke='%23eaf5ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout : une colonne de lecture large, une question par écran, outils d'accessibilité en tête. Identité PC = bleu foncé. */
+:root{
+  --fs:24px;
+  --paper:#f6f8fc; --surface:#ffffff; --ink:#0f1d33; --muted:#3c4a63;
+  --pc:#163a7a; --pc-band:#163a7a; --pc-tint:#e4ecf9;
+  --line:#8796b2; --ok:#17602f; --ok-bg:#e1f2e6; --ko:#9e2418; --ko-bg:#fbe4df;
+  --focus:#c05a00; --data-bg:#eef3fb;
+  --font:Verdana,"Atkinson Hyperlegible",Arial,sans-serif;
+  --bw:2px;
+}
+:root[data-contrast="high"]{
+  --paper:#ffffff; --surface:#ffffff; --ink:#000000; --muted:#000000;
+  --pc:#002a80; --pc-band:#002a80; --pc-tint:#ffffff; --line:#000000;
+  --ok:#004d1a; --ok-bg:#ffffff; --ko:#8a0000; --ko-bg:#ffffff; --data-bg:#ffffff; --bw:3px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+    --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+    --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1320; --surface:#162034; --ink:#eef2f9; --muted:#c4cee0;
+  --pc:#a9c6ff; --pc-band:#3f6fd0; --pc-tint:#1b2a46; --line:#6a7c9c;
+  --ok:#8fe0a7; --ok-bg:#12301f; --ko:#ffa597; --ko-bg:#3b1815; --focus:#ffb066; --data-bg:#1a2742;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"])[data-contrast="high"]{
+    --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+    --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+    --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+  }
+}
+:root[data-theme="dark"][data-contrast="high"]{
+  --paper:#000000; --surface:#000000; --ink:#ffffff; --muted:#ffffff;
+  --pc:#c4d8ff; --pc-band:#c4d8ff; --pc-tint:#000000; --line:#ffffff;
+  --ok:#9dffb8; --ok-bg:#000000; --ko:#ffb3a8; --ko-bg:#000000; --data-bg:#000000; --bw:3px;
+}
+
+html{font-size:var(--fs)}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.5;margin:0;overflow-wrap:break-word}
+*,*::before,*::after{box-sizing:border-box}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.band{height:12px;background:var(--pc-band)}
+header.top{background:var(--pc-tint);border-bottom:var(--bw) solid var(--pc)}
+header.top .wrap{padding-block:.6rem .7rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
+.subject{min-width:0}
+.subject b{display:block;color:var(--pc);font-size:1.15rem;letter-spacing:.06em;line-height:1.2}
+.subject span{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.tool{min-height:48px;min-width:48px;padding:.2rem .6rem;font:inherit;font-size:.75rem;font-weight:bold;color:var(--pc);background:var(--surface);border:var(--bw) solid var(--pc);border-radius:10px;cursor:pointer}
+.tool[aria-pressed="true"]{outline:3px solid var(--pc);outline-offset:1px}
+
+main .wrap{padding-block:1.2rem 3rem;display:flex;flex-direction:column;gap:1rem}
+h1,h2{line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:1.4rem}
+h2{font-size:1.2rem}
+p{margin:0}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+
+.card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:1rem}
+.kicker{font-size:.8rem;font-weight:bold;color:var(--pc);letter-spacing:.05em;text-transform:uppercase}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:.3rem}
+
+.btn{min-height:56px;font:inherit;font-weight:bold;padding:.4rem 1.1rem;border-radius:12px;cursor:pointer;border:4px solid var(--pc);background:var(--pc-tint);color:var(--ink);text-align:center}
+.btn.ghost{background:var(--surface);color:var(--pc);border-width:var(--bw)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.7rem}
+.row .btn{flex:1 1 12rem}
+
+.progress{display:flex;flex-direction:column;gap:.35rem}
+.progress .lab{font-size:.8rem;font-weight:bold;color:var(--muted)}
+.bar{height:14px;border:2px solid var(--pc);border-radius:8px;overflow:hidden;background:var(--surface)}
+.bar i{display:block;height:100%;background:var(--pc-band)}
+
+.stem{font-size:1.05rem}
+.data{background:var(--data-bg);border:var(--bw) dashed var(--pc);border-radius:12px;padding:.7rem .9rem}
+.data .t{font-weight:bold;color:var(--pc);font-size:.85rem}
+.opts{display:flex;flex-direction:column;gap:.6rem;margin:0;padding:0;list-style:none}
+.opt{width:100%;min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem .7rem;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:var(--bw) solid var(--line);border-radius:12px;padding:.5rem .8rem;cursor:pointer}
+.opt .L{grid-row:1 / span 2;width:2em;height:2em;display:grid;place-items:center;border:var(--bw) solid var(--pc);border-radius:8px;font-weight:bold;color:var(--pc)}
+.opt .txt{min-width:0;overflow-wrap:normal}
+.opt .mark{grid-column:2;font-size:.85rem;font-weight:bold}
+.opt[aria-pressed="true"]{border-width:4px;border-color:var(--pc);background:var(--pc-tint)}
+.opt[aria-pressed="true"] .L{border-width:4px;text-decoration:underline}
+.opt.good{border:4px solid var(--ok);background:var(--ok-bg)}
+.opt.bad{border:4px solid var(--ko);background:var(--ko-bg)}
+.opt.good .mark{color:var(--ok)} .opt.bad .mark{color:var(--ko)}
+.opt:disabled{cursor:default;opacity:1}
+.idk{align-self:flex-start;min-height:48px;font:inherit;font-size:.85rem;padding:.3rem .8rem;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}
+
+.fb{border-radius:12px;padding:.8rem 1rem;border:var(--bw) solid}
+.fb.ok{border-color:var(--ok);background:var(--ok-bg)}
+.fb.ko{border-color:var(--ko);background:var(--ko-bg)}
+.fb .v{font-weight:bold;font-size:1.1rem}
+.fb.ok .v{color:var(--ok)} .fb.ko .v{color:var(--ko)}
+.fb .why{margin-top:.4rem}
+.step{display:block;margin-top:.25rem}
+sub,sup{font-size:.68em;line-height:0}
+.vec{display:inline-block;position:relative;padding-top:.35em;line-height:1}
+.vec::before{content:"";position:absolute;left:0;right:.15em;top:.05em;border-top:2px solid currentColor}
+.vec::after{content:"";position:absolute;right:0;top:-.12em;border:.2em solid transparent;border-left:.32em solid currentColor;border-right:0}
+.nw{white-space:nowrap}
+
+.total{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.total b{font-size:2.2rem;color:var(--pc);font-variant-numeric:tabular-nums}
+.parts{display:grid;gap:.7rem}
+.prt{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:center;border:var(--bw) solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--surface)}
+.prt .n{min-width:0;font-weight:bold}
+.prt .sc{font-weight:bold;font-variant-numeric:tabular-nums;color:var(--pc)}
+.prt .st{grid-column:1 / -1;font-size:.85rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.dots{letter-spacing:.12em;font-size:.95rem}
+.report{white-space:pre-wrap;font-family:var(--font);font-size:.8rem;line-height:1.45;background:var(--data-bg);border:2px solid var(--line);border-radius:12px;padding:.8rem;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;margin:0}
+.mail{overflow-wrap:anywhere;word-break:break-all;font-weight:bold;user-select:all;-webkit-user-select:all}
+.status{min-height:1.5em;font-weight:bold}
+details{border:var(--bw) solid var(--line);border-radius:12px;background:var(--surface)}
+summary{min-height:56px;padding:.7rem 1rem;cursor:pointer;font-weight:bold;color:var(--pc)}
+details .inner{padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.9rem}
+.rev{border-top:2px solid var(--line);padding-top:.7rem}
+.rev .h{font-weight:bold}
+.small{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+
+/* Dessins SVG (chronophotographies, vecteurs) partagés par toutes les apps */
+:root{--dz:#a8326e;--hl:#b85400;--floor:#5b6b86;--trail:#1f5fbf;--cone:#ffd35a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}}
+:root[data-theme="dark"]{--dz:#ff8cc6;--hl:#ffb066;--floor:#9fb0cc;--trail:#8fb8ff;--cone:#ffe08a}
+.t-ink{fill:var(--ink)} .t-muted{fill:var(--muted)} .t-pc{fill:var(--pc)} .t-hl{fill:var(--hl)} .t-ok{fill:var(--ok)} .t-ko{fill:var(--ko)} .t-dz{fill:var(--dz)}
+.s-ink{stroke:var(--ink);fill:none} .s-line{stroke:var(--line);fill:none} .s-floor{stroke:var(--floor);fill:none}
+.dz{stroke:var(--dz);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dzh{fill:var(--dz)}
+.pt{fill:var(--trail)} .pt2{fill:var(--hl)}
+.vecl{stroke:var(--hl);stroke-width:5;stroke-linecap:round;fill:none}
+.vech{fill:var(--hl)}
+.path{stroke:var(--trail);stroke-width:3;fill:none;stroke-dasharray:7 6}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:.3rem auto 0;font-family:var(--font)}
+
+/* Mémo animé : une scène SVG par notion, pilotée étape par étape ; légende en HTML (suit A+/A−) */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+@media (min-width:700px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tab{min-height:52px;font:inherit;font-size:.72rem;font-weight:bold;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:.3rem .5rem;text-align:left}
+.tab[aria-current="true"]{border:4px solid var(--pc);background:var(--pc-tint)}
+.stage{background:var(--surface);border:var(--bw) solid var(--line);border-radius:16px;padding:.3rem;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;font-family:var(--font)}
+.cap{border-left:8px solid var(--pc);background:var(--data-bg);border-radius:0 12px 12px 0;padding:.7rem .9rem;min-height:5.5em;font-size:1.05rem}
+.stepinfo{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.8rem;font-weight:bold;color:var(--muted)}
+.pips{display:flex;gap:.3rem;flex-wrap:wrap}
+.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--pc);display:block}
+.pips i.on{background:var(--pc)}
+.ctrls{display:flex;flex-wrap:wrap;gap:.6rem}.ctrls .btn{min-width:0;overflow-wrap:anywhere}.ctrls #prev{flex:1 1 5rem}.ctrls #next,.ctrls #toq{flex:2 1 9rem}
+.ctrls .btn{min-height:60px}
+.replay{justify-self:start;min-height:48px;font:inherit;font-size:.8rem;font-weight:bold;padding:.2rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--pc);cursor:pointer}
+.qcard{border:4px solid var(--pc);border-radius:14px;padding:1rem;background:var(--surface);display:flex;flex-direction:column;gap:.8rem}
+/* SVG du mémo */
+.cart{fill:var(--pc-tint);stroke:var(--pc);stroke-width:3}
+.wheel{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.floorl{stroke:var(--floor);stroke-width:4}
+.tick{stroke:var(--floor);stroke-width:2}
+.spot{fill:var(--muted)}
+.cone{fill:var(--cone);opacity:.28}
+.head{fill:var(--muted)}
+.lane{stroke:var(--line);stroke-width:3}
+.runner{fill:var(--dz)}
+.mk{fill:var(--trail)}
+.badge{fill:var(--surface);stroke:var(--pc);stroke-width:2}
+.box{fill:var(--pc-tint);stroke:var(--pc);stroke-width:3}
+.arr{stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round}
+.arrh{fill:var(--ink)}
+.draw{transition:stroke-dashoffset 1.4s ease}
+.mv{transition:transform .9s cubic-bezier(.3,1.25,.5,1),opacity .55s ease}
+.instant .mv,.instant .draw{transition:none!important}
+@media (prefers-reduced-motion:reduce){.mv,.draw{transition:none!important}}
+.dz4{stroke:var(--dz);stroke-width:4;fill:none;stroke-linecap:round}
+.ringhl{fill:none;stroke:var(--hl);stroke-width:4}
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cone{opacity:.16}}
+:root[data-theme="dark"] .cone{opacity:.16}
+/* Séance 5 : immeuble des électrons, tableau, familles */
+:root{--elec:#1f8fff;--elec-d:#0b4fb3;--elec-glow:rgba(31,143,255,.55);--gold:#a86a00;--tilebg:#e4ecf9;--tilebd:#163a7a;--water:#bfe3ff;--pink:#ff7ac8;--neon:#ff5a36}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--elec:#5fd0ff;--elec-d:#1d8fd6;--elec-glow:rgba(95,208,255,.6);--gold:#ffcf4d;--tilebg:#1b2a46;--tilebd:#a9c6ff;--water:#1d4f7a;--pink:#d9479b}}
+:root[data-theme="dark"]{--elec:#5fd0ff;--elec-d:#1d8fd6;--elec-glow:rgba(95,208,255,.6);--gold:#ffcf4d;--tilebg:#1b2a46;--tilebd:#a9c6ff;--water:#1d4f7a;--pink:#d9479b}
+.bldg{fill:none;stroke:var(--ink);stroke-width:3}
+.fsep{stroke:var(--line);stroke-width:2;stroke-dasharray:8 6}
+.plat{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.seat0{fill:var(--surface);stroke:var(--line);stroke-width:2;stroke-dasharray:4 3}
+.elc{fill:var(--elec);stroke:var(--elec-d);stroke-width:2}
+.elr{fill:var(--ko);stroke:var(--ko);stroke-width:2}
+.stampr{fill:var(--surface);stroke:var(--ko);stroke-width:3}
+.qring{fill:none;stroke:var(--ko);stroke-width:3;stroke-dasharray:6 4}
+.zonehl{fill:var(--pc-tint);stroke:var(--hl);stroke-width:3}
+.cell0{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.tile rect{fill:var(--tilebg);stroke:var(--tilebd);stroke-width:2.5}
+.rowhl{fill:none;stroke:var(--hl);stroke-width:4}
+.scanbar{fill:var(--hl)}
+.flash{fill:none;stroke:var(--hl);stroke-width:6}
+.blks{fill:var(--hl);opacity:.18;stroke:var(--hl);stroke-width:3}
+.blkp{fill:var(--elec);opacity:.16;stroke:var(--elec-d);stroke-width:3}
+.colhl{fill:none;stroke:var(--hl);stroke-width:4}
+.rowbad{fill:none;stroke:var(--ko);stroke-width:4;stroke-dasharray:9 6}
+.colok{fill:none;stroke:var(--ok);stroke-width:4}
+.strike{stroke:var(--ko);stroke-width:5;stroke-linecap:round}
+.beaker{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.water{fill:var(--water)}
+.pinkw{fill:var(--pink)}
+.pellet{fill:#9aa3ad;stroke:var(--ink);stroke-width:2}
+.bub{fill:none;stroke:var(--elec-d);stroke-width:2}
+.burst{fill:#ffd34d;stroke:#e07b00;stroke-width:3}
+.atomc{fill:var(--tilebg);stroke:var(--tilebd);stroke-width:3}
+.vdot{fill:var(--elec-d)}
+.bond{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.sign{fill:#1c1230;stroke:#3a2a55;stroke-width:3}
+.neon{fill:none;stroke:var(--neon);stroke-width:3.5;stroke-linejoin:round}
+.xh{fill:none;stroke:var(--hl);stroke-width:4}
+.qtile rect{fill:var(--surface);stroke:var(--hl);stroke-width:3}
+
+</style>
+<script>
+/* Hébergement classique (GitHub Pages) : le bilan se télécharge comme un fichier .txt */
+(function(){
+  if(window.claude) return;
+  function save(o){
+    return new Promise(function(res,rej){
+      try{
+        var txt=(o&&o.data!=null)?String(o.data):"";
+        var blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download=(o&&o.filename)||"bilan.txt"; a.style.display="none";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url); a.remove();},15000);
+        res();
+      }catch(e){ rej({code:"failed"}); }
+    });
+  }
+  window.claude={use:function(name){
+    return name==="downloads" ? Promise.resolve({save:save}) : Promise.reject(new Error("indisponible"));
+  }};
+})();
+</script>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+<div class="subject"><b>PHYSIQUE-CHIMIE</b><span>2nde · Séance 5 · Mémo animé : configuration et tableau périodique</span></div>
+<div class="tools" role="group" aria-label="Affichage">
+<button class="tool" id="fsMinus" type="button" aria-label="Texte plus petit">A−</button>
+<button class="tool" id="fsPlus" type="button" aria-label="Texte plus grand">A+</button>
+<button class="tool" id="hc" type="button" aria-pressed="false">Contraste +</button>
+<button class="tool" id="theme" type="button">Thème : auto</button>
+</div></div></header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+/* Les 18 premiers éléments (Z ≤ 18) et outils de configuration électronique */
+const ELS=[null,
+ {s:"H",n:"hydrogène",p:1,c:1},{s:"He",n:"hélium",p:1,c:18},
+ {s:"Li",n:"lithium",p:2,c:1},{s:"Be",n:"béryllium",p:2,c:2},{s:"B",n:"bore",p:2,c:13},{s:"C",n:"carbone",p:2,c:14},
+ {s:"N",n:"azote",p:2,c:15},{s:"O",n:"oxygène",p:2,c:16},{s:"F",n:"fluor",p:2,c:17},{s:"Ne",n:"néon",p:2,c:18},
+ {s:"Na",n:"sodium",p:3,c:1},{s:"Mg",n:"magnésium",p:3,c:2},{s:"Al",n:"aluminium",p:3,c:13},{s:"Si",n:"silicium",p:3,c:14},
+ {s:"P",n:"phosphore",p:3,c:15},{s:"S",n:"soufre",p:3,c:16},{s:"Cl",n:"chlore",p:3,c:17},{s:"Ar",n:"argon",p:3,c:18}];
+const SUBS=["1s","2s","2p","3s","3p"],CAPS=[2,2,6,2,6],COLS=[1,2,13,14,15,16,17,18];
+const SUPD="⁰¹²³⁴⁵⁶⁷⁸⁹";
+const supTxt=n=>String(n).split("").map(d=>SUPD[+d]).join("");
+function fill(z){const a=[0,0,0,0,0];let r=z;for(let i=0;i<5&&r>0;i++){a[i]=Math.min(CAPS[i],r);r-=a[i];}return a;}
+const cfgTxt=cnt=>cnt.map((v,i)=>v?SUBS[i]+supTxt(v):"").filter(Boolean).join(" ");
+const cfgHtml=cnt=>cnt.map((v,i)=>v?SUBS[i]+"<sup>"+v+"</sup>":"").filter(Boolean).join(" ");
+const cfgOf=z=>cfgHtml(fill(z));
+function zAt(p,ci){for(let z=1;z<=18;z++)if(ELS[z].p===p&&ELS[z].c===COLS[ci])return z;return 0;}
+const colIdx=c=>COLS.indexOf(c);
+
+(function(){
+"use strict";
+const MAIL="fontes.moreira@gmail.com";
+const STORE="memo-s5-tableau-v1";
+const NS="http://www.w3.org/2000/svg";
+let RM=false;try{RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+let instant=false,pending=[];
+function clearPending(){const p=pending;pending=[];p.forEach(f=>{try{f();}catch(e){}});}
+function later(fn,ms){if(instant){fn();return;}const id=setTimeout(fn,ms);pending.push(()=>{clearTimeout(id);fn();});}
+function E(tag,a,p){const e=document.createElementNS(NS,tag);if(a)for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function TX(p,x,y,txt,o){o=o||{};const t=E("text",{x:x,y:y,"font-size":o.s||24,"text-anchor":o.a||"middle","font-weight":o.b?"bold":"normal",class:(o.c||"t-ink")+" mv"},p);t.textContent=txt;if(o.hide)t.style.opacity="0";return t;}
+function op(el,v,d){el.classList.add("mv");el.style.transitionDelay=instant?"0ms":(d||0)+"ms";el.style.opacity=String(v);}
+function anim(dur,fn,ez){if(instant){fn(1);return;}const t0=performance.now();let id,done=false;const f=t=>{const q=Math.min(1,(t-t0)/dur);fn(ez?ez(q):q);if(q<1)id=requestAnimationFrame(f);else done=true;};id=requestAnimationFrame(f);pending.push(()=>{cancelAnimationFrame(id);if(!done){done=true;fn(1);}});}
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const fr=(x,d)=>x.toFixed(d).replace(".",",");
+const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const SUBN="₀₁₂₃₄₅₆₇₈₉";
+function tr(el,x,y){el.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+")");}
+function arrow(p,cl){const g=E("g",{},p);g._l=E("line",{class:cl==="arr"?"arr":"vecl"},g);g._h=E("polygon",{class:cl==="arr"?"arrh":"vech"},g);g.style.visibility="hidden";return g;}
+function setArrow(g,x1,y1,x2,y2,hs){hs=hs||16;const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<hs*1.1){g.style.visibility="hidden";return;}g.style.visibility="visible";
+ const ux=dx/L,uy=dy/L,bx=x2-ux*hs,by=y2-uy*hs,w=hs*.55,f=v=>v.toFixed(1);
+ g._l.setAttribute("x1",f(x1));g._l.setAttribute("y1",f(y1));g._l.setAttribute("x2",f(bx+ux*2));g._l.setAttribute("y2",f(by+uy*2));
+ g._h.setAttribute("points",[x2,y2,bx+uy*w,by-ux*w,bx-uy*w,by+ux*w].map(f).join(" "));}
+function grow(g,x1,y1,x2,y2,dur,delay){later(()=>anim(dur,p=>setArrow(g,x1,y1,x1+(x2-x1)*p,y1+(y2-y1)*p),ease),delay||0);}
+function dancer(p){const g=E("g",{},p);
+ E("ellipse",{cx:0,cy:-34,rx:19,ry:6,class:"dzh",opacity:".55"},g);
+ E("line",{x1:0,y1:-34,x2:0,y2:-64,class:"dz"},g);E("circle",{cx:0,cy:-77,r:11,class:"dzh"},g);
+ E("line",{x1:0,y1:-58,x2:-22,y2:-84,class:"dz"},g);E("line",{x1:0,y1:-58,x2:22,y2:-84,class:"dz"},g);
+ g.lL=E("line",{x1:0,y1:-34,x2:-9,y2:0,class:"dz"},g);g.lR=E("line",{x1:0,y1:-34,x2:9,y2:0,class:"dz"},g);
+ g.hip=E("circle",{cx:0,cy:-32,r:7,class:"pt2"},g);g.hip.style.opacity="0";return g;}
+function legs(g,ph){const a=Math.sin(ph)*16;g.lL.setAttribute("x2",(-9+a).toFixed(1));g.lR.setAttribute("x2",(9-a).toFixed(1));}
+
+/* ================= SCÈNES ================= */
+const SC=[];
+/* ---------- outils propres à la séance 5 ---------- */
+const bounce=p=>{const n=7.5625,d=2.75;if(p<1/d)return n*p*p;if(p<2/d){p-=1.5/d;return n*p*p+.75;}if(p<2.5/d){p-=2.25/d;return n*p*p+.9375;}p-=2.625/d;return n*p*p+.984375;};
+function defs(svg,id){const d=E("defs",{},svg);const f=E("filter",{id:id,x:"-60%",y:"-60%",width:"220%",height:"220%"},d);
+ E("feGaussianBlur",{stdDeviation:"3",result:"b"},f);const m=E("feMerge",{},f);E("feMergeNode",{in:"b"},m);E("feMergeNode",{in:"SourceGraphic"},m);return d;}
+function tile(p,x,y,w,sym,cls){const g=E("g",{class:cls||"tile"},p);tr(g,x,y);const inner=E("g",{},g);E("rect",{x:0,y:0,width:w,height:w,rx:7},inner);
+ g.t=TX(inner,w/2,w/2+8,sym,{s:w>=44?22:19,b:1});g.inner=inner;g.w=w;return g;}
+function flipTo(t,txt,dur){if(instant){t.t.textContent=txt;t.inner.removeAttribute("transform");return;}let swapped=false;
+ anim(dur||500,p=>{const s=Math.max(.02,Math.abs(1-2*p));t.inner.setAttribute("transform",`translate(${(t.w/2*(1-s)).toFixed(1)} 0) scale(${s.toFixed(3)} 1)`);if(p>=.5&&!swapped){swapped=true;t.t.textContent=txt;}if(p>=1)t.inner.removeAttribute("transform");});}
+
+/* ---------- Notion 1 : l'immeuble des électrons ---------- */
+SC.push({title:"Notion 1 · L'immeuble des électrons",vb:"0 0 420 392",
+ caps:["Voici l'<b>immeuble des électrons</b>. Chaque <b>étage</b> est une couche (n = 1, 2, 3). Chaque <b>appartement</b> est une sous-couche : un appartement <b>s</b> a 2 places, un appartement <b>p</b> en a 6. Le soufre a 16 électrons à loger.",
+  "Règle n° 1 : on remplit <b>du bas vers le haut</b>. D'abord 1s, puis 2s. Quand un appartement est plein, il reçoit le tampon <b>PLEIN</b>.",
+  "Ensuite 2p : <b>6 places, pas une de plus</b>. On en est à 10 électrons.",
+  "Étage 3 : 3s d'abord (2 électrons), puis 3p reçoit les 4 derniers. Configuration du soufre : <b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup></b>.",
+  "Piège n° 1, avec le magnésium (Z = 12) : écrire <b>2p<sup>8</sup></b>. Impossible : 2p n'a que 6 places ! Les 2 électrons en trop montent en 3s : <b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup></b>.",
+  "Piège n° 2, avec le chlore (Z = 17) : <b>sauter 3s</b> et écrire 3p<sup>7</sup>. Interdit ! 3s se remplit <b>avant</b> 3p : <b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup></b>.",
+  "Deux vérifications à chaque fois : la somme des exposants vaut Z, et aucun appartement ne déborde ni n'est sauté. Le dernier étage occupé est la <b>couche de valence</b> : pour le soufre, 3s<sup>2</sup> 3p<sup>4</sup>, soit <b>6 électrons de valence</b>."],
+ q:{stem:"Configuration électronique de l'aluminium (Z = 13)&nbsp;:",opts:["1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3p<sup>3</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>9</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>1</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>3</sup>"],a:2,
+  why:"2 + 2 + 6 + 2 + 1 = 13, sans débordement ni appartement sauté : <b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>1</sup></b>. 3p<sup>3</sup> saute 3s ; 2p<sup>9</sup> et 3s<sup>3</sup> débordent."},
+ build(svg){const g={};this.g=g;defs(svg,"gl1");
+  const S=[{y:346,xs:[130,160]},{y:262,xs:[130,160]},{y:244,xs:[222,252,282,312,342,372]},{y:160,xs:[130,160]},{y:142,xs:[222,252,282,312,342,372]}];g.S=S;
+  g.hl3=E("rect",{x:67,y:107,width:334,height:88,rx:10,class:"zonehl"},svg);g.hl3.style.opacity="0";
+  E("rect",{x:64,y:104,width:340,height:272,rx:12,class:"bldg"},svg);
+  [300,198].forEach(y=>E("line",{x1:64,y1:y,x2:404,y2:y,class:"fsep"},svg));
+  [["n = 1",352],["n = 2",258],["n = 3",156]].forEach(([t,y])=>TX(svg,2,y,t,{s:18,b:1,a:"start",c:"t-muted"}));
+  SUBS.forEach((l,i)=>{const s=S[i],x0=s.xs[0],x1=s.xs[s.xs.length-1];
+   E("line",{x1:x0-16,y1:s.y+17,x2:x1+16,y2:s.y+17,class:"plat"},svg);TX(svg,x0-20,s.y+7,l,{s:20,b:1,a:"end",c:"t-pc"});
+   s.xs.forEach(x=>E("circle",{cx:x,cy:s.y,r:12,class:"seat0"},svg));});
+  g.ok=S.map((s,i)=>i===2||i===4?TX(svg,388,s.y-20,"✓",{s:20,b:1,c:"t-ok",hide:1}):TX(svg,182,s.y+7,"✓",{s:20,b:1,c:"t-ok",hide:1}));
+  g.q=E("g",{},svg);g.q.style.opacity="0";E("rect",{x:110,y:142,width:70,height:36,rx:18,class:"qring"},g.q);TX(g.q,145,168,"?",{s:22,b:1,c:"t-ko"});
+  g.el=[];for(let i=0;i<18;i++){const c=E("circle",{cx:0,cy:-30,r:10,class:"elc",filter:"url(#gl1)"},svg);c.style.opacity="0";g.el.push(c);}
+  g.red=[0,1].map(()=>{const c=E("circle",{cx:0,cy:-30,r:10,class:"elr"},svg);c.style.opacity="0";return c;});
+  g.stamp=S.map(s=>{const w=s.xs.length===2?76:120,cx=(s.xs[0]+s.xs[s.xs.length-1])/2,st=E("g",{},svg);
+   E("rect",{x:-w/2,y:-16,width:w,height:32,rx:6,class:"stampr"},st);TX(st,0,7,"PLEIN",{s:18,b:1,c:"t-ko"});st.style.opacity="0";st._x=cx;st._y=s.y;return st;});
+  g.card=TX(svg,6,28,"",{s:20,b:1,a:"start"});g.cnt=TX(svg,414,28,"",{s:20,b:1,a:"end",c:"t-pc"});
+  g.cfg=TX(svg,210,62,"",{s:24,b:1,c:"t-pc"});g.warn=TX(svg,210,90,"",{s:18,b:1,c:"t-ko"});
+  g.cur=[0,0,0,0,0];
+ },
+ slam(i){const st=this.g.stamp[i],ok=this.g.ok[i];if(instant){st.style.opacity="0";op(ok,1);return;}
+  st.style.opacity="1";anim(320,p=>{const s=1.9-.9*p;st.setAttribute("transform",`translate(${st._x} ${st._y}) rotate(-9) scale(${s.toFixed(3)})`);st.style.opacity=String(Math.min(1,p*1.5));});
+  later(()=>{st.style.opacity="0";op(ok,1);},1100);},
+ setCnt(cnt,animate){const g=this.g,S=g.S,OFF=[0,2,4,10,12],was=g.cur;let d=0;const lastAt=[-1,-1,-1,-1,-1];
+  for(let i=0;i<5;i++)for(let j=0;j<CAPS[i];j++){const e=g.el[OFF[i]+j],on=j<cnt[i],x=S[i].xs[j],y=S[i].y;
+   if(on&&j>=was[i]&&animate&&!instant){e.setAttribute("cx",x);e.setAttribute("cy",-20);e.style.opacity="1";const dl=d;d+=170;lastAt[i]=dl+560;
+    later(()=>anim(560,p=>e.setAttribute("cy",(-20+(y+20)*bounce(p)).toFixed(1))),dl);}
+   else{e.setAttribute("cx",x);e.setAttribute("cy",y);e.style.opacity=on?"1":"0";}}
+  for(let i=0;i<5;i++){const full=cnt[i]===CAPS[i];
+   if(full&&lastAt[i]>=0)later(()=>this.slam(i),lastAt[i]);
+   else{g.stamp[i].style.opacity="0";op(g.ok[i],full?1:0);}}
+  g.cur=cnt.slice();return d;},
+ render(k){const g=this.g,D=d=>instant?0:d,sum=a=>a.reduce((x,y)=>x+y,0);
+  const st=[{c:"Soufre S · Z = 16",n:[0,0,0,0,0],z:16},{c:"Soufre S · Z = 16",n:[2,2,0,0,0],z:16},{c:"Soufre S · Z = 16",n:[2,2,6,0,0],z:16},
+   {c:"Soufre S · Z = 16",n:[2,2,6,2,4],z:16},{c:"Magnésium Mg · Z = 12",n:[2,2,6,0,0],z:12},{c:"Chlore Cl · Z = 17",n:[2,2,6,0,6],z:17},{c:"Soufre S · Z = 16",n:[2,2,6,2,4],z:16}][k];
+  g.card.textContent=st.c;g.warn.textContent="";g.warn.setAttribute("class","t-ko mv");op(g.hl3,k===6?1:0);op(g.q,0);
+  g.red.forEach(r=>r.style.opacity="0");g.cfg.setAttribute("class","t-pc mv");
+  if(k<=3||k===6){const d=this.setCnt(st.n,true);g.cnt.textContent=sum(st.n)+" / "+st.z;
+   g.cfg.textContent=["","1s² 2s²","1s² 2s² 2p⁶","1s² 2s² 2p⁶ 3s² 3p⁴","","","1s² 2s² 2p⁶ 3s² 3p⁴ ✓"][k];
+   if(k===6){g.cfg.setAttribute("class","t-ok mv");g.warn.setAttribute("class","t-ok mv");g.warn.textContent="valence : 3s² 3p⁴ → 6 électrons";}
+   return;}
+  /* pièges : état faux, puis correction */
+  const trap=k===4?{wrong:"1s² 2s² 2p⁸ ✗",fix:"1s² 2s² 2p⁶ 3s² ✓",warn:"2p n'a que 6 places !",reds:[[404,244],[404,214]],end:[2,2,6,2,0]}
+   :{wrong:"1s² 2s² 2p⁶ 3p⁷ ✗",fix:"1s² 2s² 2p⁶ 3s² 3p⁵ ✓",warn:"3s a été sauté !",reds:[[404,142]],end:[2,2,6,2,5]};
+  g.cnt.textContent=st.z+" / "+st.z;
+  if(instant){this.setCnt(trap.end,false);g.cfg.textContent=trap.fix;g.cfg.setAttribute("class","t-ok mv");return;}
+  this.setCnt(st.n,false);g.cfg.textContent=trap.wrong;g.cfg.setAttribute("class","t-ko mv");g.warn.textContent=trap.warn;
+  if(k===5)op(g.q,1);
+  trap.reds.forEach(([x,y],i)=>{const r=g.red[i];r.setAttribute("cx",x);r.setAttribute("cy",y);later(()=>{r.style.opacity="1";},300+i*200);});
+  const movers=k===4?[[g.red[0],404,244,130,160],[g.red[1],404,214,160,160]]:[[g.red[0],404,142,130,160],[g.el[17],372,142,160,160]];
+  later(()=>{movers.forEach(([e,x0,y0,x1,y1],i)=>later(()=>anim(700,p=>{e.setAttribute("cx",(x0+(x1-x0)*ease(p)).toFixed(1));e.setAttribute("cy",(y0+(y1-y0)*ease(p)-50*Math.sin(Math.PI*p)).toFixed(1));}),i*250));},1700);
+  later(()=>{g.red.forEach(r=>r.style.opacity="0");this.setCnt(trap.end,false);g.cfg.textContent=trap.fix;g.cfg.setAttribute("class","t-ok mv");g.warn.textContent="";op(g.q,0);},2800);
+ }
+});
+
+/* ---------- Notion 2 : du code à la case ---------- */
+SC.push({title:"Notion 2 · Du code à la case",vb:"0 0 420 380",
+ caps:["Le soufre : <b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup></b>. Où le ranger dans le tableau périodique&nbsp;? Il faut trouver sa <b>ligne</b> et sa <b>colonne</b>.",
+  "La <b>ligne</b>, ou période : c'est le numéro n de la <b>dernière couche</b> occupée. Ici n = 3 : le soufre est dans la <b>3<sup>e</sup> période</b>.",
+  "La <b>case</b> dans la ligne : on compte les <b>électrons de valence</b>, ceux de la dernière couche : 3s<sup>2</sup> 3p<sup>4</sup> → 2 + 4 = <b>6</b>. Le soufre est la 6<sup>e</sup> case de sa ligne : la <b>colonne 16</b>.",
+  "Verrouillé : le soufre S prend sa place, période 3, colonne 16.",
+  "Même méthode pour les 18 premiers éléments… et le tableau se construit tout seul ! Une exception à retenir : l'<b>hélium</b> (1s<sup>2</sup>) va en <b>colonne 18</b>, avec les gaz nobles, car sa couche est pleine.",
+  "Bonus : les colonnes 1 et 2 forment le <b>bloc s</b> (la configuration finit par s), les colonnes 13 à 18 le <b>bloc p</b> (elle finit par p). L'hélium est un élément du bloc s rangé en colonne 18."],
+ q:{stem:"L'azote a pour configuration 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>3</sup>. Il se trouve&nbsp;:",opts:["en période 3, colonne 15","en période 2, colonne 15","en période 2, colonne 13","en période 3, colonne 13"],a:1,
+  why:"Dernière couche n = 2 → <b>période 2</b>. Électrons de valence : 2s<sup>2</sup> 2p<sup>3</sup> → 5 → 5<sup>e</sup> case → <b>colonne 15</b>. La période 3, colonne 15, c'est le phosphore, juste en dessous."},
+ build(svg){const g={};this.g=g;defs(svg,"gl2");const X=ci=>30+48*ci,Y=p=>156+50*(p-1);g.X=X;g.Y=Y;
+  g.cfg=E("text",{x:210,y:42,"font-size":24,"text-anchor":"middle","font-weight":"bold",class:"t-ink"},svg);
+  g.ta=E("tspan",{},g.cfg);g.ta.textContent="1s² 2s² 2p⁶ ";g.tb=E("tspan",{},g.cfg);g.tb.textContent="3s² 3p⁴";
+  g.b1=TX(svg,210,82,"",{s:19,b:1,c:"t-hl"});g.b2=TX(svg,210,110,"",{s:19,b:1,c:"t-hl"});
+  COLS.forEach((c,ci)=>TX(svg,X(ci)+23,146,String(c),{s:18,b:1,c:"t-muted"}));
+  [1,2,3].forEach(p=>TX(svg,12,Y(p)+30,String(p),{s:18,b:1,c:"t-muted"}));
+  g.blk=E("g",{},svg);g.blk.style.opacity="0";
+  E("rect",{x:X(0)-3,y:Y(1)-3,width:100,height:152,rx:8,class:"blks"},g.blk);E("rect",{x:X(2)-3,y:Y(2)-3,width:292,height:102,rx:8,class:"blkp"},g.blk);
+  TX(g.blk,X(0)+47,338,"bloc s",{s:20,b:1,c:"t-pc"});TX(g.blk,X(2)+143,338,"bloc p",{s:20,b:1,c:"t-pc"});
+  for(let p=1;p<=3;p++)for(let ci=0;ci<8;ci++)if(zAt(p,ci))E("rect",{x:X(ci),y:Y(p),width:46,height:46,rx:6,class:"cell0"},svg);
+  g.row3=E("rect",{x:X(0)-5,y:Y(3)-5,width:392,height:56,rx:9,class:"rowhl"},svg);g.row3.style.opacity="0";
+  g.scan=E("rect",{x:X(0),y:Y(3)-2,width:10,height:50,rx:4,class:"scanbar",filter:"url(#gl2)"},svg);g.scan.style.opacity="0";
+  g.num=[0,1,2,3,4,5].map(i=>TX(svg,X(i)+23,Y(3)+32,String(i+1),{s:22,b:1,c:"t-hl",hide:1}));
+  g.dot=[0,1,2,3,4,5].map(()=>{const c=E("circle",{cx:300,cy:36,r:7,class:"elc",filter:"url(#gl2)"},svg);c.style.opacity="0";return c;});
+  g.tiles=[null];for(let z=1;z<=18;z++){const t=tile(svg,X(colIdx(ELS[z].c)),Y(ELS[z].p),46,ELS[z].s,"tile");t.style.opacity="0";g.tiles.push(t);}
+  g.flash=E("rect",{x:0,y:0,width:46,height:46,rx:6,class:"flash"},svg);g.flash.style.opacity="0";
+  g.he=E("g",{},svg);g.he.style.opacity="0";TX(g.he,176,82,"He : 1s², couche pleine",{s:19,b:1,c:"t-hl"});TX(g.he,176,110,"→ colonne 18 (gaz nobles)",{s:19,b:1,c:"t-hl"});
+  E("rect",{x:X(7)-6,y:Y(1)-6,width:58,height:58,rx:10,class:"rowhl"},g.he);
+ },
+ render(k){const g=this.g,X=g.X,Y=g.Y,D=d=>instant?0:d;
+  g.tb.setAttribute("class",k>=1&&k<=3?"t-hl":"");
+  g.b1.textContent=k>=1&&k<=3?"dernière couche : n = 3 → période 3":"";
+  g.b2.textContent=k>=2&&k<=3?"valence : 2 + 4 = 6 → colonne 16":"";
+  op(g.row3,k>=1&&k<=3?1:0);op(g.blk,k===5?1:0);op(g.he,k===4?1:0,k===4?D(2800):0);
+  g.num.forEach((t,i)=>op(t,k===2?1:0,k===2?D(700+i*450):0));
+  g.scan.style.opacity="0";
+  if(k===1&&!instant){later(()=>{g.scan.style.opacity="1";anim(1300,p=>g.scan.setAttribute("x",(X(0)+p*(X(7)+36-X(0))).toFixed(1)));},300);later(()=>{g.scan.style.opacity="0";},1700);}
+  g.dot.forEach((c,i)=>{c.style.opacity="0";if(k===2&&!instant)later(()=>{c.style.opacity="1";const x0=262+i*12,y0=34,x1=X(i)+23,y1=Y(3)+23;
+   anim(430,p=>{c.setAttribute("cx",(x0+(x1-x0)*p).toFixed(1));c.setAttribute("cy",(y0+(y1-y0)*p-70*Math.sin(Math.PI*p)).toFixed(1));});later(()=>{c.style.opacity="0";},450);},300+i*450);});
+  for(let z=1;z<=18;z++){const t=g.tiles[z],tx=X(colIdx(ELS[z].c)),ty=Y(ELS[z].p),vis=(z===16&&k>=3)||k>=4;
+   if(z===16&&k===3&&!instant){tr(t,210,20);t.style.opacity="1";anim(900,p=>tr(t,210+(tx-210)*ease(p),20+(ty-20)*ease(p)));
+    later(()=>{const f=g.flash;tr(f,tx,ty);f.style.opacity="1";anim(700,p=>{f.style.opacity=String(1-p);});},900);}
+   else if(z!==16&&k===4&&!instant){const n=z<16?z:z-1;t.style.opacity="0";tr(t,tx,ty-110);
+    later(()=>{t.style.opacity="1";anim(460,p=>tr(t,tx,ty-110+110*bounce(p)));},200+n*130);}
+   else{tr(t,tx,ty);t.style.opacity=vis?"1":"0";}}
+ }
+});
+
+/* ---------- Notion 3 : les familles ---------- */
+SC.push({title:"Notion 3 · Les familles",vb:"0 0 420 396",
+ caps:["Une <b>colonne</b> = une <b>famille</b> : même nombre d'électrons de valence, mêmes propriétés chimiques. Colonne 1 : 1 électron de valence. Le lithium Li et le sodium Na sont des <b>alcalins</b>. Attention : l'hydrogène H est en colonne 1, mais ce n'est <b>pas</b> un alcalin.",
+  "Propriété des alcalins : ils réagissent <b>violemment avec l'eau</b> ! Le sodium file à la surface, l'eau bouillonne (il se dégage du dihydrogène) et ça peut exploser. Avec un indicateur coloré, l'eau devient rose. Expérience réservée au laboratoire, par un professionnel.",
+  "Colonne 17 : <b>7 électrons de valence</b>, il en manque un pour remplir la couche. Ce sont les <b>halogènes</b> : fluor, chlore… Ils vont par deux : F<sub>2</sub>, Cl<sub>2</sub>. Le dichlore est un gaz jaune-vert, toxique.",
+  "Colonne 18 : la couche externe est <b>pleine</b> (2 électrons pour He, 8 pour Ne et Ar). Ce sont les <b>gaz nobles</b> : très stables, ils ne réagissent presque avec rien. Le néon brille en rouge-orangé dans les enseignes lumineuses.",
+  "À retenir : une famille, c'est une <b>colonne</b>, pas une ligne. Le lithium (alcalin) et le néon (gaz noble) sont dans la même période, mais pas dans la même famille."],
+ q:{stem:"Le lithium (1s<sup>2</sup> 2s<sup>1</sup>) et le sodium (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>) sont dans la même famille, car&nbsp;:",opts:["ils ont le même nombre d'électrons de valence : 1","ils sont dans la même période","ils ont le même nombre d'électrons","ils ont la même configuration électronique"],a:0,
+  why:"Même nombre d'électrons de valence (1) → même <b>colonne</b> → même famille : les alcalins. Ils ne sont pas dans la même période (2 et 3) et n'ont ni le même nombre d'électrons ni la même configuration."},
+ build(svg){const g={};this.g=g;defs(svg,"gl3");const X=ci=>42+46*ci,Y=p=>34+46*(p-1);g.X=X;g.Y=Y;
+  COLS.forEach((c,ci)=>TX(svg,X(ci)+20,26,String(c),{s:18,b:1,c:"t-muted"}));[1,2,3].forEach(p=>TX(svg,20,Y(p)+27,String(p),{s:18,b:1,c:"t-muted"}));
+  for(let z=1;z<=18;z++)tile(svg,X(colIdx(ELS[z].c)),Y(ELS[z].p),40,ELS[z].s,"tile");
+  g.col=E("rect",{x:0,y:0,width:48,height:0,rx:8,class:"colhl"},svg);g.col.style.opacity="0";
+  g.hx=E("line",{x1:X(0)+4,y1:Y(1)+36,x2:X(0)+36,y2:Y(1)+4,class:"strike"},svg);g.hx.style.opacity="0";
+  g.rowbad=E("rect",{x:X(0)-4,y:Y(2)-4,width:370,height:48,rx:8,class:"rowbad"},svg);g.rowbad.style.opacity="0";
+  g.colok=E("rect",{x:X(7)-4,y:Y(1)-4,width:48,height:140,rx:8,class:"colok"},svg);g.colok.style.opacity="0";
+  g.l1=TX(svg,210,204,"",{s:20,b:1,c:"t-pc"});g.l2=TX(svg,210,232,"",{s:18,b:1});
+  /* bécher */
+  g.B=E("g",{},svg);g.B.style.opacity="0";
+  E("rect",{x:123,y:290,width:174,height:89,class:"water"},g.B);g.pink=E("rect",{x:123,y:290,width:174,height:89,class:"pinkw"},g.B);g.pink.style.opacity="0";
+  E("path",{d:"M120 258 L120 382 L300 382 L300 258",class:"beaker"},g.B);
+  g.bub=[];for(let i=0;i<10;i++){const c=E("circle",{cx:0,cy:0,r:5,class:"bub"},g.B);c.style.opacity="0";g.bub.push(c);}
+  g.pel=E("g",{},g.B);E("rect",{x:-14,y:-10,width:28,height:20,rx:6,class:"pellet"},g.pel);tr(g.pel,345,276);
+  g.nal=TX(g.B,345,256,"Na",{s:18,b:1});
+  g.burst=E("g",{},g.B);g.burst.style.opacity="0";
+  E("polygon",{points:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(i=>{const a=i*Math.PI/8,r=i%2?22:52;return (r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1);}).join(" "),class:"burst"},g.burst);
+  g.bt=TX(g.B,210,250,"PSCHHH !",{s:26,b:1,c:"t-hl",hide:1});
+  /* Cl2 */
+  g.C=E("g",{},svg);g.C.style.opacity="0";
+  g.at=[0,1].map(i=>{const a=E("g",{},g.C);E("circle",{cx:0,cy:0,r:30,class:"atomc"},a);TX(a,0,8,"Cl",{s:22,b:1});
+   for(let j=0;j<7;j++){const an=(i?0:180)+(-135+j*45);const r=40;E("circle",{cx:(r*Math.cos(an*Math.PI/180)).toFixed(1),cy:(r*Math.sin(an*Math.PI/180)).toFixed(1),r:4,class:"vdot"},a);}return a;});
+  g.bondl=E("line",{x1:192,y1:312,x2:228,y2:312,class:"bond"},g.C);g.bondl.style.opacity="0";
+  g.cl2=TX(g.C,210,376,"Cl₂ : deux atomes de chlore liés",{s:19,b:1,c:"t-pc",hide:1});
+  /* néon */
+  g.N=E("g",{},svg);g.N.style.opacity="0";E("rect",{x:64,y:254,width:292,height:96,rx:16,class:"sign"},g.N);
+  g.neon=E("text",{x:210,y:322,"font-size":58,"text-anchor":"middle","font-weight":"bold",class:"neon",filter:"url(#gl3)"},g.N);g.neon.textContent="NÉON";
+  TX(g.N,210,380,"argon : ampoules · hélium : ballons",{s:18,c:"t-muted"});
+  /* règle */
+  g.R=E("g",{},svg);g.R.style.opacity="0";
+  TX(g.R,210,282,"✗ même ligne ≠ même famille",{s:20,b:1,c:"t-ko"});TX(g.R,210,318,"✓ même colonne = même famille",{s:20,b:1,c:"t-ok"});
+  TX(g.R,210,354,"= même nombre d'électrons de valence",{s:18,b:1});
+ },
+ setCol(ci,p0){const g=this.g;g.col.setAttribute("x",g.X(ci)-4);g.col.setAttribute("y",g.Y(p0)-4);g.col.setAttribute("height",48+46*(3-p0));},
+ render(k){const g=this.g,D=d=>instant?0:d;
+  if(k<=1){this.setCol(0,1);}else if(k===2){this.setCol(6,2);}else if(k===3){this.setCol(7,1);}
+  op(g.col,k<=3?1:0);op(g.hx,k<=1?1:0);op(g.rowbad,k===4?1:0);op(g.colok,k===4?1:0,D(k===4?600:0));
+  g.l1.textContent=["colonne 1 : 1 électron de valence","les alcalins et l'eau","colonne 17 : les halogènes","colonne 18 : les gaz nobles","famille = colonne"][k];
+  g.l2.textContent=["H : pas un alcalin · Li, Na : alcalins","","7 électrons de valence","couche externe pleine → très stables",""][k];
+  g.l2.setAttribute("class",(k===0?"t-ko":"t-ink")+" mv");
+  op(g.B,k<=1?1:0);op(g.C,k===2?1:0);op(g.N,k===3?1:0);op(g.R,k===4?1:0);
+  /* sodium */
+  g.burst.style.opacity="0";op(g.bt,0);g.bub.forEach(b=>b.style.opacity="0");
+  if(k===0){tr(g.pel,345,276);g.pink.style.opacity="0";op(g.nal,1);}
+  if(k===1){op(g.nal,0);
+   if(instant){tr(g.pel,262,286);g.pink.style.opacity=".5";}
+   else{g.pink.style.opacity="0";tr(g.pel,345,276);
+    anim(700,p=>tr(g.pel,345-135*p,276+10*p-40*Math.sin(Math.PI*p)));
+    later(()=>anim(2400,p=>{const x=210+60*Math.sin(p*Math.PI*5);tr(g.pel,x,286);g.pink.style.opacity=String(.5*p);
+     g.bub.forEach((b,i)=>{const ph=(p*3+i/10)%1;b.setAttribute("cx",(x+(i%2?10:-10)+i).toFixed(1));b.setAttribute("cy",(282-ph*40).toFixed(1));b.style.opacity=String(p<.98?(1-ph):0);});}),750);
+    later(()=>{const b=g.burst;b.style.opacity="1";anim(500,p=>{b.setAttribute("transform",`translate(262 286) scale(${(.2+1.3*p).toFixed(3)})`);});op(g.bt,1);},3150);
+    later(()=>{const b=g.burst;anim(600,p=>{b.style.opacity=String(1-p);});},4100);}}
+  /* chlore */
+  if(k===2){const A=g.at[0],B=g.at[1];op(g.cl2,0);g.bondl.style.opacity="0";
+   if(instant){tr(A,162,312);tr(B,258,312);g.bondl.style.opacity="1";op(g.cl2,1);}
+   else{tr(A,70,312);tr(B,350,312);later(()=>anim(1200,p=>{tr(A,70+92*ease(p),312);tr(B,350-92*ease(p),312);}),300);later(()=>{g.bondl.style.opacity="1";op(g.cl2,1);},1600);}}
+  /* néon */
+  if(k===3){if(instant)g.neon.style.opacity="1";else{g.neon.style.opacity="0";[[300,.8],[380,.1],[520,1],[600,.25],[760,1],[1500,.6],[1580,1]].forEach(([t,v])=>later(()=>{g.neon.style.opacity=String(v);},t));}}
+ }
+});
+
+/* ---------- Notion 4 : la mission inverse ---------- */
+SC.push({title:"Notion 4 · La mission inverse",vb:"0 0 420 380",
+ caps:["Mission inverse : on connaît la <b>case</b>, on cherche l'élément. Cible verrouillée : <b>période 3, colonne 15</b>.",
+  "Période 3 → la dernière couche est n = 3. Les étages 1 et 2 sont donc <b>pleins</b> : 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>.",
+  "Colonne 15 → 5<sup>e</sup> case de la ligne → <b>5 électrons de valence</b> sur la couche n = 3 : 3s<sup>2</sup> 3p<sup>3</sup>.",
+  "On additionne : Z = 2 + 2 + 6 + 2 + 3 = <b>15</b>. C'est le <b>phosphore P</b> !",
+  "Encore une : période 2, colonne 18 → l'étage 2 est plein → 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> → Z = 10 : le <b>néon Ne</b>, un gaz noble."],
+ q:{stem:"Un élément est en période 2, colonne 17. Sa configuration est&nbsp;:",opts:["1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>7</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>5</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>"],a:2,
+  why:"Période 2 → dernière couche n = 2. Colonne 17 → 7 électrons de valence : 2s<sup>2</sup> 2p<sup>5</sup>. Donc <b>1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>5</sup></b> (Z = 9 : le fluor). Avec 3s<sup>2</sup> 3p<sup>5</sup>, c'est le chlore, en période 3."},
+ build(svg){const g={};this.g=g;defs(svg,"gl4");const X=ci=>30+48*ci,Y=p=>92+50*(p-1);g.X=X;g.Y=Y;
+  g.mis=TX(svg,210,32,"",{s:20,b:1,c:"t-pc"});
+  COLS.forEach((c,ci)=>TX(svg,X(ci)+23,82,String(c),{s:18,b:1,c:"t-muted"}));[1,2,3].forEach(p=>TX(svg,12,Y(p)+30,String(p),{s:18,b:1,c:"t-muted"}));
+  for(let p=1;p<=3;p++)for(let ci=0;ci<8;ci++)if(zAt(p,ci))E("rect",{x:X(ci),y:Y(p),width:46,height:46,rx:6,class:"cell0"},svg);
+  g.tP=tile(svg,X(4),Y(3),46,"?","qtile");g.tP.style.opacity="0";g.tN=tile(svg,X(7),Y(2),46,"?","qtile");g.tN.style.opacity="0";
+  g.xh=E("g",{filter:"url(#gl4)"},svg);E("circle",{cx:0,cy:0,r:30,class:"xh"},g.xh);
+  [[0,-42,0,-20],[0,20,0,42],[-42,0,-20,0],[20,0,42,0]].forEach(([a,b,c,d])=>E("line",{x1:a,y1:b,x2:c,y2:d,class:"xh"},g.xh));
+  g.cfg=E("text",{x:210,y:286,"font-size":24,"text-anchor":"middle","font-weight":"bold",class:"t-ink"},svg);
+  g.ta=E("tspan",{},g.cfg);g.tb=E("tspan",{class:"t-hl"},g.cfg);
+  g.z=TX(svg,210,324,"",{s:22,b:1,c:"t-pc"});g.nm=TX(svg,210,360,"",{s:22,b:1,c:"t-ok"});
+ },
+ render(k){const g=this.g,X=g.X,Y=g.Y,D=d=>instant?0:d;
+  const P=[X(4)+23,Y(3)+23],N=[X(7)+23,Y(2)+23];
+  g.mis.textContent=k<4?"MISSION : période 3, colonne 15":"MISSION : période 2, colonne 18";
+  g.ta.textContent=["","1s² 2s² 2p⁶ ","1s² 2s² 2p⁶ ","1s² 2s² 2p⁶ ","1s² 2s² 2p⁶"][k];g.tb.textContent=k>=2&&k<=3?"3s² 3p³":(k===1?"…":"");
+  g.z.textContent=k===3?"Z = 2 + 2 + 6 + 2 + 3 = 15":(k===4?"Z = 2 + 2 + 6 = 10":"");g.nm.textContent="";
+  g.tP.style.opacity=k>=0?"1":"0";g.tP.t.textContent=k>=4?"P":"?";g.tN.style.opacity=k===4?"1":"0";g.tN.t.textContent="?";
+  if(k===0&&!instant){g.tP.style.opacity="0";const path=[[60,300],[120,140],[300,150],[200,250],P];let i=0;
+   const step=()=>{if(i>=path.length-1){later(()=>{g.tP.style.opacity="1";},150);return;}const [a,b]=path[i],[c,d]=path[i+1];i++;anim(420,p=>tr(g.xh,a+(c-a)*ease(p),b+(d-b)*ease(p)));later(step,440);};step();}
+  else if(k<4)tr(g.xh,P[0],P[1]);
+  if(k===3){g.nm.textContent="le phosphore P";if(instant)g.tP.t.textContent="P";else{op(g.nm,0);g.tP.t.textContent="?";later(()=>flipTo(g.tP,"P"),700);op(g.nm,1,1200);}}
+  if(k===4){if(instant){tr(g.xh,N[0],N[1]);g.tN.t.textContent="Ne";g.nm.textContent="le néon Ne";}
+   else{tr(g.xh,P[0],P[1]);g.ta.textContent="";g.z.textContent="";op(g.nm,0);g.tN.style.opacity="0";
+    anim(800,p=>tr(g.xh,P[0]+(N[0]-P[0])*ease(p),P[1]+(N[1]-P[1])*ease(p)));
+    later(()=>{g.tN.style.opacity="1";},850);later(()=>{g.ta.textContent="1s² 2s² 2p⁶";},1500);later(()=>{g.z.textContent="Z = 2 + 2 + 6 = 10";},2300);
+    later(()=>{flipTo(g.tN,"Ne");g.nm.textContent="le néon Ne";op(g.nm,1);},3000);}}
+ }
+});
+
+/* ================= ÉTAT ET AFFICHAGE ================= */
+const fresh=()=>({started:false,s:0,k:0,ans:{},t0:null,t1:null,end:false});
+let st=fresh(),ui={fs:24,hc:false,theme:"auto"};
+try{const r=localStorage.getItem(STORE);if(r){const o=JSON.parse(r);if(o.st)st=Object.assign(fresh(),o.st);if(o.ui)ui=Object.assign(ui,o.ui);}}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify({st,ui}));}catch(e){}}
+const root=document.documentElement,hostTheme=root.getAttribute("data-theme");
+function applyUI(){root.style.setProperty("--fs",ui.fs+"px");
+ if(ui.hc)root.setAttribute("data-contrast","high");else root.removeAttribute("data-contrast");
+ if(ui.theme==="light"||ui.theme==="dark")root.setAttribute("data-theme",ui.theme);else{if(hostTheme)root.setAttribute("data-theme",hostTheme);else root.removeAttribute("data-theme");}
+ document.getElementById("hc").setAttribute("aria-pressed",ui.hc?"true":"false");
+ document.getElementById("theme").textContent="Thème : "+({auto:"auto",light:"clair",dark:"sombre"})[ui.theme];}
+document.getElementById("fsMinus").onclick=()=>{ui.fs=Math.max(18,ui.fs-2);applyUI();save();};
+document.getElementById("fsPlus").onclick=()=>{ui.fs=Math.min(40,ui.fs+2);applyUI();save();};
+document.getElementById("hc").onclick=()=>{ui.hc=!ui.hc;applyUI();save();};
+document.getElementById("theme").onclick=()=>{ui.theme=({auto:"light",light:"dark",dark:"auto"})[ui.theme];applyUI();save();};
+
+const app=document.getElementById("app");
+const LET=["A","B","C","D"];
+let svgEl=null;
+function setView(html){clearPending();app.innerHTML=html;window.scrollTo(0,0);const h=app.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
+function tabsHtml(){return `<nav class="tabs" aria-label="Les 4 notions">${SC.map((s,i)=>`<button class="tab" type="button" data-go="${i}" aria-current="${!st.end&&st.s===i?"true":"false"}">${st.ans[i]?(st.ans[i].ok?"✓ ":"✗ "):""}${s.title.replace(" · ","<br>")}</button>`).join("")}</nav>`;}
+
+function renderStart(){
+ const resume=st.started&&!st.end;
+ setView(`<h1>Mémo animé : configuration et tableau périodique</h1>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.6rem">
+  <p>Chaque notion est une <b>petite animation</b>. Tu avances <b>à ton rythme</b> avec le bouton « Étape suivante ».</p>
+  <ul class="list"><li>Tu peux revenir en arrière ou rejouer une étape.</li><li>À la fin de chaque notion : une question « À toi ! ».</li><li>Durée : 12 minutes environ.</li></ul>
+ </div></div>
+ <div class="card"><div style="display:flex;flex-direction:column;gap:.5rem"><span class="kicker">Les 4 notions</span>
+  <ol class="list">${SC.map(s=>`<li><b>${s.title.split(" · ")[1]}</b></li>`).join("")}</ol></div></div>
+ <div class="row"><button class="btn" id="go" type="button">${resume?"Reprendre":"Commencer"}</button></div>`);
+ document.getElementById("go").onclick=()=>{if(!st.started){st.started=true;st.t0=Date.now();}save();route();};
+}
+
+function renderScene(animate){
+ const i=st.s,S=SC[i],K=S.caps.length,k=Math.min(st.k,K-1),last=k===K-1,a=st.ans[i];
+ setView(`${tabsHtml()}
+ <span class="kicker">Notion ${i+1} sur 4</span>
+ <h1>${S.title.split(" · ")[1]}</h1>
+ <div class="stage"><svg id="svg" viewBox="${S.vb}" role="img" aria-label="${S.title}"></svg></div>
+ <div class="stepinfo"><span>Étape ${k+1} sur ${K}</span><span class="pips" aria-hidden="true">${S.caps.map((c,j)=>`<i class="${j<=k?"on":""}"></i>`).join("")}</span></div>
+ <div class="cap" id="cap" aria-live="polite">${S.caps[k]}</div>
+ <div class="ctrls">
+  <button class="btn ghost" id="prev" type="button" ${k===0?"disabled":""}>◀ Retour</button>
+  ${last?`<button class="btn" id="toq" type="button">${a?"Voir la question":"À toi ! ▼"}</button>`:`<button class="btn" id="next" type="button">Étape suivante ▶</button>`}
+ </div>
+ <button class="replay" id="replay" type="button">↺ Rejouer l'étape</button>
+ ${last?qHtml(i):""}`);
+ svgEl=document.getElementById("svg");S.build(svgEl);
+ instant=true;svgEl.classList.add("instant");
+ if(animate&&k>0&&!RM)S.render(k-1);else S.render(k);
+ svgEl.getBoundingClientRect();svgEl.classList.remove("instant");instant=false;
+ if(animate&&!RM)requestAnimationFrame(()=>requestAnimationFrame(()=>S.render(k)));
+ const nx=document.getElementById("next");if(nx)nx.onclick=()=>{st.k=k+1;save();renderScene(true);};
+ document.getElementById("prev").onclick=()=>{st.k=Math.max(0,k-1);save();renderScene(false);};
+ document.getElementById("replay").onclick=()=>renderScene(true);
+ const tq=document.getElementById("toq");if(tq)tq.onclick=()=>{const q=document.getElementById("qcard");if(q)q.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});};
+ app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{st.s=+b.dataset.go;st.k=0;st.end=false;save();renderScene(true);});
+ bindQ(i);
+}
+function qHtml(i){const q=SC[i].q,a=st.ans[i];
+ const opts=q.opts.map((o,j)=>{let cls="opt",mark="";if(a){if(j===q.a){cls+=" good";mark="✓ Bonne réponse";}else if(j===a.c){cls+=" bad";mark="✗ Ta réponse";}}
+  return `<li><button class="${cls}" type="button" data-q="${j}" ${a?"disabled":""}><span class="L" aria-hidden="true">${LET[j]}</span><span class="txt">${o}</span>${mark?`<span class="mark">${mark}</span>`:""}</button></li>`;}).join("");
+ const fb=a?`<div class="fb ${a.ok?"ok":"ko"}" role="status"><div class="v">${a.ok?"✓ Bravo, c'est compris !":"✗ Pas tout à fait. La bonne réponse est "+LET[q.a]+"."}</div><div class="why">${q.why}</div></div>`:"";
+ const nextLbl=i<SC.length-1?"Notion suivante →":"Voir mon bilan";
+ return `<section class="qcard" id="qcard"><span class="kicker">À toi !</span><p class="stem">${q.stem}</p><ul class="opts">${opts}</ul>${fb}
+  ${a?`<div class="row"><button class="btn" id="nextS" type="button">${nextLbl}</button></div>`:""}</section>`;}
+function bindQ(i){
+ app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const c=+b.dataset.q;st.ans[i]={c:c,ok:c===SC[i].q.a};save();
+  const qc=document.getElementById("qcard");qc.outerHTML=qHtml(i);bindQ(i);
+  const t=app.querySelector(`.tab[data-go="${i}"]`);if(t)t.innerHTML=(st.ans[i].ok?"✓ ":"✗ ")+SC[i].title.replace(" · ","<br>");
+  const f=document.querySelector("#qcard .fb");if(f)f.scrollIntoView({block:"nearest"});});
+ const n=document.getElementById("nextS");
+ if(n)n.onclick=()=>{if(i<SC.length-1){st.s=i+1;st.k=0;save();renderScene(true);}else{st.end=true;st.t1=st.t1||Date.now();save();route();}};
+}
+
+/* ---------- bilan ---------- */
+function fmtDate(t){const d=new Date(t),z=n=>String(n).padStart(2,"0");return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} à ${z(d.getHours())}h${z(d.getMinutes())}`;}
+function plain(h){const d=document.createElement("div");d.innerHTML=h.replace(/<sub>(.*?)<\/sub>/g,(m,x)=>x.split("").map(c=>SUBN[+c]||c).join(""));return d.textContent.replace(/\s+/g," ").trim();}
+function bilan(){const ok=SC.filter((s,i)=>st.ans[i]&&st.ans[i].ok).length;
+ const L=["MÉMO ANIMÉ — SÉANCE 5 — PHYSIQUE-CHIMIE 2nde","Configuration électronique et tableau périodique","Élève : (écris ton prénom)","Fait le "+fmtDate(st.t1||Date.now())+(st.t0&&st.t1?" · durée : "+Math.max(1,Math.round((st.t1-st.t0)/60000))+" min":""),"","QUESTIONS « À TOI » : "+ok+"/4"];
+ SC.forEach((s,i)=>{const a=st.ans[i];L.push(s.title+" : "+(!a?"pas de réponse":(a.ok?"✓ "+LET[a.c]:"✗ "+LET[a.c]+" (attendu "+LET[s.q.a]+" : "+plain(s.q.opts[s.q.a])+")")));});
+ const miss=SC.filter((s,i)=>!(st.ans[i]&&st.ans[i].ok));
+ L.push("","À REVOIR");if(!miss.length)L.push("- Rien : les 4 notions sont comprises !");miss.forEach(s=>L.push("- "+s.title+" : rejoue l'animation"));
+ L.push("","CONSEIL",miss.length?"Rejoue l'animation de la notion ratée, puis lance Électron Rush (séance 5).":"Passe maintenant à Électron Rush (séance 5).");
+ return {txt:L.join("\n"),ok};}
+let dl=null;
+function renderEnd(){const b=bilan(),txt=b.txt,esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+ const wa="https://wa.me/?text="+encodeURIComponent(txt);
+ const gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(MAIL)+"&su="+encodeURIComponent("Bilan mémo animé PC – séance 5")+"&body="+encodeURIComponent(txt);
+ setView(`${tabsHtml()}<span class="kicker">Bilan</span><h1>Bravo, tu as vu les 4 notions !</h1>
+ <div class="card"><div class="total"><b>${b.ok}/4</b><span>questions « À toi ! » réussies</span></div></div>
+ <div class="parts">${SC.map((s,i)=>{const a=st.ans[i];return `<div class="prt"><span class="n">${s.title}</span><span class="sc">${!a?"—":(a.ok?"✓":"✗")}</span><span class="st"><b>${!a?"pas encore fait":(a.ok?"compris":"à rejouer")}</b></span></div>`;}).join("")}</div>
+ <h2>Envoie ton bilan à Mr Moreira</h2>
+ <div class="row"><button class="btn" id="dl" type="button" hidden>Télécharger mon bilan</button><button class="btn" id="cp" type="button">Copier mon bilan</button>
+  <a class="btn ghost" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par WhatsApp</a>
+  <a class="btn ghost" href="${gm}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Envoyer par Gmail</a></div>
+ <p class="status" id="msg" role="status" aria-live="polite"></p>
+ <p>Adresse de Mr Moreira :<br><span class="mail">${MAIL}</span></p>
+ <pre class="report" id="rep">${esc(txt)}</pre>
+ <details><summary>Tout recommencer</summary><div class="inner"><p>Tes réponses seront effacées.</p><div class="row"><button class="btn ghost" id="rs" type="button">Oui, recommencer</button></div></div></details>`);
+ const msg=document.getElementById("msg");
+ document.getElementById("cp").onclick=()=>{const fb=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("rep"));const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Le texte est sélectionné : appuie sur « Copier ».";};
+  try{navigator.clipboard.writeText(txt).then(()=>msg.textContent="✓ Bilan copié. Colle-le dans un message.",fb);}catch(e){fb();}};
+ const d=document.getElementById("dl");if(dl)d.hidden=false;
+ d.onclick=async()=>{if(!dl)return;try{await dl.save({filename:"bilan-memo-seance5.txt",data:txt});msg.textContent="✓ Bilan téléchargé.";}catch(e){const c=e&&e.code;msg.textContent=c==="declined"?"Téléchargement annulé.":"Le téléchargement ne marche pas ici : utilise « Copier » ou WhatsApp.";}};
+ app.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{st.s=+x.dataset.go;st.k=0;st.end=false;save();renderScene(true);});
+ document.getElementById("rs").onclick=()=>{st=fresh();save();route();};
+}
+function route(){if(!st.started)return renderStart();if(st.end)return renderEnd();renderScene(false);}
+applyUI();route();
+try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>{dl=d;const b=document.getElementById("dl");if(b&&dl)b.hidden=false;}).catch(()=>{});}catch(e){}
+})();
+
+</script>
+<footer data-signature style="text-align:center;font-size:.8rem;opacity:.75;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))">Mr Moreira · Vauban Luxembourg</footer>
+</body>
+</html>
