@@ -34,7 +34,7 @@ async def task(pg,iid):
             await w.locator(f'[data-sp="{k}"]').click(); await w.locator("[data-h]").fill("12"); await w.locator("[data-ok]").click(); assert "✗" in await w.locator(".readout").inner_text()
             await w.locator("[data-h]").fill(str(await pg.evaluate(f"Math.round(MB['{k}'].hu*2)/2"))); await w.locator("[data-f]").fill(str(await pg.evaluate(f"Math.round(MB['{k}'].fe*2)/2"))); await w.locator("[data-ok]").click(); assert "✓" in await w.locator(".readout").inner_text()
     if iid=="b1":
-        for k in ["toum","orr","lucy","turk"]: await pg.locator(f'.doc [data-sp="{k}"]').click()
+        for k in ["toum","orr","lucy","turk"]: await w.locator(f'[data-sp="{k}"]').click()
     if iid=="b2":
         for k,b in await pg.evaluate("INN.map(i=>[i.k,i.b])"):
             for x in ([(b+1)%4,b]):

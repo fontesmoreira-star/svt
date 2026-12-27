@@ -330,10 +330,10 @@ APPS = {
       sub="Compare les séquences d'un même gène chez cinq hominoïdes, remplis la matrice de ressemblance, règle une horloge moléculaire, construis l'arbre par regroupements, puis vérifie le résultat avec davantage d'ADN. Deux versions : guidée ou exigeante.", js=["kit.js", "gen_widgets.js", "gen_data.js", "lune.js"], css=["mouv.css", "lune.css", "simc.css", "place3.css", "prim.css", "gen.css"],
       root="terminale/theme-3/3-3-evolution-humaine", eyebrow="Terminale · Enseignement scientifique · Thème 3 · Chapitre 3 · L'évolution humaine · Activité 3",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. D'après la fiche « Analyses génétiques » (Anagène en ligne) et le diaporama du chapitre (matrice corrigée, étude du CSAC). Extrait de 50 nucléotides : ADN mitochondrial réel, Hayasaka, Gojobori et Horai, 1988. Horloge moléculaire : modèle simplifié, valeurs simulées (⚠). Dates de l'arbre animé : ordres de grandeur ajoutés. Lycée Français Vauban · Enseignement scientifique."),
-  "comparer-hominines": dict(title="Comparer les homininés pour reconstituer la lignée humaine", h1="Comparer les homininés pour reconstituer la lignée humaine",
-      sub="Mesure six crânes et quatre squelettes, examine des fossiles partiels, place les innovations dans un arbre et déplace-toi sur une frise de 7 millions d'années. Deux versions : guidée ou exigeante.", js=["kit.js", "hni_widgets.js", "hni_data.js", "lune.js"], css=["mouv.css", "lune.css", "simc.css", "place3.css", "prim.css", "hni.css"],
-      root="terminale/theme-3/3-3-evolution-humaine", eyebrow="Terminale · Enseignement scientifique · Thème 3 · Chapitre 3 · L'évolution humaine · Activité 4",
-      foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. D'après le diaporama et le cours du chapitre. Angles faciaux et volumes crâniens : livre du professeur (Le Livre scolaire, ch. 11) et logiciel Homininés. Dates de la frise : Smithsonian Human Origins, valeurs arrondies. Crânes, os et squelettes : schémas simplifiés. Lycée Français Vauban · Enseignement scientifique."),
+  "comparer-hominines": dict(title="Comparer les homininés pour reconstituer la lignée humaine", h1="Comparer les homininés pour reconstituer la lignée humaine", titres=True,
+      sub="Comment l'étude comparée des fossiles permet-elle de reconstituer une histoire possible de la lignée humaine\u202f?", js=["kit.js", "hni_art.js", "hni_widgets.js", "hni_data.js", "lune.js", "hni_ui.js"], css=["mouv.css", "lune.css", "simc.css", "place3.css", "prim.css", "hni.css"],
+      root="terminale/theme-3/3-3-evolution-humaine", eyebrow='<a href="../../../">Accueil</a> <i>/</i> <a href="../../">Terminale ES</a> <i>/</i> <a href="../">Thème 3</a> <i>/</i> <a href="./">L\'évolution humaine</a>',
+      foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. D'après le diaporama et le cours du chapitre. Angles faciaux et volumes crâniens : livre du professeur (Le Livre scolaire, ch. 11) et logiciel Homininés. Dates : Smithsonian Human Origins, valeurs arrondies. Dessins schématiques, d'après des moulages. Lycée Français Vauban, Enseignement scientifique."),
 }
 HEADER = """<header class="band"><div class="wrap"><div class="titles"><p class="eyebrow">{eyebrow}</p><h1>{h1}</h1><p class="sub">{sub}</p></div>
 <div class="tools" role="toolbar" aria-label="Affichage"><button class="tbtn" id="fsMinus" type="button" aria-label="Réduire la taille du texte">A−</button><button class="tbtn" id="fsPlus" type="button" aria-label="Agrandir la taille du texte">A+</button><button class="tbtn" id="themeBtn" type="button">☾ Sombre</button><button class="tbtn" id="projBtn" type="button" aria-pressed="false">⛶ Projection</button>{extra}</div></div></header>
@@ -343,6 +343,9 @@ HEADER = """<header class="band"><div class="wrap"><div class="titles"><p class=
 <noscript><p class="wrap">Cette application a besoin de JavaScript : ouvre le lien dans Safari (pas dans l'aperçu de Teams ou de Fichiers).</p></noscript>"""
 def build(slug, cfg):
     css = (ROOT / "core.css").read_text() + "".join("\n" + (ROOT / c).read_text() for c in cfg["css"])
+    if cfg.get("titres"):  # police des titres du site (outils/police, licence OFL), intégrée à la page
+        import base64
+        css = '@font-face{font-family:"Titres SVT";src:url(data:font/woff2;base64,' + base64.b64encode((SVT / "outils" / "police" / "titres.woff2").read_bytes()).decode() + ') format("woff2");font-weight:800;font-display:swap}\n' + css
     parts = {f: (ROOT / f).read_text() for f in cfg["js"]}
     pre = ""
     if cfg.get("lang") == "en":
