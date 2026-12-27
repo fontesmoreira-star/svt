@@ -6,7 +6,8 @@ D="test/grg/"
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=["--no-sandbox"])
-        for name,(w,h,dark) in {"ipad":(820,1180,False),"phone":(390,844,True),"land":(1180,820,False)}.items():
+        import sys
+        for name,(w,h,dark) in {k:v for k,v in {"ipad":(820,1180,False),"phone":(390,844,True),"land":(1180,820,False)}.items() if len(sys.argv)<2 or k in sys.argv[1:]}.items():
             for ver in ["guidee","exigeante"]:
                 ctx=await b.new_context(viewport={"width":w,"height":h},color_scheme="dark" if dark else "light",device_scale_factor=1)
                 pg=await ctx.new_page(); errs=[]

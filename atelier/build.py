@@ -195,7 +195,7 @@ APPS = {
       root="3e/vivant-evolution/ch1-information-genetique", eyebrow="3e SVT · Génétique · Révision du chapitre",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les simulations sont des modèles simplifiés, signalés par ⚠. Lycée Français Vauban · SVT 3e."),
   "grande-revision-genetique": dict(title="La grande révision de génétique", h1="La grande révision de génétique",
-      sub="Zoome jusqu'au gène, range des chromosomes, place des allèles, suis une méiose, élève des drosophiles, enquête sur une famille, puis entraîne-toi à rédiger. Deux versions : guidée ou exigeante.", js=["kit.js", "grg_widgets.js", "grg_data.js", "lune.js"], css=["svt.css", "mouv.css", "lune.css", "grg.css"],
+      sub="Zoome jusqu'au gène, range des chromosomes, place des allèles, suis une méiose, élève des drosophiles, enquête sur une famille, puis entraîne-toi à rédiger. Deux versions : guidée ou exigeante.", js=["kit.js", "grg_img.js", "grg_visuel.js", "grg_widgets.js", "grg_data.js", "lune.js"], css=["svt.css", "mouv.css", "lune.css", "grg.css"],
       root="3e/vivant-evolution/ch1-information-genetique", eyebrow="3e SVT · Génétique · Révision du chapitre 1",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Chromosomes dessinés de façon simplifiée ; familles et résultats d'élevage fictifs ou simulés (⚠). Lycée Français Vauban · SVT 3e."),
   "meiose-cellules-reproductrices": dict(title="La méiose · Activité 10", h1="Reconstituer les étapes de la méiose",
