@@ -5,7 +5,9 @@
    la correction et le décodage du « code de correction » écrit dans chaque copie transmise.
 
    Contrat de données (fichier *_note_data.js, chargé avant ce moteur) :
-     NOTE  = { key, slug, kicker, title, mission?, objectif, regles?: [..], fiche: () => html, ficheTxt: string }
+     NOTE  = { key, slug, kicker, title, mission?, objectif, regles?: [..], fiche: () => html, ficheTxt: string,
+               niveau? ("3e SVT" par défaut), hero?: () => html, ajuste? (réponses rédigées et numériques : points modifiables par le professeur),
+               manip?: { p, lab, html, items: [..] } (points donnés en classe par le professeur, ajoutés dans l'espace professeur) }
      PARTS = [{ id, tab, title, intro?, docs?: [doc], qs: [question] }]
      doc   = { title, html? | w? (widget WID[w]) | own?: () => html (rappel des réponses de l'élève), sim?, cap? }
      question = { id, t, p (points), lab, help?, doc?, fig?: (W, F, v) => svg, … }
@@ -63,7 +65,7 @@ const QB = {
     html: (q, v) => `<div class="row"><input id="I-${q.id}" class="inp" inputmode="decimal" autocomplete="off" aria-labelledby="L-${q.id}" value="${esc(v || "")}"><span class="unit">${q.unit || ""}</span></div>`,
     wire: (box, q, ctx) => { const i = $("input", box); i.addEventListener("input", () => ctx.set(i.value, false)); },
     filled: (q, v) => String(v || "").trim() !== "",
-    val: (q, v) => { let x = parseNum(v); if (!Number.isFinite(x)) x = parseNum(String(v || "").replace(/[a-zA-Zéèàù\s]+$/, "")); if (!Number.isFinite(x)) { const w = ({ un: 1, deux: 2, trois: 3, quatre: 4, six: 6, huit: 8 })[normTxt(v)]; if (w !== undefined) x = w; } return x; },
+    val: (q, v) => { let x = parseNum(v); if (!Number.isFinite(x)) x = parseNum(String(v || "").replace(/[a-zA-Zéèàù\s]+$/, "")); if (!Number.isFinite(x)) x = parseNum(String(v || "").replace(/^[^\d+−–-]+|\D+$/g, "")); if (!Number.isFinite(x)) { const w = ({ un: 1, deux: 2, trois: 3, quatre: 4, six: 6, huit: 8 })[normTxt(v)]; if (w !== undefined) x = w; } return x; },
     score: (q, v) => near(QB.num.val(q, v), q.ans, q.tol || 0, 0) ? q.p : 0,
     ans: (q, v) => String(v || "").trim() ? `${String(v).trim()}${q.unit && !/[a-z]/i.test(String(v)) ? " " + q.unit : ""}` : "—",
     exp: q => `${String(q.ans).replace(".", ",")} ${q.unit || ""}${q.tol ? ` (± ${String(q.tol).replace(".", ",")})` : ""}`.trim()
@@ -122,12 +124,12 @@ const QB = {
     exp: q => QB.fill.txt(q, k => q.sol[k]),
     prof: (q, v) => { const o = QB.fill.oks(q, v || {}); return `<p class="filltext">${q.segs.map(s => { if (typeof s === "string") return s; const w = QB.fill.word(q, v, s.k), ok = o[s.k]; return `<span class="gapr ${ok ? "ok" : "bad"}">${ok ? "✓" : "✗"} ${esc(w || "…")}${ok ? "" : ` <small>(${q.sol[s.k]})</small>`}</span>`; }).join("")}</p>`; }
   },
-  /* réponse rédigée, notée par éléments attendus (crit: [{ lab, p, f(n) }], model) */
+  /* réponse rédigée, notée par éléments attendus (crit: [{ lab, p, f(n, brut) }], model) ; n = texte sans accents ni ponctuation */
   txt: {
     html: (q, v) => `<textarea class="inp" aria-labelledby="L-${q.id}" placeholder="${esc(q.ph || "Rédige ta réponse en phrases complètes…")}" style="min-height:8rem">${esc(v || "")}</textarea><p class="cap" data-cnt></p>`,
     wire: (box, q, ctx) => { const ta = $("textarea", box), c = $("[data-cnt]", box), mn = q.min || MINTXT; const cnt = () => { const L = ta.value.trim().length; c.textContent = `${L} caractères${L < mn ? ` (au moins ${mn})` : ""}`; }; ta.addEventListener("input", () => { ctx.set(ta.value, false); cnt(); }); cnt(); },
     filled: (q, v) => String(v || "").trim().length >= (q.min || MINTXT),
-    res: (q, v) => { const n = nrm(v); return q.crit.map(c => !!n && !!c.f(n)); },
+    res: (q, v) => { const n = nrm(v); return q.crit.map(c => !!n && !!c.f(n, String(v))); },
     score: (q, v) => QB.txt.res(q, v).reduce((s, x, i) => s + (x ? q.crit[i].p : 0), 0),
     ans: (q, v) => String(v || "").trim() || "—",
     exp: q => plain(q.model),
@@ -152,7 +154,11 @@ const QS = [];
 PARTS.forEach((P, pi) => { P.n = pi + 1; P.qs.forEach(q => { q.part = P; q.num = QS.length + 1; QS.push(q); }); P.max = rnd(P.qs.reduce((s, q) => s + q.p, 0)); });
 const TOTAL = rnd(QS.reduce((s, q) => s + q.p, 0));
 const qScore = (q, v) => { try { return rnd(QT[q.t].score(q, v === undefined ? S.ans[q.id] : v) || 0); } catch (e) { return 0; } };
-const partScore = (P, vals) => rnd(P.qs.reduce((s, q) => s + (vals ? vals[q.num - 1] : qScore(q)), 0));
+/* corrections du professeur sur cet appareil : S.prof = { man: points de manipulation | null, adj: { question: points } } */
+const MAN = NOTE.manip || null, TOTALG = rnd(TOTAL + (MAN ? MAN.p : 0));
+const profS = () => { if (!S.prof || typeof S.prof !== "object") S.prof = { man: null, adj: {} }; return S.prof; };
+const finScore = q => { const a = S.prof && S.prof.adj ? S.prof.adj[q.id] : undefined; return typeof a === "number" ? a : qScore(q); };
+const partScore = (P, vals) => rnd(P.qs.reduce((s, q) => s + (vals ? vals[q.num - 1] : finScore(q)), 0));
 const total = vals => rnd(PARTS.reduce((s, P) => s + partScore(P, vals), 0));
 const partOK = P => !!S.val[P.id];
 const prevOK = P => P.n === 1 || partOK(PARTS[P.n - 2]);
@@ -162,6 +168,8 @@ const allVal = () => PARTS.every(partOK);
 const ALPH = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const h32 = s => { let h = 0x811c9dc5; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; };
 const rng = seed => { let x = (seed >>> 0) || 0x9e3779b9; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x & 31; }; };
+/* avec NOTE.manip, une valeur de plus : les points de manipulation (31 = pas encore notée) */
+const codeNow = () => encode([...QS.map(finScore), ...(MAN ? [profS().man === null ? 7.75 : profS().man] : [])]);
 function encode(vals) {
   const s0 = Math.floor(Math.random() * 1024), r = rng(h32(NOTE.key + "|" + s0)); let sum = s0 & 31;
   const body = vals.map((x, i) => { const v = Math.round(x * 4); sum = (sum + v * (i + 7)) & 31; return ALPH[(v + r()) & 31]; });
@@ -169,12 +177,14 @@ function encode(vals) {
 }
 function decode(str) {
   const c = String(str || "").toUpperCase().replace(/[^0-9A-Z]/g, ""), idx = ch => ALPH.indexOf(ch);
-  if (c.length !== QS.length + 3 || [...c].some(ch => idx(ch) < 0)) return null;
+  const nv = QS.length + (MAN ? 1 : 0);
+  if (c.length !== nv + 3 || [...c].some(ch => idx(ch) < 0)) return null;
   const s0 = idx(c[0]) * 32 + idx(c[1]), r = rng(h32(NOTE.key + "|" + s0)); let sum = s0 & 31;
   const vals = [...c.slice(2, -1)].map((ch, i) => { const v = (idx(ch) - r()) & 31; sum = (sum + v * (i + 7)) & 31; return v; });
   if (idx(c[c.length - 1]) !== ((sum + r()) & 31)) return null;
+  const mv = MAN ? vals.pop() : 31;
   if (vals.some((v, i) => v > QS[i].p * 4)) return null;
-  return vals.map(v => v / 4);
+  const out = vals.map(v => v / 4); out.man = MAN && mv !== 31 ? Math.min(MAN.p, mv / 4) : null; return out;
 }
 
 /* ---------- documents et questions ---------- */
@@ -220,11 +230,12 @@ const wireNext = m => $$("[data-next]", m).forEach(b => b.onclick = () => go(b.d
 /* ---------- consignes ---------- */
 function renderConsignes(m) {
   m.innerHTML = `<section class="view">
-    <div class="panel"><p class="kicker">${NOTE.kicker}</p><h2 class="sec-title">${NOTE.title}</h2>
+    <div class="panel">${NOTE.hero ? NOTE.hero() : ""}<p class="kicker">${NOTE.kicker}</p><h2 class="sec-title">${NOTE.title}</h2>
       ${NOTE.mission ? `<p class="lead">${NOTE.mission}</p>` : ""}
       <div class="box info"><p class="lab">ℹ Objectif</p><p>${NOTE.objectif}</p></div></div>
-    <div class="panel"><h3>Barème</h3>${tbl(["Partie", "Points"], [...PARTS.map(P => [`Partie ${P.n} · ${P.title}`, pts(P.max)]), ["<b>Total</b>", `<b>${pts(TOTAL)}</b>`]])}
+    <div class="panel"><h3>Barème</h3>${tbl(["Partie", "Points"], [...PARTS.map(P => [`Partie ${P.n} · ${P.title}`, pts(P.max)]), ...(MAN ? [[`${MAN.lab} (notée en classe par le professeur)`, pts(MAN.p)]] : []), ["<b>Total</b>", `<b>${pts(TOTALG)}</b>`]])}
       <p class="cap">${nb("Les points de chaque question sont indiqués à côté de la question. Les réponses rédigées sont notées sur les éléments attendus, puis relues par le professeur.")}</p></div>
+    ${MAN ? `<div class="panel"><h3>${MAN.lab} · ${pts(MAN.p)} points</h3>${MAN.html}</div>` : ""}
     <div class="box warn"><p class="lab">⚠ Règles de l'activité notée</p><ul class="ul">
       <li>${nb("Les parties se font <b>dans l'ordre</b>. Chaque partie se valide <b>une seule fois</b> : relis-toi avant de valider.")}</li>
       <li>${nb("Une partie validée se ferme : ses documents et tes réponses ne s'affichent plus.")}</li>
@@ -272,9 +283,10 @@ function answersHTML() {
 }
 function copyText(name) {
   const R = S.rendu, M = meta();
-  let t = `${plain(NOTE.kicker).toUpperCase()}\n${plain(NOTE.title)}\n3e SVT\n\nÉlève : ${name || "—"}\n`;
+  let t = `${plain(NOTE.kicker).toUpperCase()}\n${plain(NOTE.title)}\n${NOTE.niveau || "3e SVT"}\n\nÉlève : ${name || "—"}\n`;
   t += R ? `Copie rendue le ${dmy(R.t)} à ${hm(R.t)}\nCopies rendues sur cet appareil : ${M.n || R.n}${M.eff ? ` · copie recommencée ${M.eff} fois` : ""}\nCode de correction (professeur) : ${R.code}\n` : "Copie pas encore rendue.\n";
   PARTS.forEach(P => { t += `\nPartie ${P.n} · ${plain(P.title)} (/${pts(P.max)})\n`; P.qs.forEach(q => { t += `${q.num}. ${plain(q.lab)} (${pts(q.p)} pt)\n   → ${QT[q.t].ans(q, S.ans[q.id])}\n`; }); });
+  if (MAN) t += `\n${MAN.lab} (/${pts(MAN.p)}) : notée en classe par le professeur.\n`;
   return t + `\n${SIGN}\n`;
 }
 function renderCopie(m) {
@@ -287,7 +299,7 @@ function renderCopie(m) {
       ${allVal() ? `<p class="lead">${nb("Tout est validé. Une fois rendue, ta copie ne peut plus être modifiée. Ni la note ni la correction ne s'affichent : ton professeur te les communiquera.")}</p><div class="row"><button type="button" class="btn" id="rendre">📝 Rendre ma copie</button></div>` : `<p class="locked">🔒 ${nb(`Valide les ${PARTS.length} parties pour pouvoir rendre ta copie.`)}</p>`}</div>`}
     ${R ? "" : `<div class="panel"><h3>Recommencer</h3><p class="cap">${nb("Efface toutes tes réponses sur cet appareil. Ton professeur voit combien de fois la copie a été recommencée.")}</p><div class="row"><button class="btn ghost" type="button" id="reset">Tout effacer</button></div></div>`}
     <div class="panel prof" id="prof"></div></section>`;
-  const r = $("#rendre", m); if (r) armButton(r, "📝 Rendre ma copie", "Confirmer la remise de ma copie", () => { const M2 = meta(); M2.n = (M2.n || 0) + 1; setMeta(M2); S.rendu = { t: Date.now(), n: M2.n, code: encode(QS.map(q => qScore(q))) }; save(); tabs(); renderCopie(m); window.scrollTo(0, 0); });
+  const r = $("#rendre", m); if (r) armButton(r, "📝 Rendre ma copie", "Confirmer la remise de ma copie", () => { const M2 = meta(); M2.n = (M2.n || 0) + 1; setMeta(M2); S.rendu = { t: Date.now(), n: M2.n, code: codeNow() }; save(); tabs(); renderCopie(m); window.scrollTo(0, 0); });
   if (R) renderBilanTools($("#bt", m), copyText, name => `<p class="kicker">${NOTE.kicker} · copie à montrer au professeur</p><h2>${esc(name || "Élève")}</h2><p>${nb(`Copie rendue le ${dmy(R.t)} à ${hm(R.t)}`)}</p>
     <div class="line"><span>Parties validées</span><b class="num">${PARTS.filter(partOK).length} / ${PARTS.length}</b></div>
     <div class="line"><span>Copies rendues sur cet appareil</span><b class="num">${M.n || R.n}</b></div>${M.eff ? `<div class="line"><span>Copie recommencée</span><b class="num">${M.eff} fois</b></div>` : ""}
@@ -296,15 +308,22 @@ function renderCopie(m) {
   const rs = $("#reset", m); if (rs) armButton(rs, "Tout effacer", "Confirmer l'effacement ?", () => { const M2 = meta(); M2.eff = (M2.eff || 0) + 1; setMeta(M2); wipe(); go("consignes"); });
   renderProf($("#prof", m));
 }
-function wipe() { S.ans = {}; S.val = {}; S.w = {}; S.rendu = null; save(); }
+function wipe() { S.prof = null; S.ans = {}; S.val = {}; S.w = {}; S.rendu = null; save(); }
 
 /* ---------- espace professeur ---------- */
 let PROF = false;
 const chipCls = (s, p) => s >= p ? "ok" : s > 0 ? "mid" : "bad";
 function profQ(q) {
-  const v = S.ans[q.id], sc = qScore(q), T = QT[q.t];
-  return `<div class="pq"><p class="pl"><span class="cn">${q.num}</span> <b>${q.lab}</b> <span class="chip ${chipCls(sc, q.p)}">${pts(sc)} / ${pts(q.p)}</span></p>${T.prof ? T.prof(q, v) : `<p><b>Réponse :</b> ${esc(T.ans(q, v))}</p><p class="muted"><b>Attendu :</b> ${esc(T.exp(q))}</p>`}</div>`;
+  const v = S.ans[q.id], sc = finScore(q), T = QT[q.t];
+  return `<div class="pq"><p class="pl"><span class="cn">${q.num}</span> <b>${q.lab}</b> ${canAdj(q) ? stepH(q, sc) : `<span class="chip ${chipCls(sc, q.p)}">${pts(sc)} / ${pts(q.p)}</span>`}</p>${T.prof ? T.prof(q, v) : `<p><b>Réponse :</b> ${esc(T.ans(q, v))}</p><p class="muted"><b>Attendu :</b> ${esc(T.exp(q))}</p>`}</div>`;
 }
+/* points modifiables : pas de 0,25 sur les réponses rédigées, points de manipulation */
+const canAdj = q => !!NOTE.ajuste && (q.t === "txt" || q.t === "num");
+const stepH = (q, v) => `<span class="adj" data-adj="${q.id}"><button type="button" data-d="-0.25" aria-label="Question ${q.num} : enlever 0,25 point">−</button><b aria-live="polite">${pts(v)} / ${pts(q.p)}</b><button type="button" data-d="0.25" aria-label="Question ${q.num} : ajouter 0,25 point">+</button></span>`;
+const wireStep = (el, get, set) => $$("[data-adj]", el).forEach(a => { const q = QS.find(x => x.id === a.dataset.adj); $$("button", a).forEach(b => b.onclick = () => { const v = rnd(Math.max(0, Math.min(q.p, get(q) + +b.dataset.d))); set(q, v); $("b", a).textContent = `${pts(v)} / ${pts(q.p)}`; }); });
+const manH = man => MAN ? `<div class="manp"><p><b>${MAN.lab}</b> ${nb(`: ${MAN.items.length} critères à ${pts(MAN.p / MAN.items.length)} point`)}</p><ul class="ul">${MAN.items.map(x => `<li>${nb(x)}</li>`).join("")}</ul><div class="seg" role="group" aria-label="Points de manipulation">${Array.from({ length: MAN.p * 2 + 1 }, (_, i) => i / 2).map(x => `<button type="button" data-man="${x}" aria-pressed="${man === x}">${pts(x)}</button>`).join("")}</div></div>` : "";
+const wireMan = (el, set) => $$("[data-man]", el).forEach(b => b.onclick = () => { $$("[data-man]", el).forEach(c => c.setAttribute("aria-pressed", String(c === b))); set(+b.dataset.man); });
+const bigScore = (t, man) => MAN ? (man === null ? `<p class="score-big">${pts(t)} / ${pts(TOTAL)}</p><p class="lead">${nb("+ manipulation à noter")} (/ ${pts(MAN.p)})</p>` : `<p class="score-big">${pts(t + man)} / ${pts(TOTALG)}</p><p class="lead">${pts(t)} / ${pts(TOTAL)} dans l'application + ${pts(man)} / ${pts(MAN.p)} de manipulation</p>`) : `<p class="score-big">${pts(t)} / ${pts(TOTAL)}</p>`;
 function scoreTable(vals) {
   return tbl(["Partie", "Points"], [...PARTS.map(P => [`Partie ${P.n} · ${P.title}`, `${pts(partScore(P, vals))} / ${pts(P.max)}`]), ["<b>Total</b>", `<b>${pts(total(vals))} / ${pts(TOTAL)}</b>`]]);
 }
@@ -320,8 +339,8 @@ function renderProf(el) {
   el.innerHTML = `<div class="row" style="justify-content:space-between"><h3>🔓 Espace professeur</h3><button class="btn ghost" type="button" id="lockBtn">🔒 Verrouiller</button></div>
     <div class="box warn"><p class="lab">⚠ À ne pas montrer à la classe</p><p>${nb("Cette zone affiche la note et la correction. Verrouillez avant de rendre l'appareil.")}</p></div>
     <h4>Copie de cet appareil${name ? ` · ${esc(name)}` : ""}</h4>
-    ${anyVal ? `<p class="score-big">${pts(total())} / ${pts(TOTAL)}</p><p class="lead">${R ? nb(`Copie rendue le ${dmy(R.t)} à ${hm(R.t)} · code ${R.code}`) : nb(`Copie pas encore rendue : note provisoire des parties validées (${PARTS.filter(partOK).length} / ${PARTS.length}).`)}</p>
-      <p class="cap">${nb(`Copies rendues sur cet appareil : ${M.n || 0} · copie recommencée : ${M.eff || 0} fois.`)}</p>${scoreTable()}
+    ${manH(MAN ? profS().man : null)}${anyVal ? `<div data-big>${bigScore(total(), MAN ? profS().man : null)}</div><p class="lead" data-code>${R ? nb(`Copie rendue le ${dmy(R.t)} à ${hm(R.t)} · code ${R.code}`) : nb(`Copie pas encore rendue : note provisoire des parties validées (${PARTS.filter(partOK).length} / ${PARTS.length}).`)}</p>
+      <p class="cap">${nb(`Copies rendues sur cet appareil : ${M.n || 0} · copie recommencée : ${M.eff || 0} fois.`)}</p><div data-tab>${scoreTable()}</div>
       <details class="recap"><summary>Correction détaillée, question par question</summary><div class="pqs">${QS.map(profQ).join("")}</div></details>`
       : `<p class="lead">${nb("Aucune partie validée sur cet appareil.")}</p>`}
     <h4>Décoder une copie transmise</h4><p class="cap">${nb("Collez le « code de correction » écrit dans la copie (.txt, courriel ou écran « Montrer au professeur »).")}</p>
@@ -329,11 +348,18 @@ function renderProf(el) {
     <h4>Fiche mémo</h4><p class="cap">${nb("À projeter quand toute la classe a rendu sa copie (elle n'est pas montrée aux élèves dans cette version notée).")}</p>
     <div class="row"><button class="btn ghost" type="button" id="ficheBtn">⛶ Projeter la fiche mémo</button></div>
     <h4>Élève suivant</h4><p class="cap">${nb("Efface la copie de cet appareil et remet les compteurs à zéro.")}</p><div class="row"><button class="btn ghost" type="button" id="wipeBtn">Effacer cette copie</button></div>`;
+  /* une correction du professeur met à jour la note et, si la copie est rendue, son code de correction */
+  const redo = () => { if (S.rendu) S.rendu.code = codeNow(); save(); const b = $("[data-big]", el); if (!b) return; b.innerHTML = bigScore(total(), MAN ? profS().man : null); $("[data-tab]", el).innerHTML = scoreTable(); if (S.rendu) $("[data-code]", el).innerHTML = nb(`Copie rendue le ${dmy(S.rendu.t)} à ${hm(S.rendu.t)} · code ${S.rendu.code}`); };
+  const own = $("[data-man]", el) ? $(".manp", el) : null; if (own) wireMan(own, v => { profS().man = v; redo(); });
+  if (NOTE.ajuste) wireStep(el, finScore, (q, v) => { profS().adj[q.id] = v; redo(); });
   $("#lockBtn", el).onclick = () => { PROF = false; renderProf(el); };
   $("#ficheBtn", el).onclick = () => showOverlay(`<p class="kicker">${NOTE.kicker}</p>${NOTE.fiche()}`);
   const dec = () => { const vals = decode($("#dec", el).value), out = $("#decOut", el);
-    out.innerHTML = vals ? `<p class="score-big">${pts(total(vals))} / ${pts(TOTAL)}</p>${scoreTable(vals)}<details class="recap"><summary>Détail par question</summary>${tbl(["Question", "Points"], QS.map((q, i) => [`${q.num}. ${plain(q.lab).slice(0, 90)}${plain(q.lab).length > 90 ? "…" : ""}`, `${pts(vals[i])} / ${pts(q.p)}`]))}</details>`
-      : `<div class="fb bad"><p class="h">${nb("Code non reconnu : vérifiez qu'il vient de cette activité et qu'il est recopié en entier.")}</p></div>`; };
+    if (!vals) { out.innerHTML = `<div class="fb bad"><p class="h">${nb("Code non reconnu : vérifiez qu'il vient de cette activité et qu'il est recopié en entier.")}</p></div>`; return; }
+    let man = vals.man; const adj = QS.filter(canAdj);
+    out.innerHTML = `<div data-big></div>${manH(man)}${adj.length ? `<p class="cap">${nb("Réponses rédigées et calculs : relisez la copie, puis ajustez les points si besoin.")}</p><div class="adjs">${adj.map(q => `<p><span>${q.num}. ${plain(q.lab)}</span>${stepH(q, vals[q.num - 1])}</p>`).join("")}</div>` : ""}<div data-tab></div><details class="recap"><summary>Détail par question</summary><div data-det></div></details>`;
+    const show = () => { $("[data-big]", out).innerHTML = bigScore(total(vals), man); $("[data-tab]", out).innerHTML = scoreTable(vals); $("[data-det]", out).innerHTML = tbl(["Question", "Points"], QS.map((q, i) => [`${q.num}. ${plain(q.lab).slice(0, 90)}${plain(q.lab).length > 90 ? "…" : ""}`, `${pts(vals[i])} / ${pts(q.p)}`])); };
+    wireMan(out, v => { man = v; show(); }); wireStep(out, q => vals[q.num - 1], (q, v) => { vals[q.num - 1] = v; show(); }); show(); };
   $("#decBtn", el).onclick = dec; $("#dec", el).addEventListener("keydown", e => { if (e.key === "Enter") dec(); });
   armButton($("#wipeBtn", el), "Effacer cette copie", "Confirmer l'effacement ?", () => { wipe(); setMeta({}); try { localStorage.removeItem(Store.key + "-eleve"); } catch (e) {} go("copie"); });
 }

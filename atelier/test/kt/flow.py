@@ -57,6 +57,7 @@ async def task(pg,iid):
         SAB=await pg.evaluate("Object.fromEntries(Object.entries(SAB).map(([k,v])=>[k,v.f.map(f=>f[0])]))")
         for s in ["M","D"]:
             await w.locator(f'[data-sb="{s}"]').click(); await pg.wait_for_timeout(100)
+            await pg.evaluate("v=>{const r=document.querySelector('#lpfr');r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}))}", {"M":63,"D":36}[s]); await pg.wait_for_timeout(120)   # mise au point
             for i,t in enumerate(SAB[s]): await w.locator(f'[data-f="{i}"]').click(); await w.locator(f'[data-t="{t}"]').click()
         await w.screenshot(path=D+"f-b1.png")
     if iid=="b2": await w.locator('.animctl [data-a="run"]').click(); await pg.wait_for_timeout(2600); await w.screenshot(path=D+"f-b2.png")

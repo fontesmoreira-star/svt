@@ -811,7 +811,13 @@
          "chemin": "2nde/theme-1/biodiversite-temps/evolution-biodiversite-temps.html",
          "tag": "Activité 2 · logiciel et TP virtuels",
          "titre": "Comment la biodiversité a-t-elle évolué au cours du temps ?",
-         "desc": "Machine à remonter le temps (forêt de Guadeloupe, Crétacé, Jurassique, Carbonifère), foraminifères à la loupe binoculaire de part et d'autre de la limite K/T, carotte de roches en temps réel (iridium, magnétite, Deccan), grandes crises sur 540 Ma, causes de l'érosion de la biodiversité, Amazonie comparée au Luxembourg, de la téosinte au maïs. Deux versions : guidée ou exigeante."
+         "desc": "Machine à remonter le temps (forêt de Guadeloupe, Crétacé, Jurassique, Carbonifère), foraminifères à la loupe binoculaire (images 3D réalistes, mise au point, planche à faire tourner) de part et d'autre de la limite K/T, carotte de roches en temps réel (iridium, magnétite, Deccan), grandes crises sur 540 Ma, causes de l'érosion de la biodiversité, Amazonie comparée au Luxembourg, de la téosinte au maïs. Deux versions : guidée ou exigeante."
+        },
+        {
+         "fichier": "tp-foraminiferes-crise-kt-note.html",
+         "tag": "TP noté sur 10 · 8 + manipulation /2",
+         "titre": "TP noté : les foraminifères, témoins de la crise K/T",
+         "desc": "TP en version évaluée : démarche d'investigation à rédiger, deux sables à explorer à la loupe binoculaire virtuelle (mise au point, grossissement, comptage des microfossiles), planche d'identification à faire tourner, mesure avec une barre d'échelle, comparaison et conclusion rédigées. 8 points dans l'application + 2 points de manipulation en classe. Aucune note ni correction affichée à l'élève ; note dans l'espace professeur."
         },
         {
          "chemin": "2nde/theme-1/biodiversite-temps/organisation-vertebres.html",
@@ -1317,7 +1323,13 @@
          "chemin": "2nde/theme-1/biodiversite-temps/evolution-biodiversite-temps.html",
          "tag": "En classe · Activité 2 · logiciel et TP virtuels",
          "titre": "Comment la biodiversité a-t-elle évolué au cours du temps ?",
-         "desc": "Machine à remonter le temps (forêt de Guadeloupe, Crétacé, Jurassique, Carbonifère), foraminifères à la loupe binoculaire de part et d'autre de la limite K/T, carotte de roches en temps réel (iridium, magnétite, Deccan), grandes crises sur 540 Ma, causes de l'érosion de la biodiversité, Amazonie comparée au Luxembourg, de la téosinte au maïs. Deux versions : guidée ou exigeante."
+         "desc": "Machine à remonter le temps (forêt de Guadeloupe, Crétacé, Jurassique, Carbonifère), foraminifères à la loupe binoculaire (images 3D réalistes, mise au point, planche à faire tourner) de part et d'autre de la limite K/T, carotte de roches en temps réel (iridium, magnétite, Deccan), grandes crises sur 540 Ma, causes de l'érosion de la biodiversité, Amazonie comparée au Luxembourg, de la téosinte au maïs. Deux versions : guidée ou exigeante."
+        },
+        {
+         "chemin": "2nde/theme-1/biodiversite/tp-foraminiferes-crise-kt-note.html",
+         "tag": "En classe · TP noté sur 10 · 8 + manipulation /2",
+         "titre": "TP noté : les foraminifères, témoins de la crise K/T",
+         "desc": "TP en version évaluée : démarche d'investigation à rédiger, deux sables à explorer à la loupe binoculaire virtuelle (mise au point, grossissement, comptage des microfossiles), planche d'identification à faire tourner, mesure avec une barre d'échelle, comparaison et conclusion rédigées. 8 points dans l'application + 2 points de manipulation en classe. Aucune note ni correction affichée à l'élève ; note dans l'espace professeur."
         },
         {
          "chemin": "2nde/theme-1/biodiversite-temps/organisation-vertebres.html",

@@ -68,3 +68,9 @@ details.recap[open]{display:grid;gap:.7rem}
 .doc>.db>*{min-width:0}
 [data-wid]{min-width:0;display:grid;gap:.7rem}
 [data-wid]>*{min-width:0}
+/* points donnés ou ajustés par le professeur */
+.adj{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.adj b{min-width:5.4rem;text-align:center;font-variant-numeric:tabular-nums}
+.adj button{min-width:48px;min-height:48px;border-radius:10px;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);font-weight:800;font-size:1.2rem}
+.adjs{display:grid;gap:.4rem}.adjs p{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;justify-content:space-between;margin:0;font-size:.95rem}.adjs p>span:first-child{flex:1 1 16rem;min-width:0}
+.manp{display:grid;gap:.4rem;padding:.7rem .8rem;border-radius:12px;background:var(--surface);border:1px solid var(--line)}

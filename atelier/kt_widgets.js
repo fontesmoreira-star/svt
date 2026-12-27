@@ -1,6 +1,7 @@
 /* ===== 2nde SVT · Thème 1 · Chapitre 3 · Activité 2 · L'évolution de la biodiversité au cours du temps : animations et TP virtuels =====
    Frise des temps géologiques, machine à remonter le temps (inspirée du logiciel « Écosystèmes ») avec quatre écosystèmes dessinés,
-   loupe binoculaire sur deux sables (foraminifères du Maastrichtien et du Danien), données de la limite K/T en temps réel (carotte),
+   (la loupe binoculaire et les foraminifères sont dans foram_widgets.js),
+   données de la limite K/T en temps réel (carotte),
    courbe du nombre de familles marines sur 540 Ma, causes de l'érosion de la biodiversité, Amazonie comparée au Luxembourg,
    sélection de la téosinte au maïs. Valeurs simulées ou approchées, toujours signalées ⚠. */
 Store.key = "svt2-biodiversite-temps-v1";
@@ -180,65 +181,6 @@ function mkTemps(grid) {
 }
 WID.temps = mkTemps(false);
 WID.temps2 = mkTemps(true);
-
-/* =====================================================================
-   2a. TP virtuel : foraminifères de part et d'autre de la limite K/T (loupe binoculaire)
-   ===================================================================== */
-const FT = { glt: "Globotruncanidés", het: "Hétérohélicidés", gbg: "Globigérinidés" };
-const FT_D = { glt: "coquille en forme de disque, loges disposées en spirale, bordure épaissie (carène)", het: "loges alignées sur deux rangées qui s'élargissent : forme d'éventail", gbg: "loges en forme de boules, disposées en spirale" };
-const SAB = {
-  M: { name: "Sable A · Maastrichtien (fin du Crétacé, juste avant −66 Ma)", short: "Maastrichtien", f: [["glt", 300, 330, 72, 20], ["het", 650, 300, 70, -25], ["glt", 690, 650, 66, 60], ["het", 330, 680, 66, 30], ["glt", 505, 510, 76, -10], ["het", 520, 170, 60, 80]] },
-  D: { name: "Sable B · Danien (début du Tertiaire, juste après −66 Ma)", short: "Danien", f: [["gbg", 310, 340, 58, 10], ["gbg", 670, 330, 62, -40], ["het", 500, 520, 46, 20], ["gbg", 330, 690, 56, 70], ["gbg", 690, 660, 60, 15], ["het", 520, 180, 44, -60]] }
-};
-function foram(t, x, y, r, rot, sel) {
-  let g = "";
-  if (t === "glt") { g += `<circle cx="0" cy="0" r="${r}" style="fill:#e9dcc2;stroke:#8a6a3a;stroke-width:${N1(r * .12)}"/><circle cx="0" cy="0" r="${N1(r * .84)}" style="fill:none;stroke:#b08a52;stroke-width:${N1(r * .05)}"/>`; for (let i = 0; i < 7; i++) { const a = i * .9, rr = r * (.25 + i * .085), cx = Math.cos(a) * rr * .6, cy = Math.sin(a) * rr * .6; g += `<circle cx="${N1(cx)}" cy="${N1(cy)}" r="${N1(r * (.16 + i * .035))}" style="fill:#efe4cf;stroke:#8a6a3a;stroke-width:1.2"/>`; } }
-  else if (t === "het") { for (let i = 0; i < 7; i++) { const w = r * (.16 + i * .06), yy = r * (.9 - i * .26), xx = (i % 2 ? 1 : -1) * w * .7; g += `<ellipse cx="${N1(xx)}" cy="${N1(yy)}" rx="${N1(w)}" ry="${N1(r * .17)}" style="fill:#efe2c8;stroke:#8a6a3a;stroke-width:1.2"/>`; } }
-  else { [[0, 0, .42], [.48, -.18, .34], [.38, .4, .3], [-.12, .5, .25], [-.45, .2, .5]].forEach(([dx, dy, rr], i) => g += `<circle cx="${N1(dx * r)}" cy="${N1(dy * r)}" r="${N1(rr * r)}" style="fill:${i === 4 ? "#f3ead6" : "#ece0c6"};stroke:#8a6a3a;stroke-width:1.3"/>`); g += `<circle cx="${N1(-.05 * r)}" cy="${N1(.05 * r)}" r="${N1(r * .09)}" style="fill:#6a5030"/>`; }
-  return `<g transform="translate(${x} ${y}) rotate(${rot})">${sel ? `<circle cx="0" cy="0" r="${N1(r * 1.25)}" style="fill:none;stroke:#f2b705;stroke-width:8"/>` : ""}${g}</g>`;
-}
-function loupeSVG(W, F, s, sel, ans) {
-  const D = Math.min(W - 10, F * 22), k = D / 1000, R = rnd(s === "M" ? 11 : 23), r = Math.max(11, F * .55) / k;
-  let g = `<clipPath id="lp${s}"><circle cx="500" cy="500" r="480"/></clipPath><circle cx="500" cy="500" r="480" style="fill:#3c3226"/><g clip-path="url(#lp${s})">`;
-  for (let i = 0; i < 70; i++) { const cx = R() * 1000, cy = R() * 1000; if (SAB[s].f.some(f => Math.hypot(f[1] - cx, f[2] - cy) < f[3] + 40)) continue; const n = 5 + Math.floor(R() * 3), rr = 22 + R() * 30; let d = ""; for (let j = 0; j < n; j++) { const a = j / n * 6.283, q = rr * (.7 + R() * .5); d += (j ? "L" : "M") + N1(cx + Math.cos(a) * q) + "," + N1(cy + Math.sin(a) * q); } g += `<path d="${d}Z" style="fill:${["#c9b38a", "#b79a6a", "#d8c7a2", "#a8895a"][i % 4]};stroke:#6b5534;stroke-width:1"/>`; }
-  SAB[s].f.forEach(([t, x, y, rr, rot], i) => { g += foram(t, x, y, rr, rot, sel === i); const a = ans && ans[i]; g += pinV(x + rr * .95, y - rr * .95, a ? (a === t ? "✓" : "✗") : i + 1, r * .9); });
-  g += `</g><circle cx="500" cy="500" r="480" style="fill:none;stroke:#1f2a2e;stroke-width:${N1(Math.max(10, F * .45) / k)}"/>`;
-  return `<div style="display:flex;justify-content:center">${svgW(D, D, `Vue à la loupe binoculaire du ${SAB[s].name} : grains de sable et ${SAB[s].f.length} microfossiles numérotés à identifier.`, g, "0 0 1000 1000")}</div>`;
-}
-WID.loupe = host => {
-  const x = xst(); x.lp = x.lp || { M: {}, D: {}, e: 0 }; x.lp.M = x.lp.M || {}; x.lp.D = x.lp.D || {};
-  let s = "M", sel = -1;
-  host.innerHTML = `${segH("Échantillon", [["M", "Sable A · Maastrichtien"], ["D", "Sable B · Danien"]], "M", "sb")}<p class="lead lp-n"></p><div class="figbox lpv"></div>
-    <div class="lp-q" aria-live="polite"></div><p class="kicker">Planche d'identification</p><div class="plate">${Object.keys(FT).map(t => `<figure><svg viewBox="-90 -90 180 180" width="84" height="84" aria-hidden="true">${foram(t, 0, 0, 70, 0, false)}</svg><figcaption><b>${FT[t]}</b><br>${FT_D[t]}</figcaption></figure>`).join("")}</div><div class="lp-c"></div>`;
-  const view = $(".lpv", host);
-  const draw = () => { view.innerHTML = liveHTML(); bindTap(); };
-  const liveHTML = () => { const W = Math.max(260, view.clientWidth || 320), F = fsPx(); return loupeSVG(W, F, s, sel, x.lp[s]); };
-  const bindTap = () => { const svg = $("svg", view); if (!svg) return; svg.onclick = ev => { const b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) / b.width * 1000, py = (ev.clientY - b.top) / b.height * 1000; const i = SAB[s].f.findIndex(f => Math.hypot(f[1] - px, f[2] - py) < f[3] * 1.3); if (i >= 0) pick(i); }; };
-  const count = () => { const n = o => SAB[o].f.filter((f, i) => x.lp[o][i] === f[0]).length; $(".lp-c", host).innerHTML = `<p class="task ${n("M") + n("D") === 12 ? "is-ok" : ""}">${n("M") === 6 ? "✓" : "○"} Sable A : ${n("M")}/6 microfossiles bien identifiés · ${n("D") === 6 ? "✓" : "○"} Sable B : ${n("D")}/6</p>`; };
-  const ask = () => {
-    const q = $(".lp-q", host);
-    q.innerHTML = `<p class="lead">Touche un microfossile numéroté sur l'image, ou choisis son numéro :</p><div class="chips">${SAB[s].f.map((f, i) => { const a = x.lp[s][i]; return `<button type="button" class="chipb" data-f="${i}" aria-pressed="${sel === i}">${i + 1}${a ? (a === f[0] ? " ✓" : " ✗") : ""}</button>`; }).join("")}</div>` +
-      (sel >= 0 ? `<p class="lead"><b>Microfossile n° ${sel + 1}</b> : à quel groupe appartient-il ?</p><div class="chips">${Object.keys(FT).map(t => `<button type="button" class="chipb" data-t="${t}" aria-pressed="${x.lp[s][sel] === t}">${FT[t]}</button>`).join("")}</div>${x.lp[s][sel] ? `<p class="pfb ${x.lp[s][sel] === SAB[s].f[sel][0] ? "ok" : "bad"}">${x.lp[s][sel] === SAB[s].f[sel][0] ? "✓ Juste : " + FT[SAB[s].f[sel][0]] + "." : "✗ Pas encore : compare sa forme avec la planche (" + FT_D[x.lp[s][sel]] + " : est-ce bien le cas ?)."}</p>` : ""}` : "");
-    $$("[data-f]", q).forEach(b => b.onclick = () => pick(+b.dataset.f));
-    $$("[data-t]", q).forEach(b => b.onclick = () => { const was = x.lp[s][sel]; x.lp[s][sel] = b.dataset.t; if (!was && b.dataset.t !== SAB[s].f[sel][0]) x.lp.e = (x.lp.e || 0) + 1; keep(); draw(); ask(); count(); const n = $(`[data-t="${b.dataset.t}"]`, q); if (n) n.focus(); });
-  };
-  const pick = i => { sel = i; draw(); ask(); };
-  const setS = k => { s = k; sel = -1; $(".lp-n", host).textContent = SAB[s].name + " · grossissement × 40"; draw(); ask(); };
-  bindSeg(host, "sb", setS);
-  if (window.ResizeObserver) { let lw = view.clientWidth; new ResizeObserver(() => { const w = view.clientWidth; if (Math.abs(w - lw) > 4) { lw = w; draw(); } }).observe(view); }
-  setS("M"); count();
-};
-/* répartition des trois groupes dans le temps (document du TP) */
-function rangeSVG(W, F) {
-  const tk = TK(F), s = s14(F), L = Math.min(W * .42, F * 11), R = 10, H = F * 9.2, X = t => L + (t - 70) / (60 - 70) * (W - L - R), top = tk * 1.6, rh = F * 1.9;
-  let g = tx(X(66), top - tk * .5, "limite K/T (−66 Ma)", { s, c: "var(--bad)" });
-  const rows = [["glt", 70, 66], ["het", 70, 64.5], ["gbg", 66, 60]];
-  rows.forEach(([t, a, b], i) => { const y = top + i * rh + rh * .2; g += tx(L - 8, y + rh * .5, FT[t], { s, a: "end" }) + `<rect x="${N1(X(a))}" y="${N1(y + rh * .18)}" width="${N1(X(b) - X(a))}" height="${N1(rh * .5)}" rx="6" style="fill:var(--c${i + 1})"/>`; });
-  g += `<line x1="${N1(X(66))}" y1="${N1(top)}" x2="${N1(X(66))}" y2="${N1(top + rh * 3)}" style="stroke:var(--bad);stroke-width:2.5;stroke-dasharray:6 4"/>`;
-  for (let t = 70; t >= 60; t -= 2) g += tx(X(t), top + rh * 3 + tk * 1.1, `−${t}`, { s }); g += tx(X(65), H - 4, "Temps (Ma)", { s, c: "var(--muted)", w: 600 });
-  return svgW(W, H, "Répartition des fossiles : les globotruncanidés vivent jusqu'à la limite K/T ; les hétérohélicidés de part et d'autre ; les globigérinidés seulement après.", g);
-}
-WID.range = host => { host.innerHTML = `<div class="figbox"></div>`; liveSVG($(".figbox", host), (W, F) => rangeSVG(W, F)); };
 
 /* =====================================================================
    2b. La limite K/T dans les roches : quatre mesures en temps réel (document 2, redessiné)

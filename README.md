@@ -162,7 +162,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Asepsie et antisepsie](https://fontesmoreira-star.github.io/svt/3e/corps-sante/ch3-microbes-sante/asepsie-antisepsie.html) · Activité 5
 - ▫️ **Thème 3 · La planète Terre, l'environnement et l'action humaine** · à venir
 
-### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 19 activités
+### [2nde SVT](https://fontesmoreira-star.github.io/svt/2nde/) · 20 activités
 
 - 📌 **Toute l'année** · [Mes automatismes de 2nde](https://fontesmoreira-star.github.io/svt/2nde/automatismes.html)
 - 📂 **Thème 1 · La Terre, la vie et l'organisation du vivant** · [page](https://fontesmoreira-star.github.io/svt/2nde/theme-1/)
@@ -180,6 +180,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Espèce, parentés et échelles de la biodiversité](https://fontesmoreira-star.github.io/svt/2nde/theme-1/echelles-biodiversite/trois-echelles-biodiversite.html) · Activité · TP virtuels
     - [Species, relatives and the levels of biodiversity](https://fontesmoreira-star.github.io/svt/2nde/theme-1/echelles-biodiversite/biodiversity-levels-dnl.html) · English · DNL
     - [Comment la biodiversité a-t-elle évolué au cours du temps ?](https://fontesmoreira-star.github.io/svt/2nde/theme-1/biodiversite-temps/evolution-biodiversite-temps.html) · Activité 2 · logiciel et TP virtuels
+    - [TP noté : les foraminifères, témoins de la crise K/T](https://fontesmoreira-star.github.io/svt/2nde/theme-1/biodiversite/tp-foraminiferes-crise-kt-note.html) · TP noté sur 10 · 8 + manipulation /2
     - [Décrire et comparer l'organisation des vertébrés](https://fontesmoreira-star.github.io/svt/2nde/theme-1/biodiversite-temps/organisation-vertebres.html) · Activité 3 · TP virtuels et logiciel de classification
     - [La dérive génétique : quand le hasard modifie les populations](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/derive-genetique.html) · Activité 4 · logiciel de simulation
     - [La sélection naturelle : survivre un million d'années](https://fontesmoreira-star.github.io/svt/2nde/theme-1/forces-evolutives/selection-naturelle.html) · Activité 5 · jeu de simulation
