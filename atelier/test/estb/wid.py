@@ -1,10 +1,10 @@
-import asyncio
+import asyncio, os
 from playwright.async_api import async_playwright
 URL="file:///home/claude/svt/terminale/theme-3/3-1-biodiversite/estimer-biodiversite.html"
-D="test/estb/"
+D=os.environ.get("TEST_OUT","test/estb/")
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(args=["--no-sandbox"])
+        b=await p.chromium.launch(args=["--no-sandbox"],executable_path=os.environ.get("PW_CHROME") or None)
         for name,(w,h,dark) in {"ipad":(820,1180,False),"phone":(390,844,True)}.items():
             ctx=await b.new_context(viewport={"width":w,"height":h},color_scheme="dark" if dark else "light")
             pg=await ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
@@ -23,8 +23,7 @@ async def main():
                         await w.locator("[data-rev]").click()
                     if iid=="b1": await w.locator('[data-f="eo"]').click()
                     if iid=="c2":
-                        await w.locator('[data-g="zoo"]').click(); box=await w.locator("[data-fig] svg").bounding_box()
-                        await pg.mouse.click(box["x"]+box["width"]*0.93, box["y"]+box["height"]*0.4)
+                        await w.locator('[data-g="zoo"]').click(); await w.locator('[data-b="6"]').click()
                     await pg.wait_for_timeout(200)
                     ov=await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth")
                     if ov>1: print(name,iid,"OVERFLOW",ov)

@@ -1,7 +1,7 @@
-import asyncio, sys
+import asyncio, os, sys
 from playwright.async_api import async_playwright
 URL="file:///home/claude/svt/terminale/theme-3/3-1-biodiversite/estimer-biodiversite.html"
-D="test/estb/"
+D=os.environ.get("TEST_OUT","test/estb/")
 W=int(sys.argv[1]) if len(sys.argv)>1 else 820
 H=int(sys.argv[2]) if len(sys.argv)>2 else 1180
 TAG=sys.argv[3] if len(sys.argv)>3 else ""
@@ -33,9 +33,8 @@ async def task(pg,iid):
         for f in ("e","p","v","eo"): await w.locator(f'[data-f="{f}"]').click(); await pg.wait_for_timeout(60)
     if iid=="c2":
         for g in ("zoo","phyto"):
-            await w.locator(f'[data-g="{g}"]').click(); await w.locator("[data-fig] svg").scroll_into_view_if_needed(); box=await w.locator("[data-fig] svg").bounding_box()
-            for fx in (0.3,0.6):
-                await pg.mouse.click(box["x"]+box["width"]*fx, box["y"]+box["height"]*0.4); await pg.wait_for_timeout(60)
+            await w.locator(f'[data-g="{g}"]').click(); await pg.wait_for_timeout(60)
+            for i in (1,4): await w.locator(f'[data-b="{i}"]').click(); await pg.wait_for_timeout(60)
 async def fill(pg,iid,vals,root=""):
     for k,v in enumerate(vals):
         part=pg.locator(f'{root} .part[data-k="{k}"]')
@@ -86,7 +85,7 @@ async def run(pg,mode,OK,BAD):
             if iid in ("a2","c3"): await pg.wait_for_timeout(300); await pg.screenshot(path=D+f"f{TAG}-{mode}-{iid}.png",full_page=True)
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(args=["--no-sandbox"])
+        b=await p.chromium.launch(args=["--no-sandbox"],executable_path=os.environ.get("PW_CHROME") or None)
         ctx=await b.new_context(viewport={"width":W,"height":H},device_scale_factor=1,color_scheme="dark" if W<500 else "light")
         pg=await ctx.new_page(); errs=[]
         pg.on("pageerror",lambda e:errs.append(str(e))); pg.on("console",lambda m: errs.append(m.text) if m.type=="error" else None)
