@@ -1216,6 +1216,8 @@ const PARTS = [
      PARTS = [{ id, tab, title, intro?, docs?: [doc], qs: [question] }]
      doc   = { title, html? | w? (widget WID[w]) | own?: () => html (rappel des réponses de l'élève), sim?, cap? }
      question = { id, t, p (points), lab, help?, doc?, fig?: (W, F, v) => svg, … }
+   Habillage illustré (police des titres, couche orange, vitrine) : note_ui.js et note_ui.css, chargés après ce moteur ; une partie y est faite de
+   blocs (P.blocs = [{ docs, w, wt, todo, qs }], avec P.qs = toutes ses questions).
    Types intégrés : choice · rows (multi possible) · num · word · words · gaps · fill · txt · order.
    Un fichier de widgets peut en ajouter (const QX = { type: { html, wire, filled, score, ans, exp, prof? } }).
 */
@@ -1516,6 +1518,8 @@ function renderCopie(m) {
 function wipe() { S.prof = null; S.ans = {}; S.val = {}; S.w = {}; S.rendu = null; save(); }
 
 /* ---------- espace professeur ---------- */
+/* pictogramme devant un titre ou un bouton ; un habillage (note_ui.js) redéclare noteIc() pour le dessiner */
+function noteIc(k) { return ({ cad: "🔒", cao: "🔓", proj: "⛶" })[k]; }
 let PROF = false;
 const chipCls = (s, p) => s >= p ? "ok" : s > 0 ? "mid" : "bad";
 function profQ(q) {
@@ -1534,14 +1538,14 @@ function scoreTable(vals) {
 }
 function renderProf(el) {
   if (!PROF) {
-    el.innerHTML = `<h3>🔒 Espace professeur</h3><p class="cap">${nb("Réservé au professeur : note, correction, décodage des copies transmises et fiche mémo.")}</p>
+    el.innerHTML = `<h3>${noteIc("cad")} Espace professeur</h3><p class="cap">${nb("Réservé au professeur : note, correction, décodage des copies transmises et fiche mémo.")}</p>
       <div class="row"><input id="pin" class="inp" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code professeur" placeholder="Code" style="max-width:9rem"><button class="btn ghost" type="button" id="pinBtn">Ouvrir</button></div><p class="cap" id="pinMsg" aria-live="polite"></p>`;
     const open = () => { const v = $("#pin", el).value.trim(); if (h32("svt-vauban-prof|" + v) === PROF_H) { PROF = true; renderProf(el); const h = $("h3", el); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } } else { $("#pinMsg", el).textContent = "Code incorrect."; $("#pin", el).value = ""; } };
     $("#pinBtn", el).onclick = open; $("#pin", el).addEventListener("keydown", e => { if (e.key === "Enter") open(); });
     return;
   }
   const R = S.rendu, M = meta(), anyVal = PARTS.some(partOK), name = eleve();
-  el.innerHTML = `<div class="row" style="justify-content:space-between"><h3>🔓 Espace professeur</h3><button class="btn ghost" type="button" id="lockBtn">🔒 Verrouiller</button></div>
+  el.innerHTML = `<div class="row" style="justify-content:space-between"><h3>${noteIc("cao")} Espace professeur</h3><button class="btn ghost" type="button" id="lockBtn">${noteIc("cad")} Verrouiller</button></div>
     <div class="box warn"><p class="lab">⚠ À ne pas montrer à la classe</p><p>${nb("Cette zone affiche la note et la correction. Verrouillez avant de rendre l'appareil.")}</p></div>
     <h4>Copie de cet appareil${name ? ` · ${esc(name)}` : ""}</h4>
     ${manH(MAN ? profS().man : null)}${anyVal ? `<div data-big>${bigScore(total(), MAN ? profS().man : null)}</div><p class="lead" data-code>${R ? nb(`Copie rendue le ${dmy(R.t)} à ${hm(R.t)} · code ${R.code}`) : nb(`Copie pas encore rendue : note provisoire des parties validées (${PARTS.filter(partOK).length} / ${PARTS.length}).`)}</p>
@@ -1551,7 +1555,7 @@ function renderProf(el) {
     <h4>Décoder une copie transmise</h4><p class="cap">${nb("Collez le « code de correction » écrit dans la copie (.txt, courriel ou écran « Montrer au professeur »).")}</p>
     <div class="row"><input id="dec" class="inp wide" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de correction" placeholder="XXXX-XXXX-…" style="max-width:24rem"><button class="btn ghost" type="button" id="decBtn">Décoder</button></div><div id="decOut" aria-live="polite"></div>
     <h4>Fiche mémo</h4><p class="cap">${nb("À projeter quand toute la classe a rendu sa copie (elle n'est pas montrée aux élèves dans cette version notée).")}</p>
-    <div class="row"><button class="btn ghost" type="button" id="ficheBtn">⛶ Projeter la fiche mémo</button></div>
+    <div class="row"><button class="btn ghost" type="button" id="ficheBtn">${noteIc("proj")} Projeter la fiche mémo</button></div>
     <h4>Élève suivant</h4><p class="cap">${nb("Efface la copie de cet appareil et remet les compteurs à zéro.")}</p><div class="row"><button class="btn ghost" type="button" id="wipeBtn">Effacer cette copie</button></div>`;
   /* une correction du professeur met à jour la note et, si la copie est rendue, son code de correction */
   const redo = () => { if (S.rendu) S.rendu.code = codeNow(); save(); const b = $("[data-big]", el); if (!b) return; b.innerHTML = bigScore(total(), MAN ? profS().man : null); $("[data-tab]", el).innerHTML = scoreTable(); if (S.rendu) $("[data-code]", el).innerHTML = nb(`Copie rendue le ${dmy(S.rendu.t)} à ${hm(S.rendu.t)} · code ${S.rendu.code}`); };

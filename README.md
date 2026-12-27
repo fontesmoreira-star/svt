@@ -202,7 +202,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
   - ▫️ Chapitre 4 · Agents pathogènes et maladies vectorielles · à venir
   - ▫️ Chapitre 5 · Microbiote humain et santé · à venir
 
-### [Terminale · Enseignement scientifique](https://fontesmoreira-star.github.io/svt/terminale/) · 21 activités
+### [Terminale · Enseignement scientifique](https://fontesmoreira-star.github.io/svt/terminale/) · 22 activités
 
 - 📂 **Thème 1 · Science, climat et société** · [page](https://fontesmoreira-star.github.io/svt/terminale/theme-1/)
   - 📌 [Fiches Atmosphère et climat](https://fontesmoreira-star.github.io/svt/terminale/theme-1/fiches-atmosphere-climat.html)
@@ -224,6 +224,7 @@ Le dossier `atelier/` contient les sources de toutes les apps, le script de cons
     - [Activité 2 · Les populations évoluent-elles ? Le modèle de Hardy-Weinberg](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-1-biodiversite/modele-hardy-weinberg.html) · Simulation · 2 versions
     - [Activité 3 · Une route dans la zone Natura 2000 : le contournement d'Hesperange](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-1-biodiversite/route-natura2000-hesperange.html) · Simulation · 2 versions
     - [Activité 4 · Estimer la biodiversité : des inventaires à l'ADN environnemental](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-1-biodiversite/estimer-biodiversite.html) · Simulation · 2 versions
+    - [Activité 4 notée · Estimer la biodiversité](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-1-biodiversite/estimer-biodiversite-note.html) · Activité notée sur 20 · 5 parties
     - [Activité 5 · Une seule santé : la maladie de Lyme](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-1-biodiversite/une-seule-sante-lyme.html) · Simulation · 2 versions
     - [Activité 6 · TP Tara : identifier le plancton par son ADN](https://fontesmoreira-star.github.io/svt/terminale/theme-3/3-1-biodiversite/tp-tara-adn.html) · TP · 2 versions
   - 📁 **3.2 · L'évolution comme grille de lecture du monde**

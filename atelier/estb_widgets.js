@@ -4,6 +4,8 @@
    prairie), inventaire des requins de Nouvelle-Calédonie par trois méthodes (d'après Boussarie et al., 2018), nombre de taxons de plancton
    déterminés par la morphologie ou par l'ADN (échelle logarithmique, valeurs lues sur le graphique de la fiche, Tara Oceans).
    Dessins : estb_art.js. Mise en page : hni_ui.js (partagé), estb_ui.js (accueil) ; hni.css puis estb.css. */
+/* réglages d'une autre page (version notée) : une FONCTION estbCfg() → { zon, nsp, alpha, once } déclarée dans son fichier de données */
+const EST = Object.assign({ nsp: 60, alpha: 1.7, once: false }, typeof estbCfg === "function" ? estbCfg() : {});
 Store.key = "tes-th3-biodiv-v1";
 const WID = {}, LIVE = {};
 const keep = () => { try { save(); } catch (e) {} if (typeof refreshTasks === "function") refreshTasks(); };
@@ -27,7 +29,7 @@ const use = (id, x, y, k, rot, a) => `<use href="#${id}" transform="translate(${
 const RAP = [{ n: "Buse variable", k: "B" }, { n: "Milan royal", k: "M" }, { n: "Faucon crécerelle", k: "F" }, { n: "Épervier d'Europe", k: "É" }, { n: "Chouette effraie", k: "C" }];
 const RCOL = ["#94623a", "#d9743a", "#c9bfb2", "#7f97aa", "#f3cf8d"]; /* bandes de composition du récapitulatif */
 const RSIL = [["Buteo buteo", "ailes larges, queue courte en éventail"], ["Milvus milvus", "longues ailes coudées, queue fourchue"], ["Falco tinnunculus", "ailes pointues, longue queue"], ["Accipiter nisus", "ailes courtes et arrondies, longue queue barrée"], ["Tyto alba", "grosse tête ronde, ailes larges et claires"]];
-const ZON = { A: [18, 2, 0, 0, 0], B: [10, 10, 0, 0, 0], C: [16, 1, 1, 1, 1], D: [4, 4, 4, 4, 4] };
+const ZON = EST.zon || { A: [18, 2, 0, 0, 0], B: [10, 10, 0, 0, 0], C: [16, 1, 1, 1, 1], D: [4, 4, 4, 4, 4] }; /* 20 oiseaux par zone */
 const rich = z => ZON[z].filter(v => v > 0).length, tot = z => ZON[z].reduce((s, v) => s + v, 0);
 const simpson = z => 1 - ZON[z].reduce((s, v) => s + (v / tot(z)) ** 2, 0);
 function zoneLayout(z) { /* ordre « au hasard » mais fixe : les oiseaux sont mélangés dans la zone */
@@ -68,7 +70,7 @@ WID.zones = el => {
 };
 
 /* ======================= 2 · La courbe d'accumulation des espèces (prairie simulée) ======================= */
-const NSP = 60, PERS = 20, NMAX = 200, ALPHA = 1.7;
+const NSP = EST.nsp, PERS = 20, NMAX = 200, ALPHA = EST.alpha; /* NSP : multiple de 10 (boîte de collection) */
 const PSP = (() => { const p = Array.from({ length: NSP }, (_, i) => (i + 1) ** -ALPHA), s = p.reduce((a, b) => a + b, 0); return p.map(v => v / s); })();
 const CUM = PSP.reduce((a, v, i) => (a.push((a[i - 1] || 0) + v), a), []);
 const draw1 = () => { const u = Math.random(); let i = 0; while (i < NSP - 1 && CUM[i] < u) i++; return i; };
@@ -106,11 +108,11 @@ WID.accum = el => {
       <div class="stats" aria-live="polite" data-cnt></div>
       <div class="row filets"><span class="fl0" aria-hidden="true">${ic("filet")}</span>${[1, 10, 50].map(n => `<button type="button" class="btn go" data-add="${n}"><b>+ ${n}</b><span>échantillon${n > 1 ? "s" : ""}</span></button>`).join("")}</div>
       <div class="bb"><figure><figcaption>Dernier échantillon <span>${PERS} insectes, nouvelles espèces cerclées</span></figcaption><div class="figbox" data-bac></div></figure><figure><figcaption>Boîte de collection <span>une case par espèce</span></figcaption><div class="figbox" data-boi></div></figure></div>
-      <div class="row"><button type="button" class="btn onn" data-rev aria-pressed="false">${ic("voir")} <span>Révéler la vraie richesse de la prairie</span></button><button type="button" class="btn onn" data-new>↺ Nouvelle série</button></div></div>
+      <div class="row"><button type="button" class="btn onn" data-rev aria-pressed="false">${ic("voir")} <span>Révéler la vraie richesse de la prairie</span></button>${EST.once ? "" : `<button type="button" class="btn onn" data-new>↺ Nouvelle série</button>`}</div></div>
     <div class="paper"><p class="mt">Courbe d'accumulation des espèces</p><div class="figbox chartbox" data-fig></div><p class="readout" data-ro aria-live="polite">${CT.readHint}</p><p class="ma3" data-ma></p></div>
     <p class="cap">⚠ ${SIMUL} : prairie et espèces inventées. Un échantillon = ${PERS} insectes capturés au filet fauchoir, puis identifiés.</p></div>`;
   const fig = $("[data-fig]", el), bac = liveSVG($("[data-bac]", el), W => bacSVG(W)), boi = liveSVG($("[data-boi]", el), W => boiteSVG(W, n0, t));
-  const chart = liveSVG(fig, (W, F) => { const a = acc(), n = a.cur.length, o = repere(W, F, { x1: NMAX, y1: 70, xt: W > 480 ? [0, 50, 100, 150, 200] : [0, 100, 200], yt: [0, 10, 20, 30, 40, 50, 60, 70], xl: "Nombre d'échantillons", yl: "Espèces trouvées", ph: clampN(window.innerHeight * .27, 200, 290) });
+  const chart = liveSVG(fig, (W, F) => { const a = acc(), n = a.cur.length, o = repere(W, F, { x1: NMAX, y1: NSP + 10, xt: W > 480 ? [0, 50, 100, 150, 200] : [0, 100, 200], yt: Array.from({ length: NSP / 10 + 2 }, (_, i) => i * 10), xl: "Nombre d'échantillons", yl: "Espèces trouvées", ph: clampN(window.innerHeight * .27, 200, 290) });
     const m = Math.round(from + (n - from) * t), pts = [[0, 0], ...a.cur.slice(0, m).map((v, i) => [i + 1, v])], P = L => L.map(([u, v]) => `${r1(o.X(u))} ${r1(o.Y(v))}`).join("L");
     a.runs.slice(-3).forEach((r, i, T) => o.g.push(`<path d="M${P([[0, 0], ...r.map((v, j) => [j + 1, v])])}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".8"/>` + (i === T.length - 1 && r.length > 20 && !n ? tX(o.X(r.length * .5), o.Y(r[Math.floor(r.length * .5)]) + o.tk * 1.5, "série précédente", "middle", o.tk * .92, { fill: "var(--muted)" }) : "")));
     if (m) { const e = pts[pts.length - 1], ex = o.X(e[0]), ey = o.Y(e[1]), gz = e[0] > NMAX * .8; o.g.push(`<path d="M${P(pts)}L${r1(ex)} ${r1(o.Y(0))}Z" fill="var(--couche)" opacity=".34"/><path d="M${P(pts)}" fill="none" stroke="var(--ink)" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M${P(pts)}" fill="none" stroke="var(--mesure)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${r1(ex)}" cy="${r1(ey)}" r="6.5" fill="var(--mesure)" stroke="var(--ink)" stroke-width="2.6"/>`); if (lu === null) o.g.push(tX(ex + (gz ? -4 : 13), ey + (gz ? o.tk * 1.9 : o.tk * .35), String(e[1]), gz ? "end" : "start", o.tk * 1.25, { t: 1 })); }
@@ -128,7 +130,7 @@ WID.accum = el => {
   const anim = ms => { t = 0; paint(); tween(ms, el, p => { t = p; boi.draw(); chart.draw(); }); };
   $$("[data-add]", el).forEach(b => b.onclick = () => { from = accN(); n0 = addSamples(+b.dataset.add); lu = null; $("[data-ro]", el).innerHTML = CT.readHint; keep(); anim(+b.dataset.add > 1 ? 700 : 380); });
   $("[data-rev]", el).onclick = () => { x.acrev = true; keep(); paint(); };
-  armButton($("[data-new]", el), "↺ Nouvelle série", "Confirmer : recommencer ?", () => { const a = acc(); if (a.cur.length) { a.runs.push(a.cur.slice()); while (a.runs.length > 3) a.runs.shift(); } a.cur = []; a.seen = []; a.last = []; a.neuf = []; n0 = 1e9; from = 0; t = 1; lu = null; keep(); paint(); });
+  if (!EST.once) armButton($("[data-new]", el), "↺ Nouvelle série", "Confirmer : recommencer ?", () => { const a = acc(); if (a.cur.length) { a.runs.push(a.cur.slice()); while (a.runs.length > 3) a.runs.shift(); } a.cur = []; a.seen = []; a.last = []; a.neuf = []; n0 = 1e9; from = 0; t = 1; lu = null; keep(); paint(); });
   fig.addEventListener("pointerdown", ev => { const a = acc(), s = $("svg", fig); if (!s || !G || !a.cur.length) return; const r = s.getBoundingClientRect(), px = (ev.clientX - r.left) * s.viewBox.baseVal.width / r.width; lu = clampN(Math.round((px - G.L) / G.pw * NMAX), 1, a.cur.length); $("[data-ro]", el).innerHTML = `Après <b>${plur(lu, "échantillon")}</b> : <b>${plur(a.cur[lu - 1], "espèce")}</b>.`; chart.draw(); });
   paint();
 };
