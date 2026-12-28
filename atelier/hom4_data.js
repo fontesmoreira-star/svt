@@ -6,13 +6,13 @@ const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "lignee-humaine", short: "L'histoire de la lignée humaine", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
   kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 4", title: "Qui étaient nos ancêtres ?",
   intro: "L'Homme partage avec le chimpanzé de nombreux caractères anatomiques. Mais leur ressemblance est plus profonde : comme les Hommes, les chimpanzés vivent en sociétés organisées, et leurs gènes sont identiques à près de 99 %. L'Homme possède cependant des caractères qui lui sont propres, apparus au cours de l'évolution. Remontons le temps avec cinq espèces de la lignée humaine.",
-  lab: "Le problème à résoudre", goal: "Objectif : compléter le tableau de comparaison de cinq espèces de la lignée humaine, puis repérer ce qui a changé au cours du temps.",
+  lab: "Le problème à résoudre", obj: "Le problème à résoudre", goal: "Complète le tableau de comparaison de cinq espèces de la lignée humaine, puis repère ce qui a changé au cours du temps.",
   fact: "Lucy, l'Australopithèque le plus célèbre, doit son nom à une chanson des Beatles, « Lucy in the Sky with Diamonds », qui passait en boucle dans le campement des chercheurs le soir de sa découverte, en 1974.",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 4 · L'HISTOIRE DE LA LIGNÉE HUMAINE\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations de documents", mod: "Observer, manipuler", repr: "Représenter des données", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je complète le tableau avec des étiquettes, pas à pas." },
-    l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Le même tableau et les mêmes fiches, mais je calcule et je rédige mes explications : je vois → je sais → j'en déduis." } },
+  vers: { g: { ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je complète le tableau avec des étiquettes, pas à pas." },
+    l: { ic: "exi", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Le même tableau et les mêmes fiches, mais je calcule et je rédige mes explications : je vois → je sais → j'en déduis." } },
   extraTitle: "Mon tableau de comparaison",
   extra: () => `MON TABLEAU DE COMPARAISON\n${HOM.map((h, i) => `- ${h.nm} : ${myTable()[i].map((v, j) => COLS[j] + " : " + (v || "?")).join(" · ")}`).join("\n")}\n`,
   extraHTML: () => LIVE.table(window.innerWidth, fsPx()) };
@@ -42,7 +42,7 @@ const mH = { t: "match", c: "lire", label: "Tableau · colonne « Taille moyenne
 const mAct = { t: "match", c: "lire", label: "Tableau · colonne « Activités » : quelles sont les activités de chaque espèce ?", ask: "Choisis les activités de", rows: spRows(ACT_V) };
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "🧍", tab: "Propre à l'Homme", title: "Ce qui nous rapproche du chimpanzé, et ce qui nous en distingue", sub: "Le document d'introduction et l'animation · environ 7 minutes.",
+{ id: "p1", n: 1, ic: "pas", tab: "L'Homme", title: "Ce qui nous rapproche du chimpanzé, et ce qui nous en distingue", sub: "Le document d'introduction et l'animation · environ 7 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Commun ou propre à l'Homme ?", docs: [DOCI],
     widget: { title: "Animation · Deux façons de se déplacer", w: "marche", sim: "Schéma simplifié" },
@@ -51,22 +51,22 @@ const GROUPS = [
     hints: ["Relis le document : la première liste donne ce qui est commun, la seconde ce qui est propre à l'Homme.", "Le pouce opposable et les ongles plats sont des caractères de tous les primates (activité 3).", "Commun : sociétés, gènes, pouce opposable · propre à l'Homme : bipédie, cerveau, langage, outils et culture · le chimpanzé : à quatre pattes."],
     corr: "Communs à l'Homme et au chimpanzé : la vie en sociétés organisées, des gènes identiques à près de 99 %, les ongles plats et le pouce opposable. Propres à l'Homme : la bipédie permanente, un cerveau très développé, le langage articulé, des outils de plus en plus perfectionnés et des activités culturelles et artistiques. Le chimpanzé se déplace le plus souvent à quatre pattes." }] },
 
-{ id: "p2", n: 2, icon: "🗂", tab: "Le tableau", title: "Compléter le tableau de comparaison", sub: "Les fiches des cinq espèces · environ 18 minutes.",
+{ id: "p2", n: 2, ic: "fou", tab: "Le tableau", title: "Compléter le tableau de comparaison", sub: "Les fiches des cinq espèces · environ 18 minutes.",
   items: [
   { id: "b1", lvl: "easy", title: "Où et quand ?",
-    docs: [{ title: "Fiches · Cinq espèces de la lignée humaine (comme le logiciel Homininés)", w: "fiches" }],
+    widget: { title: "Fiches · Cinq espèces de la lignée humaine (comme le logiciel Homininés)", w: "fiches" },
     live: "table", liveTitle: "Mon tableau de comparaison (il se remplit avec tes réponses)",
     parts: [mLoc, mEpo, fichesTask, { t: "choice", c: "rais", label: "Les espèces les plus anciennes du tableau ont toutes vécu…", o: ["en Afrique", "en Europe", "en Asie"], a: 0 }],
     hints: ["Ouvre la fiche de chaque espèce : la carte et la frise indiquent où et quand elle a vécu.", "Seuls Homo erectus, Néandertal et Homo sapiens ont vécu hors d'Afrique.", "Afrique seulement : Australopithecus, habilis · Afrique et Asie : erectus · Europe et Asie : Néandertal · Afrique puis partout : sapiens."],
     corr: "Australopithecus : Afrique, entre 3,5 et 2,5 millions d'années. Homo habilis : Afrique de l'Est, entre 2,4 et 1,6 millions d'années. Homo erectus : Afrique et Asie, entre 1,9 et 0,5 million d'années. Homo neanderthalensis : Europe, Proche-Orient et Asie centrale, entre 400 000 et 30 000 ans. Homo sapiens : apparu en Afrique il y a 300 000 ans, puis présent sur tous les continents. Les plus anciennes espèces ont toutes vécu en Afrique." },
   { id: "b2", lvl: "mid", title: "Taille, crâne et activités",
-    docs: [{ title: "Fiches · Cinq espèces de la lignée humaine (comme le logiciel Homininés)", w: "fiches" }],
+    widget: { title: "Fiches · Cinq espèces de la lignée humaine (comme le logiciel Homininés)", w: "fiches" },
     live: "table", liveTitle: "Mon tableau de comparaison (il se remplit avec tes réponses)",
     parts: [mCr, mH, mAct],
     hints: ["Dans chaque fiche, lis la jauge « Volume du crâne », la silhouette « Taille moyenne » et la liste « Activités ».", "Le plus gros crâne n'est pas celui d'Homo sapiens… Les premiers outils sont ceux d'Homo habilis.", "Crâne : 400-500, 550-680, ~850, ~1 500 (Néandertal), ~1 400 (sapiens) · activités : cueillette, premiers outils, bifaces et feu, sépultures, art et agriculture."],
     corr: "Australopithecus : 1,10 à 1,40 m, 400 à 500 cm³, bipède et grimpeur, cueillette. Homo habilis : 1,15 à 1,30 m, 550 à 680 cm³, premiers outils de pierre taillée, charognard. Homo erectus : 1,50 à 1,65 m, environ 850 cm³, bifaces, maîtrise du feu, migrations. Homo neanderthalensis : 1,60 à 1,65 m, environ 1 500 cm³, feu et cuisson, chasse, sépultures. Homo sapiens : environ 1,70 m, environ 1 400 cm³, art, agriculture et élevage." }] },
 
-{ id: "p3", n: 3, icon: "⏳", tab: "La frise", title: "Ce que montrent la frise et le volume du crâne", sub: "La frise du temps et le graphique · environ 12 minutes.",
+{ id: "p3", n: 3, ic: "fri", tab: "La frise", title: "Ce que montrent la frise et le volume du crâne", sub: "La frise du temps et le graphique · environ 12 minutes.",
   items: [
   { id: "c1", lvl: "mid", title: "Qui vivait en même temps ?",
     widget: { title: "Manipulation · La frise de la lignée humaine", w: "frise" },
@@ -75,10 +75,10 @@ const GROUPS = [
       { t: "choice", c: "lire", label: "D'après le graphique, de l'Australopithèque à Homo sapiens, le volume du crâne…", o: ["augmente globalement", "diminue", "reste le même"], a: 0 },
       { t: "choice", c: "lire", label: "Quelle espèce avait le plus grand volume du crâne ?", o: ["Homo neanderthalensis", "Homo sapiens", "Homo erectus"], a: 0 },
       { t: "choice", c: "rais", label: "On en déduit que…", o: ["plusieurs espèces humaines ont parfois vécu en même temps : chacune ne remplace pas simplement la précédente", "chaque espèce est apparue exactement quand la précédente a disparu", "une seule espèce humaine a existé à chaque époque"], a: 0 }],
-    hints: ["Déplace le curseur rouge et lis la phrase sous la frise. Utilise le zoom sur le dernier million d'années.", "Essaie vers 1,7 Ma, vers 450 000 ans et vers 100 000 ans.", "Oui (300 000 à 30 000 ans) · augmente globalement · Néandertal (1 500 cm³) · plusieurs espèces ont parfois vécu en même temps."],
-    corr: "Homo habilis et Homo erectus ont vécu en même temps entre 1,9 et 1,6 Ma ; Homo erectus et Néandertal vers 500 000 à 400 000 ans ; Néandertal et Homo sapiens entre 300 000 et 30 000 ans. Le volume du crâne augmente globalement de l'Australopithèque (450 cm³) à Homo sapiens (1 400 cm³) ; le plus grand est celui de Néandertal (1 500 cm³). Plusieurs espèces humaines ont donc parfois vécu en même temps." }] },
+    hints: ["Déplace le curseur rouge et lis la phrase sous la frise. Utilise le zoom sur le dernier million d'années.", "Essaie vers 1,7 Ma, puis vers 100 000 ans.", "Oui (300 000 à 30 000 ans) · augmente globalement · Néandertal (1 500 cm³) · plusieurs espèces ont parfois vécu en même temps."],
+    corr: "Homo habilis et Homo erectus ont vécu en même temps entre 1,9 et 1,6 Ma ; Néandertal et Homo sapiens entre 300 000 et 30 000 ans. Le volume du crâne augmente globalement de l'Australopithèque (450 cm³) à Homo sapiens (1 400 cm³) ; le plus grand est celui de Néandertal (1 500 cm³). Plusieurs espèces humaines ont donc parfois vécu en même temps." }] },
 
-{ id: "p4", n: 4, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 6 minutes.",
+{ id: "p4", n: 4, ic: "cah", tab: "À retenir", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 6 minutes.",
   items: [
   { id: "d1", lvl: "easy", title: "Le bilan à compléter", recop: true,
     parts: [{ t: "rows", c: "conn", label: "Choisis le mot qui complète chaque phrase du bilan.", choices: ["bipédie", "cerveau", "articulé", "bipèdes", "outils", "feu", "art"],
@@ -141,5 +141,12 @@ d1: { parts: [
   hints: ["Relis le document de la partie 1 et ton tableau.", "Les fiches indiquent l'activité marquante de chaque espèce.", "bipédie · cerveau · articulé · outils · feu · art."] }
 };
 [RAPPEL, ...GROUPS.flatMap(g => g.items)].forEach(it => { if (EXPERT[it.id]) it.L = EXPERT[it.id]; });
-const RESUME = `Le problème : ${PROBLEM}\n${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
+const RESUME = `Le problème : ${PROBLEM}\nObjectif : ${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
 typo(GROUPS); typo(RAPPEL);
+
+/* ---------- réglages de mise en page (voir hni_ui.js et hom4_ui.js) ---------- */
+const LVN = { easy: "Facile", mid: "Moyen", hard: "Défi" };
+Display.onChange = () => layoutClass();
+window.addEventListener("resize", () => layoutClass());
+/* hors du site (fichier ouvert seul), le fil d'Ariane ne mène nulle part : on garde le texte sans les liens */
+if (!/github\.io$/.test(location.hostname)) $$(".band .eyebrow a").forEach(a => { const s = document.createElement("span"); s.textContent = a.textContent; a.replaceWith(s); });

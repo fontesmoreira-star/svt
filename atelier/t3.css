@@ -1,0 +1,21 @@
+/* ---------- 3e · habillage illustré ----------
+   Se charge après hni.css et eist.css (pièces communes) : ici, la couche turquoise de la 3e (outils/generer_pages.py, motif « calcaire ») et les réglages communs aux pages de 3e. */
+:root{--band:#0a3a45;--couche:#55b9ce;--couche2:#d3edf2;--accent-soft:#d3edf2;--brume:#e6efe6;
+  --motif:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='44'><path opacity='0.2' d='M0 1H72M0 23H72M18 1V23M54 23V45' fill='none' stroke='%2310261c' stroke-width='2'/></svg>")}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--band:#06262e;--couche:#0f4a58;--couche2:#0e2c30;--accent-soft:#0e2c30;--brume:#1a2a22;--pri:#55b9ce;--accent:#55b9ce;
+  --motif:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='44'><path opacity='0.12' d='M0 1H72M0 23H72M18 1V23M54 23V45' fill='none' stroke='%23ffffff' stroke-width='2'/></svg>")}}
+:root[data-theme="dark"]{--band:#06262e;--couche:#0f4a58;--couche2:#0e2c30;--accent-soft:#0e2c30;--brume:#1a2a22;--pri:#55b9ce;--accent:#55b9ce;
+  --motif:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='44'><path opacity='0.12' d='M0 1H72M0 23H72M18 1V23M54 23V45' fill='none' stroke='%23ffffff' stroke-width='2'/></svg>")}
+.tabs,html:not(.wide) .tabs{background-size:72px 44px}
+/* sur téléphone, les noms d'onglets masqués restent dans leur onglet : sinon ils élargissent la page */
+.tab{position:relative}
+.stl{font-size:1rem;line-height:1.4;margin:0;color:var(--nuit-ink);max-width:62ch}
+.sth2{font-weight:700;font-size:1.02rem;margin:0;color:var(--nuit-ink)}.sth2 span{font-weight:400;color:var(--nuit-muted)}
+.stage summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:.5rem;font-weight:700}
+.stage summary::before{content:"";width:.6em;height:.6em;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(-45deg);flex:none}
+.stage details[open] > summary::before{transform:rotate(45deg)}
+.stage table.t th,.stage table.t td{border-color:var(--nuit-line);color:var(--nuit-ink)}
+.stage table.t th{border-bottom-color:var(--nuit-muted)}
+.stage .btn .ic{stroke-width:2.4}
+/* association : la réponse choisie passe sous le nom quand la place manque */
+.mrow{flex-wrap:wrap;row-gap:.35rem}.mrow .mn{flex:1 1 9.5rem}.mrow .mv{flex:0 1 auto;max-width:100%}

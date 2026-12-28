@@ -108,6 +108,12 @@ Utilisé par la respiration du poisson, le cycle de la mouche, le malaise du mar
 - Images 3D : `gen3d/elevage.py` (mouche) et `gen3d/base_mars.py` (Mars, base, éolienne, fusée, rover ; `RES=35` pour un essai rapide), rendues avec Blender (`pip install bpy` dans un environnement à part). Puis `python3 gen3d/ranger.py PAGE DOSSIER` (`mch`, `mal`, `eol`, `fus`, `mou`) compresse les rendus et écrit `xxx_img.js`. Ne pas confondre avec `gen3d/emballer.py`, réservé à la génétique.
 - Test : `node test/flow.js PAGE LARGEUR` (`poi`, `mch`, `mal`, `eol`, `f`, `v`) répond faux puis juste à chaque question et compte les erreurs JavaScript. Il lit les réponses dans `test/PAGE/flow.py`, donc Playwright pour Python n'est pas nécessaire. `node test/f/phys.js` contrôle les calculs de vol de la fusée.
 
+### Habillage illustré des activités de 3e
+Même base que la 5e (`hni_ui.js` + `hni.css`, puis `eist.css`), avec une couche commune à la 3e, à charger après : `t3.css` (bleu canard, motif calcaire, sombre compris) et `t3_ui.js` (`homePlus()` : problème, « Le savais-tu ? » ; `mountRecap()`, `lockedStage()`). Chaque app ajoute son `xxx_art.js` (dessins), son `xxx_ui.js` (`heroSVG()`, `heroDone()`, `mountHero()`) et son `xxx.css`.
+- **La lignée humaine** (`hom4_*`) : crânes de `hni_art.js`, carte du monde vectorielle (`TERRE`, Natural Earth, domaine public ; `carte()`, `projM()`), corps articulés (`debout()`, `marcheur()`, `chimpanze()`), vignettes d'activités (`vig()`), crâne à dégager au pinceau avec un bouton équivalent (`WID.fiches`). En paysage, la fiche se lit en deux volets.
+- Le tableau de l'élève (`LIVE`) se place après `.itemroot` : à l'intérieur de la grille, l'outil collant passerait dessus.
+- Test : `node test/flow_auto.js DOSSIER LARGEUR [sombre]` lit les réponses dans les données de l'app et les parties dans `test/DOSSIER/flow.py` ; les gestes des manipulations sont dans `test/DOSSIER/taches.js`. À lancer à 820, 1180 et 390 sombre.
+
 ## Bibliothèques communes
 - `core.js` / `core.css` : `$`, `$$`, `Store` (localStorage protégé), `fmt`, `parseNum`, `fuzzy`, `normTxt`, `esc`, `Display` (A+/A−, sombre, projection), `armButton` (validation en deux temps), `renderBilanTools` (.txt, Copier, Montrer), `showOverlay`, `mountChart`, `buildTable`.
 - `kit.js` : `nb()` / `typo()` (espaces insécables), `tbl()`, `liveSVG(host, (W, F) => svg)` (redessin à la largeur réelle), `sT()` (texte SVG), `TK()`, `arrow()`, `animCtl()` (Lancer / Pause / Recommencer).
