@@ -10,8 +10,8 @@ const HOME = { slug: "cycle-mouche", short: "Le cycle de vie de la mouche", last
   txt: "ACTIVITÉ 4 · LE CYCLE DE VIE DE LA MOUCHE\n5e EIST · Mission 7 · Nourrir les marsonautes",
   comps: { lire: "Extraire des informations d'un document", mod: "Observer, manipuler", exp: "Comprendre une expérience", conn: "Mobiliser ses connaissances", sch: "Compléter un schéma", rais: "Raisonner, argumenter" },
   gk: { vois: "J'observe que", sais: "Or", deduis: "Donc" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "J'observe, je manipule, puis je choisis et je place des étiquettes." },
-    l: { icon: "🚀", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes images et manipulations, mais j'écris mes réponses et je rédige seul mes explications." } },
+  vers: { g: { icon: "🧭", ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "J'observe, je manipule, puis je choisis et je place des étiquettes." },
+    l: { icon: "🚀", ic: "exi", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes images et manipulations, mais j'écris mes réponses et je rédige seul mes explications." } },
   extraTitle: "Mes observations",
   extra: () => `MES OBSERVATIONS\n${myObs()}\n`,
   extraHTML: () => `<p class="mypara">${esc(myObs())}</p>` };
@@ -25,16 +25,16 @@ function myObs() {
 }
 
 const DOCSZ = { title: "Rappel de 6e · Les mots à placer", html: `<p>${nb("Les quatre stades de la vie d'une mouche : <b>œufs</b>, <b>larve</b> (on l'appelle aussi asticot), <b>pupe</b>, <b>adulte</b>.")}</p>` };
-const DOCJ = { title: "Document · Durée de chaque stade", html: tbl(["Stade", "Durée"], [["Œuf", "1 jour"], ["Larve (asticot)", "5 jours"], ["Pupe", "5 jours"], ["Adulte", "environ 20 jours"]]) };
-const DOCR = { title: "Document · Une vieille croyance", html: `<p>${nb("Pendant des siècles, on pensait que les asticots naissaient tout seuls de la viande pourrie. En 1668, à Florence, le savant italien <b>Francesco Redi</b> réalise une expérience pour le vérifier : il place de la viande dans trois bocaux.")}</p>` };
-const DOCE = { title: "Rappel · La fécondation externe (activité précédente)", html: `<p>${nb("Quand la fécondation se fait dans l'eau, on parle de <b>fécondation externe</b>. Elle a lieu en milieu aquatique exclusivement. Il n'y a donc pas d'accouplement.")}</p>` };
+const DOCJ = { title: "Document · Durée de chaque stade", w: "docJ" };
+const DOCR = { title: "Document · Une vieille croyance", w: "docR", html: `<p>${nb("Pendant des siècles, on pensait que les asticots naissaient tout seuls de la viande pourrie. En 1668, à Florence, le savant italien <b>Francesco Redi</b> réalise une expérience pour le vérifier : il place de la viande dans trois bocaux.")}</p>` };
+const DOCE = { title: "Rappel · La fécondation externe (activité précédente)", w: "docE", html: `<p>${nb("Quand la fécondation se fait dans l'eau, on parle de <b>fécondation externe</b>. Elle a lieu en milieu aquatique exclusivement. Il n'y a donc pas d'accouplement.")}</p>` };
 const DOCB = { title: "Rappel · Ce que tu as découvert", html: `<ul class="ul"><li>${nb("<b>Partie 1</b> : le cycle de la mouche : adultes → œufs → larve → pupe → adultes. La reproduction a lieu chez les adultes ; la métamorphose transforme la larve en adulte, dans la pupe.")}</li><li>${nb("<b>Partie 2</b> : en 11 jours, l'œuf devient une mouche adulte ; les asticots viennent des œufs pondus par les mouches, pas de la viande.")}</li><li>${nb("<b>Partie 3</b> : dans l'air, les cellules reproductrices se dessèchent ; chez la mouche, après l'accouplement, la fécondation a lieu dans le corps de la femelle.")}</li></ul>` };
 const BIL = ["Le cycle de vie de la mouche comporte quatre stades : <u>œufs</u> → <u>larve</u> (asticot) → <u>pupe</u> → <u>mouche adulte</u>, puis le cycle recommence.",
   "La <u>reproduction</u> a lieu chez les adultes : après l'<u>accouplement</u>, la fécondation a lieu dans le corps de la femelle : c'est une fécondation <u>interne</u>. La femelle pond ensuite ses œufs.",
   "La <u>métamorphose</u> a lieu dans la <u>pupe</u> : la larve, qui ne ressemble pas du tout à l'adulte, se transforme en mouche adulte.",
   "Les asticots ne naissent pas de la viande : ils sortent des <u>œufs</u> pondus par les mouches (expérience de Redi, 1668).",
   "En milieu aérien, les cellules reproductrices se dessécheraient : grâce à l'accouplement et à la fécondation interne, la mouche se reproduit hors de l'eau."];
-const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("");
+const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("") + `<figure><figcaption>${nb("Le cycle de vie de la mouche.")}</figcaption><div class="bilfig">${cycleSVG(innerWidth < 600 ? 330 : 520, fsPx(), { lp: [0, 1, 2], rw: { 0: 0, 1: 2, 2: 1, 3: 1 } }, { noms: 1 })}</div></figure>`;
 
 const tLp = { t: "task", c: "mod", label: "Observe les quatre images à la loupe.", okMsg: "Les quatre images sont observées.", done: () => { const n = Object.keys(xst().lp || {}).length; return { ok: n >= 4, msg: `${n}/4 images observées.` }; } };
 const tEl = { t: "task", c: "mod", label: "Observe l'élevage pendant 14 jours.", okMsg: "Les 14 jours sont observés.", done: () => { const m = (xst().el && xst().el.max) || 0, ok = m >= DAYS - 0.01; return { ok, msg: ok ? "Les 14 jours sont observés." : `${Math.floor(m)}/14 jours observés.` }; } };
@@ -45,48 +45,48 @@ const lCyc = { t: "loop", c: "sch", label: "Consigne de la fiche : replace les s
 const rArc = { t: "rows", c: "sch", label: "Consigne de la fiche : écris dans le cycle où se déroulent la reproduction et la métamorphose. Que se passe-t-il sur chaque flèche ?", choices: ["reproduction", "métamorphose", "ni l'une ni l'autre"],
   rows: [{ txt: "Flèche 1 (de la case 1 à la case 2)", a: 0 }, { txt: "Flèche 2 (de la case 2 à la case 3)", a: 2 }, { txt: "Flèche 3 (de la case 3 à la case 4)", a: 1 }, { txt: "Flèche 4 (de la case 4 à la case 1)", a: 1 }] };
 const rRedi = { t: "rows", c: "exp", label: "Au jour 7, trouve-t-on des asticots dans la viande ?", choices: ["oui", "non"], rows: [{ txt: "Bocal 1 · ouvert", a: 0 }, { txt: "Bocal 2 · fermé", a: 1 }, { txt: "Bocal 3 · gaze", a: 1 }] };
-const rFe = { t: "rows", c: "exp", label: "Dans chaque situation, y a-t-il fécondation ?", choices: ["fécondation", "pas de fécondation"], rows: [{ txt: "🌊 Oursins : cellules libérées dans l'eau", a: 0 }, { txt: "🌬 Mouches : cellules libérées dans l'air", a: 1 }, { txt: "🪰 Mouches : accouplement", a: 0 }] };
+const rFe = { t: "rows", c: "exp", label: "Dans chaque situation, y a-t-il fécondation ?", choices: ["fécondation", "pas de fécondation"], rows: [{ txt: "Oursins : cellules libérées dans l'eau", a: 0 }, { txt: "Mouches : cellules libérées dans l'air", a: 1 }, { txt: "Mouches : accouplement", a: 0 }] };
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "🔄", tab: "Le cycle", title: "Le cycle de vie de la mouche", sub: "Les quatre stades à la loupe, puis le cycle de la fiche · environ 15 minutes.",
+{ id: "p1", n: 1, icon: "🔄", ic: "cyc", tab: "Le cycle", title: "Le cycle de vie de la mouche", sub: "Les quatre stades à la loupe, puis le cycle de la fiche · environ 15 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Les quatre stades", docs: [DOCSZ],
-    widget: { title: "Document · Quatre images prises dans l'élevage", w: "planche" },
+    widget: { title: "Document · Quatre images prises dans l'élevage", w: "planche", cap: "⚠ Images en 3D. Elles ne sont pas à la même échelle." },
     parts: [ tLp, mNom,
       { t: "choice", c: "lire", label: "La larve ressemble-t-elle à la mouche adulte ?", o: ["Non : elle n'a ni pattes, ni ailes, ni yeux visibles", "Oui, c'est une mouche en plus petit", "Oui, mais sans ailes"], a: 0 },
       { t: "choice", c: "lire", label: "Quel stade ne bouge pas et ne mange pas ?", o: ["la pupe", "la larve", "la mouche adulte"], a: 0 }],
-    hints: ["Touche 🔍 sous chaque image et lis la fiche de la loupe.", "Ce qui vole a des ailes ; ce qui rampe est un ver sans pattes ; les petits grains sont pondus en tas ; le tonnelet brun est immobile.", "A : pupe · B : mouche adulte · C : œufs · D : larve (asticot) · la larve ne ressemble pas à l'adulte · la pupe est immobile."],
+    hints: ["Touche chaque vignette et lis la fiche de la loupe.", "Ce qui vole a des ailes ; ce qui rampe est un ver sans pattes ; les petits grains sont pondus en tas ; le tonnelet brun est immobile.", "A : pupe · B : mouche adulte · C : œufs · D : larve (asticot) · la larve ne ressemble pas à l'adulte · la pupe est immobile."],
     corr: "Image A : la pupe, un tonnelet brun et immobile. Image B : la mouche adulte, avec six pattes, deux ailes et deux gros yeux. Image C : les œufs, de petits grains blancs pondus en tas. Image D : la larve, ou asticot, un ver blanc sans pattes qui mange sans arrêt. La larve ne ressemble pas du tout à l'adulte. La pupe ne bouge pas et ne mange pas." },
   { id: "a2", lvl: "mid", title: "Compléter le cycle de la fiche",
-    widget: { title: "Schéma · Le cycle de vie de la mouche", w: "cycle" },
+    widget: { title: "Schéma · Le cycle de vie de la mouche", w: "cycle", cap: "Les cases et les flèches se remplissent avec tes réponses." },
     parts: [ lCyc, rArc],
     hints: ["Le cycle commence avec les mouches adultes : que pond la femelle ? Que sort-il de l'œuf ?", "La reproduction fait apparaître de nouveaux œufs. La métamorphose est la transformation de la larve en adulte, dans la pupe. La sortie de la larve hors de l'œuf n'est ni l'une ni l'autre.", "Ordre : adultes → œufs → larve → pupe → adultes · flèche 1 : reproduction · flèche 2 : ni l'une ni l'autre · flèches 3 et 4 : métamorphose."],
     corr: "Le cycle : mouches adultes (case 1) → œufs (case 2) → larve ou asticot (case 3) → pupe (case 4) → mouches adultes. La reproduction a lieu sur la flèche 1 : les adultes s'accouplent et la femelle pond des œufs. Sur la flèche 2, la larve sort de l'œuf : ce n'est ni une reproduction ni une métamorphose. La métamorphose a lieu sur les flèches 3 et 4 : la larve s'immobilise dans la pupe et s'y transforme en mouche adulte." }] },
 
-{ id: "p2", n: 2, icon: "🪰", tab: "L'élevage", title: "Faire tourner l'élevage", sub: "Deux semaines dans l'élevage, puis une vieille croyance à tester · environ 15 minutes.",
+{ id: "p2", n: 2, icon: "🪰", ic: "mou", tab: "L'élevage", title: "Faire tourner l'élevage", sub: "Deux semaines dans l'élevage, puis une vieille croyance à tester · environ 15 minutes.",
   items: [
   { id: "b1", lvl: "mid", title: "Deux semaines dans l'élevage", docs: [DOCJ],
-    widget: { title: "Élevage virtuel · Une ponte suivie pendant 14 jours", w: "elevage", sim: "Modèle simplifié, tailles agrandies" },
+    widget: { title: "Élevage virtuel · Une ponte suivie pendant 14 jours", w: "elevage", sim: "Modèle simplifié, tailles agrandies", cap: "⚠ Modèle simplifié, tailles agrandies." },
     parts: [ tEl,
       { t: "num", c: "lire", label: "Combien de jours s'écoulent entre la ponte des œufs et la sortie des nouvelles mouches ?", unit: "jours", ans: 11, err: [[v => v === 10, "Compte aussi le jour passé dans l'œuf : 1 + 5 + 5."], [v => v === 31, "La vie de l'adulte (20 jours) ne compte pas : on s'arrête à la sortie des nouvelles mouches."], [v => v === 14, "14 jours, c'est la durée de toute l'observation. Regarde le journal : quel jour sortent les mouches ?"]] },
       { t: "choice", c: "lire", label: "Quel stade mange et grossit ?", o: ["la larve", "la pupe", "l'œuf"], a: 0 },
       { t: "choice", c: "rais", label: "Les poules de la base mangent des larves. Quel jour les marsonautes récoltent-ils les plus grosses larves, avant qu'elles deviennent des pupes ?", o: ["Jour 5", "Jour 9", "Jour 12"], a: 0 }],
     hints: ["Lance l'élevage jusqu'au jour 14 et lis le journal sous l'animation. Tu peux mettre en pause pour lire la taille des larves.", "Le journal donne le jour de la ponte et le jour de la sortie des mouches. Le document donne aussi les durées : 1 + 5 + 5.", "11 jours · la larve · jour 5 (au jour 9 ce sont des pupes, au jour 12 des mouches)."],
     corr: "La ponte a lieu au jour 0 et les nouvelles mouches sortent des pupes au jour 11 : 1 jour dans l'œuf + 5 jours de larve + 5 jours de pupe = 11 jours. C'est la larve qui mange et grossit (jusqu'à 12 mm). Les marsonautes récoltent les larves vers le jour 5 : elles sont presque à leur taille maximale ; au jour 9 ce sont déjà des pupes, au jour 12 des mouches." },
-  { id: "b2", lvl: "hard", title: "Défi · D'où viennent les asticots ?", docs: [DOCR],
+  { id: "b2", lvl: "hard", title: "D'où viennent les asticots ?", docs: [DOCR],
     pre: { label: "Avant de lancer l'expérience : d'où viennent les asticots ?", o: ["Ils naissent tout seuls de la viande pourrie", "Ils sortent d'œufs pondus par des mouches"], a: 1 },
-    widget: { title: "TP virtuel · L'expérience de Redi : trois bocaux de viande pendant 7 jours", w: "redi", sim: "Modèle simplifié" },
+    widget: { title: "TP virtuel · L'expérience de Redi : trois bocaux de viande pendant 7 jours", w: "redi", sim: "Modèle simplifié", cap: "⚠ Modèle simplifié, tailles agrandies." },
     parts: [ tRd, rRedi,
       { t: "choice", c: "rais", label: "Que montre l'expérience ?", o: ["Les asticots viennent d'œufs pondus par les mouches : ils ne naissent pas de la viande", "Les asticots naissent de la viande pourrie", "La viande ne pourrit que si des mouches la touchent"], a: 0 },
       { t: "choice", c: "rais", label: "Pourquoi Redi a-t-il ajouté le bocal 3, couvert d'une gaze ?", o: ["L'air entre mais pas les mouches : ce n'est donc pas le manque d'air qui empêche les asticots d'apparaître dans le bocal 2", "Pour que la viande pourrisse plus vite", "Pour attirer plus de mouches"], a: 0 }],
     hints: ["Lance l'expérience jusqu'au jour 7, puis lis les résultats à la loupe.", "La viande pourrit dans les trois bocaux. Où les mouches ont-elles pu pondre ? Où trouve-t-on des asticots ?", "Asticots dans la viande : bocal 1 seulement · ils viennent d'œufs de mouches · la gaze laisse passer l'air mais pas les mouches."],
     corr: "La viande pourrit dans les trois bocaux, mais on ne trouve des asticots dans la viande que dans le bocal 1, le seul où les mouches ont pu pondre sur la viande. Dans le bocal 3, les mouches ont pondu sur la gaze, et les asticots sont restés sur la gaze. Les asticots ne naissent donc pas de la viande : ils sortent des œufs pondus par les mouches. La gaze laisse passer l'air : ce n'est pas le manque d'air qui empêche les asticots d'apparaître." }] },
 
-{ id: "p3", n: 3, icon: "🌬", tab: "Dans l'air", title: "Se reproduire dans l'air", sub: "Trois situations comparées, puis le bilan · environ 15 minutes.",
+{ id: "p3", n: 3, icon: "🌬", ic: "ven", tab: "Dans l'air", title: "Se reproduire dans l'air", sub: "Trois situations comparées, puis le bilan · environ 15 minutes.",
   items: [
-  { id: "c1", lvl: "hard", title: "Défi · Pourquoi un accouplement ?", docs: [DOCE],
+  { id: "c1", lvl: "hard", title: "Pourquoi un accouplement ?", docs: [DOCE],
     pre: { label: "Avant de lancer : une mouche peut-elle libérer ses cellules reproductrices dans l'air, comme l'oursin dans l'eau ?", o: ["Oui, la fécondation se fera dans l'air", "Non, la fécondation n'aura pas lieu"], a: 1 },
-    widget: { title: "Animation · Se reproduire dans l'eau ou dans l'air", w: "fecond", sim: "Modèle simplifié" },
+    widget: { title: "Animation · Se reproduire dans l'eau ou dans l'air", w: "fecond", sim: "Modèle simplifié", cap: "⚠ Modèle simplifié : les cellules sont très agrandies." },
     parts: [ tFe, rFe,
       { t: "choice", c: "exp", label: "Chez la mouche, où a lieu la fécondation ?", o: ["dans le corps de la femelle", "dans l'air", "sur la nourriture"], a: 0 },
       { t: "choice", c: "rais", label: "Pourquoi les mouches ne libèrent-elles pas leurs cellules reproductrices dans l'air ?", o: ["Dans l'air, les spermatozoïdes ne peuvent pas nager et les cellules se dessèchent", "Il n'y a pas assez de lumière dans l'air", "Les mouches n'ont pas de cellules reproductrices"], a: 0 }],
@@ -122,7 +122,7 @@ a1: { parts: [ tLp,
     { t: "redac", c: "lire", min: 15, label: "Compare la larve et la mouche adulte : cite au moins deux différences.",
       crit: [{ g: "vois", lab: "Une différence d'aspect : pattes, ailes ou yeux", re: [/patte|aile|yeux|oeil/] }, { g: "vois", lab: "Une différence de mode de vie : la larve rampe et mange, l'adulte vole", re: [/rampe|vole|vol|mange|nourriture|deplace/] }, { g: "deduis", lab: "La larve ne ressemble pas à l'adulte", re: [/ressembl|differen|pas pareil|transform/] }],
       model: "La larve n'a ni pattes, ni ailes, ni yeux visibles, alors que la mouche adulte a six pattes, deux ailes et deux gros yeux. La larve rampe dans la nourriture et mange sans arrêt, l'adulte vole. La larve ne ressemble donc pas du tout à l'adulte." }],
-  hints: ["Touche 🔍 sous chaque image et lis la fiche de la loupe.", "Ce qui vole a des ailes ; ce qui rampe est un ver sans pattes ; les petits grains sont pondus en tas ; le tonnelet brun est immobile.", "A : pupe · B : adulte · C : œufs · D : larve · différences : pattes, ailes, yeux ; rampe et mange / vole."] },
+  hints: ["Touche chaque vignette et lis la fiche de la loupe.", "Ce qui vole a des ailes ; ce qui rampe est un ver sans pattes ; les petits grains sont pondus en tas ; le tonnelet brun est immobile.", "A : pupe · B : adulte · C : œufs · D : larve · différences : pattes, ailes, yeux ; rampe et mange / vole."] },
 a2: { parts: [ lCyc, rArc,
     { t: "redac", c: "rais", min: 20, label: "Explique ce qu'est la métamorphose de la mouche, en t'appuyant sur le cycle.",
       crit: [{ g: "vois", lab: "La larve devient une pupe immobile", re: [/larve|asticot/, /pupe/] }, { g: "sais", lab: "Dans la pupe, elle se transforme", re: [/transform|change|devient/] }, { g: "deduis", lab: "Il en sort une mouche adulte, très différente de la larve", re: [/adulte|mouche/] }],
