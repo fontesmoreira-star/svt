@@ -7,16 +7,16 @@ const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "histoire-de-la-vie", short: "L'histoire de la vie sur Terre", last: "c1", lastG: "p3", lastK: 0, dur: "environ 35 minutes",
   kicker: "Chapitre 2 · Diversité et évolution des êtres vivants · Activité 7", title: "Un voyage de 600 millions d'années",
   intro: "L'arbre du vivant (activité 6) montre que tous les êtres vivants sont apparentés. Mais quand les grands groupes sont-ils apparus, et que sont-ils devenus ? Voyage dans le temps sur la frise, puis suis l'histoire d'un groupe disparu : les ammonites.",
-  lab: "Le problème à résoudre", goal: "Objectif : situer sur une frise l'apparition des grands groupes d'êtres vivants, puis décrire l'évolution d'un groupe à partir d'un graphique.",
+  lab: "Le problème à résoudre", obj: "Le problème à résoudre", goal: "Situe sur une frise l'apparition des grands groupes d'êtres vivants, puis décris l'évolution d'un groupe à partir d'un graphique.",
   fact: "Certaines ammonites atteignaient près de 2 mètres de diamètre ! Leurs fossiles sont si fréquents et si caractéristiques de chaque époque qu'ils servent aux géologues à dater les roches.",
   parts: "Les trois parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 7 · L'HISTOIRE DE LA VIE SUR TERRE\n3e SVT · Chapitre 2 · Diversité et évolution des êtres vivants",
   comps: { lire: "Extraire des informations d'une frise ou d'un graphique", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je lis la frise et le graphique et je réponds avec des choix." },
-    l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "La même frise et le même graphique, mais je calcule, je lis des valeurs et je rédige : je vois → je sais → j'en déduis." } },
+  vers: { g: { ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je lis la frise et le graphique et je réponds avec des choix." },
+    l: { ic: "exi", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "La même frise et le même graphique, mais je calcule, je lis des valeurs et je rédige : je vois → je sais → j'en déduis." } },
   extraTitle: "Ma frise de l'histoire de la vie",
   extra: () => `MA FRISE\n${EV.map(e => `- −${e.t} Ma : ${e.nm}`).join("\n")}\n`,
-  extraHTML: () => `<ul class="ul">${EV.map(e => `<li>${e.ic} <b>−${e.t} Ma</b> : ${nb(e.nm)}</li>`).join("")}</ul>` };
+  extraHTML: () => `<ul class="mfr">${EV.map(e => `<li>${vigVie(e.k)}<span><b>${dMa(e.t)}</b> : ${nb(e.nm)}</span></li>`).join("")}</ul>` };
 
 const DOC4 = { title: "Doc 4 · L'évolution au sein du groupe marin des ammonites", html: `<p>${nb("Les ammonites sont des mollusques connus uniquement à l'état de fossiles. Les différentes espèces d'ammonites se distinguent par l'ornementation de leur coquille. Après son apparition, un groupe peut se diversifier au cours du temps, puis régresser, voire disparaître.")}</p>` };
 
@@ -36,7 +36,7 @@ const rowsVF = { t: "rows", c: "rais", label: "D'après la frise : vrai ou faux 
   rows: [{ txt: "Tous les groupes actuels existaient déjà il y a 600 Ma.", a: 1 }, { txt: "Les vertébrés sont d'abord apparus dans l'eau, puis ont colonisé la terre ferme.", a: 0 }, { txt: "Les plantes à fleurs existaient avant les premiers vertébrés.", a: 1 }, { txt: "Les hominidés sont apparus très récemment à l'échelle de l'histoire de la vie.", a: 0 }] };
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "⏳", tab: "La frise", title: "Voyage sur la frise", sub: "Doc 3 · environ 12 minutes.",
+{ id: "p1", n: 1, ic: "fri", tab: "La frise", title: "Voyage sur la frise", sub: "Doc 3 · environ 12 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Quand sont-ils apparus ?",
     widget: { title: "Manipulation · La frise de l'histoire de la vie (doc 3)", w: "frise" },
@@ -52,7 +52,7 @@ const GROUPS = [
     hints: ["Repars de −600 Ma et regarde l'ordre d'apparition des événements.", "Où vivaient les premiers vertébrés ? Les plantes à fleurs sont apparues à −140 Ma.", "Faux, vrai, faux, vrai · de nouveaux groupes apparaissent peu à peu."],
     corr: "Les groupes sont apparus peu à peu : les vertébrés d'abord dans l'eau (−500 Ma), puis sur la terre ferme (−375 Ma) ; les plantes à fleurs bien après les premiers vertébrés (−140 Ma) ; les hominidés très récemment (−8 Ma)." }] },
 
-{ id: "p2", n: 2, icon: "🐚", tab: "Ammonites", title: "L'histoire d'un groupe : les ammonites", sub: "Doc 4 · environ 12 minutes.",
+{ id: "p2", n: 2, ic: "spi", tab: "Ammonites", title: "L'histoire d'un groupe : les ammonites", sub: "Doc 4 · environ 12 minutes.",
   items: [
   { id: "b1", lvl: "mid", title: "Comment a évolué le groupe des ammonites ?", docs: [DOC4],
     widget: { title: "Manipulation · Nombre de groupes d'ammonites au cours du temps (doc 4)", w: "ammo", sim: "Valeurs approximatives" },
@@ -64,7 +64,7 @@ const GROUPS = [
     hints: ["Touche le graphique à plusieurs endroits et lis la valeur sous les boutons.", "Le maximum est le point le plus haut de la courbe.", "Vers −180 Ma, environ 400 groupes · apparition, diversification, régression, disparition · uniquement fossiles."],
     corr: "Les ammonites apparaissent vers −450 Ma ; le groupe se diversifie fortement jusqu'à environ 400 groupes vers −180 Ma, puis régresse et disparaît vers −65 Ma. On ne les connaît qu'à l'état de fossiles : un groupe peut se diversifier, régresser, puis disparaître." }] },
 
-{ id: "p3", n: 3, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 8 minutes.",
+{ id: "p3", n: 3, ic: "cah", tab: "À retenir", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 8 minutes.",
   items: [
   { id: "c1", lvl: "easy", title: "Le bilan à compléter", recop: true,
     parts: [{ t: "rows", c: "conn", label: "Choisis le mot qui complète chaque phrase.", choices: ["explosion cambrienne", "eau", "terre ferme", "nouveaux groupes", "diversifier", "fossiles"],
@@ -119,5 +119,14 @@ c1: { parts: [
   hints: ["Relis la liste des événements de la frise.", "Pense aux quatre étapes de l'histoire des ammonites.", "explosion cambrienne · eau · terre ferme · diversifier · fossiles."] }
 };
 [RAPPEL, ...GROUPS.flatMap(g => g.items)].forEach(it => { if (EXPERT[it.id]) it.L = EXPERT[it.id]; });
-const RESUME = `Le problème : ${PROBLEM}\n${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
+const RESUME = `Le problème : ${PROBLEM}\nObjectif : ${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
 typo(GROUPS); typo(RAPPEL);
+/* ajouté après typo(), qui changerait les signes moins des dessins */
+DOC4.html += `<div class="orn">${ORN.map(o => `<figure><svg viewBox="-86 -86 172 172" role="img" aria-label="Coquille d'ammonite : ${esc(o.nm)}">${coquille(80, o)}</svg><figcaption>${nb(o.nm)}</figcaption></figure>`).join("")}</div>`;
+
+/* ---------- réglages de mise en page (voir hni_ui.js et vie7_ui.js) ---------- */
+const LVN = { easy: "Facile", mid: "Moyen", hard: "Défi" };
+Display.onChange = () => layoutClass();
+window.addEventListener("resize", () => layoutClass());
+/* hors du site (fichier ouvert seul), le fil d'Ariane ne mène nulle part : on garde le texte sans les liens */
+if (!/github\.io$/.test(location.hostname)) $$(".band .eyebrow a").forEach(a => { const s = document.createElement("span"); s.textContent = a.textContent; a.replaceWith(s); });
