@@ -262,6 +262,123 @@ def tempete(w, h, loc, cible, mm, nom, eo, ast, dz=(0, 0)):
 def i_eher(): tempete(1700, 895, (0, -46, 9.0), (0, 0, 10.6), 37, "eher", (15.5, 5), (7.0, -9))
 def i_eherp(): tempete(900, 1130, (0, -46, 10), (0, 0, 5.6), 45, "eherp", (6.5, 6), (-5.0, -6), (4, 6))
 
+# ---------------------------------------------------------------- la fusée : pièces, coupe, pas de tir ; le rover
+def arc(P, a0, a1, k=90):
+    """surface de révolution ouverte : du profil P, entre les angles a0 et a1 (degrés)"""
+    w = np.radians(np.linspace(a0, a1, k)); P = np.asarray(P, float); V = np.vstack([np.c_[np.cos(w) * r, np.sin(w) * r, np.full(k, z)] for r, z in P]); return V, [(i * k + j, i * k + j + 1, (i + 1) * k + j + 1, (i + 1) * k + j) for i in range(len(P) - 1) for j in range(k - 1)]
+def ogive(r, h, n=40): t = np.linspace(0, 1, n); return [(r * math.sqrt(max(0, 1 - u ** 1.75)), h * u) for u in t]
+def aileron(r, h0, h1, l, ep=.12, m=None, ang=0, z=0, fl=.0):
+    """aile trapézoïdale collée au corps ; ang : autour de l'axe"""
+    pts = [(r * .96, h0), (r * .96, h1), (r + l, h0 + (h1 - h0) * .22), (r + l, h0 - (h1 - h0) * .22)]; v = [(x, y, a) for y in (-ep, ep) for x, a in pts]; o = obj("ail", v, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], m, smooth=True); b = o.modifiers.new("b", "BEVEL"); b.width = ep * .8; b.segments = 3; b.harden_normals = True; o.matrix_world = Matrix.Translation((0, 0, z)) @ Matrix.Rotation(math.radians(ang), 4, "Z"); return o
+def tuyere(r, h, m, z=0):
+    t = np.linspace(0, 1, 30); P = [(r * (.36 + .64 * u ** .62), -h * u) for u in t]; o = obj("tuy", *tour(P + [(r * .93, -h)] + [(a * .93, b) for a, b in P[::-1]], 72), m); o.matrix_world = Matrix.Translation((0, 0, z)); return o
+FB, FO = "#f6f5f0", "#ea7259"
+def piece(nom, fab):
+    """pièce de minifusée, vue de face sans perspective ; cadre commun : 6,4 × 16 unités, axe au milieu, z de -2,4 à 13,6"""
+    sc = reset(480, 1200, 64, True); cadre(sc, .1, force=.5); fab(); area((-9, -14, 16), 7, 3600, (1, .97, .92)); area((11, -9, 5), 7, 900, (.85, .93, 1)); area((3, 12, 14), 7, 1500); c = camera(16, (0, -40, 5.6)); viser(c, (0, 0, 5.6)); fini(nom)
+def corps_mini(L):
+    bl, og, bu = P_(FB, .32, coat=.45), P_(FO, .35, coat=.4), P_("#1f6f86", .35, coat=.4); obj("c", *tour([(0, 0), (.9, 0), (1, .1), (1, L)], 80), bl)
+    for a, b, m in ((.9, 1.5, og), (L - 1.15, L - .65, bu)): obj("bd", *tour([(1.0, a), (1.012, a + .02), (1.012, b - .02), (1.0, b)], 80), m)
+    for z in (1.75, L - .4): obj("jt", *tour([(1.0, z), (1.03, z + .03), (1.03, z + .07), (1.0, z + .1)], 80), P_("#b9c2c4", .3, coat=.3))
+    obj("et", [(math.sin(a) * 1.02 * 0 + (.42 if i % 2 == 0 else .18) * math.sin(a), -1.03 + .06 * abs(math.sin(a)), L * .5 + (.42 if i % 2 == 0 else .18) * math.cos(a)) for i, a in enumerate(np.arange(10) * math.pi / 5)] + [(0, -1.05, L * .5)], [(i, (i + 1) % 10, 10) for i in range(10)], og, smooth=False)
+def i_co0(): piece("co0", lambda: corps_mini(4.8))
+def i_co1(): piece("co1", lambda: corps_mini(7.4))
+def i_co2(): piece("co2", lambda: corps_mini(10.0))
+def i_coif(): piece("coif", lambda: (obj("n", *tour(ogive(1.0, 2.9), 80), P_(FO, .3, coat=.5)), obj("nj", *tour([(1.0, -.02), (1.04, 0), (1.04, .12), (1.0, .16)], 80), P_("#b9c2c4", .3, coat=.3))))
+def i_plat(): piece("plat", lambda: obj("n", *tour([(1.0, -.05), (1.06, 0), (1.06, .26), (1.0, .32), (0, .32)], 80), P_("#8b999c", .4, coat=.3)))
+def i_ailr(): piece("ailr", lambda: [aileron(1.0, .15, 2.9, 1.5, .11, P_(FO, .35, coat=.4), a) for a in (0, 180, -90)])
+def i_tuy(): piece("tuy", lambda: tuyere(.78, 1.15, P_("#4a5960", .35, metal=.6)))
+def i_para():
+    def f():
+        k, n = 96, 26; w = np.arange(k) * 2 * np.pi / k; t = np.linspace(0, 1, n); V = np.vstack([np.c_[np.cos(w) * 2.7 * math.sin(u * 1.62) * (1 - .05 * np.abs(np.sin(w * 6)) * u), np.sin(w) * 2.7 * math.sin(u * 1.62) * (1 - .05 * np.abs(np.sin(w * 6)) * u), np.full(k, 10.0 + 2.3 * math.cos(u * 1.62)) - .22 * u * np.abs(np.sin(w * 6))] for u in t]); c = np.where((np.floor(np.tile(w, n) / (2 * np.pi) * 12) % 2 == 0)[:, None], lin(FO), lin("#fbf7ee")); obj("pa", V, [(i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j) for i in range(n - 1) for j in range(k)], pbr("toile", rough=.7, vcol=True, sheen=.3, sss=.15, sssr=(.4, .3, .2), sc=.3), c)
+        for i in range(12): a = i * math.pi / 6; cyl((math.cos(a) * 2.68, math.sin(a) * 2.68, 9.86), (0, 0, 5.2), .022, P_("#5b6a6c", .6), 6)
+    piece("para", f)
+def hublot(quoi):
+    al = P_("#b9c2c4", .25, coat=.4); T = Matrix.Translation((0, -.92, 0)) @ Matrix.Rotation(math.pi / 2, 4, "X"); O = [obj("h", *tour([(.62, -.1), (.62, .16), (.70, .22), (.80, .18), (.82, -.1)], 60), al), obj("f", *tour([(0, -.05), (.63, -.05)], 60), P_("#17343b", .6))]
+    if quoi == 1: v, f = sphere(48, 32); q = v * [.36, .36, .46]; q[:, 0] *= 1 - .14 * v[:, 2]; o = obj("oe", q, f, P_("#f7e6c8", .45, sss=.2)); o.matrix_world = Matrix.Translation((0, -1.0, 0)); boite(-.42, .42, -1.12, -.9, -.56, -.36, P_("#a9743c", .8), .05)
+    else: boite(-.44, .44, -1.2, -.92, -.30, .26, P_("#242b31", .35, coat=.3), .06); cyl((0, -1.35, -.02), (0, -1.1, -.02), .22, P_("#11161a", .2, coat=.8)); cyl((0, -1.37, -.02), (0, -1.3, -.02), .14, P_("#4c7fb8", .1, coat=1)); boite(.20, .38, -1.22, -1.18, .10, .20, lumineux("#ff5b45", 2), .01)
+    for o in O: o.matrix_world = T
+def i_cha1(): piece("cha1", lambda: hublot(1))
+def i_cha2(): piece("cha2", lambda: hublot(2))
+def i_fmini(): piece("fmini", lambda: (corps_mini(7.4), [aileron(1.0, .15, 2.9, 1.5, .11, P_(FO, .35, coat=.4), a) for a in (0, 180, -90)], tuyere(.78, 1.15, P_("#4a5960", .35, metal=.6)), [setattr(obj("n", *tour(ogive(1.0, 2.9), 80), P_(FO, .3, coat=.5)), "location", (0, 0, 7.4))]))
+def i_coupe():
+    """vraie fusée, paroi ouverte sur le devant"""
+    sc = reset(700, 1435, 80, True); cadre(sc, .1, force=.5); R_, H = 3.0, 15.5; bl, og, ga = P_(FB, .35, coat=.4), P_(FO, .35, coat=.4), P_("#cdd8d8", .5); a0, a1 = -90 + 62, 270 - 62
+    def ouvert(P, m, ep=.26): o = obj("o", *arc(P, a0, a1), m); s_ = o.modifiers.new("s", "SOLIDIFY"); s_.thickness = ep; s_.offset = -1; return o
+    ouvert([(R_, z) for z in np.linspace(0, H, 24)], bl); ouvert([(R_ * 1.012, 12.6), (R_ * 1.012, 13.8)], og, .05); ouvert([(R_ * 1.012, 1.0), (R_ * 1.012, 1.7)], og, .05); o = ouvert([(a, b + H) for a, b in ogive(R_, 7.2)], og); [ouvert([(R_ * .97, z), (R_ * .3, z)], ga, .16) for z in (.35, 5.2, H - .1)]
+    for z in (3.0, 7.4, 9.8, 12.0): ouvert([(R_ * .985, z), (R_ * .90, z + .02), (R_ * .90, z + .2), (R_ * .985, z + .22)], P_("#9fb0b2", .4), .04)
+    # réservoir
+    zb, zh, r = 6.3, 14.4, 2.25; e = np.linspace(0, math.pi / 2, 16); P = [(r * math.sin(x), zb + 1.1 - 1.1 * math.cos(x)) for x in e] + [(r * math.sin(x), zh - 1.1 + 1.1 * math.cos(x)) for x in e[::-1]]; obj("res", *tour(P, 96), P_("#3f8fd0", .25, coat=.7)); [obj("cer", *tour([(r, z), (r * 1.03, z + .03), (r * 1.03, z + .27), (r, z + .3)], 96), P_("#d9e4ea", .25, coat=.5)) for z in (7.9, 10.2, 12.5)]
+    # tuyauterie, chambre, tuyère
+    cu = P_("#c98a4b", .28, metal=.75); [obj("tu", *tube(spline([(x, y, 6.5), (x * 1.2, y, 5.6), (x * 1.1, y, 4.7), (x * .55, y * .6, 4.1)], 40), np.full(40, .22), 16), P_("#b9c2c4", .25, coat=.5)) for x, y in ((-1.1, -.6), (1.1, -.6), (0, .8))]
+    obj("ch", *tour([(0, 4.35), (.9, 4.3), (1.42, 3.9), (1.55, 3.2), (1.5, 2.2), (1.2, 1.4), (.78, .75), (.70, .2)], 96), cu); [obj("ans", *tour([(q, z), (q * 1.07, z + .04), (q * 1.07, z + .2), (q, z + .24)], 96), P_("#8d5a2d", .3, metal=.6)) for z, q in ((2.35, 1.51), (3.2, 1.55))]; [boule((math.sin(a) * 1.5, -math.cos(a) * 1.5, 2.85), .10, lumineux("#ff9a3c", 4), n=(12, 8)) for a in np.linspace(-.9, .9, 5)]
+    tuyere(1.95, 3.9, P_("#5d6d74", .3, metal=.7), .35); [obj("ner", *tour([(1.95 * (.36 + .64 * u ** .62) * 1.005, .35 - 3.9 * u), (1.95 * (.36 + .64 * u ** .62) * 1.05, .35 - 3.9 * u - .05), (1.95 * (.36 + .64 * u ** .62) * 1.01, .35 - 3.9 * u - .12)], 80), P_("#93a2a8", .3, metal=.5)) for u in (.3, .55, .8, .985)]
+    # satellite sous la coiffe
+    boite(-.75, .75, -.55, .75, H + .6, H + 2.3, P_("#e2b45c", .25, metal=.55), .1); [boite(s * 1.0 - .22, s * 1.0 + .22, -.2, .0, H + .5, H + 2.5, P_("#1f4f8f", .25, coat=.6), .02) for s in (-1, 1)]; obj("ant", *tour([(0, 0), (.5, .12), (.8, .4)], 48), P_("#f4f4f0", .4)).matrix_world = Matrix.Translation((0, .1, H + 2.5)); cyl((0, .1, H + 2.5), (0, .1, H + 3.3), .05, P_("#8b999c", .4), 10); cyl((0, .1, H), (0, .1, H + .7), .7, ga, 40, r2=.5)
+    [aileron(R_, -.6, 4.6, 2.35, .20, og, a) for a in (0, 180)]
+    area((-14, -26, 26), 12, 13500, (1, .97, .92)); area((18, -20, 6), 12, 4200, (.85, .93, 1)); area((0, -16, -6), 8, 1200, (1, .8, .6), (0, 0, 2)); c = cam((1.5, -74, 13.0), (.0, 0, 9.35), 84); noter("coupe", sc, c, {"p1": (.2, -2.4, H + 5.6), "p2": (.4, -2.2, 10.9), "p3": (2.92, -1.0, 9.2), "p4": (.5, -1.5, 2.6), "p5": (.8, -1.7, -2.2), "p6": (4.6, -.2, 1.6), "h": (0, 0, H + 7.2), "b": (0, 0, -3.6)}); fini("coupe")
+def arbres(alt, zones, n=40, seed=6, evite=lambda x, y: False):
+    rng = np.random.default_rng(seed); E_ = []; v0, f0 = sphere(40, 28)
+    for i in range(n):
+        a, b, c, d = zones[i % len(zones)]; x, y = rng.uniform(a, b), rng.uniform(c, d)
+        if evite(x, y): continue
+        z = alt(x, y); h = rng.uniform(1.8, 3.4); cyl((x, y, z - .3), (x, y, z + h), .28, P_("#6b4a30", .9), 12)
+        for k in range(4): q = v0 * (1 + .22 * bruit(v0, 3, i * 9 + k, 3))[:, None] * rng.uniform(1.3, 2.2); E_.append((q + [x + rng.normal(0, .8), y + rng.normal(0, .8), z + h + .9 + k * .55], f0, lin("#4e8238") * rng.uniform(.8, 1.3)))
+    w, f, c = join(E_); obj("arbres", w, f, pbr("feuille", rough=.8, vcol=True, bump=(6, .8, .25), sheen=.2), np.clip(c, 0, 1))
+def rampe_():
+    """rampe de lancement de minifusée : socle, trépied, rail, câble et boîtier de mise à feu"""
+    al, no, og = P_("#c5cfd1", .3, coat=.4), P_("#33454a", .4), P_(FO, .4); obj("so", *tour([(0, .55), (2.3, .55), (2.5, .4), (2.5, 0)], 72), al); obj("sb", *tour([(1.9, .56), (2.1, .56)], 72), og); [obj("pied", *membre([(0, 0, .5), (math.cos(a) * 2.2, math.sin(a) * 2.2, .3), (math.cos(a) * 3.6, math.sin(a) * 3.6, 0)], [.16, .16, .16]), no) for a in (.5, 2.6, 4.7)]
+    boite(-1.62, -1.38, .1, .4, .5, 11.5, al, .04); [boite(-1.5, -1.0, .15, .35, z, z + .22, og, .04) for z in (2.6, 7.2)]; cable([(1.4, -1.4, .4), (3.4, -2.8, .12), (5.6, -2.6, .1), (7.4, -3.0, .3)], .09, "#d8402c"); boite(6.8, 8.6, -3.7, -2.5, 0, 1.0, P_("#ffb03a", .4, coat=.3), .15); boule((7.7, -3.1, 1.05), [.32, .32, .22], P_("#d62828", .3, coat=.6), n=(24, 16))
+def padt(genre):
+    sc = reset(1100, 1100, 72)
+    if genre == "t":
+        cadre(sc, .1, (.62, .80, 1), .7); peindre(E.OUTD / "cpt.png", 1300, 1100, (52, 116, 184), (212, 236, 244), (255, 255, 255), .95, .55, 23, 2.4); ciel(E.OUTD / "cpt.png", 100, -12, 88, 62); alt = terrain("terre", (0, 1), 22, seed=12); arbres(alt, [(-46, -9, 18, 60), (9, 46, 18, 60)], 46, 4); so_ = (1, .95, .86)
+        rng = np.random.default_rng(3); H = []
+        for x, y in zip(rng.uniform(-26, 26, 2600), rng.uniform(-24, 26, 2600)):
+            if math.hypot(x, y) < 4: continue
+            a = rng.uniform(0, 6.28); h = rng.uniform(.25, .7); z = alt(x, y); H.append((np.array([[x - .05 * math.cos(a), y - .05 * math.sin(a), z], [x + .05 * math.cos(a), y + .05 * math.sin(a), z], [x + rng.normal(.1, .1), y + rng.normal(0, .1), z + h]]), [(0, 1, 2)], lin("#7fae4a") * rng.uniform(.7, 1.35)))
+        w, f, c = join(H); obj("herbe", w, f, pbr("herbe", rough=.8, vcol=True), np.clip(c, 0, 1))
+        # tente du poste de lancement, manche à air
+        to = P_("#f4efe2", .8, sheen=.3); obj("tente", [(-16, 9, 0), (-9, 9, 0), (-9, 15, 0), (-16, 15, 0), (-16, 9, 3), (-9, 9, 3), (-9, 15, 3), (-16, 15, 3), (-12.5, 9, 5), (-12.5, 15, 5)], [(4, 5, 8), (6, 7, 9), (5, 6, 9, 8), (7, 4, 8, 9), (1, 2, 6, 5), (3, 0, 4, 7), (2, 3, 7, 6)], to, smooth=False); obj("fr", [(-16, 8.9, 2.7), (-9, 8.9, 2.7), (-9, 8.9, 3.1), (-16, 8.9, 3.1)], [(0, 1, 2, 3)], P_(FO, .6)); boite(-14.8, -10.2, 9.6, 10.8, 0, 1.6, P_("#8a6a45", .7), .06); boite(-13.6, -12.0, 9.9, 10.1, 1.7, 2.6, P_("#1b3036", .3), .05)
+        cyl((13.5, 12, 0), (13.5, 12, 8.5), .12, P_("#e9ecea", .4)); [obj("ma", *tube([(13.6 + i * 1.0, 12, 8.2 - i * .12), (14.6 + i * 1.0, 12, 8.08 - i * .12)], [.75 - i * .11, .64 - i * .11], 28, cap=False), P_(FO if i % 2 == 0 else "#fbf7ee", .7)) for i in range(4)]
+    else:
+        cadre(sc, .1, (.95, .62, .42), .55); peindre(E.OUTD / "cpm.png", 1300, 1100, (170, 104, 72), (246, 208, 164), (214, 158, 118), .35, .45, 6, 2.6); ciel(E.OUTD / "cpm.png", 100, -12, 88, 62); alt = terrain("mars", (0, 1), 22, seed=5); dome(-19, 30, alt(-19, 30) - .3, 8, -60, 1); dome(19, 38, alt(19, 38) - .3, 9.5, -110, 1); [panneau(x, y, alt(x, y), 1.4, 10, .2, i) for i, (x, y) in enumerate([(9, 17), (17, 20)])]; rochers(alt, 220, [(-30, 30, -20, 16), (-40, 40, 10, 40)], 9, (.12, .9), vide=((0, 0, 4.5), (6, -3, 4))); so_ = (1, .82, .62)
+    rampe_(); area((-45, -45, 60), 14, 95000, so_); area((60, -30, 30), 30, 14000, (.8, .9, 1) if genre == "t" else (1, .7, .5)); c = cam((0, -46, 11.5), (0, 0, 13.6), 44); noter("pad" + genre, sc, c, {"r": (0, 0, .55), "r1": (0, 0, 10.55), "sol": (0, 0, 0)}); fini("pad" + genre)
+def i_padt(): padt("t")
+def i_padm(): padt("m")
+def i_fhe():
+    """bandeau d'accueil : la grande fusée sur son pas de tir, au lever du jour"""
+    sc = reset(1700, 760, 80); cadre(sc, .1, (.75, .72, .85), .5); peindre(E.OUTD / "cfh.png", 1700, 800, (38, 78, 124), (250, 196, 146), (255, 226, 200), .8, .5, 31, 3.2); ciel(E.OUTD / "cfh.png", 100, -10, 76, 105); alt = terrain("terre", (0, 1), 30, seed=8); arbres(alt, [(-70, -20, 30, 70), (24, 70, 30, 70)], 40, 9); be, ac, og, bl, gr = P_("#c9c4b8", .7), P_("#b9c2c4", .35, metal=.3), P_(FO, .35, coat=.4), P_(FB, .3, coat=.45), P_("#4a5960", .4)
+    boite(-9, 25, -7, 11, -.5, .35, be, .1); boite(4.6, 15.4, -4, 7, .3, 2.6, P_("#a9a498", .7), .2); X = 10.0; T = lambda o: setattr(o, "matrix_world", Matrix.Translation((X, 1.5, 5.2)) @ o.matrix_world)
+    for o in [obj("c", *tour([(0, 0), (1.9, 0), (2.0, .15), (2.0, 15.5)], 96), bl), obj("n", *tour([(a, b + 15.5) for a, b in ogive(2.0, 5.2)], 96), og), obj("b1", *tour([(2.0, 10.2), (2.02, 10.25), (2.02, 11.3), (2.0, 11.35)], 96), P_("#1f6f86", .35, coat=.4)), obj("b2", *tour([(2.0, 3.0), (2.02, 3.05), (2.02, 3.7), (2.0, 3.75)], 96), og), tuyere(1.5, 2.2, P_("#5d6d74", .3, metal=.7))] + [aileron(2.0, .1, 4.6, 1.9, .16, og, a) for a in (0, 180, -90)] + [obj("j", *tour([(2.0, z), (2.04, z + .04), (2.04, z + .14), (2.0, z + .18)], 96), ac) for z in (1.6, 6.2, 9.0, 13.2, 15.4)]: T(o)
+    for i, z in enumerate((17.6, 14.0)): o = obj("hb", *tour([(0, .02), (.38, .02), (.40, .10), (.55, .06), (.56, -.1)], 40), lumineux("#ffe2a6", 1.6) if i == 0 else P_("#26444c", .15, coat=.8)); o.matrix_world = Matrix.Translation((X, 1.5 - 1.96, z)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+    # tour de service en treillis
+    tx, ty, w_, ht = 17.6, 2.5, 1.5, 26; ro = P_("#d8553a", .5); [boite(tx + a * w_ - .16, tx + a * w_ + .16, ty + b * w_ - .16, ty + b * w_ + .16, .3, ht, ro, .03) for a in (-1, 1) for b in (-1, 1)]
+    for i in range(10):
+        z = .8 + i * 2.55; [cyl((tx - w_, ty + b * w_, z), (tx + w_, ty + b * w_, z), .10, ro, 10) for b in (-1, 1)]; [cyl((tx + a * w_, ty - w_, z), (tx + a * w_, ty + w_, z), .10, ro, 10) for a in (-1, 1)]; [cyl((tx - w_ * (1 if i % 2 else -1), ty + b * w_, z), (tx + w_ * (1 if i % 2 else -1), ty + b * w_, z + 2.55), .08, ro, 10) for b in (-1, 1) if i < 9]; cyl((tx - w_, ty - w_, z), (tx - w_, ty + w_, z + 2.4), .08, ro, 10)
+    for z in (9.4, 16.2, 21.0): boite(X + 2.0, tx - w_, 1.0, 2.2, z, z + .5, ac, .05); boite(X + 1.95, X + 2.6, .8, 2.4, z - .3, z + .9, ro, .08)
+    cyl((tx, ty, ht), (tx, ty, ht + 5), .08, ac, 10); boule((tx, ty, ht + 5), .22, lumineux("#ff5b45", 6), n=(16, 10))
+    for x in (-24, -4, 30): cyl((x, 24, alt(x, 24) - .5), (x, 24, 19), .22, ac, 12, r2=.10); boule((x, 24, 19), .28, lumineux("#ffe2a6", 6), n=(16, 10))
+    # vapeur
+    rng = np.random.default_rng(5); E_ = []; v0, f0 = sphere(44, 30)
+    for i in range(46): a = rng.uniform(-1, 1); x = X + np.sign(a) * (3.2 + abs(a) * 9); r = rng.uniform(.8, 2.0) * (1.25 - .55 * abs(a)); E_.append((v0 * (1 + .14 * bruit(v0, 3, i, 3))[:, None] * [r * 1.2, r, r * .85] + [x, rng.uniform(-3.5, 3), 1.2 + r * .5 + rng.uniform(0, 1.6) * (1 - abs(a))], f0))
+    obj("vap", *join(E_), pbr("vap", tuple(lin("#fbf3ea")), 1, sss=.6, sssr=(1, .9, .8), sc=1.2)); boite(-8, -2.4, -2, 3.5, .3, 3.4, P_("#e9e2d2", .6), .2); boite(-7.4, -3.0, -2.15, -1.95, 1.7, 2.8, lumineux("#ffd79a", 1.8), .05); astronaute(2.2, -9.5, .35, .95, -16, 1)
+    area((-60, -30, 34), 16, 78000, (1, .80, .62)); area((50, -50, 40), 30, 22000, (.72, .82, 1)); area((0, 60, 40), 30, 22000, (1, .75, .55), (0, 10, 5)); c = cam((-2, -62, 9.5), (-2, 0, 13.0), 40); noter("fhe", sc, c, {"f": (X, 0, 14)}); fini("fhe")
+def rover():
+    """rover martien, de profil, roule vers la droite (+x) ; roues au sol en z = 0"""
+    bl, og, ga, no, al = P_("#f3f1ea", .4, coat=.35), P_(FO, .4, coat=.3), P_("#8b999c", .4), P_("#2b3438", .75), P_("#c5cfd1", .3, metal=.4)
+    for x in (-3.2, 0, 3.2):
+        for y in (-1.75, 1.75):
+            o = obj("pn", *tour([(.35, -.42), (.95, -.42), (1.05, -.3), (1.05, .3), (.95, .42), (.35, .42)], 72), no); ja = obj("ja", *tour([(0, -.46), (.34, -.46), (.52, -.40), (.62, -.43), (.62, -.2)], 48), al); M_ = Matrix.Translation((x, y, 1.05)) @ Matrix.Rotation(math.pi / 2 * (1 if y > 0 else -1) * -1, 4, "X"); o.matrix_world = M_; ja.matrix_world = M_
+            for i in range(18): a = i * math.pi / 9; c = boite(-.07, .07, -.40, .40, -.05, .07, no, .02); c.matrix_world = Matrix.Translation((x + math.cos(a) * 1.07, y, 1.05 + math.sin(a) * 1.07)) @ Matrix.Rotation(-a + math.pi / 2, 4, "Y")
+    for y in (-1.75, 1.75): s_ = -1 if y < 0 else 1; [obj("br", *membre(P, [.13, .13]), al) for P in ([(-3.2, y * .82, 1.05), (-1.6, y * .74, 2.05), (0, y * .82, 1.05)], [(-1.6, y * .74, 2.05), (1.2, y * .66, 2.35), (3.2, y * .82, 1.05)])]
+    boite(-3.6, 3.3, -1.25, 1.25, 1.95, 3.15, bl, .22); boite(-3.65, 3.35, -1.28, 1.28, 2.25, 2.55, og, .06); boite(-3.4, .9, -1.35, 1.35, 3.15, 3.30, P_("#173a63", .22, coat=.7), .03); [boite(-3.4 + i * .72, -3.36 + i * .72, -1.36, 1.36, 3.29, 3.32, al, 0) for i in range(7)]
+    boite(-4.5, -3.6, -.7, .7, 2.2, 3.0, ga, .12); [boite(-4.55 + i * .2, -4.5 + i * .2, -.78, .78, 2.1, 3.1, ga, .02) for i in range(5)]; cyl((2.3, 0, 3.1), (2.3, 0, 5.0), .16, al); boite(1.75, 2.95, -.55, .55, 5.0, 5.85, bl, .16); [cyl((2.9, y, 5.42), (3.12, y, 5.42), .22, no) for y in (-.27, .27)]; [cyl((3.1, y, 5.42), (3.16, y, 5.42), .15, P_("#4c9fd8", .08, coat=1)) for y in (-.27, .27)]; o = obj("par", *tour([(0, 0), (.55, .10), (.95, .36)], 48), bl); o.matrix_world = Matrix.Translation((-1.7, 0, 4.25)) @ Matrix.Rotation(math.radians(-28), 4, "Y"); cyl((-1.7, 0, 3.2), (-1.7, 0, 4.3), .09, al); cyl((-3.1, .8, 3.2), (-3.3, .8, 5.6), .035, al, 8); [cyl((3.3, y, 2.7), (3.42, y, 2.7), .17, lumineux("#ffe9b0", 3)) for y in (-.8, .8)]
+def i_rover(): sc = reset(700, 480, 72, True); cadre(sc, .1, force=.55); rover(); area((-8, -14, 16), 7, 3800, (1, .95, .88)); area((12, -10, 6), 7, 1200, (.85, .93, 1)); area((2, 14, 12), 7, 1500, (1, .85, .7)); c = camera(10.4, (4, -40, 11)); viser(c, (-.3, 0, 2.75)); fini("rover")
+def i_piste():
+    """sol martien pour la piste du rover : bande large, horizon bas"""
+    sc = reset(1600, 520, 64); cadre(sc, .1, (.95, .62, .42), .55); peindre(E.OUTD / "cpi.png", 1600, 600, (214, 146, 104), (250, 214, 170), (228, 172, 130), .4, .45, 12, 3); ciel(E.OUTD / "cpi.png", 100, -10, 40, 105); alt = terrain("mars", (0, 1), 26, seed=33); dome(-34, 40, alt(-34, 40) - .3, 8, -60, 1); dome(-20, 50, alt(-20, 50) - .3, 6, -90, 1, 0); rochers(alt, 200, [(-50, 50, 6, 26), (-40, 40, -18, -9)], 4, (.12, .9), vide=()); area((-45, -45, 60), 14, 95000, (1, .82, .62)); area((60, -30, 30), 30, 14000, (1, .7, .5)); c = cam((0, -40, 11), (0, 0, 5.6), 34); noter("piste", sc, c, {"a": (-15, -3, 0), "b": (15, -3, 0)}); fini("piste")
+
 IMG = {k[2:]: v for k, v in list(globals().items()) if k.startswith("i_") and v.__module__ == __name__}
 if __name__ == "__main__":
     E.OUTD = pathlib.Path(sys.argv[1]); E.OUTD.mkdir(parents=True, exist_ok=True)

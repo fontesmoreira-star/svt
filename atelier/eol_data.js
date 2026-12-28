@@ -12,8 +12,8 @@ const HOME = { slug: "eolienne-sur-mars", short: "L'énergie éolienne sur Mars"
   txt: "ACTIVITÉ 1 · PEUT-ON UTILISER L'ÉNERGIE ÉOLIENNE SUR MARS ?\n5e EIST · Mission 6 · Tempête de sable",
   comps: { lire: "Extraire des informations d'un document", mod: "Observer, manipuler", calc: "Calculer, convertir", conn: "Mobiliser ses connaissances", rais: "Raisonner, argumenter" },
   gk: { vois: "J'observe que", sais: "Or", deduis: "Donc" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je suis les pistes de rédaction, pas à pas, et je construis mon paragraphe avec des étiquettes." },
-    l: { icon: "🚀", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes documents et manipulations, mais j'écris mes réponses et je rédige seul mon paragraphe." } },
+  vers: { g: { icon: "🧭", ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je suis les pistes de rédaction, pas à pas, et je construis mon paragraphe avec des étiquettes." },
+    l: { icon: "🚀", ic: "exi", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes documents et manipulations, mais j'écris mes réponses et je rédige seul mon paragraphe." } },
   extraTitle: "Mon paragraphe",
   extra: () => `MON PARAGRAPHE\n${myPara() || "— (pas encore construit)"}\n`,
   extraHTML: () => { const t = myPara(); return t ? `<p class="mypara">${esc(t)}</p>` : `<p class="locked">Ton paragraphe apparaîtra ici quand tu l'auras construit à l'étape 4.</p>`; } };
@@ -37,20 +37,20 @@ const BIL = ["Une éolienne transforme l'énergie <u>mécanique</u> du vent en �
 const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("");
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "🌬", tab: "L'éolienne", title: "Comment une éolienne produit-elle de l'électricité ?", sub: "Document 1 et la soufflerie · environ 10 minutes.",
+{ id: "p1", n: 1, icon: "🌬", ic: "eol", tab: "L'éolienne", title: "Comment une éolienne produit-elle de l'électricité ?", sub: "Document 1 et la soufflerie · environ 10 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "La soufflerie",
-    widget: { title: "Simulation · Une éolienne dans la soufflerie", w: "souffle", sim: "Modèle simplifié" }, docs: [DOC1],
+    widget: { title: "Simulation · Une éolienne dans la soufflerie", w: "souffle", sim: "Modèle simplifié", cap: "⚠ Modèle simplifié." }, docs: [DOC1],
     parts: [
       { t: "task", c: "mod", label: "Teste des vents de plus en plus forts, jusqu'à 30 m/s.", okMsg: "Tous les comportements de l'éolienne sont observés.", done: () => { const n = Object.keys(xst().zones || {}).length; return { ok: n >= 5, msg: `${n}/5 comportements de l'éolienne observés.` }; } },
-      { t: "match", c: "lire", label: "Que fait l'éolienne ? Relie chaque vent à ce que tu observes.", ask: "Choisis ce qui se passe pour", rows: [{ e: "🍃", txt: "Vent de 1 m/s", v: "Le rotor ne tourne pas" }, { e: "🌬", txt: "Vent de 3 m/s", v: "Le rotor tourne, mais aucune électricité" }, { e: "💡", txt: "Vent de 8 m/s", v: "Il produit de l'électricité" }, { e: "⚡", txt: "Vent de 15 m/s", v: "Production maximale" }, { e: "⛔", txt: "Vent de 28 m/s", v: "L'éolienne freine et s'arrête" }] },
+      { t: "match", c: "lire", label: "Que fait l'éolienne ? Relie chaque vent à ce que tu observes.", ask: "Choisis ce qui se passe pour", rows: [{ e: "1", txt: "Vent de 1 m/s", v: "Le rotor ne tourne pas" }, { e: "2", txt: "Vent de 3 m/s", v: "Le rotor tourne, mais aucune électricité" }, { e: "3", txt: "Vent de 8 m/s", v: "Il produit de l'électricité" }, { e: "4", txt: "Vent de 15 m/s", v: "Production maximale" }, { e: "5", txt: "Vent de 28 m/s", v: "L'éolienne freine et s'arrête" }] },
       { t: "num", c: "lire", label: "Piste 1 · Quelle est la vitesse minimale du vent pour produire de l'électricité ?", unit: "m/s", ans: 4, err: [[v => v === 2, "À 2 m/s, le rotor se met à tourner, mais la production d'électricité est encore nulle."], [v => v === 12, "12 m/s, c'est la vitesse de la puissance maximale."]] },
       { t: "choice", c: "conn", label: "Une éolienne transforme…", o: ["l'énergie mécanique du vent en énergie électrique", "l'énergie électrique en vent", "l'énergie lumineuse du Soleil en énergie électrique"], a: 0, no: { 2: "C'est le rôle d'un panneau solaire." } },
       { t: "choice", c: "lire", label: "Pourquoi construit-on des éoliennes très hautes ?", o: ["Plus on est haut, plus le vent souffle fort : elles produisent plus d'électricité", "Pour qu'on les voie de loin", "Pour que les pales ne touchent pas les arbres"], a: 0 }],
     hints: ["Touche les boutons 1, 3, 8, 15 et 28 m/s, puis regarde le rotor, la lampe et la barre.", "Relis les trois catégories du document 1 : enclenchement (2 m/s), production à partir de 4 m/s, puissance maximale (12 m/s), freinage (25 m/s).", "1 m/s : ne tourne pas · 3 m/s : tourne sans électricité · 8 m/s : produit · 15 m/s : maximum · 28 m/s : freine. Minimum : 4 m/s."],
     corr: "Le rotor tourne dès 2 m/s, mais l'éolienne ne produit de l'électricité qu'à partir de 4 m/s. Sa production est maximale vers 12 m/s ; au-delà de 25 m/s, elle freine pour ne pas s'abîmer. Elle transforme l'énergie mécanique du vent en énergie électrique. Plus elle est haute, plus le vent est fort, plus elle produit." }] },
 
-{ id: "p2", n: 2, icon: "🔁", tab: "Convertir", title: "Convertir une vitesse", sub: "Document 3 et la double échelle · environ 10 minutes.",
+{ id: "p2", n: 2, icon: "🔁", ic: "cnv", tab: "Convertir", title: "Convertir une vitesse", sub: "Document 3 et la double échelle · environ 10 minutes.",
   items: [
   { id: "b1", lvl: "mid", title: "Des m/s aux km/h", docs: [DOC3],
     widget: { title: "Outil · La double échelle des vitesses", w: "echelle" },
@@ -63,10 +63,10 @@ const GROUPS = [
     hints: ["Déplace le curseur jusqu'au trait 4 de l'échelle du haut et lis l'échelle du bas.", "4 × 3,6 = ? · 25 × 3,6 = ? · pour 10 km/h, on fait l'inverse : 10 ÷ 3,6.", "14,4 km/h · 90 km/h · 10 ÷ 3,6 ≈ 2,8 m/s."],
     corr: "4 m/s × 3,6 = 14,4 km/h : c'est le vent minimal pour produire de l'électricité. 25 m/s × 3,6 = 90 km/h, comme l'indique le document 1. 10 km/h ÷ 3,6 ≈ 2,8 m/s (2,77… arrondi au dixième)." }] },
 
-{ id: "p3", n: 3, icon: "🪐", tab: "Le vent martien", title: "Le vent sur Mars", sub: "Document 2 et l'animation · environ 10 minutes.",
+{ id: "p3", n: 3, icon: "🪐", ic: "pla", tab: "Sur Mars", title: "Le vent sur Mars", sub: "Document 2 et l'animation · environ 10 minutes.",
   items: [
   { id: "c1", lvl: "mid", title: "Une tempête… qui pousse comme une brise", docs: [DOC2],
-    widget: { title: "Animation · La même éolienne sur Terre et sur Mars", w: "deuxvents", sim: "Modèle simplifié" },
+    widget: { title: "Animation · La même éolienne sur Terre et sur Mars", w: "deuxvents", sim: "Modèle simplifié", cap: "⚠ Modèle simplifié." },
     parts: [
       { t: "choice", c: "lire", label: "D'après le document 2, les vents de Mars peuvent atteindre…", o: ["160 km/h", "10 km/h", "90 km/h"], a: 0 },
       { t: "choice", c: "lire", label: "Pourtant, ces vents sont ressentis comme…", o: ["une petite brise : un vent de moins de 10 km/h sur Terre", "une violente tempête qui emporte tout", "un vent de 160 km/h sur Terre"], a: 0 },
@@ -76,7 +76,7 @@ const GROUPS = [
     hints: ["Relis le document 2 en cherchant les deux vitesses : la vitesse réelle et la vitesse « ressentie ».", "Dans l'animation, compare le nombre de points blancs sur Terre et sur Mars : sur Mars, très peu d'air pousse les pales.", "160 km/h · une petite brise de moins de 10 km/h · atmosphère très peu épaisse · 2,8 m/s < 4 m/s : non · la poussière cache le Soleil."],
     corr: "Les vents martiens peuvent atteindre 160 km/h, mais l'atmosphère est très peu épaisse : ils poussent aussi peu qu'une brise de moins de 10 km/h sur Terre, soit moins de 2,8 m/s. C'est moins que les 4 m/s nécessaires pour produire de l'électricité. Pendant une tempête, la poussière couvre les panneaux et cache un Soleil déjà deux fois plus faible que sur Terre." }] },
 
-{ id: "p4", n: 4, icon: "✍", tab: "Ma réponse", title: "Répondre au problème", sub: "Le paragraphe argumenté, puis la fiche mémo · environ 15 minutes.",
+{ id: "p4", n: 4, icon: "✍", ic: "ecr", tab: "Ma réponse", title: "Répondre au problème", sub: "Le paragraphe argumenté, puis la fiche mémo · environ 15 minutes.",
   items: [
   { id: "d1", lvl: "hard", title: "Mon paragraphe : j'observe que, or, donc", recop: true, docs: [DOC1, DOC2],
     intro: `<div class="box key"><p class="lab">✔ Point méthode · Argumenter</p><p>${nb("<b>J'observe que</b> : je cite le document. <b>Or</b> : je rappelle ce que je sais (un autre document). <b>Donc</b> : je conclus en répondant au problème.")}</p></div>`,

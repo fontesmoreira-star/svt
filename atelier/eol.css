@@ -1,10 +1,23 @@
-/* ---------- 5e EIST · Mission 6 · Activité 1 · L'énergie éolienne sur Mars (complète lune.css) ---------- */
-.vbtn{min-width:5.2rem}
-.vbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
-.prodw{display:grid;gap:.25rem;max-width:34rem;margin:0 auto;width:100%}
-.prodw span{font-weight:800;font-size:.9rem}
-.prodw .gauge{height:1.2rem;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1.5px solid var(--line)}
-.prodw .gauge i{display:block;height:100%;width:0;background:#e0a800;transition:width .15s linear}
-.mypara{font-size:1.05rem;line-height:1.6;border-left:4px solid var(--key);padding:.4rem .8rem;background:var(--key-soft);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
-.mrow .mv{max-width:60%;min-width:6rem;white-space:normal;line-height:1.25;text-align:left}
-.chipb{white-space:normal;text-align:left;padding:.35rem .9rem}
+/* ---------- 5e EIST · Mission 6 · Activité 1 · L'énergie éolienne sur Mars (complète hni.css et eist.css) ---------- */
+/* la soufflerie : cinq vents à essayer, curseur, production */
+.vents{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
+.vents button{position:relative;min-height:4.2rem;border:2px solid var(--nuit-line);border-radius:10px;background:#06181d;color:var(--nuit-ink);font:inherit;font-weight:600;font-size:1rem;line-height:1.1;padding:.35rem .2rem}
+.vents b{display:block;font-family:var(--titres);font-weight:800;font-size:1.6rem;color:var(--mesure);font-variant-numeric:tabular-nums}
+.vents button[aria-pressed="true"]{background:#eef5ef;border-color:#eef5ef;color:#10261c}.vents button[aria-pressed="true"] b{color:#10261c}
+.vents button.vu::after{content:"✓";position:absolute;right:.3rem;top:.15rem;font-weight:800;font-size:.8rem;color:var(--mesure)}.vents button.vu[aria-pressed="true"]::after{color:#1f6f46}
+.field.nuit{color:var(--nuit-ink);margin:0}.field.nuit label{color:var(--nuit-ink);font-weight:700}
+.stage input[type=range]{width:100%;min-height:48px;accent-color:var(--mesure)}
+.jauge.prod{padding-bottom:.2rem}.jauge.prod b{color:var(--mesure)}
+.jauge.prod .jp{overflow:hidden}.jr{left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#e0982c,#ffd666);transition:width .25s linear}
+.itemroot .stage > .bst{margin:0;font-weight:700;color:var(--nuit-ink);line-height:1.4}
+/* la double échelle */
+.regle{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.regle svg{display:block}
+.reg3{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.7rem;align-items:center}
+.btn.ico{min-width:52px;min-height:52px;padding:.4rem;display:grid;place-items:center}.btn.ico .ic{width:1.6rem;height:1.6rem}
+/* le paragraphe */
+.mypara{font-size:1.05rem;line-height:1.6;border:2px solid var(--ink);padding:.6rem .9rem;background:var(--couche2);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* accueil : la poussière passe */
+.pous{animation:pous linear infinite}
+@keyframes pous{from{transform:translateX(0)}to{transform:translateX(var(--lg))}}
+@media (prefers-reduced-motion:reduce){.pous{animation:none;display:none}}
+.chipb{padding:.45rem .9rem;text-align:left;height:auto}
