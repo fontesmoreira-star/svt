@@ -16,6 +16,8 @@ PAGES = {
  "mic": ("micro-organismes, cheveu, globule rouge et scènes à la loupe", "microbes", dict(he=("hero", 1800, 70, 0), hm=("herom", 1150, 72, 0), hp=("herop", 900, 70, 0), heb=("hero", 320, 60, 2), hmb=("herom", 260, 60, 2), hpb=("herop", 220, 60, 2), ze=("zec", 1200, 80, 0), g0=("zg0", 230, 80, 0), g1=("zg1", 230, 80, 0), ch=("che", 300, 78, 0),
          **{k: (f, 400, 76, 0) for k, f in dict(lp="lpain", ly="lyaourt", li="lintestin", lm="lmare", lg="lgrippe", la="langine").items()}, **{f"ec{i}": (f"ec{i}", 560, 76, 0) for i in range(10)}, **{f"pa{i}": (f"pa{i}", 460, 58, 0, 60) for i in range(18)}, **{f"le{i}": (f"le{i}", 340, 76, 0) for i in range(16)},
          **{f"gr{i}": (f"gr{i}", 340, 72, 0) for i in range(8)}, **{f"vi{i}": (f"vi{i}", 340, 72, 0) for i in range(8)})),
+ "inf": ("peau blessée, bacille, fibres de muscle, cellules et virus de l'herpès", "plaie", dict(he=("hero", 1800, 72, 0), hm=("herom", 1150, 74, 0), hp=("herop", 900, 72, 0), peau0=("peau0", 1300, 74, 0), peau1=("peau1", 1300, 74, 0), fm0=("fm0", 360, 76, 0), fm1=("fm1", 360, 76, 0),
+         **{k: (k, 640, 78, 0, 70) for k in ("cl0", "clm", "cl2")}, **{k: (k, 180, 76, 0) for k in ("gl0", "gl1")}, bm=("bm", 400, 74, 0, 60), **{f"bd{i}": (f"bd{i}", 440, 70, 0, 60) for i in range(14)}, **{f"hv{i}": (f"hv{i}", 220, 72, 0, 70) for i in range(8)})),
  "mou": ("rover martien et sa piste", "base_mars", dict(rv=("rover", 560, 84, 0), pi=("piste", 1500, 74, 0), fm=("fmini", 260, 82, 1))),
 }
 T = {}; G = {}; nom, src, L = PAGES[sys.argv[1]]; D = pathlib.Path(sys.argv[2]); A = pathlib.Path(__file__).parent.parent
