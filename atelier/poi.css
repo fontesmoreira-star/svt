@@ -1,4 +1,19 @@
-/* ---------- 5e EIST · Mission 9 · Activité 8 · La respiration du poisson ---------- */
-.worg,.dz{flex-wrap:wrap;gap:.4rem}
-[data-w][aria-pressed="true"]{border-color:#1f6fb2;background:#dcecfb;color:#0d3a66;box-shadow:0 0 0 2px #1f6fb2 inset}
-[data-z][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent) inset}
+/* ---------- 5e EIST · Mission 9 · Activité 8 · La respiration du poisson (complète hni.css et eist.css) ---------- */
+/* le poisson respire dans la scène d'accueil */
+#hero .gros .jaw{animation:jaw 1.7s ease-in-out infinite;transform-origin:78px 34px}
+#hero .gros .opc{animation:opc 1.7s ease-in-out infinite;transform-origin:101px 0}
+#hero .gros .pec{animation:pec 1.7s ease-in-out infinite;transform-origin:166px 58px}
+@keyframes jaw{0%,50%,100%{transform:rotate(0)}25%{transform:rotate(-17deg)}}
+@keyframes opc{0%,50%,100%{transform:scaleX(1)}75%{transform:scaleX(.68)}}
+@keyframes pec{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+.bul{animation:bul 5.5s linear infinite}
+@keyframes bul{0%{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(var(--m));opacity:0}}
+@media (prefers-reduced-motion:reduce){#hero .gros g,.bul{animation:none}}
+/* trajet de l'eau : parties à toucher */
+.worg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.worg button{min-height:52px;border:2px solid var(--nuit-muted);border-radius:8px;background:none;color:var(--nuit-ink);display:flex;align-items:center;gap:.6rem;padding:.3rem .7rem;text-align:left;font-weight:700;font-size:.98rem;line-height:1.2}
+.worg button:last-child{grid-column:1/-1}
+.worg b{width:1.7rem;height:1.7rem;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;flex:none;font-family:var(--titres)}
+.worg button[aria-pressed="true"]{background:#1f6fb2;border-color:#a9dcff;color:#fff}
+.pt0,.vis{cursor:pointer}
+@media (max-width:640px){.worg button{font-size:.9rem;padding-inline:.5rem;gap:.45rem}}

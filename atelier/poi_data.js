@@ -10,8 +10,8 @@ const HOME = { slug: "respiration-poisson", mix: true, short: "La respiration du
   txt: "ACTIVITÉ 8 · LA RESPIRATION DU POISSON DANS L'EAU\n5e EIST · Mission 9 · Panne au labo · Dégât n°2",
   comps: { obs: "Observer, légender", lire: "Lire un document", exp: "Interpréter des observations", rais: "Raisonner, argumenter", conn: "Mobiliser ses connaissances", calc: "Calculer", voc: "Utiliser le vocabulaire scientifique" },
   gk: { vois: "J'observe que", sais: "Or", deduis: "Donc" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "J'observe, je manipule, puis je choisis les mots et je complète." },
-    l: { icon: "🚀", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes manipulations, mais j'écris moi-même les observations, les explications et le bilan." } },
+  vers: { g: { icon: "🧭", ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "J'observe, je manipule, puis je choisis les mots et je complète." },
+    l: { icon: "🚀", ic: "exi", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes manipulations, mais j'écris moi-même les observations, les explications et le bilan." } },
   extraTitle: "Mon carnet d'observation",
   extra: () => `MON CARNET D'OBSERVATION\n${myObs()}\n`,
   extraHTML: () => `<p class="mypara">${esc(myObs())}</p>` };
@@ -20,17 +20,17 @@ function myObs() {
   return [`Mouvements respiratoires : ${(X.mv || {}).max >= 0.99 ? "observés" : "pas encore observés"}.`, `Trajet de l'eau tracé : ${s.length ? s.map(k => WNAME[k]).join(" → ") : "pas encore tracé"} (${trCheck().ok ? "juste" : "à corriger"}).`, `Dissection : ${d} / 5 niveaux observés.`, `Échanges dans le filament : ${(X.fi || {}).max >= 0.99 ? "observés" : "pas encore observés"}.`].join("\n");
 }
 
-const DOCA = { title: "Document · Le rapport de l'animalerie", html: `<p>${nb("« La pompe à air de l'aquarium fait des bulles qui mélangent l'air à l'eau. Pendant la panne, elle s'est arrêtée 14 heures. Au matin, les poissons restaient à la surface, la bouche ouverte, et respiraient très vite. »")}</p>` };
-const DOCO = { title: "Fiche d'aide · L'opercule", html: `<p>${nb("L'<b>opercule</b> est la plaque mobile qui recouvre les branchies, de chaque côté de la tête. Quand il se soulève, il ouvre une fente : l'<b>ouïe</b>.")}</p>` };
-const DOCS = { title: "Document · La surface des branchies", html: `<p>${nb("La surface totale des branchies d'une truite représente 200 cm² ; la surface de tout le corps d'une truite est d'environ 200 cm². Pourtant, les branchies tiennent dans un petit espace sous les deux opercules.")}</p>` };
-const DOCE = { title: "Document · L'eau avant et après les branchies", html: `<p>${nb("L'eau qui entre dans le poisson est riche en dioxygène et pauvre en dioxyde de carbone. L'eau qui ressort est pauvre en dioxygène mais riche en dioxyde de carbone.")}</p>` };
+const DOCA = { title: "Document · Le rapport de l'animalerie", w: "docA", html: `<p>${nb("« La pompe à air de l'aquarium fait des bulles qui mélangent l'air à l'eau. Pendant la panne, elle s'est arrêtée 14 heures. Au matin, les poissons restaient à la surface, la bouche ouverte, et respiraient très vite. »")}</p>` };
+const DOCO = { title: "Fiche d'aide · L'opercule", w: "docO", html: `<p>${nb("L'<b>opercule</b> est la plaque mobile qui recouvre les branchies, de chaque côté de la tête. Quand il se soulève, il ouvre une fente : l'<b>ouïe</b>.")}</p>` };
+const DOCS = { title: "Document · La surface des branchies", w: "docS", html: `<p>${nb("La surface totale des branchies d'une truite représente 200 cm² ; la surface de tout le corps d'une truite est d'environ 200 cm². Pourtant, les branchies tiennent dans un petit espace sous les deux opercules.")}</p>` };
+const DOCE = { title: "Document · L'eau avant et après les branchies", w: "docE", cap: "Ronds rouges : dioxygène. Carrés gris : dioxyde de carbone. ⚠ Schéma simplifié.", html: `<p>${nb("L'eau qui entre dans le poisson est riche en dioxygène et pauvre en dioxyde de carbone. L'eau qui ressort est pauvre en dioxygène mais riche en dioxyde de carbone.")}</p>` };
 
 const TITRE = "Les échanges gazeux au niveau d'un filament branchial";
 const BIL = ["L'eau entre par la <u>bouche</u> du poisson (bouche ouverte, opercule fermé) et passe par les <u>branchies</u>, qui sont riches en <u>vaisseaux sanguins</u> : c'est pour cela qu'elles sont rouges.",
   "Une branchie porte deux lames, faites de très nombreux filaments couverts de lamelles : une très grande <u>surface d'échange</u> dans un petit volume.",
   "Le <u>dioxygène</u> présent dans l'eau entre dans le <u>sang</u> et le <u>dioxyde de carbone</u> du sang ressort dans l'<u>eau</u>.",
   "L'eau est expulsée du poisson par l'<u>ouïe</u>, l'ouverture créée par l'<u>opercule</u> (bouche fermée, opercule ouvert)."];
-const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("") + `<figure><figcaption>${nb(TITRE + ".")}</figcaption><div class="bilfig">${filSVG(520, 0, FLEG)}</div></figure>`;
+const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("") + `<figure><figcaption>${nb(TITRE + ".")}</figcaption><div class="bilfig">${filSVG(innerWidth < 600 ? 330 : 560, 0, FLEG)}</div></figure>`;
 
 const tMv = { t: "task", c: "obs", label: "Lance l'animation et regarde-la jusqu'au bout (tu peux t'arrêter sur chaque temps).", okMsg: "Les mouvements sont observés.", done: mvDone };
 const wTr = { t: "wchk", c: "obs", label: "Trace le trajet de l'eau à travers le poisson (la flèche bleue de la fiche), puis vérifie.", done: trDone, check: trCheck };
@@ -53,24 +53,24 @@ const rBil = { t: "rows", c: "voc", label: "Complète le bilan de la fiche.", ro
   { txt: "L'eau est expulsée par l'… (ouverture créée par l'opercule)", o: ["ouïe", "œil", "anus"], a: 0 }] };
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "🐟", tab: "Mouvements", title: "Étape 1 · Les mouvements respiratoires", sub: "La bouche, l'opercule et le trajet de l'eau · environ 10 minutes.",
+{ id: "p1", n: 1, icon: "🐟", ic: "poi", tab: "Mouvements", title: "Les mouvements respiratoires", sub: "La bouche, l'opercule et le trajet de l'eau · environ 10 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Bouche et opercule", docs: [DOCA, DOCO],
-    widget: { title: "Aquarium · La tête d'un poisson qui respire", w: "mouv", sim: "Animation simplifiée" },
+    widget: { title: "Aquarium · La tête d'un poisson qui respire", w: "mouv", sim: "Animation simplifiée", cap: "⚠ Animation simplifiée : les filets bleus montrent le mouvement de l'eau." },
     parts: [tMv, rMv],
     hints: ["Lance l'animation, puis utilise les arrêts sur image du temps 1 et du temps 2.", "Quand l'eau entre, elle entre par la bouche ; l'opercule reste collé. Quand elle sort, c'est l'inverse.", "Temps 1 : bouche ouverte, opercule fermé · Temps 2 : bouche fermée, opercule ouvert."],
     corr: "Temps 1 : la bouche est ouverte et l'opercule fermé, l'eau entre. Temps 2 : la bouche est fermée et l'opercule ouvert, l'eau sort par l'ouïe." },
   { id: "a2", lvl: "easy", title: "Le trajet de l'eau", docs: [DOCO],
-    widget: { title: "Opercule soulevé · trace la flèche bleue", w: "trajet" },
+    widget: { title: "Opercule soulevé · trace la flèche bleue", w: "trajet", cap: "Tu peux toucher les points sur le poisson ou les boutons." },
     parts: [wTr,
       { t: "choice", c: "rais", label: "Pourquoi la bouche et l'opercule ne s'ouvrent-ils jamais en même temps ?", o: ["Pour que l'eau circule toujours dans le même sens, de la bouche vers l'ouïe", "Pour que le poisson puisse manger", "Pour empêcher l'eau d'entrer"], a: 0 }],
     hints: ["Touche d'abord l'endroit par où l'eau entre.", "L'eau entre par la bouche, passe sous l'opercule où se trouvent les branchies, puis ressort.", "bouche → branchies → ouïe · pour que l'eau circule dans un seul sens."],
     corr: "Trajet de l'eau : bouche → branchies → ouïe (sous l'opercule). Bouche et opercule s'ouvrent tour à tour : l'eau circule toujours dans le même sens et passe sans arrêt sur les branchies." }] },
 
-{ id: "p2", n: 2, icon: "✂️", tab: "Branchies", title: "Étape 2 · La dissection des branchies", sub: "Couleur, nombre, organisation, surface · environ 15 minutes.",
+{ id: "p2", n: 2, icon: "✂️", ic: "bra", tab: "Branchies", title: "La dissection des branchies", sub: "Couleur, nombre, organisation, surface · environ 15 minutes.",
   items: [
   { id: "b1", lvl: "mid", title: "Sous l'opercule", docs: [DOCS],
-    widget: { title: "Dissection virtuelle · Branchies de poisson", w: "dissec", sim: "Dessins simplifiés" },
+    widget: { title: "Dissection virtuelle · Branchies de poisson", w: "dissec", sim: "Dessins simplifiés", cap: "⚠ Dessins simplifiés. Touche le cercle orange, ou une vignette, pour regarder de plus près." },
     parts: [tDi,
       { t: "choice", c: "exp", label: "De quelle couleur sont les branchies, et pourquoi ?", o: ["Rouges, car elles sont très riches en sang", "Blanches, car elles sont pleines d'air", "Vertes, car elles contiennent de la chlorophylle"], a: 0 },
       { t: "num", c: "calc", label: "Sous un opercule, on compte 4 branchies. Combien le poisson en a-t-il en tout ?", ans: 8, unit: "branchies" },
@@ -79,10 +79,10 @@ const GROUPS = [
     hints: ["Passe par les cinq boutons, de la tête entière au filament.", "Il y a un opercule de chaque côté de la tête. Les niveaux : du plus grand au plus petit.", "Rouges, riches en sang · 4 × 2 = 8 · branchie → lame → filament → lamelle · oui, grande surface dans un petit volume."],
     corr: "Les branchies sont rouges, car elles sont très riches en sang. Il y a 4 branchies sous chaque opercule, donc 8 en tout. Une branchie porte deux lames ; une lame porte un très grand nombre de filaments ; chaque filament porte un très grand nombre de lamelles. Les branchies offrent autant de surface que tout le corps dans un tout petit volume : c'est une bonne surface d'échanges." }] },
 
-{ id: "p3", n: 3, icon: "🔬", tab: "Échanges", title: "Étape 3 · Les échanges entre l'eau et le sang", sub: "Le filament branchial, puis le texte de la fiche · environ 15 minutes.",
+{ id: "p3", n: 3, icon: "🔬", ic: "ech", tab: "Échanges", title: "Les échanges entre l'eau et le sang", sub: "Le filament branchial, puis le texte de la fiche · environ 15 minutes.",
   items: [
   { id: "c1", lvl: "mid", title: "Un filament branchial", docs: [DOCE], live: "fil", liveTitle: "Schéma de la fiche · à légender",
-    widget: { title: "Filament branchial · l'eau et le sang", w: "fil", sim: "Schéma simplifié" },
+    widget: { title: "Filament branchial · l'eau et le sang", w: "fil", sim: "Schéma simplifié", cap: "⚠ Schéma simplifié : une lamelle est en réalité bien plus fine et le filament en porte des centaines." },
     parts: [tFi, rFil,
       { t: "choice", c: "obs", label: "Quel titre convient à ce schéma ?", o: [TITRE, "Le cœur du poisson", "La digestion du poisson"], a: 0 }],
     hints: ["Lance l'animation : l'eau arrive par la flèche bleu clair. Le sang est dessiné en bleu à l'arrivée, en rouge au départ.", "Les lamelles sont les petites lames sur les côtés du filament. Bleu : sang pauvre en dioxygène ; rouge : sang riche.", "1 eau riche en dioxygène · 2 lamelle · 3 sang pauvre en dioxygène · 4 sang riche en dioxygène · « Les échanges gazeux au niveau d'un filament branchial »."],
@@ -92,7 +92,7 @@ const GROUPS = [
     hints: ["Relis le document : l'eau ressort pauvre en dioxygène et riche en dioxyde de carbone.", "Ce que l'eau perd, le sang le gagne ; ce que l'eau gagne, le sang le perd.", "du dioxygène · les branchies · du dioxyde de carbone."],
     corr: "Sous l'opercule, au contact de la branchie, l'eau donne du dioxygène au sang contenu dans les branchies, et le sang contenu dans les branchies rejette du dioxyde de carbone dans l'eau." }] },
 
-{ id: "p4", n: 4, icon: "✅", tab: "Bilan", title: "Étape 4 · L'aquarium, puis le bilan", sub: "Le rapport au commandant, le bilan à trous · environ 10 minutes.",
+{ id: "p4", n: 4, icon: "✅", ic: "aqu", tab: "Bilan", title: "L'aquarium, puis le bilan", sub: "Le rapport au commandant, le bilan à trous · environ 10 minutes.",
   items: [
   { id: "d1", lvl: "hard", title: "Le rapport au commandant", docs: [DOCA],
     parts: [
