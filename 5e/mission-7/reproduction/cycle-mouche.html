@@ -1568,7 +1568,7 @@ const MPT = {"terra": {"a": [0.2904, 0.6622], "ag": [0.0761, 0.6622], "ad": [0.5
 
 /* ===== 5e EIST · images 3D et toiles : outils communs des pages illustrées =====
    À charger après trait.js et le fichier d'images de la page, qui définit MIMG = { clé : [largeur, hauteur, WebP] } et MPT = repères 0-1 dans les images.
-   Ces fichiers xxx_img.js sont écrits par gen3d/emballer.py à partir des images Blender.
+   Ces fichiers xxx_img.js sont écrits par gen3d/ranger.py à partir des images Blender.
    Les animations sont peintes sur <canvas> : les images ne sont décodées qu'une fois. */
 const IMU = {}, IMO = {};                       /* adresses courtes (blob:) et images prêtes à peindre */
 Object.keys(MIMG).forEach(k => { const b = atob(MIMG[k][2].split(",")[1]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); IMU[k] = URL.createObjectURL(new Blob([a], { type: "image/webp" })); MIMG[k][2] = ""; });

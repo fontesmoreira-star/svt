@@ -1,6 +1,6 @@
 """Élevage de mouches de la base (5e, cycle de vie de la mouche) : mouche de type domestique, œufs, asticot, pupe,
    terrarium, bocaux de Redi, oursins. Unité : mm environ. elevage.py DOSSIER IMAGE [IMAGE…]   (RES=40 : essai rapide)
-   Images : voir le dictionnaire IMG, en bas. Rangement dans mch_img.js : emballer_mch.py"""
+   Images : voir le dictionnaire IMG, en bas. Rangement dans mch_img.js : ranger.py"""
 import json
 import mouche as M
 from outils3d import *

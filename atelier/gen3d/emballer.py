@@ -1,25 +1,23 @@
 #!/usr/bin/env python3
-"""Range les images 3D d'une page dans xxx_img.js : emballer.py PAGE DOSSIER → MIMG = { clé : [largeur, hauteur, WebP] }, MPT = repères (points.json)
-   PAGE : une clé de PAGES. Une image absente du dossier est signalée et laissée de côté."""
+"""Range les images calculées dans grg_img.js : emballer.py DOSSIER → GIMG = { clé : [largeur, hauteur, image WebP] }"""
 import base64, io, json, pathlib, sys
 from PIL import Image
-# clé : (fichier, largeur finale, qualité, détourer au plus près)
-PAGES = {
- "mch": ("élevage de mouches", "elevage", dict(dos=("dos", 420, 80, 1), pro=("profil", 460, 80, 1), vol=("vol", 420, 80, 1), cou=("couple", 460, 80, 1), l0=("larve0", 300, 80, 1), l1=("larve1", 290, 80, 1), l2=("larve2", 310, 80, 1),
-         pu=("pupe", 260, 80, 1), pb=("pupeb", 260, 80, 1), pv=("vide", 240, 80, 1), po=("ponte", 300, 80, 1), of=("ourf", 300, 78, 1), om=("ourm", 300, 78, 1),
-         ga=("ga", 820, 76, 0), gb=("gb", 820, 76, 0), gc=("gc", 820, 76, 0), gd=("gd", 820, 76, 0), te=("terra", 1400, 74, 0), tp=("terrap", 820, 74, 0), ai=("air", 1000, 72, 0),
-         a0=("acca", 1000, 76, 0), a1=("accb", 1000, 76, 0), a2=("accc", 1000, 76, 0), he=("hero", 1700, 70, 0), hp=("herop", 860, 70, 0), **{f"b{j}{r}": (f"b{j}{r}", 340, 82, 0) for j in (1, 2, 3) for r in (0, 1)})),
- "mal": ("infirmerie et muscle", "base_mars", dict(he=("inf", 1500, 74, 0), hp=("infp", 900, 72, 0), m0=("mus0", 1300, 74, 0), m1=("mus1", 1300, 74, 0))),
- "eol": ("éolienne, soufflerie et base sur Mars", "base_mars", dict(he=("eher", 1700, 70, 0), hp=("eherp", 900, 70, 0), so=("souf", 1400, 74, 0), te=("terre", 1000, 74, 0), ma=("mars", 1000, 74, 0), ms=("mat", 1500, 80, 0), mt=("matt", 1100, 80, 0), mm=("matm", 1100, 80, 0), ro=("rotor", 640, 82, 0), ve=("ventilo", 460, 78, 0))),
-}
-T = {}; G = {}; nom, src, L = PAGES[sys.argv[1]]; D = pathlib.Path(sys.argv[2]); A = pathlib.Path(__file__).parent.parent
-for k, (f, w, q, det) in L.items():
-    p = D / f"{f}.png"
-    if not p.exists(): print("manque", f); continue
-    im = Image.open(p)
-    if det: im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 6 else 0).getbbox())
-    if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    b = io.BytesIO(); (im if im.mode == "RGBA" else im.convert("RGB")).save(b, "WEBP", quality=q, method=6, alpha_quality=88); T[k] = len(b.getvalue()); G[k] = [im.width, im.height, "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()]
-P = json.loads((D / "points.json").read_text())
-(A / f"{sys.argv[1]}_img.js").write_text(f"/* Images 3D ({nom}), calculées avec Blender (gen3d/{src}.py) à partir de modèles originaux ; ne pas modifier à la main */\nconst MIMG = " + json.dumps(G) + ";\nconst MPT = " + json.dumps(P) + ";\n")
-print(sum(T.values()) // 1024, "Ko :", ", ".join(f"{k} {v // 1024}" for k, v in sorted(T.items(), key=lambda e: -e[1])))
+D = pathlib.Path(sys.argv[1]); A = pathlib.Path(__file__).parent.parent; G = {}; T = {}
+def met(cle, im, q=82, larg=None):
+    if larg and im.width > larg: im = im.resize((larg, round(im.height * larg / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, "WEBP", quality=q, method=6, alpha_quality=85); T[cle] = len(b.getvalue()); G[cle] = [im.width, im.height, "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()]
+o = lambda n: Image.open(D / f"{n}.png")
+clair = lambda im: im.convert("RGB").point(lambda v: min(255, round(v * 1.09)))
+def planche(k):
+    s = Image.new("RGB", (480 * 6, 372 * 4))
+    for i in range(24): s.paste(clair(o(f"tour-{k}-{i:02d}")), (i % 6 * 480, i // 6 * 372))
+    return s
+if (D / "tour-l-23.png").exists(): met("tl", planche("l"), 82)
+if (D / "tour-v-23.png").exists(): met("tv", planche("v"), 82)
+for cle, n, q, larg in [("pupe", "pupe", 82, None), ("duo", "duo", 84, None), ("dl", "dos-l", 80, 820), ("dv", "dos-v", 78, 420), ("tissu", "tissu", 82, None), ("noyau", "noyau", 82, None), ("adn", "adn", 82, None), ("ovule", "ovule", 80, 150), ("sperm", "sperm", 80, 150), ("pollen", "pollen", 80, 150), ("tpot", "tom-pot", 78, None), ("tg", "tom-grand", 80, None), ("tb", "tom-buis", 80, None)] + [(f"t{c}{i}", f"tom-{c}{i}", 74, None) for c in "so" for i in range(8)]:
+    try: im = o(n)
+    except FileNotFoundError: print("manque", n); im = Image.new("RGBA", (120, 86), (200, 200, 200, 90))
+    met(cle, im if im.mode == "RGBA" else clair(im) if cle in ("pupe", "duo", "adn", "noyau", "tissu") else im.convert("RGB"), q, larg)
+for p in sorted(D.glob("ch-*.png")): n = p.stem[3:]; met(n, Image.open(p), 82 if n in ("b2", "o2") else 78)
+(A / "grg_img.js").write_text("/* Images de la grande révision de génétique, calculées avec Blender (gen3d/) à partir de modèles originaux */\nconst GIMG = " + json.dumps(G) + ";\n")
+print(sum(T.values()) // 1024, "Ko :", ", ".join(f"{k} {v // 1024}" for k, v in sorted(T.items(), key=lambda e: -e[1])[:24]))
