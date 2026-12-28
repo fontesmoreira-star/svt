@@ -10,8 +10,8 @@ const HOME = { slug: "malaise-glycemie", mix: true, short: "La cause du malaise"
   txt: "ACTIVITÉ 1 · LA CAUSE DU MALAISE\n5e EIST · Mission 10 · Un malaise sur Mars",
   comps: { lire: "Lire un document, un tableau", graph: "Lire un graphique", exp: "Interpréter des résultats", dem: "Pratiquer une démarche scientifique", rais: "Raisonner, argumenter", conn: "Mobiliser ses connaissances", redig: "Décrire une évolution avec des valeurs", calc: "Calculer" },
   gk: { vois: "J'observe que", sais: "Or", deduis: "Donc" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je mesure, je lis les documents, puis je choisis et je complète." },
-    l: { icon: "🚀", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes manipulations, mais j'écris moi-même mes explications et mon diagnostic." } },
+  vers: { g: { icon: "🧭", ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je mesure, je lis les documents, puis je choisis et je complète." },
+    l: { icon: "🚀", ic: "exi", short: "Experte", name: "Version experte", q: "experte", desc: "Les mêmes manipulations, mais j'écris moi-même mes explications et mon diagnostic." } },
   extraTitle: "Mon dossier médical",
   extra: () => `MON DOSSIER MÉDICAL\n${myObs()}\n`,
   extraHTML: () => `<p class="mypara">${esc(myObs())}</p>` };
@@ -25,7 +25,7 @@ const DOCG = { title: "Fiche d'aide · La glycémie", html: `<ul class="ul"><li>
 const DOCT = { title: "Document · Les mesures de l'infirmerie", w: "tabcst", sim: "Valeurs simulées" };
 const DOCC = { title: "Document · L'enregistrement de la matinée", w: "graph", sim: "Valeurs simulées" };
 const DOCE = { title: "Fiche d'aide · Décrire une évolution", html: `<p><b>${nb("Ma phrase doit préciser :")}</b></p><ul class="ul"><li><span class="q1">${nb("ce qui varie ;")}</span></li><li><span class="q2">${nb("comment cela varie ;")}</span></li><li><span class="q3">${nb("de combien à combien (avec l'unité) ;")}</span></li><li><span class="q4">${nb("en combien de temps (ou entre quelles heures).")}</span></li></ul>` };
-const DOCM = { title: "Document · Les muscles au travail", html: `<p>${nb("Pour se contracter, les muscles utilisent du <b>glucose</b>, apporté par le sang, et du <b>dioxygène</b>. Plus l'effort est intense, plus ils en consomment.")}</p>` };
+const DOCM = { title: "Document · Les muscles au travail", w: "docM", html: `<p>${nb("Pour se contracter, les muscles utilisent du <b>glucose</b>, apporté par le sang, et du <b>dioxygène</b>. Plus l'effort est intense, plus ils en consomment.")}</p>` };
 
 const BIL = ["La <u>glycémie</u> est la quantité de glucose (un sucre) dans le sang. Elle est normalement comprise entre <u>0,70 et 1,10 g/L</u>.",
   "Une glycémie trop basse (moins de 0,70 g/L) est une <u>hypoglycémie</u> ; une glycémie trop haute (plus de 1,10 g/L à jeun) est une <u>hyperglycémie</u>.",
@@ -54,10 +54,10 @@ const rBil = { t: "rows", c: "conn", label: "Complète la fiche mémo.", rows: [
   { txt: "En cas d'hypoglycémie, il faut…", o: ["manger un aliment sucré", "boire de l'eau seulement", "faire du sport"], a: 0 }] };
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "🏥", tab: "Infirmerie", title: "Étape 1 · L'examen du marsonaute", sub: "Les constantes, puis les hypothèses · environ 15 minutes.",
+{ id: "p1", n: 1, icon: "🏥", ic: "coe", tab: "Infirmerie", title: "Étape 1 · L'examen du marsonaute", sub: "Les constantes, puis les hypothèses · environ 15 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Mesurer les constantes", docs: [DOCR],
-    widget: { title: "Infirmerie de la base", w: "infirm", sim: "Valeurs simulées" },
+    widget: { title: "Infirmerie de la base", w: "infirm", sim: "Valeurs simulées", cap: "⚠ Valeurs simulées." },
     parts: [tIn, rCst,
       { t: "choice", c: "dem", label: "Quel est le problème à résoudre ?", o: [PROBLEM, "Tom est pâle et tremble.", "Il faut annuler les sorties."], a: 0, no: { 1: "C'est une observation : un problème se pose sous forme de question.", 2: "C'est une décision, pas une question scientifique." } }],
     hints: ["Touche chaque instrument, puis compare la colonne « Mesure » à la colonne « Valeurs normales ».", "Une mesure est anormale si elle sort de l'intervalle normal. Deux mesures sont anormales.", "Normales : température, dioxygène, fréquence respiratoire · anormales : fréquence cardiaque (112) et glycémie (0,46) · « " + PROBLEM + " »"],
@@ -70,10 +70,10 @@ const GROUPS = [
     hints: ["Pour chaque hypothèse, cherche la mesure qui permet de la tester.", "Le dioxygène dans le sang est à 98 % (normal) ; la température à 36,8 °C (normale). Hypo- veut dire « en dessous ».", "rejetée · rejetée · possible · hypoglycémie · 0,70 − 0,46 = 0,24 g/L."],
     corr: "Le dioxygène dans le sang est normal (98 %) : l'hypothèse 1 est rejetée. La température est normale (36,8 °C) : l'hypothèse 2 est rejetée. La glycémie (0,46 g/L) est en dessous des valeurs normales : c'est une hypoglycémie, l'hypothèse 3 reste possible. Elle est 0,70 − 0,46 = 0,24 g/L sous la limite basse." }] },
 
-{ id: "p2", n: 2, icon: "📈", tab: "Glycémie", title: "Étape 2 · La glycémie au cours de la matinée", sub: "Tom et Léa, même sortie, pas le même petit-déjeuner · environ 15 minutes.",
+{ id: "p2", n: 2, icon: "📈", ic: "cou", tab: "Glycémie", title: "Étape 2 · La glycémie au cours de la matinée", sub: "Tom et Léa, même sortie, pas le même petit-déjeuner · environ 15 minutes.",
   items: [
   { id: "b1", lvl: "mid", title: "L'enregistrement de la matinée", docs: [DOCR],
-    widget: { title: "Capteurs de glycémie · Léa et Tom", w: "jour", sim: "Valeurs simulées" },
+    widget: { title: "Capteurs de glycémie · Léa et Tom", w: "jour", sim: "Valeurs simulées", cap: "⚠ Valeurs simulées." },
     parts: [tJr,
       { t: "num", c: "graph", label: "À quelle heure la glycémie de Tom passe-t-elle sous 0,70 g/L pour la première fois (lecture à l'heure près) ?", ans: 10, tol: 0, unit: "h" },
       { t: "num", c: "graph", label: "Quelle est la glycémie de Léa à 13 h ?", ans: 0.78, tol: 0.005, unit: "g/L" },
@@ -87,10 +87,10 @@ const GROUPS = [
     hints: ["Regarde seulement la courbe rouge, de 7 h à 13 h.", "À 7 h : 0,80 g/L ; à 13 h : 0,46 g/L. Puis regarde la courbe verte entre 7 h et 8 h.", "diminue · de 0,80 à 0,46 g/L · entre 7 h et 13 h · elle augmente après le repas."],
     corr: "La glycémie de Tom diminue de 0,80 à 0,46 g/L entre 7 h et 13 h. Après son petit-déjeuner, la glycémie de Léa augmente (de 0,82 à 1,05 g/L) : le glucose des aliments passe dans le sang." }] },
 
-{ id: "p3", n: 3, icon: "💪", tab: "Effort", title: "Étape 3 · Pourquoi l'effort fait baisser la glycémie", sub: "Les muscles au travail · environ 10 minutes.",
+{ id: "p3", n: 3, icon: "💪", ic: "mus", tab: "Effort", title: "Étape 3 · Pourquoi l'effort fait baisser la glycémie", sub: "Les muscles au travail · environ 10 minutes.",
   items: [
   { id: "c1", lvl: "mid", title: "Le simulateur d'effort", docs: [DOCM],
-    widget: { title: "Simulateur · muscle, sang et glycémie", w: "effort", sim: "Modèle simplifié" },
+    widget: { title: "Simulateur · muscle, sang et glycémie", w: "effort", sim: "Modèle simplifié", cap: "⚠ Modèle simplifié." },
     parts: [tEf,
       { t: "rows", c: "exp", label: "Après 4 h sans manger, la glycémie est…", choices: ["normale", "trop basse"], rows: [{ txt: "au repos", a: 0 }, { txt: "en marchant dans la base", a: 1 }, { txt: "pendant une sortie extravéhiculaire", a: 1 }] },
       { t: "choice", c: "rais", label: "Pourquoi la glycémie baisse-t-elle plus vite pendant un gros effort ?", o: ["Les muscles consomment plus de glucose pour fonctionner", "Le sang fabrique moins de glucose quand on bouge", "La combinaison absorbe le sucre"], a: 0 },
@@ -98,7 +98,7 @@ const GROUPS = [
     hints: ["Teste les trois activités, une à une, jusqu'au bout des 4 heures, puis active la collation.", "Compare la dernière colonne du tableau à 0,70 g/L. Relis le document sur les muscles.", "normale · trop basse · trop basse · les muscles consomment plus de glucose · elle remonte."],
     corr: "Après 4 h sans manger, la glycémie reste normale au repos (0,72 g/L) mais devient trop basse en marchant (0,60 g/L) et pendant une sortie (0,46 g/L). Pendant un gros effort, les muscles consomment beaucoup plus de glucose : la glycémie baisse plus vite. Une collation apporte du glucose : la glycémie remonte." }] },
 
-{ id: "p4", n: 4, icon: "✅", tab: "Diagnostic", title: "Étape 4 · Le diagnostic, puis le bilan", sub: "Soigner Tom, éviter un nouveau malaise · environ 10 minutes.",
+{ id: "p4", n: 4, icon: "✅", ic: "dia", tab: "Diagnostic", title: "Étape 4 · Le diagnostic, puis le bilan", sub: "Soigner Tom, éviter un nouveau malaise · environ 10 minutes.",
   items: [
   { id: "d1", lvl: "hard", title: "Le diagnostic", docs: [DOCT, DOCC],
     parts: [

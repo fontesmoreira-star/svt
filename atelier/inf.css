@@ -1,0 +1,32 @@
+/* ---------- 5e EIST · Mission 10 · Activité 1 · La cause du malaise (complète hni.css et eist.css) ---------- */
+/* les cinq mesures : boutons et afficheurs du moniteur */
+.vit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem}
+.vit button{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:.3rem;text-align:center;padding:.55rem .35rem;min-height:7.4rem;grid-column:span 2;background:#06181d;color:var(--nuit-ink);border:2px solid var(--nuit-line);border-radius:10px;font:inherit;font-size:.92rem;font-weight:600;line-height:1.2}
+.vit .ic{width:1.8rem;height:1.8rem}
+.vit .vv{font-size:.95rem;font-weight:600;color:var(--nuit-muted);line-height:1.15}
+.vit .vv b{display:block;font-family:var(--titres);font-weight:800;font-size:1.55rem;color:var(--mesure);font-variant-numeric:tabular-nums;line-height:1.1}
+.vit button[aria-pressed="true"]{border-color:var(--nuit-muted)}.vit button[aria-pressed="true"] .vv{color:var(--nuit-ink)}
+.vit button.cours{border-color:var(--mesure);color:var(--mesure)}
+.i-a1 .plate .bst{margin:0;min-height:2.7em}
+.cnom{display:flex;align-items:center;gap:.5rem;line-height:1.25}.cnom .ic{width:1.5rem;height:1.5rem;flex:none}
+.vit button:nth-child(n+4){grid-column:span 3;min-height:0}
+/* la matinée */
+.legm{display:grid;gap:.35rem 1.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin:0;font-size:1rem;line-height:1.3}
+.legm span{display:flex;align-items:center;gap:.55rem}.legm svg{flex:none;background:#fffaf0;border-radius:4px;padding:0 2px;box-sizing:content-box}
+.stage .hor{margin:0;font-weight:700;color:var(--nuit-ink);min-height:1.4em}
+.lect{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;border:2px solid var(--ink);border-radius:10px;padding:.6rem .8rem}
+.lect .lecv{margin:0;flex:1 1 14rem;line-height:1.4;font-size:1.05rem}.lect .row{flex:none;gap:.5rem}
+.btn.ico{min-width:52px;min-height:52px;padding:.4rem;display:grid;place-items:center}.btn.ico .ic{width:1.6rem;height:1.6rem}
+.dfg .gfig svg,.gfig svg{border:2px solid var(--ink);border-radius:10px}.gfig + .legm{margin-top:.6rem}
+/* l'effort */
+.otl.o3 button.vu::after{content:"✓";position:absolute;right:.45rem;top:.35rem;font-weight:800;color:var(--mesure)}.otl.o3 button{position:relative}
+.otl.o3 button.vu[aria-pressed="true"]::after{color:#1f6f46}
+.stage .btn.colla{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%}.colla .ic{width:1.6rem;height:1.6rem}
+.stage .btn.colla[aria-pressed="true"]{background:#eef5ef;color:#10261c;border-color:#eef5ef}
+.i-c1 .stage > .bst{margin:0;min-height:2.8em;font-weight:700;color:var(--nuit-ink);line-height:1.4}
+.docm{margin-bottom:.8rem}
+/* accueil : les tracés du moniteur défilent */
+.mtr{stroke-dasharray:88 12;animation:mtr 5s linear infinite}
+@keyframes mtr{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mtr{animation:none;stroke-dasharray:none}}
+@media (max-width:640px){.itemroot table.t{width:100%;table-layout:fixed}.itemroot table.t th,.itemroot table.t td{padding:.45rem .3rem .45rem 0;font-size:.95rem;line-height:1.3;white-space:normal;overflow-wrap:break-word}.itemroot table.t th:first-child{width:37%}.vit button{font-size:.84rem}.cnom{display:block}.cnom .ic{display:block;margin-bottom:.15rem}}

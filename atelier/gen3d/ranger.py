@@ -9,8 +9,8 @@ PAGES = {
          pu=("pupe", 260, 80, 1), pb=("pupeb", 260, 80, 1), pv=("vide", 240, 80, 1), po=("ponte", 300, 80, 1), of=("ourf", 300, 78, 1), om=("ourm", 300, 78, 1),
          ga=("ga", 820, 76, 0), gb=("gb", 820, 76, 0), gc=("gc", 820, 76, 0), gd=("gd", 820, 76, 0), te=("terra", 1400, 74, 0), tp=("terrap", 820, 74, 0), ai=("air", 1000, 72, 0),
          a0=("acca", 1000, 76, 0), a1=("accb", 1000, 76, 0), a2=("accc", 1000, 76, 0), he=("hero", 1700, 70, 0), hp=("herop", 860, 70, 0), **{f"b{j}{r}": (f"b{j}{r}", 340, 82, 0) for j in (1, 2, 3) for r in (0, 1)})),
- "mal": ("infirmerie et muscle", "base_mars", dict(he=("inf", 1500, 74, 0), hp=("infp", 900, 72, 0), m0=("mus0", 1300, 74, 0), m1=("mus1", 1300, 74, 0))),
- "eol": ("éolienne, soufflerie et base sur Mars", "base_mars", dict(he=("eher", 1700, 70, 0), hp=("eherp", 900, 70, 0), so=("souf", 1400, 74, 0), te=("terre", 1000, 74, 0), ma=("mars", 1000, 74, 0), ms=("mat", 1500, 80, 0), mt=("matt", 1100, 80, 0), mm=("matm", 1100, 80, 0), ro=("rotor", 640, 82, 0), ve=("ventilo", 460, 78, 0))),
+ "mal": ("infirmerie et muscle", "base_mars", dict(he=("inf", 1500, 88, 0), hp=("infp", 900, 86, 0), m0=("mus0", 1300, 86, 0), m1=("mus1", 1300, 86, 0))),
+ "eol": ("éolienne, soufflerie et base sur Mars", "base_mars", dict(he=("eher", 1700, 70, 0), hp=("eherp", 900, 70, 0), so=("souf", 1400, 74, 0), te=("terre", 1000, 74, 0), ma=("mars", 1000, 74, 0), gr=("grille", 1500, 80, 0), ms=("mat", 1500, 80, 0), mt=("matt", 1100, 80, 0), mm=("matm", 1100, 80, 0), ro=("rotor", 640, 82, 0), ve=("ventilo", 460, 78, 0))),
 }
 T = {}; G = {}; nom, src, L = PAGES[sys.argv[1]]; D = pathlib.Path(sys.argv[2]); A = pathlib.Path(__file__).parent.parent
 for k, (f, w, q, det) in L.items():

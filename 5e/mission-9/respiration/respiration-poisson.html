@@ -891,6 +891,17 @@ html:not(.wide) .tab{padding-inline:.32rem;font-size:.84rem;letter-spacing:-.01e
 .otl.o3 button{flex-direction:column;gap:.2rem;text-align:center;padding:.55rem .35rem;font-size:.92rem;line-height:1.2;justify-content:flex-start}.otl.o3 .ic{width:1.7rem;height:1.7rem}
 @media (max-width:640px){.otl.o3 button{min-height:96px}}
 
+/* jauge : glycémie, production d'électricité */
+.jauge{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;gap:.1rem .8rem;color:var(--nuit-ink);padding:0 .3rem 1.6rem}
+.jauge .jt{font-weight:700}.jauge b{font-family:var(--titres);font-weight:800;font-size:1.7rem;line-height:1;color:#8ff0ae;font-variant-numeric:tabular-nums}
+.jauge.bas b{color:#ff9a8c}
+.jp{grid-column:1/-1;position:relative;height:22px;border-radius:11px;background:#06181d;border:2px solid var(--nuit-muted);margin-top:.35rem}
+.jp i{position:absolute}.jn{left:44.44%;width:44.44%;top:0;bottom:0;background:#1f8a4c}
+.jc{top:-7px;width:10px;height:32px;margin-left:-5px;border-radius:5px;background:#fff;border:2px solid #10261c;box-shadow:0 0 0 2px #fff}
+.jp u{position:absolute;top:26px;transform:translateX(-50%);text-decoration:none;font-size:.95rem;font-weight:700;font-variant-numeric:tabular-nums}
+/* étapes : longs mots coupés plutôt que rognés */
+html:not(.wide) .stepper button{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+
 /* ---------- 5e EIST · Mission 9 · Activité 8 · La respiration du poisson (complète hni.css et eist.css) ---------- */
 /* le poisson respire dans la scène d'accueil */
 #hero .gros .jaw{animation:jaw 1.7s ease-in-out infinite;transform-origin:78px 34px}
@@ -2518,19 +2529,19 @@ function marsCiel(W, ys, nar, dk) {
 function mountRecap() {}
 function lockedStage() { return `<div class="stage lockd"><p class="locked">${ic("aide")} ${nb("Donne d'abord ton hypothèse : la manipulation se débloque ensuite.")}</p></div>`; }
 /* scène d'accueil en image 3D (MIMG.he en paysage, MIMG.hp en portrait) avec une loupe par étape, reliées par un fil
-   o : alt, lab { étape : nom court }, inn(q, im, nar) → { étape : dessin centré sur 0, demi-côté q }, x [début, fin] en paysage, ay (cadrage), plus(nar) dessin ajouté */
+   o : rang (une seule rangée en paysage), alt, lab { étape : nom court }, inn(q, im, nar) → { étape : dessin centré sur 0, demi-côté q }, x [début, fin] en paysage, ay (cadrage), plus(nar, B, at) dessin ajouté (at : repère 0-1 de l'image → scène) */
 function heroLoupes(W, F, o) {
   const nar = W < F * 34, txt = ($(".band > .wrap") || {}).offsetHeight || 240, H = clampN(window.innerHeight - txt - (nar ? 66 : 74), nar ? 520 : 450, nar ? 590 : 640), sk = nar ? 74 : 60, B = H - sk, k = nar ? "hp" : "he", m = MIMG[k], tk = TK(F) * (nar ? .92 : .98), s = Math.max(W / m[0], B / m[1]), w = m[0] * s, h = m[1] * s;
-  const y0 = nar ? 0 : Math.min(0, (B - h) * (o.ay === undefined ? .30 : o.ay)), IDS = Object.keys(o.lab), n = IDS.length, L = n <= 3 || (!nar && n === 4) ? 1 : 2, C = nar && n === 4 ? 2 : Math.ceil(n / L), x = nar ? (C > 3 ? [.135, .865] : C === 2 ? [.27, .73] : [.18, .82]) : (o.x || [.575, .912]);
+  const y0 = nar ? 0 : Math.min(0, (B - h) * (o.ay === undefined ? .30 : o.ay)), IDS = Object.keys(o.lab), n = IDS.length, L = n <= 3 || (!nar && (n === 4 || o.rang)) ? 1 : 2, C = nar && n === 4 ? 2 : Math.ceil(n / L), x = nar ? (C > 3 ? [.135, .865] : C === 2 ? [.27, .73] : [.18, .82]) : (o.x || [.575, .912]);
   let g = `<image href="${IMU[k]}" x="${r1((W - w) / 2)}" y="${r1(y0)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="none"/><linearGradient id="hv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${isDark() ? "#06262e" : "#0a3a45"}"/><stop offset="${nar ? .1 : .16}" stop-color="#0a3a45" stop-opacity="0"/><stop offset=".45" stop-color="#06262e" stop-opacity="0"/><stop offset="1" stop-color="#06262e" stop-opacity="${nar ? .72 : .45}"/></linearGradient><rect width="${W}" height="${B}" fill="url(#hv)"/>`;
   const r = nar ? Math.min(46, W * (C > 3 ? .104 : .118)) : clampN(Math.min(W * (C > 3 ? .052 : .062), B * .145), 46, 82), LG = r * 2 + tk * 1.9, yb = nar ? B - LG - 4 + r - tk * .2 : B - LG + r - tk * .5;
-  const P = IDS.map((id, i) => { const l = i < C ? 0 : 1, c = l ? i - C : i, nb_ = l ? n - C : C, dec = (C - nb_) / 2, X = C > 1 ? x[0] + (x[1] - x[0]) * (c + dec) / (C - 1) : (x[0] + x[1]) / 2, bas = L - 1 - l; return [W * X + (nar || L < 2 ? 0 : (l ? W * .012 : -W * .012)), yb - bas * (LG + (nar ? 4 : B * .035)) + (nar ? 0 : c % 2 ? -B * .03 : 0)]; });
+  const P = IDS.map((id, i) => { const l = i < C ? 0 : 1, c = l ? i - C : i, nb_ = l ? n - C : C, dec = (C - nb_) / 2, X = C > 1 ? x[0] + (x[1] - x[0]) * (c + dec) / (C - 1) : (x[0] + x[1]) / 2, bas = L - 1 - l; return [W * X + (nar || L < 2 ? 0 : (l ? W * .012 : -W * .012)), yb - bas * (LG + (nar ? 4 : B * .035)) + (nar ? 0 : c % 2 ? -(o.rang ? tk * 2 : B * .03) : 0)]; });
   const im = (key, a, b, ww) => `<image href="${IMU[key]}" x="${r1(a)}" y="${r1(b)}" width="${r1(ww)}" height="${r1(ww * MIMG[key][1] / MIMG[key][0])}"/>`, pl = Q => Q.map(p => `${r1(p[0])} ${r1(p[1])}`).join("L"), a = P[C - 1], b = P[C];
   g += `<path d="M${pl(P.slice(0, C))}${b ? `C${r1(a[0] + r * 1.1)} ${r1(a[1] + LG * .5)} ${r1(b[0] - r * 1.1)} ${r1(b[1] - LG * .5)} ${pl(P.slice(C))}` : ""}" fill="none" stroke="#fff" stroke-width="${nar ? 2.6 : 3.4}" stroke-dasharray="1 ${nar ? 8 : 11}" stroke-linecap="round" opacity=".9"/>`;
   const IN = o.inn(r * .8, im, nar);
   IDS.forEach((id, i) => { const p = P[i], f = heroOK(id), t = o.lab[id], lw = t.length * tk * .56 + tk * 1.1, vide = tX(0, r * .34, "?", "middle", r * 1.02, { t: 1, fill: "#4d6f69" });
     g += indice(id, [p[0] - r, p[1] - r, r * 2, r * 2 + tk * 1.6], loupe(p[0], p[1], r, f ? IN[id] : vide) + `<rect x="${r1(p[0] - lw / 2)}" y="${r1(p[1] + r - tk * .15)}" width="${r1(lw)}" height="${r1(tk * 1.65)}" rx="6" fill="${INK}" stroke="${f ? "#ffd666" : "#fffaf0"}" stroke-width="2"/>` + tX(p[0], p[1] + r + tk * .98, t, "middle", tk, { fill: "#fff", w: 700 })); });
-  if (o.plus) g += o.plus(nar, B);
+  if (o.plus) g += o.plus(nar, B, p => [(W - w) / 2 + p[0] * w, y0 + p[1] * h]);
   return svgWrap(W, H, o.alt, `<rect width="${W}" height="${H}" fill="#06262e"/>` + g + `<rect y="${B}" width="${W}" height="${sk + 2}" fill="#10261c"/>`).replace('role="img"', 'role="group"');
 }
 /* dessin « fiche mémo » pour la loupe du bilan */

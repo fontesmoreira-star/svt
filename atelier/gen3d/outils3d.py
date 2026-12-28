@@ -52,11 +52,11 @@ def hair(p, d, L, r, bend=(0, 0, -.25), n=6, k=5):
     """soie : cône fin recourbé qui part de p dans la direction d"""
     d = np.asarray(d, float); d = d / (np.linalg.norm(d) + 1e-9); t = np.linspace(0, 1, n)[:, None]; C = np.asarray(p, float) + L * (d * t + np.asarray(bend, float) * t ** 2); return tube(C, r * (1 - np.linspace(0, 1, n)) + r * .08, k, cap=False)
 
-def pbr(name, base=(.5, .5, .5), rough=.45, sss=0, sssr=(.3, .12, .05), sc=.1, coat=0, vcol=False, bump=None, trans=0, alpha=1, ior=1.45, film=0, filmior=1.45, emit=0, spec=.5, sheen=0):
+def pbr(name, base=(.5, .5, .5), rough=.45, sss=0, sssr=(.3, .12, .05), sc=.1, coat=0, vcol=False, bump=None, trans=0, alpha=1, ior=1.45, film=0, filmior=1.45, emit=0, spec=.5, sheen=0, metal=0):
     """matériau Principled courant ; bump = (échelle, force, distance) d'un bruit"""
     def b(nt, p):
         N, L = nt.nodes, nt.links; I = p.inputs; I["Base Color"].default_value = (*base, 1); I["Roughness"].default_value = rough; I["Subsurface Weight"].default_value = sss; I["Subsurface Radius"].default_value = sssr; I["Subsurface Scale"].default_value = sc
-        I["Coat Weight"].default_value = coat; I["Coat Roughness"].default_value = .25; I["Transmission Weight"].default_value = trans; I["Alpha"].default_value = alpha; I["IOR"].default_value = ior; I["Specular IOR Level"].default_value = spec; I["Sheen Weight"].default_value = sheen
+        I["Coat Weight"].default_value = coat; I["Coat Roughness"].default_value = .25; I["Transmission Weight"].default_value = trans; I["Alpha"].default_value = alpha; I["IOR"].default_value = ior; I["Specular IOR Level"].default_value = spec; I["Sheen Weight"].default_value = sheen; I["Metallic"].default_value = metal
         if film: I["Thin Film Thickness"].default_value = film; I["Thin Film IOR"].default_value = filmior
         if emit: I["Emission Color"].default_value = (*base, 1); I["Emission Strength"].default_value = emit
         if vcol: a = N.new("ShaderNodeVertexColor"); a.layer_name = "Col"; L.new(a.outputs[0], I["Base Color"])
