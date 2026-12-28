@@ -7,16 +7,16 @@ const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "diversite-microbes", short: "La diversité des micro-organismes", last: "d1", lastG: "p4", lastK: 0, dur: "environ 45 minutes",
   kicker: "Chapitre 3 · Le monde microbien et la santé · Activité 1", title: "Un monde invisible",
   intro: "Sur ta peau, dans ta bouche, dans l'air, dans l'eau, sur ton téléphone : des milliards d'êtres vivants trop petits pour être vus à l'œil nu. On les appelle les micro-organismes, ou microbes. Tu vas les observer à différents grossissements, les comparer dans un tableau, puis découvrir que la plupart ne sont pas dangereux.",
-  lab: "Le problème à résoudre", goal: "Objectif : montrer la grande diversité des micro-organismes (taille, forme, milieu de vie), en complétant le tableau de comparaison.",
+  lab: "Le problème à résoudre", obj: "Le problème à résoudre", goal: "Montre la grande diversité des micro-organismes (taille, forme, milieu de vie), en complétant le tableau de comparaison.",
   fact: "Ton corps héberge environ 100 000 milliards de bactéries, surtout dans ton tube digestif : bien plus que de cellules !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 1 · LA DIVERSITÉ DES MICRO-ORGANISMES\n3e SVT · Chapitre 3 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Convertir, calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, comparer", repr: "Compléter un tableau" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je réponds avec des choix et je remplis le tableau avec des boutons." },
-    l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes observations, mais je convertis les unités et je rédige mes comparaisons." } },
+  vers: { g: { ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je réponds avec des choix et je remplis le tableau avec des boutons." },
+    l: { ic: "exi", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes observations, mais je convertis les unités et je rédige mes comparaisons." } },
   extraTitle: "Mon tableau de comparaison",
   extra: () => { const T = myTable(); return "MON TABLEAU DE COMPARAISON\n" + MIC.map((m, i) => `- ${m.nm} : ${COLS.map((c, j) => `${c} = ${T[i][j] || "?"}`).join(" · ")}`).join("\n") + "\n"; },
-  extraHTML: () => LIVE.table(Math.min(window.innerWidth - 40, 760), fsPx()) };
+  extraHTML: () => LIVE.table(Math.min(window.innerWidth - 40, 1100), fsPx()) };
 
 const DOCU = { title: "Document · Les unités pour mesurer l'infiniment petit", html: `<p>${nb("1 mm = 1 000 µm (micromètres) · 1 µm = 1 000 nm (nanomètres) · donc 1 mm = 1 000 000 nm.")}</p><p>${nb("Un microscope optique permet de voir des objets jusqu'à environ 0,2 µm. En dessous, il faut un microscope électronique.")}</p>` };
 const DOCM = { title: "Document · Les grands groupes de micro-organismes", html: `<p>${nb("Les micro-organismes les plus nombreux sont les bactéries et les virus. Il existe aussi des champignons microscopiques, comme les levures, et des protozoaires, comme la paramécie ou l'amibe. Beaucoup ne sont formés que d'une seule cellule.")}</p>` };
@@ -40,10 +40,10 @@ const rowsUse = { t: "rows", c: "rais", label: "Classe chaque micro-organisme.",
 const rowsVue = { t: "rows", c: "lire", label: "Avec quel instrument peut-on voir chacun ?", choices: ["Microscope optique", "Microscope électronique seulement"], rows: MIC.map((m, i) => ({ txt: m.nm, a: m.size < 0.2 ? 1 : 0 })) };
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "🔬", tab: "Les tailles", title: "De l'œil nu au microscope électronique", sub: "Le zoom et les unités · environ 12 minutes.",
+{ id: "p1", n: 1, ic: "microsc", tab: "Les tailles", title: "De l'œil nu au microscope électronique", sub: "Le zoom et les unités · environ 12 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Zoomer dans l'infiniment petit", docs: [DOCU],
-    widget: { title: "Manipulation · Tous les objets à la même échelle", w: "zoom", sim: "Dessins schématiques, tailles en ordres de grandeur" },
+    widget: { title: "Manipulation · Tous les objets à la même échelle", w: "zoom", sim: "Images de synthèse, couleurs choisies, tailles en ordres de grandeur" },
     parts: [zoTask, rowsVue,
       { t: "choice", c: "rais", label: "Du plus grand au plus petit, l'ordre est…", o: ["paramécie > levure > E. coli > virus", "virus > E. coli > levure > paramécie", "levure > paramécie > virus > E. coli"], a: 0 },
       { t: "choice", c: "lire", label: "Les plus petits micro-organismes sont…", o: ["les virus", "les bactéries", "les protozoaires"], a: 0 }],
@@ -58,16 +58,16 @@ const GROUPS = [
     hints: ["1 µm = 1 000 nm et 1 mm = 1 000 µm.", "Pour passer à une unité plus petite, on multiplie par 1 000 ; à une plus grande, on divise par 1 000.", "2 000 nm · 0,1 µm · 0,2 mm · 200 ÷ 2 = 100."],
     corr: "2 µm = 2 × 1 000 = 2 000 nm. 100 nm = 100 ÷ 1 000 = 0,1 µm. 200 µm = 200 ÷ 1 000 = 0,2 mm. 200 ÷ 2 = 100 bactéries." }] },
 
-{ id: "p2", n: 2, icon: "📋", tab: "Le tableau", title: "Comparer cinq micro-organismes", sub: "Les fiches et le tableau · environ 15 minutes.",
+{ id: "p2", n: 2, ic: "tabl", tab: "Le tableau", title: "Comparer cinq micro-organismes", sub: "Les fiches et le tableau · environ 15 minutes.",
   items: [
   { id: "b1", lvl: "easy", title: "Groupes et tailles", docs: [DOCM],
-    widget: { title: "Fiches · Cinq micro-organismes", w: "fiches", sim: "Dessins schématiques" },
+    widget: { title: "Fiches · Cinq micro-organismes", w: "fiches", sim: "Images de synthèse, couleurs choisies" },
     live: "table", liveTitle: "Mon tableau (il se remplit avec tes réponses)",
     parts: [fiTask, rowsTyp, rowsSiz],
     hints: ["Ouvre chaque fiche et lis sa taille.", "La paramécie est un protozoaire ; la levure est un champignon.", "Bactérie, champignon, protozoaire, virus, virus · 2 µm, 7 µm, 200 µm, 100 nm, 100 nm."],
     corr: "E. coli est une bactérie (≈ 2 µm), la levure un champignon (≈ 7 µm), la paramécie un protozoaire (≈ 200 µm). Le virus de la grippe et le VIH sont des virus (≈ 100 nm)." },
   { id: "b2", lvl: "mid", title: "Milieux de vie et maladies",
-    widget: { title: "Fiches · Cinq micro-organismes", w: "fiches", sim: "Dessins schématiques" },
+    widget: { title: "Fiches · Cinq micro-organismes", w: "fiches", sim: "Images de synthèse, couleurs choisies" },
     live: "table", liveTitle: "Mon tableau (il se remplit avec tes réponses)",
     parts: [rowsMil, rowsMal,
       { t: "choice", c: "rais", label: "D'après les fiches, lesquels ne sont pas des cellules ?", o: ["Les virus", "Les bactéries", "Les levures"], a: 0 },
@@ -75,7 +75,7 @@ const GROUPS = [
     hints: ["Relis la ligne « Milieu de vie » et la ligne « Peut provoquer une maladie ? » de chaque fiche.", "Pour E. coli, la plupart des souches sont inoffensives.", "Intestin, fruits, mare, voies respiratoires, sang · la plupart non, non, non, oui, oui · les virus · très divers."],
     corr: "E. coli vit dans l'intestin (la plupart des souches sont inoffensives), la levure sur les fruits, la paramécie dans les mares : ils ne provoquent pas de maladie. Le virus de la grippe (voies respiratoires) et le VIH (sang) provoquent une maladie. Les virus ne sont pas des cellules. Les micro-organismes sont très divers." }] },
 
-{ id: "p3", n: 3, icon: "⚖", tab: "Utiles ou dangereux", title: "Tous dangereux ?", sub: "Environ 10 minutes.",
+{ id: "p3", n: 3, ic: "bala", tab: "Dangereux ?", title: "Tous dangereux ?", sub: "Environ 10 minutes.",
   items: [
   { id: "c1", lvl: "mid", title: "Utiles, sans effet ou dangereux",
     widget: { title: "Cartes · Six micro-organismes du quotidien", w: "tri", sim: "" },
@@ -85,7 +85,7 @@ const GROUPS = [
     hints: ["Touche chaque carte et lis ce que fait le micro-organisme.", "Le pain et le yaourt n'existeraient pas sans micro-organismes.", "Utile : pain, yaourt, intestin · sans effet : mare · maladie : grippe, angine · la plupart inoffensifs · symbiose."],
     corr: "Levures du pain, bactéries du yaourt et de l'intestin : utiles. Paramécies : sans effet sur nous. Virus de la grippe et streptocoque : provoquent une maladie. La plupart des micro-organismes sont inoffensifs, voire utiles ; avec les bactéries de l'intestin, nous vivons en symbiose (vu au chapitre 2)." }] },
 
-{ id: "p4", n: 4, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 6 minutes.",
+{ id: "p4", n: 4, ic: "cah", tab: "À retenir", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 6 minutes.",
   items: [
   { id: "d1", lvl: "easy", title: "Le bilan à compléter", recop: true,
     parts: [{ t: "rows", c: "conn", label: "Choisis le mot qui complète chaque phrase.", choices: ["bactéries", "virus", "champignons", "protozoaires", "une seule cellule", "symbiose"],
@@ -140,5 +140,12 @@ d1: { parts: [
   hints: ["Relis ton tableau.", "Pense à ce qui n'apparaît qu'au dernier grossissement du zoom.", "bactéries, virus, champignons, protozoaires · cellule · électronique · symbiose."] }
 };
 [RAPPEL, ...GROUPS.flatMap(g => g.items)].forEach(it => { if (EXPERT[it.id]) it.L = EXPERT[it.id]; });
-const RESUME = `Le problème : ${PROBLEM}\n${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
+const RESUME = `Le problème : ${PROBLEM}\nObjectif : ${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
 typo(GROUPS); typo(RAPPEL);
+
+/* ---------- réglages de mise en page (voir hni_ui.js et mic1_ui.js) ---------- */
+const LVN = { easy: "Facile", mid: "Moyen", hard: "Défi" };
+Display.onChange = () => layoutClass();
+window.addEventListener("resize", () => layoutClass());
+/* hors du site (fichier ouvert seul), le fil d'Ariane ne mène nulle part : on garde le texte sans les liens */
+if (!/github\.io$/.test(location.hostname)) $$(".band .eyebrow a").forEach(a => { const s = document.createElement("span"); s.textContent = a.textContent; a.replaceWith(s); });

@@ -17,3 +17,10 @@ function dragOn(host, onMove) { let on = null;
   ["pointerup", "pointercancel"].forEach(n => host.addEventListener(n, () => { on = null; })); }
 const press = (el, key, cur) => $$(`[data-${key}]`, el).forEach(b => b.setAttribute("aria-pressed", b.dataset[key] === String(cur) ? "true" : "false"));
 const NU = "var(--nuit-ink)", NM = "var(--nuit-muted)", OR = "#ffac5c";
+/* dessin au trait d'encre : ligne (vL), aplat cerné (vF), forme à trois tons (sh3), groupe placé (gT), ruban effilé */
+const vL = (d, w, c, o) => `<path d="${d}" fill="none" stroke="${c || INK}" stroke-width="${w || 3}" stroke-linecap="round" stroke-linejoin="round"${o ? ` opacity="${o}"` : ""}/>`;
+const vF = (d, f, w) => `<path d="${d}" fill="${f}"${w === 0 ? "" : ` stroke="${INK}" stroke-width="${w || 3}" stroke-linejoin="round" stroke-linecap="round"`}/>`;
+const sh3 = (P, t, o) => shape(typeof P === "string" ? PT(P) : P, Object.assign({ t, lw: 3.4, sh: 5 }, o || {}));
+const gT = (x, y, s, r, g) => `<g transform="translate(${r1(x)} ${r1(y)}) scale(${typeof s === "number" ? s.toFixed(3) : s.map(v => v.toFixed(3)).join(" ")})${r ? ` rotate(${r})` : ""}">${g}</g>`;
+/* ruban effilé le long d'une courbe de points [x, y, demi-largeur] */
+function ruban(Q) { const n = Q.length, G = [], D = []; Q.forEach((p, i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(n - 1, i + 1)], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / m, ny = (b[0] - a[0]) / m; G.push([p[0] + nx * p[2], p[1] + ny * p[2], 0]); D.push([p[0] - nx * p[2], p[1] - ny * p[2], 0]); }); return aPath(G.concat(D.reverse()), true); }

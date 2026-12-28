@@ -1,0 +1,30 @@
+/* ===== 3e · Un monde invisible : la scène d'accueil (cinq micro-organismes flous, nets quand leur fiche est ouverte) =====
+   À charger APRÈS hni_ui.js et t3_ui.js : ces fonctions remplacent celles du même nom. Uniquement des déclarations « function » (voir hni_ui.js).
+   Images : he, hm, hp (large, moyenne, haute) et leurs versions floues heb, hmb, hpb ; positions dans MPT.hero, MPT.herom, MPT.herop. */
+function heroDone() { const V = xst().fv || {}; return Object.fromEntries(MIC.map(m => [m.k, !!V[m.k]])); }
+function heroSVG(W, F) {
+  const nar = W < F * 34, dk = isDark(), done = heroDone(), neuf = ($("#hero") || {})._neuf || [], soc = nar ? 84 : 66, txt = ($(".band > .wrap") || {}).offsetHeight || 230, bd = nar ? 36 : 28, H0 = nar ? 548 : clampN(window.innerHeight - txt - 40, 440, Math.min(650, W * .70)), v0 = H0 - soc + 14 - bd, hv = W / v0 > 1.9 ? Math.min(v0, W / 2.5) : v0, H = Math.round(H0 - v0 + hv), Hs = H - soc, tk = clampN(F * .8, 13.5, 20), n = MIC.filter(m => done[m.k]).length;
+  const q = W / hv, key = q > 1.9 ? "hero" : q > 1.12 ? "herom" : "herop", im = { hero: "he", herom: "hm", herop: "hp" }[key], M = MIMG[im], s = Math.max(W / M[0], hv / M[1]), w = M[0] * s, h = M[1] * s, x0 = (W - w) / 2, y0 = bd + (hv - h) * .5, P = MPT[key];
+  const photo2 = (k, x) => `<image href="${IMU[k]}" x="${r1(x0)}" y="${r1(y0)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="none"${x || ""}/>`;
+  let g = `<rect width="${W}" height="${H}" fill="#0a2f3b"/>` + (n < 5 ? photo2(im + "b") : photo2(im + "b") + photo2(im, neuf.length ? ' class="nettete"' : "")) + (dk ? `<rect width="${W}" height="${r1(hv + bd)}" fill="#04161c" opacity=".22"/>` : ""), lab = "";
+  /* zone de netteté de chaque micro-organisme, en demi-longueurs du corps : dx, dy (centre), rx, ry, angle */
+  const Z = { para: [0, 0, 1.17, .66, -16], ecoli: [-1.12, 0, 2.32, .74, 14], levure: [-.22, 0, 2.02, 1.72, -14], grippe: [0, 0, 1.24, 1.24, 0], vih: [0, 0, 1.24, 1.24, 0] };
+  MIC.forEach((m, i) => { const k = m.k, z = Z[k], u = Math.abs(P[k + "_r"][0] - P[k][0]) * w, a = z[4] * RAD0, cx = x0 + P[k][0] * w + (z[0] * Math.cos(a)) * u, cy = y0 + P[k][1] * h + (z[0] * Math.sin(a) + z[1]) * u, rx = z[2] * u, ry = z[3] * u, ok = done[k], id = "ne" + (++aUid), el = x => `<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(rx)}" ry="${r1(ry)}" transform="rotate(${z[4]} ${r1(cx)} ${r1(cy)})" ${x}/>`, by = k === "para" ? cy + ry * 1.12 : cy + Math.hypot(rx * Math.sin(a), ry * Math.cos(a));
+    g += `<g class="viv${neuf.includes(k) && n < 5 ? " nv" : ""}" data-fo="${k}" role="button" tabindex="0" aria-label="${ok ? `${esc(m.nm)} : revoir sa fiche` : `Micro-organisme ${i + 1}, encore flou : faire la mise au point`}">${el('class="hz0" fill="transparent"')}`;
+    if (ok && n < 5) g += `<g><clipPath id="${id}">${el("")}</clipPath><g clip-path="url(#${id})">${photo2(im)}</g>${el(`fill="none" stroke="${INK}" stroke-width="${nar ? 7 : 10}"`)}${el(`fill="none" stroke="#fff" stroke-width="${nar ? 3.4 : 5}"`)}</g>`;
+    if (!ok) { const r = nar ? 16 : 22; g += el(`fill="rgba(6,34,43,.18)" stroke="#e9f7f3" stroke-width="${nar ? 2.2 : 3}" stroke-dasharray="${nar ? "3 8" : "4 11"}" stroke-linecap="round" opacity=".85"`) + `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r}" fill="#ffd061" stroke="${INK}" stroke-width="2.800"/>` + tX(cx, cy + r * .42, String(i + 1), "middle", r * 1.2, { fill: INK, t: 1 }); }
+    else { const t2 = nar ? 12.5 : tk * .9, t = m.nm.split(" (")[0].replace("Escherichia coli", nar ? "E. coli" : "Escherichia coli").replace("Levure de boulanger", "Levure"), l = t.length * t2 * .55 + 14, lx = clampN(cx + (k === "ecoli" ? rx * .42 : 0), l / 2 + 5, W - l / 2 - 5), ty = Math.min(by - t2 * .7 + (k === "ecoli" ? ry * .12 : 0), Hs - t2 * 1.55 - 14); lab += `<rect x="${r1(lx - l / 2)}" y="${r1(ty)}" width="${r1(l)}" height="${r1(t2 * 1.55)}" rx="4" fill="${INK}"/>` + tX(lx, ty + t2 * 1.1, t, "middle", t2, { fill: "#fff", w: 700, it: k === "ecoli" }); }
+    g += "</g>"; });
+  const R = aRnd(7); let fl = ""; for (let i = 0; i < (nar ? 7 : 14); i++) fl += `<circle class="flot" style="animation-delay:${(-R() * 9).toFixed(1)}s" cx="${r1(R() * W)}" cy="${r1(R() * Hs)}" r="${r1(1.6 + R() * 3)}" fill="#d9fff0" opacity="${(.25 + R() * .4).toFixed(2)}"/>`;
+  const bord = []; for (let i = 0; i <= 14; i++) bord.push([W * i / 14, Hs - 2 + wave(3, W * i / 14, W) * .9, 0]);
+  g += `<g pointer-events="none">${fl}${lab}<rect width="${W}" height="${bd}" fill="var(--band)"/>${tX(W - (nar ? 12 : 16), bd - 8, "Images de synthèse, pas à la même échelle", "end", nar ? 12 : clampN(tk * .82, 13, 16), { fill: "#c9e2e4", w: 500 })}</g><path d="${aPath(bord, false)}V${H + 4}H0Z" fill="${dk ? "#060c09" : "#1d2b25"}"/>`;
+  return svgWrap(W, H, "Un monde invisible à l'œil nu : cinq micro-organismes en images de synthèse. Chacun devient net quand sa fiche est ouverte.", g).replace('role="img"', 'role="group"');
+}
+function mountHero() {
+  const b = $(".band"); let h = $("#hero"); if (!h) { h = document.createElement("div"); h.id = "hero"; b.appendChild(h); const c = document.createElement("p"); c.id = "heroc"; c.className = "wrap"; b.appendChild(c); h._live = liveSVG(h, heroSVG);
+    const act = e => { const n = e.target.closest && e.target.closest("[data-fo]"); if (!n) return; xst().fcur = n.dataset.fo; S.step.p2 = 0; save(); go("p2"); };
+    h.addEventListener("click", act); h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(e); } }); }
+  const D = heroDone(), vu = obj(xst(), "vu"), neuf = Object.keys(D).filter(k => D[k] && !vu[k]); h._neuf = neuf;
+  if (neuf.length) { neuf.forEach(k => { vu[k] = 1; }); save(); clearTimeout(h._t); h._t = setTimeout(() => { h._neuf = []; }, 1800); }
+  h._live.draw(); const n = Object.values(D).filter(Boolean).length; $("#heroc").innerHTML = "<span>" + nb(n === 5 ? "<b>5/5</b> micro-organismes nets : touche-les pour revoir leur fiche." : `<b>${n}/5</b> image${n > 1 ? "s nettes" : " nette"} : touche un numéro pour faire la mise au point.`) + "</span>"; homePlus();
+}

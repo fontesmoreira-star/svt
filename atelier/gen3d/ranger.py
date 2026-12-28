@@ -2,8 +2,8 @@
 """Range les images 3D d'une page dans xxx_img.js : ranger.py PAGE DOSSIER → MIMG = { clé : [largeur, hauteur, WebP] }, MPT = repères (points.json)
    PAGE : une clé de PAGES. Une image absente du dossier est signalée et laissée de côté."""
 import base64, io, json, pathlib, sys
-from PIL import Image
-# clé : (fichier, largeur finale, qualité, détourer au plus près)
+from PIL import Image, ImageEnhance, ImageFilter
+# clé : (fichier, largeur finale, qualité, 1 : détourer au plus près, 2 : flou[, qualité de la transparence])
 PAGES = {
  "mch": ("élevage de mouches", "elevage", dict(dos=("dos", 420, 80, 1), pro=("profil", 460, 80, 1), vol=("vol", 420, 80, 1), cou=("couple", 460, 80, 1), l0=("larve0", 300, 80, 1), l1=("larve1", 290, 80, 1), l2=("larve2", 310, 80, 1),
          pu=("pupe", 260, 80, 1), pb=("pupeb", 260, 80, 1), pv=("vide", 240, 80, 1), po=("ponte", 300, 80, 1), of=("ourf", 300, 78, 1), om=("ourm", 300, 78, 1),
@@ -13,16 +13,20 @@ PAGES = {
  "eol": ("éolienne, soufflerie et base sur Mars", "base_mars", dict(he=("eher", 1700, 70, 0), hp=("eherp", 900, 70, 0), so=("souf", 1400, 74, 0), te=("terre", 1000, 74, 0), ma=("mars", 1000, 74, 0), gr=("grille", 1500, 80, 0), ms=("mat", 1500, 80, 0), mt=("matt", 1100, 80, 0), mm=("matm", 1100, 80, 0), ro=("rotor", 640, 82, 0), ve=("ventilo", 460, 78, 0))),
  "fus": ("fusée, pièces de minifusée et pas de tir", "base_mars", dict(he=("fhe", 1700, 72, 0), hp=("fhep", 900, 72, 0), cp=("coupe", 640, 84, 0), pt=("padt", 1000, 76, 0), pm=("padm", 1000, 76, 0), fm=("fmini", 300, 82, 1), pa=("para", 420, 82, 1),
          **{k: (f, 270, 84, 0) for k, f in dict(c0="co0", c1="co1", c2="co2", no="coif", pl="plat", ai="ailr", tu="tuy", e1="cha1", e2="cha2").items()})),
+ "mic": ("micro-organismes, cheveu, globule rouge et scènes à la loupe", "microbes", dict(he=("hero", 1800, 70, 0), hm=("herom", 1150, 72, 0), hp=("herop", 900, 70, 0), heb=("hero", 320, 60, 2), hmb=("herom", 260, 60, 2), hpb=("herop", 220, 60, 2), ze=("zec", 1200, 80, 0), g0=("zg0", 230, 80, 0), g1=("zg1", 230, 80, 0), ch=("che", 300, 78, 0),
+         **{k: (f, 400, 76, 0) for k, f in dict(lp="lpain", ly="lyaourt", li="lintestin", lm="lmare", lg="lgrippe", la="langine").items()}, **{f"ec{i}": (f"ec{i}", 560, 76, 0) for i in range(10)}, **{f"pa{i}": (f"pa{i}", 460, 58, 0, 60) for i in range(18)}, **{f"le{i}": (f"le{i}", 340, 76, 0) for i in range(16)},
+         **{f"gr{i}": (f"gr{i}", 340, 72, 0) for i in range(8)}, **{f"vi{i}": (f"vi{i}", 340, 72, 0) for i in range(8)})),
  "mou": ("rover martien et sa piste", "base_mars", dict(rv=("rover", 560, 84, 0), pi=("piste", 1500, 74, 0), fm=("fmini", 260, 82, 1))),
 }
 T = {}; G = {}; nom, src, L = PAGES[sys.argv[1]]; D = pathlib.Path(sys.argv[2]); A = pathlib.Path(__file__).parent.parent
-for k, (f, w, q, det) in L.items():
+for k, (f, w, q, det, *qa) in L.items():
     p = D / f"{f}.png"
     if not p.exists(): print("manque", f); continue
     im = Image.open(p)
-    if det: im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 6 else 0).getbbox())
+    if det == 1: im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 6 else 0).getbbox())
+    if det == 2: im = ImageEnhance.Brightness(ImageEnhance.Color(im.convert("RGB")).enhance(.80)).enhance(.85).filter(ImageFilter.GaussianBlur(im.width * .017))      # version floue et sombre
     if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    b = io.BytesIO(); (im if im.mode == "RGBA" else im.convert("RGB")).save(b, "WEBP", quality=q, method=6, alpha_quality=88); T[k] = len(b.getvalue()); G[k] = [im.width, im.height, "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()]
+    b = io.BytesIO(); (im if im.mode == "RGBA" else im.convert("RGB")).save(b, "WEBP", quality=q, method=6, alpha_quality=qa[0] if qa else 88); T[k] = len(b.getvalue()); G[k] = [im.width, im.height, "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()]
 P = json.loads((D / "points.json").read_text())
 (A / f"{sys.argv[1]}_img.js").write_text(f"/* Images 3D ({nom}), calculées avec Blender (gen3d/{src}.py) à partir de modèles originaux ; ne pas modifier à la main */\nconst MIMG = " + json.dumps(G) + ";\nconst MPT = " + json.dumps(P) + ";\n")
 print(sum(T.values()) // 1024, "Ko :", ", ".join(f"{k} {v // 1024}" for k, v in sorted(T.items(), key=lambda e: -e[1])))
