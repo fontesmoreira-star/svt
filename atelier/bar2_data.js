@@ -1,25 +1,24 @@
 /* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 2 · Les barrières naturelles : contenus =====
-   D'après la fiche « Activité 2 · Les barrières naturelles de notre organisme » du professeur (schéma, docs 1, 2 et 4, bilan).
-   Le DS du chapitre n'est pas repris : pas de définition à apprendre de « muqueuse » ni de « pathogène »,
-   rien sur le franchissement des barrières ni sur la suite (contamination, infection). */
+   D'après la fiche « Activité 2 · Les barrières naturelles de notre organisme » du professeur (schéma, docs 1, 2 et 4, bilan). */
 const PROBLEM = "Comment notre organisme empêche-t-il les micro-organismes qui nous entourent d'entrer dans notre corps ?";
 const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "barrieres-naturelles", short: "Les barrières naturelles", last: "c1", lastG: "p3", lastK: 0, dur: "environ 45 minutes",
   kicker: "Chapitre 3 · Le monde microbien et la santé · Activité 2", title: "Les remparts de notre corps",
   intro: "Dans l'activité 1, tu as vu que nous vivons entourés de micro-organismes : dans l'air que tu respires, sur ce que tu touches, dans ce que tu manges. Pourtant, tu n'es pas malade tout le temps. Ton corps possède des remparts : découvre où ils se trouvent et comment ils fonctionnent.",
-  lab: "Le problème à résoudre", goal: "Objectif : repérer sur un schéma la peau, les muqueuses et les voies d'entrée des micro-organismes, puis expliquer comment ces barrières naturelles et nos bactéries amies nous protègent.",
+  lab: "Le problème à résoudre", obj: "Le problème à résoudre", goal: "Repère sur un schéma la peau, les muqueuses et les voies d'entrée des micro-organismes, puis explique comment ces barrières naturelles et nos bactéries amies nous protègent.",
   fact: "Chaque jour, les cils de tes bronches font remonter vers la gorge l'équivalent d'environ un demi-verre de mucus, que tu avales sans t'en rendre compte !",
   parts: "Les trois parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 2 · LES BARRIÈRES NATURELLES\n3e SVT · Chapitre 3 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, expliquer", repr: "Compléter un schéma" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je complète le schéma, puis je réponds avec des choix." },
-    l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Le même schéma et les mêmes animations, mais je calcule et je rédige : je vois → je sais → j'en déduis." } },
+  vers: { g: { ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je complète le schéma, puis je réponds avec des choix." },
+    l: { ic: "exi", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Le même schéma et les mêmes animations, mais je calcule et je rédige : je vois → je sais → j'en déduis." } },
   extraTitle: "Mon schéma du corps",
   extra: () => { const m = mySchema(); return `MON SCHÉMA DU CORPS\n${m.zones.map(z => "- " + z).join("\n")}\n- Voies d'entrée placées : ${m.ent.join(", ") || "aucune"}\n`; },
   extraHTML: () => { const m = mySchema(); return `<ul class="ul">${m.zones.map(z => `<li>${nb(esc(z))}</li>`).join("")}<li>${nb("Voies d'entrée placées : " + esc(m.ent.join(", ") || "aucune"))}</li></ul>`; } };
 
-const DOC1 = { title: "Doc 1 · Peau, aiguille et éternuement", html: `<p>${nb("La peau est recouverte d'une couche épaisse et serrée de cellules : l'épiderme.")}</p><p>${nb("Au microscope, la pointe d'une aiguille porte de nombreux virus et bactéries : ils peuvent être introduits dans le corps lors d'une piqûre.")}</p><p>${nb("Lors d'un éternuement, des milliers de gouttelettes chargées de virus (par exemple celui de la grippe) sont projetées dans l'air : une autre personne peut les respirer.")}</p>` };
-const DOC2 = { title: "Doc 2 · Plusieurs barrières naturelles", html: `<p>${nb("La peau et les muqueuses (qui tapissent l'intérieur du nez, de la bouche, des bronches, du tube digestif…) forment une barrière naturelle contre les micro-organismes.")}</p><p>${nb("L'épiderme de la peau se renouvelle sans cesse : les cellules les plus externes meurent et tombent, emportant les microbes posés dessus.")}</p><p>${nb("Certaines glandes produisent des sécrétions défavorables aux micro-organismes : sueur, larmes et salive acides, mucus qui emprisonne les microbes.")}</p><p>${nb("Dans les bronches, des cils vibratiles battent sans cesse et font remonter le mucus, avec les microbes qu'il a piégés, vers la gorge.")}</p>` };
+const FIG = (k, alt, leg) => `<figure class="d3i">${photo(k, alt)}<figcaption>${nb(leg)}</figcaption></figure>`;
+const DOC1 = { title: "Doc 1 · Peau, aiguille et éternuement", html: `<div class="fig2">${FIG("ai", "Pointe d'une aiguille creuse couverte de bactéries en bâtonnets et de quelques virus sphériques", "La pointe d'une aiguille")}${FIG("et", "Tête de profil, bouche ouverte, qui projette un nuage de gouttelettes ; des virus sont visibles dans les plus grosses", "Un éternuement")}</div><p class="cap">${nb("Images de synthèse. Les microbes sont dessinés beaucoup plus gros qu'en vrai.")}</p><p>${nb("La peau est recouverte d'une couche épaisse et serrée de cellules : l'épiderme.")}</p><p>${nb("Au microscope, la pointe d'une aiguille porte de nombreux virus et bactéries : ils peuvent être introduits dans le corps lors d'une piqûre.")}</p><p>${nb("Lors d'un éternuement, des milliers de gouttelettes chargées de virus (par exemple celui de la grippe) sont projetées dans l'air : une autre personne peut les respirer.")}</p>` };
+const DOC2 = { title: "Doc 2 · Plusieurs barrières naturelles", html: `${FIG("lp", "Peau en coupe : surface avec des poils, couche de cellules serrées, puis tissus plus profonds avec un vaisseau sanguin", "Image de synthèse : la peau en coupe. L'épiderme forme les couches du dessus.")}<p>${nb("La peau et les muqueuses (qui tapissent l'intérieur du nez, de la bouche, des bronches, du tube digestif…) forment une barrière naturelle contre les micro-organismes.")}</p><p>${nb("L'épiderme de la peau se renouvelle sans cesse : les cellules les plus externes meurent et tombent, emportant les microbes posés dessus.")}</p><p>${nb("Certaines glandes produisent des sécrétions défavorables aux micro-organismes : sueur, larmes et salive acides, mucus qui emprisonne les microbes.")}</p><p>${nb("Dans les bronches, des cils vibratiles battent sans cesse et font remonter le mucus, avec les microbes qu'il a piégés, vers la gorge.")}</p>` };
 const DOC4 = { title: "Doc 4 · Les bactéries que nous hébergeons", html: `<p>${nb("On estime à 100 000 milliards le nombre de bactéries hébergées par le corps humain, soit près de dix fois plus que le nombre de cellules d'un individu. Elles pèsent entre 1 et 2 kg chez une personne de 70 kg.")}</p><p>${nb("On en trouve sur la peau (de 100 à 1 million par cm²), dans le nez, sur la langue, mais la plupart vivent dans notre tube digestif, surtout l'intestin. Ce sont des bactéries « amies », inoffensives : elles forment une barrière qui empêche l'installation de bactéries dangereuses.")}</p>` };
 
 const BIL = ["La <u>peau</u> et les <u>muqueuses</u> (intérieur du nez, de la bouche, des bronches, du tube digestif) sont des <u>barrières naturelles</u> qui empêchent normalement les micro-organismes de pénétrer à l'intérieur du corps.",
@@ -37,28 +36,28 @@ const rowsAct = { t: "rows", c: "lire", label: "Comment chaque barrière agit-el
   rows: [{ txt: "L'épiderme de la peau", a: 0 }, { txt: "Les larmes, la sueur, la salive", a: 1 }, { txt: "Le mucus", a: 2 }, { txt: "Les cils des bronches", a: 3 }] };
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "🛡", tab: "Les barrières", title: "Peau et muqueuses", sub: "Le schéma et les animations · environ 25 minutes.",
+{ id: "p1", n: 1, ic: "bouc", tab: "Les barrières", title: "Peau et muqueuses", sub: "Le schéma et les animations · environ 25 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Le schéma à compléter", docs: [DOC1, DOC2],
-    widget: { title: "Schéma · Le corps humain et ses barrières", w: "corps", sim: "Schéma simplifié" },
+    widget: { title: "Schéma · Le corps humain et ses barrières", w: "corps", sim: "Images de synthèse, schéma simplifié" },
     parts: [coTask, rowsPM,
       { t: "choice", c: "rais", label: "Les micro-organismes peuvent entrer dans le corps…", o: ["par les orifices naturels (nez, bouche, anus…) et par une blessure de la peau", "par n'importe quel endroit de la peau, même intacte", "seulement par la bouche"], a: 0 },
       { t: "choice", c: "lire", label: "D'après le doc 1, une piqûre avec une aiguille sale est dangereuse parce que…", o: ["elle fait passer les microbes de l'aiguille à travers la peau", "elle rend la peau plus épaisse", "l'aiguille fabrique des microbes"], a: 0 }],
-    hints: ["La peau couvre tout l'extérieur du corps ; les muqueuses tapissent l'intérieur des cavités qui s'ouvrent sur l'extérieur.", "Les six zones internes du schéma sont des muqueuses. Une peau intacte ne laisse pas entrer les microbes.", "Peau : le contour en vert · nez, bouche, bronches, estomac, intestin, rectum en rouge · flèches : nez, bouche, blessure, anus."],
+    hints: ["La peau couvre tout l'extérieur du corps ; les muqueuses tapissent l'intérieur des cavités qui s'ouvrent sur l'extérieur.", "Les six zones internes du schéma sont des muqueuses. Une peau intacte ne laisse pas entrer les microbes.", "Peau : la surface du corps en vert · nez, bouche, bronches, estomac, intestin, rectum en rouge · flèches : nez, bouche, blessure, anus."],
     corr: "La peau couvre l'extérieur du corps ; les muqueuses tapissent l'intérieur du nez, de la bouche, des bronches, du tube digestif jusqu'au rectum. Les micro-organismes entrent par les orifices naturels (nez, bouche, anus) ou par une blessure, par exemple une piqûre avec une aiguille porteuse de microbes. Une peau intacte ne les laisse pas passer." },
   { id: "a2", lvl: "mid", title: "Comment ces barrières nous protègent", docs: [DOC2],
     pre: { label: "Avant de lancer : que deviennent les microbes posés sur le mucus des bronches ?", o: ["Ils sont évacués vers la gorge", "Ils restent sur place", "Ils disparaissent tout seuls"], a: 0 },
-    widget: { title: "Animation · La muqueuse des bronches", w: "cils", sim: "Modèle simplifié" },
+    widget: { title: "Animation · La muqueuse des bronches", w: "cils", sim: "Images de synthèse, modèle simplifié" },
     parts: [ciTask, rowsAct,
       { t: "choice", c: "rais", label: "Quand les cils sont paralysés par la fumée de tabac…", o: ["les microbes piégés dans le mucus restent sur les bronches, au lieu d'être évacués", "les microbes sont évacués plus vite", "il n'y a plus de mucus"], a: 0 },
       { t: "choice", c: "conn", label: "La peau et les muqueuses sont donc…", o: ["des barrières naturelles contre les micro-organismes", "des voies d'entrée des micro-organismes", "des micro-organismes"], a: 0 }],
     hints: ["Lance l'animation avec les cils qui battent, puis avec les cils paralysés.", "Relis le doc 2 : épiderme, sécrétions, mucus, cils.", "Évacuer, sécrétion, piéger, couche qui se renouvelle · cils paralysés : les microbes restent · barrières naturelles."],
     corr: "L'épiderme forme une couche épaisse qui se renouvelle ; larmes, sueur et salive sont défavorables aux microbes ; le mucus les piège ; les cils les évacuent vers la gorge. Si les cils sont paralysés (tabac), les microbes restent sur les bronches. La peau et les muqueuses sont des barrières naturelles." }] },
 
-{ id: "p2", n: 2, icon: "🤝", tab: "Nos alliés", title: "Nos bactéries amies", sub: "Doc 4 et animation · environ 12 minutes.",
+{ id: "p2", n: 2, ic: "amis", tab: "Nos alliés", title: "Nos bactéries amies", sub: "Doc 4 et animation · environ 12 minutes.",
   items: [
   { id: "b1", lvl: "mid", title: "Des alliés invisibles", docs: [DOC4],
-    widget: { title: "Animation · Une muqueuse de l'intestin", w: "place", sim: "Modèle simplifié" },
+    widget: { title: "Animation · Une muqueuse de l'intestin", w: "place", sim: "Images de synthèse, modèle simplifié" },
     parts: [plTask,
       { t: "choice", c: "lire", label: "D'après le doc 4, la plupart de nos bactéries vivent…", o: ["dans le tube digestif, surtout l'intestin", "sur la peau", "dans le sang"], a: 0 },
       { t: "choice", c: "lire", label: "Nous hébergeons environ 100 000 milliards de bactéries, soit…", o: ["près de dix fois plus que le nombre de nos cellules", "autant que de cellules", "dix fois moins que nos cellules"], a: 0 },
@@ -67,7 +66,7 @@ const GROUPS = [
     hints: ["Lance l'animation dans les deux situations.", "Relis la fin du doc 4.", "Intestin · dix fois plus · 0 avec, 6 sans · elles occupent la place."],
     corr: "La plupart de nos 100 000 milliards de bactéries (dix fois plus que nos cellules) vivent dans le tube digestif. Avec des bactéries amies, aucune bactérie dangereuse ne s'installe ; sans elles, les six s'installent. Nos bactéries amies nous protègent en occupant la place." }] },
 
-{ id: "p3", n: 3, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 8 minutes.",
+{ id: "p3", n: 3, ic: "cah", tab: "À retenir", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 8 minutes.",
   items: [
   { id: "c1", lvl: "easy", title: "Le bilan à compléter", recop: true,
     parts: [{ t: "rows", c: "conn", label: "Choisis le mot qui complète chaque phrase.", choices: ["peau", "muqueuses", "barrières naturelles", "blessure", "inoffensifs", "dangereux"],
@@ -119,5 +118,12 @@ c1: { parts: [
   hints: ["Relis ton schéma et l'animation des bronches.", "Pense à l'animation de l'intestin.", "muqueuses · blessure · cils · place."] }
 };
 [RAPPEL, ...GROUPS.flatMap(g => g.items)].forEach(it => { if (EXPERT[it.id]) it.L = EXPERT[it.id]; });
-const RESUME = `Le problème : ${PROBLEM}\n${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
+const RESUME = `Le problème : ${PROBLEM}\nObjectif : ${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
 typo(GROUPS); typo(RAPPEL);
+
+/* ---------- réglages de mise en page (voir hni_ui.js et bar2_ui.js) ---------- */
+const LVN = { easy: "Facile", mid: "Moyen", hard: "Défi" };
+Display.onChange = () => layoutClass();
+window.addEventListener("resize", () => layoutClass());
+/* hors du site (fichier ouvert seul), le fil d'Ariane ne mène nulle part : on garde le texte sans les liens */
+if (!/github\.io$/.test(location.hostname)) $$(".band .eyebrow a").forEach(a => { const s = document.createElement("span"); s.textContent = a.textContent; a.replaceWith(s); });

@@ -18,6 +18,9 @@ PAGES = {
          **{f"gr{i}": (f"gr{i}", 340, 72, 0) for i in range(8)}, **{f"vi{i}": (f"vi{i}", 340, 72, 0) for i in range(8)})),
  "inf": ("peau blessée, bacille, fibres de muscle, cellules et virus de l'herpès", "plaie", dict(he=("hero", 1800, 72, 0), hm=("herom", 1150, 74, 0), hp=("herop", 900, 72, 0), peau0=("peau0", 1300, 74, 0), peau1=("peau1", 1300, 74, 0), fm0=("fm0", 360, 76, 0), fm1=("fm1", 360, 76, 0),
          **{k: (k, 640, 78, 0, 70) for k in ("cl0", "clm", "cl2")}, **{k: (k, 180, 76, 0) for k in ("gl0", "gl1")}, bm=("bm", 400, 74, 0, 60), **{f"bd{i}": (f"bd{i}", 440, 70, 0, 60) for i in range(14)}, **{f"hv{i}": (f"hv{i}", 220, 72, 0, 70) for i in range(8)})),
+ "bar": ("mannequin ouvert, muqueuse des bronches, muqueuse de l'intestin, bactéries", "remparts", dict(he=("hero", 1800, 72, 0), hec=("heroc", 1800, 72, 0), hm=("herom", 1150, 74, 0), hmc=("heromc", 1150, 74, 0), hp=("herop", 900, 72, 0), hpc=("heropc", 900, 72, 0), corps=("corps", 900, 82, 0, 80),
+         **{f"z_{z}": (f"z_{z}", 600, 10, 0, 85) for z in ("peau", "nez", "bouche", "bronches", "estomac", "intestin", "rectum")}, muq=("muq", 1400, 74, 0), mucus=("mucusr", 930, 74, 0, 80), cir=("cir", 465, 70, 0, 70), **{f"ci{i}": (f"ci{i}", 465, 66, 0, 65) for i in range(10)},
+         intestin=("intestin", 1400, 72, 0), **{f"am{i}": (f"am{i}", 260, 74, 0, 70) for i in range(4)}, **{f"me{i}": (f"me{i}", 340, 72, 0, 70) for i in range(6)}, **{f"mi{i}": (f"mi{i}", 150, 78, 0, 75) for i in range(3)}, lp=("lpeau", 460, 76, 0), ai=("aiguille", 760, 74, 0), et=("eternue", 760, 74, 0))),
  "mou": ("rover martien et sa piste", "base_mars", dict(rv=("rover", 560, 84, 0), pi=("piste", 1500, 74, 0), fm=("fmini", 260, 82, 1))),
 }
 T = {}; G = {}; nom, src, L = PAGES[sys.argv[1]]; D = pathlib.Path(sys.argv[2]); A = pathlib.Path(__file__).parent.parent
