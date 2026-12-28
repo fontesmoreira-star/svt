@@ -1,0 +1,5 @@
+/* ---------- 5e EIST · Mission 5 · Vitesses et mouvements : rover et fusées en images 3D (mouv.css est partagé, ne pas y mettre ces règles) ---------- */
+.figbox canvas{display:block;border-radius:12px;max-width:100%}
+.volc{position:relative}.vol3{position:absolute;inset:0;overflow:hidden;pointer-events:none}.vol3 img{position:absolute;left:0;top:0;max-width:none}
+.mbann{position:relative;border-radius:14px;overflow:hidden}.mbann .ph{display:block;width:100%;height:clamp(9rem,26vw,17rem);object-fit:cover;object-position:50% 80%}
+.mbann .mrov{position:absolute;width:clamp(8rem,25%,15rem);height:auto;left:52%;bottom:5%;filter:drop-shadow(0 6px 5px rgba(60,22,8,.5))}

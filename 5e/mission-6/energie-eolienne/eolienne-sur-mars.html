@@ -1848,7 +1848,7 @@ const DEF = { fs: 21, theme: null, proj: false, it: {}, itL: {}, mode: "g", view
 let S = Store.load(DEF);
 ["it", "itL", "step", "x"].forEach(k => { if (!S[k] || typeof S[k] !== "object") S[k] = {}; });
 /* ---------- deux versions dans le même fichier : guidée (g) ou exigeante (l) ---------- */
-{ const q = new URLSearchParams(location.search).get("version"); if (q === HOME.vers.l.q || q === "lycee" || q === "experte") S.mode = "l"; else if (q === HOME.vers.g.q || q === "guidee") S.mode = "g"; else if (S.mode !== "l") S.mode = "g"; }
+{ const q = new URLSearchParams(location.search).get("version"); if (q === HOME.vers.l.q || q === "lycee" || q === "experte") S.mode = "l"; else if (q === HOME.vers.g.q || q === "guidee") S.mode = "g"; else if (S.mode !== "l") S.mode = "g"; if (HOME.uni) S.mode = "g"; /* HOME.uni : une seule version */ }
 const EXP = () => S.mode === "l";
 const IT = () => EXP() ? S.itL : S.it;
 const ALLIT = [RAPPEL, ...GROUPS.flatMap(g => g.items)];
@@ -2156,7 +2156,7 @@ function writtenParts() { const out = []; Object.values(ITEMS).forEach(({ it, la
 function rScore() { const st = IT().r0; return { pts: st && st.first ? st.first.pts : 0, max: itemMax(RAPPEL), done: st && st.first ? 1 : 0, n: 1 }; }
 function totals() { const r = rScore(); let pts = r.pts, max = r.max, done = r.done, n = 1; GROUPS.forEach(g => { const s = gScore(g); pts += s.pts; max += s.max; done += s.done; n += s.n; }); return { pts, max, done, n }; }
 const gName = g => `Partie ${g.n} · ${g.title}`;
-const recopReady = () => { const st = IT()[HOME.last]; return !!(st && st.first); };
+const recopReady = () => { const st = IT()[HOME.last]; return HOME.recopFin ? corrShown(st) : !!(st && st.first); }; /* HOME.recopFin : bilan affiché seulement avec le corrigé */
 /* verrou du bilan : seule la dernière étape compte (pas les autres étapes, pas l'autre version) ; il saute dès sa première vérification */
 function lockMsg() {
   const L = ITEMS[HOME.last], where = `la dernière étape (partie ${GROUPS.length}, étape ${L.i + 1} · ${L.it.title})`;
@@ -2164,12 +2164,12 @@ function lockMsg() {
 }
 function bilanText(name) {
   const T = totals(), cs = compStats(), ms = missedParts(), r = rScore(), clean = x => String(x).replace(/\u00a0|\u202f/g, " ");
-  let t = `${HOME.txt}\n\nRÉSUMÉ DE L'ACTIVITÉ\n${RESUME}\n\nBILAN DE L'ÉLÈVE\nÉlève : ${name || "—"}\nDate : ${today()}\nVersion : ${EXP() ? HOME.vers.l.short.toLowerCase() + " (réponses rédigées ; repérage automatique des éléments attendus, à relire par le professeur)" : HOME.vers.g.short.toLowerCase()}\n\nPoints au premier essai\n- Accueil · ${RAPPEL.title} : ${r.done ? r.pts + "/" + r.max : "—"}\n`;
+  let t = `${HOME.txt}\n\nRÉSUMÉ DE L'ACTIVITÉ\n${RESUME}\n\nBILAN DE L'ÉLÈVE\nÉlève : ${name || "—"}\nDate : ${today()}\n${HOME.uni ? "" : `Version : ${EXP() ? HOME.vers.l.short.toLowerCase() + " (réponses rédigées ; repérage automatique des éléments attendus, à relire par le professeur)" : HOME.vers.g.short.toLowerCase()}\n`}\nPoints au premier essai\n- Accueil · ${RAPPEL.title} : ${r.done ? r.pts + "/" + r.max : "—"}\n`;
   GROUPS.forEach(g => { const s = gScore(g); t += `- ${gName(g)} : ${s.done ? s.pts + "/" + s.max : "—"} (${s.done}/${s.n} étapes faites)\n`; g.items.forEach((it, i) => { const st = IT()[it.id]; t += `    étape ${i + 1} ${LV[it.lvl][2]} ${it.title} : ${st && st.first ? st.first.pts + "/" + st.first.max + (st.first.hints ? ` (${st.first.hints} coup(s) de pouce)` : "") : "—"}\n`; }); });
   t += `Total : ${T.pts}/${T.max} (${T.done}/${T.n} étapes faites)\n\nBilan par compétence (premier essai)\n`; Object.entries(COMPS).forEach(([k, lab]) => { const c = cs[k]; t += `- ${lab} : ${c.n ? c.ok + "/" + c.n : "—"}\n`; });
   t += `\nQuestions ratées au premier essai (${ms.length})\n${ms.length ? ms.map(x => "- " + x).join("\n") : "- aucune"}\n`;
   if (EXP()) { const w = writtenParts(); t += `\nMES RÉPONSES RÉDIGÉES (${w.filter(x => x.v).length}/${w.length})\n` + w.map(x => `\n${x.label}\nQuestion : ${x.q}\n${x.v1 ? "Réponse au premier essai : " + x.v1 + "\nRéponse finale : " : "Réponse : "}${x.v || "—"}${x.score ? "\n(" + x.score + ")" : ""}\n`).join(""); }
-  return clean(t + "\n" + HOME.extra() + `\n${SIGN}\n`);
+  return clean(t + (HOME.extra ? "\n" + HOME.extra() : "") + `\n${SIGN}\n`);
 }
 function renderBilan(m) {
   const T = totals(), cs = compStats(), ms = missedParts(), r = rScore();
@@ -2212,7 +2212,7 @@ function tabs() {
     return `<button class="tab tg" type="button" data-v="${v}">${ic(g.ic)}<span class="tl"><span class="tnb">${g.n}<span class="pt">.</span></span> <span class="tw">${g.tab}</span></span><span class="pips" role="img" aria-label="${sc.done} étape(s) faite(s) sur ${sc.n}">${g.items.map(it => { const s = status(it)[0]; return `<i class="${s === "✓" ? "on" : s ? "mid" : ""}"></i>`; }).join("")}</span></button>`;
   }).join("");
   $$("#tabs .tab").forEach(b => { b.onclick = () => go(b.dataset.v); if (b.dataset.v === S.view) b.setAttribute("aria-current", "page"); });
-  const tx = $("#tabx"); if (tx) { tx.innerHTML = `<button type="button" class="vchip" aria-label="${VNAME()} : changer de version">${ic(VX().ic)}<span class="vl">${VX().short}</span></button>`; tx.firstChild.onclick = () => { go("accueil"); const n = $("#vers"); if (n) { n.scrollIntoView({ block: "center" }); const b = $("[aria-checked='true']", n); if (b) b.focus(); } }; }
+  const tx = $("#tabx"); if (tx && !HOME.uni) { tx.innerHTML = `<button type="button" class="vchip" aria-label="${VNAME()} : changer de version">${ic(VX().ic)}<span class="vl">${VX().short}</span></button>`; tx.firstChild.onclick = () => { go("accueil"); const n = $("#vers"); if (n) { n.scrollIntoView({ block: "center" }); const b = $("[aria-checked='true']", n); if (b) b.focus(); } }; }
 }
 
 function go(v, noScroll) {
@@ -2272,13 +2272,13 @@ function mountHero() {
 }
 function renderHome(m) {
   m.innerHTML = `<section class="view home">
-    <div class="ouv"><div class="ouvt"><h2 class="sec-title">${HOME.title}</h2><p class="chapo">${nb(HOME.intro)}</p><div class="box info"><p class="lab">${ic("mes")} Objectif</p><p>${nb(HOME.goal)}</p></div></div>
-      <div id="vers"><h2 class="h2b">Choisis ta version</h2><div class="vers" role="radiogroup" aria-label="Version de l'activité">${["g", "l"].map(k => { const v = HOME.vers[k], on = EXP() === (k === "l"); return `<button class="card-btn" type="button" role="radio" aria-checked="${on}" data-mode="${k}">${ic(v.ic, "big")}<span class="vt"><span class="t">${v.name}</span><span class="m">${v.desc}</span></span><span class="rd" aria-hidden="true">${on ? ic("ok") : ""}</span></button>`; }).join("")}</div>
-      <p class="lead">Tu peux changer de version à tout moment : tes manipulations sont conservées, et chaque version garde ses réponses et son score.</p></div></div>
+    <div class="ouv"><div class="ouvt"><h2 class="sec-title">${HOME.title}</h2><p class="chapo">${nb(HOME.intro)}</p><div class="box info"><p class="lab">${ic("mes")} ${HOME.obj || "Objectif"}</p><p>${nb(HOME.goal)}</p></div></div>
+      ${HOME.uni ? "" : `<div id="vers"><h2 class="h2b">Choisis ta version</h2><div class="vers" role="radiogroup" aria-label="Version de l'activité">${["g", "l"].map(k => { const v = HOME.vers[k], on = EXP() === (k === "l"); return `<button class="card-btn" type="button" role="radio" aria-checked="${on}" data-mode="${k}">${ic(v.ic, "big")}<span class="vt"><span class="t">${v.name}</span><span class="m">${v.desc}</span></span><span class="rd" aria-hidden="true">${on ? ic("ok") : ""}</span></button>`; }).join("")}</div>
+      <p class="lead">Tu peux changer de version à tout moment : tes manipulations sont conservées, et chaque version garde ses réponses et son score.</p></div>`}</div>
     <article class="itemroot" id="item"></article>
     <div class="pts"><h2 class="h2b">${HOME.parts}</h2><ol class="chaps">${GROUPS.map(g => { const sc = gScore(g); return `<li><button type="button" data-go="${g.id}"><span class="cnum">${g.n}</span><span class="cx"><span class="t">${g.title}</span><span class="m">${g.sub}</span></span><span class="cs">${sc.done ? `${sc.done}/${sc.n} étapes faites` : `${sc.n} étapes`}<span class="pips" aria-hidden="true">${g.items.map(it => { const s = status(it)[0]; return `<i class="${s === "✓" ? "on" : s ? "mid" : ""}"></i>`; }).join("")}</span></span>${ic("fl")}</button></li>`; }).join("")}</ol></div>
     <div class="mode"><h2 class="h2b">Mode d'emploi</h2><ul class="ul">
-        <li>Fais les parties <b>dans l'ordre</b>, de 1 à ${GROUPS.length}${HOME.dur ? NB + ": " + HOME.dur : ""}.</li><li>Chaque étape contient une <b>manipulation</b> : réalise-la avant de répondre.</li>
+        <li>Fais les parties <b>dans l'ordre</b>, de 1 à ${GROUPS.length}${HOME.dur ? NB + ": " + HOME.dur : ""}.</li>${HOME.uni ? "" : "<li>Chaque étape contient une <b>manipulation</b> : réalise-la avant de répondre.</li>"}
         ${EXP() ? `<li>Rédige en phrases complètes, avec la méthode <b>je vois, je sais, j'en déduis</b>. Touche <b>Vérifier</b>${NB}: l'application repère les éléments attendus dans ta réponse (un point par élément). Seul le premier essai compte, puis tu complètes librement.</li><li>Le repérage est automatique (mots-clés)${NB}: ton professeur lit tes réponses rédigées dans ton bilan.</li>` : `<li>Touche <b>Vérifier</b>${NB}: la correction est immédiate. Seul le premier essai compte, puis tu corriges librement.</li>`}
         <li>Bloqué${NN}? Trois <b>coups de pouce</b> s'affichent un par un.</li><li>À la fin, l'onglet <b>Bilan</b> affiche le bilan de l'activité et te permet de télécharger ton résultat.</li></ul></div></section>`;
   mountHero();
@@ -2312,6 +2312,8 @@ function renderItem(it, root) {
     ${w ? `<figure class="obj" aria-label="${esc(w.title)}"><div id="wz">${locked ? lockedStage() : ""}</div>${w.cap ? `<figcaption class="cap">${w.cap}</figcaption>` : ""}</figure>` : ""}
     <div class="c2"><div class="parts" ${locked ? "hidden" : ""}>${it.parts.map((p, k) => `<div class="part" data-k="${k}"></div>`).join("")}</div>
     <div class="row acts" ${locked ? "hidden" : ""}></div><div class="gfb" aria-live="polite"></div><div class="hints hz"></div><div class="after"></div></div>`;
+  /* simulation à débloquer : hors de la grille, sinon l'outil collant passe par-dessus */
+  const ex = root.nextElementSibling; if (ex && ex.classList.contains("unl")) ex.remove(); if (it.unlock) root.insertAdjacentHTML("afterend", `<div class="unl"></div>`);
   mountFigs(root); if (it.pre) paintPre(it, root);
   if (w && !locked) WID[w.w]($("#wz", root));
   it.parts.forEach((p, k) => renderPart(it, k, root)); paintActions(it, root);
@@ -2331,8 +2333,12 @@ function paintActions(it, root) {
   hints.innerHTML = it.hints.slice(0, st.hints).map((h, i) => `<p class="hint"><b>${ic("aide")} Coup de pouce ${i + 1}/3</b><span>${h}</span></p>`).join("");
   if (st.first) { const f = st.first;
     gfb.innerHTML = st.lastOk ? `<div class="fb ok"><p class="h">✓ Tout est juste${f.pts === f.max ? (st.tries === 1 ? " du premier coup !" : ".") : " (après correction)."}</p><p>Score retenu (premier essai) : ${f.pts}/${f.max}${f.hints ? `, avec ${f.hints} coup(s) de pouce avant le premier essai` : ""}.</p></div>`
-      : `<div class="fb bad"><p class="h">✗ ${st.lastPts}/${max} ${it.parts.some(p => pw(p) > 1) ? "point(s)" : "réponse(s) juste(s)"}.</p><p>${shown ? (red ? "Le corrigé et les réponses modèles sont affichés : complète tes réponses, puis vérifie à nouveau." : "Le corrigé est affiché ci-dessous : corrige les réponses marquées ✗, puis vérifie à nouveau.") : "Corrige les réponses marquées ✗, puis vérifie à nouveau. Le corrigé s'affichera au deuxième essai." + (it.recop ? " Le bilan à recopier est déjà débloqué : il est ci-dessous et dans l'onglet Bilan." : "")} Score retenu, au premier essai : ${f.pts}/${f.max}.</p></div>`; } else gfb.innerHTML = "";
-  after.innerHTML = (shown && it.corr ? `<div class="corr"><p class="h">Corrigé</p><p>${it.corr}</p></div>` : "") + (st.first && it.recop ? recopHTML() : "");
+      : `<div class="fb bad"><p class="h">✗ ${st.lastPts}/${max} ${it.parts.some(p => pw(p) > 1) ? "point(s)" : "réponse(s) juste(s)"}.</p><p>${shown ? (red ? "Le corrigé et les réponses modèles sont affichés : complète tes réponses, puis vérifie à nouveau." : "Le corrigé est affiché ci-dessous : corrige les réponses marquées ✗, puis vérifie à nouveau.") : "Corrige les réponses marquées ✗, puis vérifie à nouveau. Le corrigé s'affichera au deuxième essai." + (it.recop && !HOME.recopFin ? " Le bilan à recopier est déjà débloqué : il est ci-dessous et dans l'onglet Bilan." : "")} Score retenu, au premier essai : ${f.pts}/${f.max}.</p></div>`; } else gfb.innerHTML = "";
+  after.innerHTML = (shown && it.corr ? `<div class="corr"><p class="h">Corrigé</p><p>${it.corr}</p></div>` : "") + ((HOME.recopFin ? shown : st.first) && it.recop ? recopHTML() : "");
+  const unl = it.unlock ? root.nextElementSibling : null, us = !unl ? "" : shown && st.lastOk ? "open" : st.first ? "locked" : "";
+  if (unl && unl.dataset.state !== us) { unl.dataset.state = us; const u = it.unlock, t = u.title.split(" · ");
+    unl.innerHTML = us === "open" ? `<figure class="doc unlock"><figcaption class="dh"><span class="dn">${t[0]}</span> <span>${t.slice(1).join(" · ")}</span></figcaption><div class="db unlockz"></div>${u.sim ? `<p class="cap">⚠ ${u.sim}.</p>` : ""}</figure>` : us === "locked" ? `<p class="locked">Une simulation se débloque quand toutes les réponses sont justes.</p>` : "";
+    if (us === "open") WID[u.w]($(".unlockz", unl)); }
   $("[data-check]", acts).onclick = () => {
     const { res, pts } = evalItem(it, st), empty = res.some(r => r && r.empty);
     if (empty && !st.first) { const why = [...new Set(res.filter(r => r && r.empty && /courte|manipulation/.test(r.msg)).map(r => r.msg))].join(" ");
@@ -2349,17 +2355,17 @@ function paintActions(it, root) {
 /* ---------- bilan ---------- */
 function renderBilan(m) {
   const T = totals(), cs = compStats(), ms = missedParts(), r = rScore(), pct = (a, b) => b ? a / b * 100 : 0, bar = q => `<div class="bar" aria-hidden="true"><i style="width:${q}%"></i></div>`;
-  m.innerHTML = `<section class="view bil"><div class="bhd"><div><h2 class="sec-title">Mon bilan de l'activité</h2><p class="lead"><b>${VNAME()}</b>, points comptés au premier essai. ${T.done}/${T.n} étapes faites.</p></div><p class="score-big">${T.pts}<span>/${T.max}</span></p>${bar(pct(T.pts, T.max))}</div>
-    <div class="sec"><h3>${HOME.recop}</h3>${recopReady() ? recopHTML(true) : `<p class="locked">${lockMsg().replace("🔒 ", "")}</p><div class="row"><button class="btn" type="button" id="goD2">Aller à la dernière étape ${ic("fl")}</button></div>`}</div>
-    <div class="sec"><h3>${HOME.extraTitle}</h3>${HOME.extraHTML()}</div>
+  m.innerHTML = `<section class="view bil"><div class="bhd"><div><h2 class="sec-title">Mon bilan de l'activité</h2><p class="lead">${HOME.uni ? "Points" : `<b>${VNAME()}</b>, points`} comptés au premier essai. ${T.done}/${T.n} étapes faites.</p></div><p class="score-big">${T.pts}<span>/${T.max}</span></p>${bar(pct(T.pts, T.max))}</div>
+    <div class="sec"><h3>${HOME.recop}</h3>${recopReady() ? recopHTML(true) : `<p class="locked">${lockMsg().replace("🔒 ", "")}</p><div class="row"><button class="btn" type="button" id="goD2">${HOME.lastTxt || "Aller à la dernière étape"} ${ic("fl")}</button></div>`}</div>
+    ${HOME.extraHTML ? `<div class="sec"><h3>${HOME.extraTitle}</h3>${HOME.extraHTML()}</div>` : ""}
     <div class="duo2"><div class="sec"><h3>Par partie</h3><div class="comps">${[["Accueil : " + RAPPEL.title, r]].concat(GROUPS.map(g => [`${g.n}. ${g.title}`, gScore(g)])).map(([lab, s]) => `<div class="comp"><div class="cl"><span>${lab}</span><b class="num">${s.done ? s.pts + "/" + s.max : "—"}</b></div>${bar(s.done ? pct(s.pts, s.max) : 0)}<p class="lead">${s.done}/${s.n} étape${s.n > 1 ? "s" : ""} faite${s.n > 1 ? "s" : ""}</p></div>`).join("")}</div></div>
       <div class="sec"><h3>Par compétence</h3><div class="comps">${Object.entries(COMPS).map(([k, lab]) => { const c = cs[k]; return `<div class="comp"><div class="cl"><span>${lab}</span><b class="num">${c.n ? c.ok + "/" + c.n : "—"}</b></div>${bar(pct(c.ok, c.n))}</div>`; }).join("")}</div></div></div>
     <div class="sec"><h3>Questions ratées au premier essai</h3>${ms.length ? `<ul class="ul">${ms.map(x => `<li>${x}</li>`).join("")}</ul>` : "<p>Aucune pour l'instant.</p>"}</div>
     ${EXP() ? `<div class="sec"><h3>Mes réponses rédigées</h3><p class="lead">Ton professeur les lit dans ton bilan : le repérage automatique ne remplace pas sa lecture.</p><div class="redlist">${writtenParts().map(x => `<div class="red"><p class="rq">${esc(x.label)}</p><p class="lead">${esc(x.q)}</p>${x.v1 ? `<p class="lead">Premier essai</p><p class="rv">${esc(x.v1)}</p><p class="lead">Réponse finale</p>` : ""}<p class="rv">${x.v ? esc(x.v) : "—"}</p>${x.score ? `<p class="lead">${x.score}</p>` : ""}</div>`).join("")}</div></div>` : ""}
-    <div class="sec"><h3>Transmettre mon bilan</h3><p class="lead">Le fichier contient le résumé de l'activité (avec le bilan), tes mesures, tes points par partie et par compétence${EXP() ? ", tes réponses rédigées" : ""} et les questions ratées au premier essai.</p><div id="bt"></div></div>
-    <div class="sec"><h3>Recommencer</h3><p class="lead">Efface toutes les réponses (des deux versions) et toutes les manipulations de cette activité sur cet appareil.</p><div class="row"><button class="btn ghost" type="button" id="reset">Tout effacer</button></div></div></section>`;
+    <div class="sec"><h3>Transmettre mon bilan</h3><p class="lead">Le fichier contient le résumé de l'activité (avec le bilan), ${HOME.extraHTML ? "tes mesures, " : ""}tes points par partie et par compétence${EXP() ? ", tes réponses rédigées" : ""} et les questions ratées au premier essai.</p><div id="bt"></div></div>
+    <div class="sec"><h3>Recommencer</h3><p class="lead">Efface toutes les réponses${HOME.uni ? "" : " (des deux versions)"} et toutes les manipulations de cette activité sur cet appareil.</p><div class="row"><button class="btn ghost" type="button" id="reset">Tout effacer</button></div></div></section>`;
   mountRecap(m); const gd = $("#goD2"); if (gd) gd.onclick = () => { S.step[HOME.lastG] = HOME.lastK; save(); go(HOME.lastG); };
-  renderBilanTools($("#bt"), bilanText, name => `<p class="kicker">Bilan à montrer au professeur</p><h2>${esc(name || "Élève")}</h2><p>${HOME.short}, ${VNAME().toLowerCase()}, ${today()}</p>${GROUPS.map(g => { const s = gScore(g); return `<div class="line"><span>${g.n}. ${g.title}</span><b class="num">${s.done ? s.pts + "/" + s.max : "—"} <span style="font-weight:400">(${s.done}/${s.n} étapes)</span></b></div>`; }).join("")}<div class="line"><span><b>Total (premier essai)</b></span><b class="num">${T.pts}/${T.max}</b></div><div class="line"><span>Questions ratées au premier essai</span><b class="num">${ms.length}</b></div><div class="line"><span>Bilan de l'activité</span><b>${recopReady() ? "✓ débloqué" : "pas encore"}</b></div>`, HOME.slug);
+  renderBilanTools($("#bt"), bilanText, name => `<p class="kicker">Bilan à montrer au professeur</p><h2>${esc(name || "Élève")}</h2><p>${HOME.short}, ${HOME.uni ? "" : VNAME().toLowerCase() + ", "}${today()}</p>${GROUPS.map(g => { const s = gScore(g); return `<div class="line"><span>${g.n}. ${g.title}</span><b class="num">${s.done ? s.pts + "/" + s.max : "—"} <span style="font-weight:400">(${s.done}/${s.n} étapes)</span></b></div>`; }).join("")}<div class="line"><span><b>Total (premier essai)</b></span><b class="num">${T.pts}/${T.max}</b></div><div class="line"><span>Questions ratées au premier essai</span><b class="num">${ms.length}</b></div><div class="line"><span>Bilan de l'activité</span><b>${recopReady() ? "✓ débloqué" : "pas encore"}</b></div>`, HOME.slug);
   [["#bDl", "tel"], ["#bCp", "cop"], ["#bMail", "mel"], ["#bShow", "voir"]].forEach(([s, n]) => { const b = $(s); if (b) b.innerHTML = ic(n) + `<span>${b.textContent.replace(/^[^A-Za-zÀ-ÿ]+/, "")}</span>`; });
   armButton($("#reset"), "Tout effacer", "Confirmer l'effacement ?", () => { S.it = {}; S.itL = {}; S.step = {}; S.x = {}; save(); go("accueil"); });
 }

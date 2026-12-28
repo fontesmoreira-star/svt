@@ -85,6 +85,7 @@ function go(v, noScroll) {
 /* ---------- accueil ---------- */
 function renderHome(m) {
   m.innerHTML = `<section class="view">
+    <div class="mbann">${photo("pi", "Sur Mars, un rover roule près de la base")}${photo("rv", "", "mrov")}</div>
     <div class="panel"><p class="kicker">Mission 5 · Activités 2 et 3</p><h2 class="sec-title">Vitesses et mouvements</h2>
       <p>${nb("Centre de contrôle à marsonaute : avant le décollage, tu dois savoir lire une vitesse et reconnaître si la fusée accélère, ralentit ou garde la même vitesse.")}</p>
       <div class="box info"><p class="lab">ℹ Ta mission</p><p><b>${nb(PROBLEM)}</b></p></div></div>

@@ -12,14 +12,16 @@ function drawChrono(W, F, u) {
     g += sT(L - 4, y - F * 1.05, "Mouvement " + (i + 1), "start", tk, 'font-weight="800"');
     g += `<line x1="${X(0)}" x2="${X(1)}" y1="${y}" y2="${y}" style="stroke:var(--muted);stroke-width:2"/>`;
     shown.forEach(f => { g += `<circle cx="${X(f)}" cy="${y}" r="${F * 0.3}" style="fill:var(--dot)"/>`; });
-    if (dyn) g += `<text x="${X(posAt(a, u))}" y="${y - F * 0.35}" text-anchor="middle" style="font-size:${F * 1.25}px">🚀</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Trois lignes de points. Mouvement 1 : six points régulièrement espacés. Mouvement 2 : cinq points de plus en plus écartés. Mouvement 3 : cinq points de plus en plus rapprochés.">${g}</svg>`;
 }
 WID.chronoFig = el => { el.innerHTML = `<div class="figbox"></div><p class="cap">Chaque point marque la position de l'objet toutes les 5 secondes. L'objet se déplace de gauche à droite.</p>`; liveSVG($(".figbox", el), (W, F) => drawChrono(W, F, null)); };
 WID.chrono3 = el => {
   el.innerHTML = `<p class="lead">Les trois objets partent en même temps. Chacun laisse un point toutes les 5 secondes.</p><div class="row animctl"></div><p class="readout" aria-live="polite"></p><div class="figbox"></div>`;
-  let u = 0; const fig = liveSVG($(".figbox", el), (W, F) => drawChrono(W, F, u));
+  /* trois fusées posées sur les lignes : les images restent en place, seule leur position change */
+  const box = $(".figbox", el), cadre = document.createElement("div"), vol = document.createElement("div"); cadre.className = "volc"; vol.className = "vol3"; vol.innerHTML = CHR.map(() => `<img src="${IMU.fm}" alt="">`).join(""); box.before(cadre); cadre.append(box, vol);
+  let u = 0; const pose = (W, F) => { const L = F * 0.9, pw = W - L - F * 1.6, h = F * 2.7, w = h * MIMG.fm[0] / MIMG.fm[1]; $$("img", vol).forEach((n, i) => { n.style.cssText = `width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform:translate(${(L + posAt(CHR[i], u) * pw - w / 2).toFixed(1)}px,${(F * 2.2 + i * F * 3.3 + F * 0.86 - h / 2).toFixed(1)}px) rotate(90deg)`; }); };
+  const fig = liveSVG(box, (W, F) => { pose(W, F); return drawChrono(W, F, u); });
   animCtl($(".animctl", el), 8000, p => { u = p; fig.draw(); $(".readout", el).innerHTML = p >= 1 ? "<b>Arrivée.</b> Mouvement 1 : uniforme · mouvement 2 : accéléré · mouvement 3 : ralenti." : `Temps : <b>${Math.round(p * 25)}${NB}s</b>`; });
 };
 
@@ -29,7 +31,19 @@ WID.rover = el => {
     <div class="pilot"><button class="btn" type="button" data-a="run"></button><button class="btn ghost" type="button" data-a="up">⏫ Accélérer</button><button class="btn ghost" type="button" data-a="down">⏬ Freiner</button><button class="btn ghost" type="button" data-a="reset">${CT.animReset}</button></div>
     <p class="readout" aria-live="polite"></p><div class="gauge" aria-hidden="true"><i></i></div><div class="figbox"></div>`;
   const S0 = () => ({ x: 0, v: 4, tgt: 4, t: 0, dots: [0], play: false, lt: 0 }); let s = S0(), raf = 0;
-  const fig = liveSVG($(".figbox", el), (W, F) => { const H = F * 4.2, y = F * 2.9, L = F * 0.8, pw = W - L * 2, X = x => L + x / 100 * pw; let g = `<rect x="0" y="${y - F * 0.5}" width="${W}" height="${F}" rx="${F * 0.5}" style="fill:var(--trk)"/>`; s.dots.forEach(d => { g += `<circle cx="${X(d)}" cy="${y}" r="${F * 0.27}" style="fill:var(--dot)"/>`; }); g += `<text x="${X(s.x)}" y="${y - F * 0.75}" text-anchor="middle" style="font-size:${F * 1.5}px">🚙</text>`; return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Piste : le rover avance de gauche à droite et laisse un point chaque seconde">${g}</svg>`; });
+  /* scène peinte : sol martien, traces de roues, un point par seconde, rover (image 3D) dont les roues tournent */
+  const fig = toile($(".figbox", el), "Piste : le rover avance de gauche à droite et laisse un point chaque seconde", (W, F) => Math.min(Math.max(W * .42, F * 9), F * 15), (g, W, H, F) => {
+    const P = MPT.rover, m = MIMG.rv, w = Math.min(Math.max(W * .2, F * 4.2), F * 8), h = w * m[1] / m[0], y = H * .84, L = w * .34 + 4, pw = W - L * 2, X = x => L + x / 100 * pw, d = s.x / 100 * pw, x0 = X(s.x), sec = h * .006 * Math.min(1, s.v / 6) * (s.play ? Math.sin(d * .9) + Math.sin(d * 1.7) : 0), top = y - h * P.sol[1] + sec, i = img("rv");
+    fondIm(g, "pi", W, H, .8);
+    const G = g.createLinearGradient(0, y - F * .7, 0, y + F * .9); G.addColorStop(0, "rgba(90,34,14,0)"); G.addColorStop(.45, "rgba(90,34,14,.42)"); G.addColorStop(1, "rgba(90,34,14,0)"); g.fillStyle = G; g.fillRect(0, y - F * .7, W, F * 1.6);
+    if (s.x > 0) { g.strokeStyle = "rgba(66,24,10,.75)"; g.lineWidth = F * .3; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(L - w * .3, y); g.lineTo(x0, y); g.stroke(); g.setLineDash([]); }
+    ombre(g, x0, y + 2, w * .52, h * .10, .55);
+    if (s.play && s.v > 1.5) for (let k = 0; k < 9; k++) { const u = (d / w * 2.2 + k / 9) % 1, r = w * (.03 + .11 * u) * Math.min(1.3, .5 + s.v / 14), px = x0 - w * (.34 + .34 * u), py = y - r * .55 - w * .05 * u, D = g.createRadialGradient(px, py, 0, px, py, r); D.addColorStop(0, `rgba(238,184,146,${.6 * (1 - u)})`); D.addColorStop(1, "rgba(238,184,146,0)"); g.fillStyle = D; g.fillRect(px - r, py - r, r * 2, r * 2); }
+    if (i.ok) g.drawImage(i, x0 - w / 2, top, w, h);
+    const r = Math.abs(P.r1[1] - P.j[1]) * h, a = d / (r * 1.75);
+    ["r0", "r1", "r2"].forEach(k => { const cx = x0 - w / 2 + P[k][0] * w, cy = top + P[k][1] * h; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = "#c5cfd1"; g.fill(); g.lineWidth = Math.max(1, r * .14); g.strokeStyle = "#5d6d74"; g.stroke(); g.strokeStyle = "#4a5960"; g.lineWidth = r * .2; for (let q = 0; q < 5; q++) { const b = a + q * 1.2566; g.beginPath(); g.moveTo(cx + Math.cos(b) * r * .28, cy + Math.sin(b) * r * .28); g.lineTo(cx + Math.cos(b) * r * .86, cy + Math.sin(b) * r * .86); g.stroke(); } g.beginPath(); g.arc(cx, cy, r * .26, 0, 7); g.fillStyle = "#ea7259"; g.fill(); });
+    const yd = Math.min(H - F * .5, y + F * .75); s.dots.forEach(q => { g.beginPath(); g.arc(X(q), yd, Math.min(F * .27, pw * .0135), 0, 7); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#10261c"; g.stroke(); });
+  });
   const run = $('[data-a="run"]', el);
   const paint = () => { run.textContent = s.play ? CT.animPause : s.x >= 100 ? "▶ Rejouer" : s.t > 0 ? CT.animResume : CT.animRun; $(".readout", el).innerHTML = s.x >= 100 ? `<b>Arrivée</b> en ${fmt(s.t, 1)}${NB}s. Regarde l'écart entre les points, puis recommence autrement.` : `Vitesse du rover : <b>${fmt(Math.round(s.v))}</b> · temps : <b>${Math.floor(s.t)}${NB}s</b>`; $(".gauge i", el).style.width = Math.min(100, s.v / 16 * 100) + "%"; fig.draw(); };
   const frame = ts => { if (!s.play) return; if (!document.body.contains(el)) { s.play = false; return; } const dt = s.lt ? Math.min(0.1, (ts - s.lt) / 1000) : 0; s.lt = ts;

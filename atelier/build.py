@@ -19,7 +19,7 @@ APPS = {
       root="3e/vivant-evolution/ch1-information-genetique", eyebrow="3e SVT · Génétique et évolution · Activité 9",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les animations sont des modèles simplifiés. Lycée Français Vauban · SVT 3e."),
   "vitesses-mouvements": dict(title="Vitesses et mouvements", h1="Vitesses et mouvements",
-      sub="Relie des vitesses, pilote un rover, lis le vol d'une fusée : accéléré, uniforme ou ralenti ?", js=["kit.js", "mouv_widgets.js", "mouv_data.js", "mouv.js"], css=["mouv.css"],
+      sub="Relie des vitesses, pilote un rover, lis le vol d'une fusée : accéléré, uniforme ou ralenti ?", js=["kit.js", "trait.js", "mou_img.js", "eist_toile.js", "mouv_widgets.js", "mouv_data.js", "mouv.js"], css=["mouv.css", "mou.css"],
       root="5e/mission-5/mouvement", eyebrow="5e EIST · Mission 5 · Physique-chimie · Le mouvement",
       foot="Aucune donnée n'est envoyée : les réponses restent sur cet appareil. Les animations sont des modèles simplifiés. Lycée Français Vauban · EIST 5e."),
   "construire-une-fusee": dict(title="Construire une fusée", h1='S\'informer et raisonner pour construire <span class="nw">une fusée</span>', titres=True,

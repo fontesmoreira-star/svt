@@ -24,7 +24,7 @@ async function fill(pg, vals) {
     if (t === "L") { while (await part.locator(".lslot.filled").count()) await part.locator(".lslot.filled").first().click(); for (const j of s) await part.locator(`.bank [data-j="${j}"]`).click(); }
     else if (t === "M") { for (let i = 0; i < s.length; i++) if (await part.locator(`[data-mi="${i}"] .mv.has`).count()) await part.locator(`[data-mi="${i}"]`).click(); for (let i = 0; i < s.length; i++) { await part.locator(`[data-mi="${i}"]`).click(); await part.locator(`[data-mj="${s[i]}"]`).click(); } }
     else if (t === "R" || t === "r") for (let i = 0; i < s.length; i++) await part.locator(`.seg button[data-i="${i}"][data-j="${s[i]}"]`).click();
-    else if (t === "X") { for (const b of await part.locator('.opt[aria-pressed="true"]').all()) await b.click(); for (const j of s) await part.locator(`.opt[data-j="${j}"]`).click(); }
+    else if (t === "X" || t === "m") { while (await part.locator('.opt[aria-pressed="true"]').count()) await part.locator('.opt[aria-pressed="true"]').first().click(); for (const j of s) await part.locator(`.opt[data-j="${j}"]`).click(); }
     else if (t === "c" && s.length === 1) await part.locator(`.opt[data-j="${s}"]`).click();
     else if (await part.locator("textarea").count()) await part.locator("textarea").fill(v); else await part.locator("input").fill(v);
   }
@@ -43,7 +43,7 @@ async function one(pg, mode, id, OK, BAD) {
   console.log(mode, id, `faux : ${ko} message(s), juste : ok`);
 }
 async function run(b, mode) {
-  const c = await b.newContext({ viewport: { width: larg, height: larg < 500 ? 844 : 1180 } }), pg = await c.newPage(), errs = [];
+  const c = await b.newContext({ viewport: { width: larg, height: larg < 500 ? 844 : 1180 } }), pg = await c.newPage(), errs = []; pg.setDefaultTimeout(8000);
   pg.on("pageerror", e => errs.push(String(e))); pg.on("console", m => m.type() === "error" && errs.push(m.text()));
   const OK = spec[mode === "g" ? "OKG" : "OKL"], BAD = spec[mode === "g" ? "BADG" : "BADL"];
   await pg.goto(URLP + (mode === "l" ? "?version=experte" : "") + "#accueil"); await pg.waitForTimeout(300);
