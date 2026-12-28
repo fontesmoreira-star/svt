@@ -2,7 +2,7 @@
    Il reprend les réponses justes et fausses de test/<dossier>/flow.py (URL, G, OKG, BADG, OKL, BADL, WZ) et les gestes de test/<dossier>/taches.js
    (exports : { idÉtape: async (page, widget, attendre) => … }). Versions guidée puis experte : message « Complète », coups de pouce,
    essai faux, corrigé seulement au 2e essai, essai juste, bilan, export, rechargement. Sans capture. */
-const { chromium } = require("playwright"), { execFileSync } = require("child_process"), path = require("path");
+const { chromium } = require("playwright"), { execFileSync } = require("child_process"), path = require("path"), fs = require("fs");
 const dir = process.argv[2], larg = +(process.argv[3] || 820), D = path.join(__dirname, dir);
 const spec = JSON.parse(execFileSync("python3", ["-c", `
 import ast,json,sys
@@ -12,7 +12,8 @@ for n in ast.parse(open(sys.argv[1]).read()).body:
         try: o[n.targets[0].id]=eval(compile(ast.Expression(n.value),"","eval"),{},dict(o))
         except Exception: pass
 print(json.dumps(o))`, path.join(D, "flow.py")]));
-const taches = require(path.join(D, "taches.js")), WZ = spec.WZ || {}, dig = s => /^\d+$/.test(s);
+const uni = !!spec.OK, taches = fs.existsSync(path.join(D, "taches.js")) ? require(path.join(D, "taches.js")) : {}; if (uni) { spec.OKG = spec.OK; spec.BADG = spec.BAD; } /* une seule version : OK et BAD */
+const WZ = spec.WZ || {}, dig = s => /^\d+$/.test(s);
 const URLP = "file://" + path.join(__dirname, "../..", spec.URL.split("/svt/")[1]);
 const vrai = (c, m) => { if (!c) throw new Error(m); };
 async function fill(pg, vals) {
@@ -22,7 +23,7 @@ async function fill(pg, vals) {
     const s = v.slice(1), t = dig(s) ? v[0] : "";
     if (t === "L") { while (await part.locator(".lslot.filled").count()) await part.locator(".lslot.filled").first().click(); for (const j of s) await part.locator(`.bank [data-j="${j}"]`).click(); }
     else if (t === "M") { for (let i = 0; i < s.length; i++) if (await part.locator(`[data-mi="${i}"] .mv.has`).count()) await part.locator(`[data-mi="${i}"]`).click(); for (let i = 0; i < s.length; i++) { await part.locator(`[data-mi="${i}"]`).click(); await part.locator(`[data-mj="${s[i]}"]`).click(); } }
-    else if (t === "R") for (let i = 0; i < s.length; i++) await part.locator(`.seg button[data-i="${i}"][data-j="${s[i]}"]`).click();
+    else if (t === "R" || t === "r") for (let i = 0; i < s.length; i++) await part.locator(`.seg button[data-i="${i}"][data-j="${s[i]}"]`).click();
     else if (t === "X") { for (const b of await part.locator('.opt[aria-pressed="true"]').all()) await b.click(); for (const j of s) await part.locator(`.opt[data-j="${j}"]`).click(); }
     else if (t === "c" && s.length === 1) await part.locator(`.opt[data-j="${s}"]`).click();
     else if (await part.locator("textarea").count()) await part.locator("textarea").fill(v); else await part.locator("input").fill(v);
@@ -54,4 +55,4 @@ async function run(b, mode) {
   await pg.evaluate(() => go("accueil")); await pg.waitForTimeout(300); console.log(mode, tot, "|", (await pg.locator("#heroc").count()) ? await pg.locator("#heroc").innerText() : "", "| erreurs :", errs.length ? errs : 0); vrai(!errs.length, "erreurs JS");
   vrai(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "débordement");
 }
-(async () => { const b = await chromium.launch({ args: ["--no-sandbox"] }); const r = await Promise.allSettled([run(b, "g"), run(b, "l")]); await b.close(); r.forEach(x => x.status === "rejected" && console.log("ÉCHEC", x.reason.message)); process.exit(r.some(x => x.status === "rejected") ? 1 : 0); })();
+(async () => { const b = await chromium.launch({ args: ["--no-sandbox"] }); const r = await Promise.allSettled(uni ? [run(b, "g")] : [run(b, "g"), run(b, "l")]); await b.close(); r.forEach(x => x.status === "rejected" && console.log("ÉCHEC", x.reason.message)); process.exit(r.some(x => x.status === "rejected") ? 1 : 0); })();

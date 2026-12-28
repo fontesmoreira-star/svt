@@ -1,0 +1,28 @@
+/* ---------- 5e EIST · Mission 5 · Construire une fusée : page illustrée (complète fusee.css ; sert aussi à la version anglaise, sans hni.css) ---------- */
+.two .figbox canvas,.stage .figbox canvas{display:block;border-radius:10px;max-width:100%}
+.infos > div{border-radius:10px}
+.itemroot .c1 .two{grid-template-columns:minmax(0,13.5rem) minmax(0,1fr)}.itemroot .c1 .infos{grid-template-columns:minmax(0,1fr)}.itemroot .c1 .infos b{color:var(--ink)}
+@media (max-width:640px){.two,.itemroot .c1 .two{grid-template-columns:minmax(0,1fr)}.two .figbox{width:15rem;max-width:100%;margin:0 auto}}
+/* atelier */
+.stage .opt3{gap:.55rem}.stage .opt3 > div{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:.6rem;align-items:center}.stage .opt3 .lab3{min-width:0;font-size:1rem;color:var(--nuit-ink)}
+.stage .opt3 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.hist{font-size:1rem}.hist table.t{width:100%}.hist table.t td,.hist table.t th{white-space:normal;text-align:left}
+/* bureau d'études : décor peint sous le graphique */
+.fpfig{position:relative;border-radius:12px;overflow:hidden;background:var(--surface-2)}.fpfig canvas{position:absolute;left:0;top:0}.fpfig .figbox{position:relative}
+.fpar{filter:drop-shadow(0 0 1.5px #fff)}
+.unl{min-width:0}.unl:empty{display:none}
+.unl > .unlock{margin:1rem 0 0;border-top:3px solid var(--ink);padding-top:1.2rem}.unl .unlockz{display:grid;gap:.9rem}.unl .fpo .lab3,.unl .fpcar .lab3{font-size:1rem}
+.unl .seg button{padding-inline:.7rem}
+/* bandeau de la version anglaise */
+.fbann{margin:0 0 1rem}.fbann img{display:block;width:100%;height:auto;border-radius:14px}
+.stage .opt3 .seg button{background:transparent;border:2px solid var(--nuit-line);color:var(--nuit-ink);font-size:1rem;font-weight:600;line-height:1.2;text-align:center}
+.stage .opt3 .seg button[aria-pressed="true"]{background:#eef5ef;border-color:#eef5ef;color:#10261c;font-weight:700}
+.wide .two .figbox{position:sticky;top:84px;align-self:start}
+/* version anglaise (moteur fusee.js, sans hni.css) : la même vitrine sombre pour l'atelier */
+html[lang="en"]{--nuit:#092b35;--nuit2:#164a57;--nuit-ink:#f1f7f3;--nuit-line:#3d6c77;--nuit-muted:#b3cfcc;--mesure:#ffac5c}
+html[lang="en"] .hw{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}
+html[lang="en"] .stage{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;background:var(--nuit);color:var(--nuit-ink);border-radius:12px;padding:.8rem}
+html[lang="en"] .stage .mt,html[lang="en"] .stage .readout{margin:0;color:var(--nuit-ink);background:none;padding:0;font-weight:600}html[lang="en"] .stage .readout b{color:inherit}
+html[lang="en"] .stage .animctl{display:flex;gap:.6rem}html[lang="en"] .stage .animctl .btn{background:transparent;border:2px solid var(--nuit-muted);color:var(--nuit-ink);padding-inline:.8rem}html[lang="en"] .stage .animctl .btn[data-a="run"]{background:var(--mesure);border-color:var(--mesure);color:#10261c}
+html[lang="en"] .stage .seg{background:none;border:0;padding:0;overflow:visible}html[lang="en"] .stage .seg button{min-height:50px;min-width:0;border-radius:8px;padding:.3rem .25rem}
+@media (max-width:640px){html[lang="en"] .stage .opt3 > div{grid-template-columns:minmax(0,1fr);gap:.25rem}html[lang="en"] #wz .stage{margin-inline:-.5rem;padding:.7rem .6rem}}

@@ -346,9 +346,9 @@ def padt(genre):
     rampe_(); area((-45, -45, 60), 14, 95000, so_); area((60, -30, 30), 30, 14000, (.8, .9, 1) if genre == "t" else (1, .7, .5)); c = cam((0, -46, 11.5), (0, 0, 13.6), 44); noter("pad" + genre, sc, c, {"r": (0, 0, .55), "r1": (0, 0, 10.55), "sol": (0, 0, 0)}); fini("pad" + genre)
 def i_padt(): padt("t")
 def i_padm(): padt("m")
-def i_fhe():
-    """bandeau d'accueil : la grande fusée sur son pas de tir, au lever du jour"""
-    sc = reset(1700, 760, 80); cadre(sc, .1, (.75, .72, .85), .5); peindre(E.OUTD / "cfh.png", 1700, 800, (38, 78, 124), (250, 196, 146), (255, 226, 200), .8, .5, 31, 3.2); ciel(E.OUTD / "cfh.png", 100, -10, 76, 105); alt = terrain("terre", (0, 1), 30, seed=8); arbres(alt, [(-70, -20, 30, 70), (24, 70, 30, 70)], 40, 9); be, ac, og, bl, gr = P_("#c9c4b8", .7), P_("#b9c2c4", .35, metal=.3), P_(FO, .35, coat=.4), P_(FB, .3, coat=.45), P_("#4a5960", .4)
+def fhe(p=False):
+    """bandeau d'accueil : la grande fusée sur son pas de tir, au lever du jour ; p : cadrage en hauteur"""
+    sc = reset(900, 1000, 72) if p else reset(1700, 760, 80); cadre(sc, .1, (.75, .72, .85), .5); peindre(E.OUTD / "cfh.png", 1700, 800, (38, 78, 124), (250, 196, 146), (255, 226, 200), .8, .5, 31, 3.2); ciel(E.OUTD / "cfh.png", 100, -10, 76, 105); alt = terrain("terre", (0, 1), 30, seed=8); arbres(alt, [(-70, -20, 30, 70), (24, 70, 30, 70)], 40, 9); be, ac, og, bl, gr = P_("#c9c4b8", .7), P_("#b9c2c4", .35, metal=.3), P_(FO, .35, coat=.4), P_(FB, .3, coat=.45), P_("#4a5960", .4)
     boite(-9, 25, -7, 11, -.5, .35, be, .1); boite(4.6, 15.4, -4, 7, .3, 2.6, P_("#a9a498", .7), .2); X = 10.0; T = lambda o: setattr(o, "matrix_world", Matrix.Translation((X, 1.5, 5.2)) @ o.matrix_world)
     for o in [obj("c", *tour([(0, 0), (1.9, 0), (2.0, .15), (2.0, 15.5)], 96), bl), obj("n", *tour([(a, b + 15.5) for a, b in ogive(2.0, 5.2)], 96), og), obj("b1", *tour([(2.0, 10.2), (2.02, 10.25), (2.02, 11.3), (2.0, 11.35)], 96), P_("#1f6f86", .35, coat=.4)), obj("b2", *tour([(2.0, 3.0), (2.02, 3.05), (2.02, 3.7), (2.0, 3.75)], 96), og), tuyere(1.5, 2.2, P_("#5d6d74", .3, metal=.7))] + [aileron(2.0, .1, 4.6, 1.9, .16, og, a) for a in (0, 180, -90)] + [obj("j", *tour([(2.0, z), (2.04, z + .04), (2.04, z + .14), (2.0, z + .18)], 96), ac) for z in (1.6, 6.2, 9.0, 13.2, 15.4)]: T(o)
     for i, z in enumerate((17.6, 14.0)): o = obj("hb", *tour([(0, .02), (.38, .02), (.40, .10), (.55, .06), (.56, -.1)], 40), lumineux("#ffe2a6", 1.6) if i == 0 else P_("#26444c", .15, coat=.8)); o.matrix_world = Matrix.Translation((X, 1.5 - 1.96, z)) @ Matrix.Rotation(math.pi / 2, 4, "X")
@@ -363,7 +363,9 @@ def i_fhe():
     rng = np.random.default_rng(5); E_ = []; v0, f0 = sphere(44, 30)
     for i in range(46): a = rng.uniform(-1, 1); x = X + np.sign(a) * (3.2 + abs(a) * 9); r = rng.uniform(.8, 2.0) * (1.25 - .55 * abs(a)); E_.append((v0 * (1 + .14 * bruit(v0, 3, i, 3))[:, None] * [r * 1.2, r, r * .85] + [x, rng.uniform(-3.5, 3), 1.2 + r * .5 + rng.uniform(0, 1.6) * (1 - abs(a))], f0))
     obj("vap", *join(E_), pbr("vap", tuple(lin("#fbf3ea")), 1, sss=.6, sssr=(1, .9, .8), sc=1.2)); boite(-8, -2.4, -2, 3.5, .3, 3.4, P_("#e9e2d2", .6), .2); boite(-7.4, -3.0, -2.15, -1.95, 1.7, 2.8, lumineux("#ffd79a", 1.8), .05); astronaute(2.2, -9.5, .35, .95, -16, 1)
-    area((-60, -30, 34), 16, 78000, (1, .80, .62)); area((50, -50, 40), 30, 22000, (.72, .82, 1)); area((0, 60, 40), 30, 22000, (1, .75, .55), (0, 10, 5)); c = cam((-2, -62, 9.5), (-2, 0, 13.0), 40); noter("fhe", sc, c, {"f": (X, 0, 14)}); fini("fhe")
+    area((-60, -30, 34), 16, 78000, (1, .80, .62)); area((50, -50, 40), 30, 22000, (.72, .82, 1)); area((0, 60, 40), 30, 22000, (1, .75, .55), (0, 10, 5)); c = cam((5, -60, 9.5), (8.8, 0, 10.2), 52) if p else cam((-2, -62, 9.5), (-2, 0, 13.0), 40); n = "fhep" if p else "fhe"; noter(n, sc, c, {"f": (X, 0, 14)}); fini(n)
+def i_fhe(): fhe()
+def i_fhep(): fhe(True)
 def rover():
     """rover martien, de profil, roule vers la droite (+x) ; roues au sol en z = 0"""
     bl, og, ga, no, al = P_("#f3f1ea", .4, coat=.35), P_(FO, .4, coat=.3), P_("#8b999c", .4), P_("#2b3438", .75), P_("#c5cfd1", .3, metal=.4)

@@ -2,8 +2,8 @@ import asyncio, sys, json
 from playwright.async_api import async_playwright
 URL="file:///home/claude/svt/5e/mission-5/mouvement/construire-une-fusee.html"
 G={"p1":["a1"],"p2":["b1","d2"],"p3":["c1","c2"]}
-OK={"a1":["M012345"],"b1":["c1","c1"],"d2":["M012345"],"c1":["r100","80 m"],"c2":["c1","c1","c0","c2"]}
-BAD={"a1":["M123450"],"b1":["c0","c0"],"d2":["M543210"],"c1":["r012","100"],"c2":["c0","c0","c1","c0"]}
+OK={"r0":["c0","c1"],"a1":["M012345"],"b1":["c1","c1"],"d2":["M012345"],"c1":["r100","80 m"],"c2":["c1","c1","c0","c2"]}
+BAD={"r0":["c1","c2"],"a1":["M123450"],"b1":["c0","c0"],"d2":["M543210"],"c1":["r012","100"],"c2":["c0","c0","c1","c0"]}
 PRE={}
 async def fill(pg,iid,vals):
     for k,v in enumerate(vals):

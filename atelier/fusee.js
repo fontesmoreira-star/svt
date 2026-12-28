@@ -85,6 +85,7 @@ function go(v, noScroll) {
 /* ---------- accueil ---------- */
 function renderHome(m) {
   m.innerHTML = `<section class="view">
+    <div class="fbann">${photo("he", "La grande fusée sur son pas de tir, au lever du jour")}</div>
     <div class="panel"><p class="kicker">Mission 5 · Activité 4</p><h2 class="sec-title">S'informer et raisonner pour construire une fusée</h2>
       <p>${nb("Avant de construire ta minifusée, observe une vraie fusée : chaque élément a un rôle précis. À toi de trouver lequel.")}</p>
       <div class="box info"><p class="lab">ℹ Ta mission</p><p><b>${nb(PROBLEM)}</b></p></div></div>

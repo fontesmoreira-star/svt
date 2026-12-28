@@ -42,7 +42,7 @@ WID.bureau = el => {
   let cur = fpSim(o), p = 0, ctl = null, saved = false;
   el.innerHTML = `<p class="lead">${nb("Ici, le vol est calculé instant par instant. Règle ta fusée, lance-la, puis compare tes vols.")}</p>
     <div class="fpo">${FPO.map(([k, lab, ch]) => `<div><span class="lab3">${lab}</span><div class="seg" role="group" aria-label="${lab}">${ch.map((c, j) => `<button type="button" data-k="${k}" data-j="${j}">${c}</button>`).join("")}</div></div>`).join("")}</div>
-    <div class="row animctl"></div><div class="figbox"></div>
+    <div class="row animctl"></div><div class="fpfig"><canvas aria-hidden="true"></canvas><div class="figbox"></div></div>
     <div class="field"><label>Revoir le vol, instant par instant<input type="range" min="0" max="1000" step="1" value="0" data-sc aria-label="Revoir le vol, instant par instant"></label></div>
     <p class="readout" data-ro></p><p class="legend"><span><i style="background:var(--fire)"></i>Poussée du moteur</span><span><i style="background:var(--c3)"></i>Poids</span><span><i style="background:var(--c1)"></i>Frottements de l'air</span></p>
     <p class="bst" aria-live="polite"></p><div data-tab></div><div class="fpcar" data-car></div>
@@ -50,10 +50,12 @@ WID.bureau = el => {
   const nice = (m, n) => { const e = Math.pow(10, Math.floor(Math.log10(m / n))); return [1, 2, 5, 10].map(q => q * e).find(q => m / q <= n) || 10 * e; };
   const at = () => { const t = p * cur.t, i = Math.min(cur.s.length - 1, Math.round(t / 0.02)); return cur.s[p >= 1 ? cur.s.length - 1 : i]; };
   const old = () => H1.filter(v => !saved || v.n !== saved).slice(-4), num = () => saved || (H1.length ? H1[H1.length - 1].n : 0) + 1;
+  /* décor et fusée peints sous le graphique : pas d'image recréée à chaque instant du vol */
+  const cv = $(".fpfig canvas", el), decor = gy => ({ S: Math.max(gy / MPT.padt.r[1] * 1.001, 380) }), peint = (W, H, f) => { const d = Math.min(2.5, window.devicePixelRatio || 1), w = Math.round(W * d), h = Math.round(H * d), c = cv.getContext("2d"); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.width = W + "px"; cv.style.height = H + "px"; } c.setTransform(d, 0, 0, d, 0, 0); c.imageSmoothingQuality = "high"; c.clearRect(0, 0, W, H); f(c); };
   const fig = liveSVG($(".figbox", el), (W, F) => {
-    const tk = TK(F) * 0.9, H = Math.min(Math.max(W * 0.62, F * 15), F * 21), L = tk * 3.1, gy = H - tk * 1.9, top = F * 4.2, s = F * 0.85, sw = Math.max(F * 5, (W - L) * 0.32), cx = L + sw / 2, x0 = L + sw + tk * 0.7, x1 = W - tk * 0.9;
+    const tk = TK(F) * 0.9, H = Math.min(Math.max(W * 0.62, F * 15), F * 21), L = tk * 3.1, gy = H - tk * 1.9, top = F * 4.2 + tk * 1.3, s = F * 0.85, sw = Math.max(F * 5, (W - L) * 0.32), cx = L + sw / 2, x0 = L + sw + tk * 0.7, x1 = W - tk * 0.9;
     const V = old(), ym = Math.max(20, cur.alt, ...V.map(v => v.r.alt)), tm = Math.max(2, cur.t, ...V.map(v => v.r.t)), ys = nice(ym, 5), ts = nice(tm, W < 480 ? 3 : 6), Y = m => gy - m / ym * (gy - top), Xt = t => x0 + t / tm * (x1 - x0), q = at();
-    let g = `<rect width="${W}" height="${H}" rx="12" style="fill:var(--surface-2)"/><rect x="${L}" y="0" width="${sw}" height="${gy}" style="fill:${o.lieu ? "var(--fpmars)" : "var(--sky)"}"/><rect x="${L}" y="${gy}" width="${sw}" height="${H - gy}" style="fill:${o.lieu ? "#b5532e" : "var(--gnd)"}"/>`;
+    let g = "";
     for (let m = 0; m <= ym * 1.001; m += ys) g += `<line x1="${L}" x2="${x1}" y1="${N(Y(m))}" y2="${N(Y(m))}" style="stroke:var(--line)"/>` + sT(L - 5, Y(m) + tk * 0.35, fmt(m), "end", tk);
     for (let t = 0; t <= tm * 1.001; t += ts) g += `<line x1="${N(Xt(t))}" x2="${N(Xt(t))}" y1="${gy}" y2="${gy + 5}" style="stroke:var(--ink)"/>` + sT(Math.min(Xt(t), x1 - 4), gy + tk * 1.25, fmt(t), "middle", tk);
     g += `<line x1="${N(x0)}" x2="${N(x0)}" y1="${N(top - 6)}" y2="${gy}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${N(x0)}" x2="${N(x1)}" y1="${gy}" y2="${gy}" style="stroke:var(--ink);stroke-width:1.5"/>`;
@@ -66,17 +68,21 @@ WID.bureau = el => {
     };
     V.forEach(v => { g += curve(v.r, v.n, 1, false); }); if (p > 0) g += curve(cur, num(), p, true);
     /* la fusée, à la même hauteur que son point sur la courbe */
-    const bx = Math.max(L + s, Math.min(L + sw - s, cx + q.x / ym * (gy - top))), by = Y(q.y);
+    const fz = { tank: o.tank, nose: o.nose, fins: o.fins, cha: o.cha }, haut = fuH(fz) + (o.nose ? FU.coif : .3), im = decor(gy), u0 = im.S * (MPT.padt.r[1] - MPT.padt.r1[1]) / 10, ua = y => lerp(Math.min(u0, s * .52), Math.min(s * .25, (top - tk * 1.9) / (haut + (o.fins ? 5.9 : 0))), ease(y / (ym * .3))), bxA = q => Math.max(L + s, Math.min(L + sw - s, cx + q.x / ym * (gy - top))), bx = bxA(q), by = Y(q.y), u = ua(q.y);
     if (p > 0) g += `<line x1="${N(bx)}" x2="${N(Xt(q.t))}" y1="${N(by)}" y2="${N(by)}" style="stroke:var(--ink);stroke-width:1.3;stroke-dasharray:3 4"/><circle cx="${N(Xt(q.t))}" cy="${N(by)}" r="5.5" style="fill:var(--${FPC[(num() - 1) % 4]});stroke:var(--ink);stroke-width:1.5"/>`;
-    const open = p >= 1 && cur.up && o.fins, fl = q.T > 0 && p > 0, w = s * 0.38, tl = -[0.95, 1.3, 1.9][o.tank] * s - s * 0.3;
-    if (open) g += `<path d="M${N(bx - s * 1.1)} ${N(by + tl - s * 1.1)} Q${N(bx)} ${N(by + tl - s * 2.6)} ${N(bx + s * 1.1)} ${N(by + tl - s * 1.1)} Z" style="fill:var(--c2);stroke:var(--ink)"/><path d="M${N(bx - s * 1.1)} ${N(by + tl - s * 1.1)} L${N(bx)} ${N(by + tl)} L${N(bx + s * 1.1)} ${N(by + tl - s * 1.1)}" style="fill:none;stroke:var(--ink)"/>`;
-    g += `<g transform="translate(${N(bx)},${N(by)}) rotate(${N(q.th * 180 / Math.PI)},0,${N(tl / 2)})">${fl ? `<path d="M${N(-w * 0.6)} 0 L0 ${N(s * [0.7, 1, 1.4][o.pou])} L${N(w * 0.6)} 0 Z" style="fill:var(--fire)"/>` : ""}${o.fins ? `<path d="M${N(-w)} ${N(-s * 0.55)} L${N(-w * 2.1)} 0 L${N(-w)} ${N(-s * 0.08)} Z M${N(w)} ${N(-s * 0.55)} L${N(w * 2.1)} 0 L${N(w)} ${N(-s * 0.08)} Z" style="fill:var(--c3);stroke:var(--ink)"/>` : ""}<rect x="${N(-w)}" y="${N(tl)}" width="${N(2 * w)}" height="${N(-tl)}" style="fill:var(--metal);stroke:var(--ink);stroke-width:1.5"/>${o.nose ? `<path d="M${N(-w)} ${N(tl)} Q${N(-w)} ${N(tl - s * 0.5)} 0 ${N(tl - s * 0.85)} Q${N(w)} ${N(tl - s * 0.5)} ${N(w)} ${N(tl)} Z" style="fill:var(--metal);stroke:var(--ink);stroke-width:1.5"/>` : ""}${o.cha ? `<${o.cha === 1 ? `ellipse cx="0" cy="${N(tl + s * 0.4)}" rx="${N(w * 0.6)}" ry="${N(w * 0.8)}" style="fill:#fff4d6;stroke:var(--ink)"/>` : `rect x="${N(-w * 0.7)}" y="${N(tl + s * 0.12)}" width="${N(w * 1.4)}" height="${N(s * 0.55)}" style="fill:#2a2f36;stroke:var(--ink)"/>`}` : ""}</g>`;
+    const open = p >= 1 && cur.up && o.fins, fl = q.T > 0 && p > 0;
     if (!open) {
-      const fm = Math.max(FP.FL[o.pou], cur.s[0].P), u = v => Math.max(13, v / fm * F * 3.4), my = by + tl / 2, ar = (dx, f, a, c) => f > fm * 0.03 ? arrow(bx + dx, my, bx + dx + Math.sin(a) * u(f), my - Math.cos(a) * u(f), 4.5, c, 1) : "";
-      g += (fl ? ar(o.fins ? -s * 1.25 : 0, q.T, q.th, "fire") : "") + ar(s * 1.3, q.P, Math.PI, "c3") + (o.fins ? ar(s * 2.1, q.D, Math.PI, "c1") : "");
+      const fm = Math.max(FP.FL[o.pou], cur.s[0].P), k = v => Math.max(13, v / fm * F * 3.4), my = by - fuH(fz) * u / 2, d1 = Math.max(s * 1.3, u * 2.6 + 7), ar = (dx, f, a, c) => f > fm * 0.03 ? arrow(bx + dx, my, bx + dx + Math.sin(a) * k(f), my - Math.cos(a) * k(f), 4.5, c, 1) : "";
+      const A = (fl ? ar(o.fins ? -d1 : 0, q.T, q.th, "fire") : "") + ar(d1, q.P, Math.PI, "c3") + (o.fins ? ar(d1 + s * 0.85, q.D, Math.PI, "c1") : ""); g += `<g class="fpar">${A}</g>`;
     }
+    peint(W, H, c => {
+      const S0 = im.S, P = MPT[o.lieu ? "padm" : "padt"], i = img(o.lieu ? "pm" : "pt"); c.save(); c.beginPath(); c.rect(L, tk * 1.75, sw, H); c.clip(); c.fillStyle = o.lieu ? "#c98a62" : "#6fb1dc"; c.fillRect(L, 0, sw, H); if (i.ok) c.drawImage(i, cx - P.r[0] * S0, gy - P.r[1] * S0, S0, S0);
+      if (p > 0) { const n0 = Math.min(cur.s.length - 1, Math.round(q.t / .02)); for (let j = 60; j > 0; j--) { const n = n0 - j; if (n < 0 || !(cur.s[n].T > 0) || cur.s[n].y <= 0) continue; const z = cur.s[n], e = j / 60; bouffee(c, bxA(z) + Math.sin(n * 7) * 2, Y(z.y) + 3, ua(z.y) * (1 + 2.2 * e), .7 * (1 - e), o.lieu); } }
+      mini(c, bx, by, u, { ...fz, rot: q.th, fl: fl ? 1 : 0, lf: [2.4, 3.4, 4.8][o.pou], t: performance.now() / 1000, para: open ? 1 : 0 }); if (p > 0) nuage(c, cx, gy + 2, Math.min(u0, s * .6), q.t * 1.6 + .15, o.lieu); c.restore();
+    });
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="À gauche, la fusée en vol ; à droite, son altitude en fonction du temps, avec les vols précédents. Les valeurs sont écrites sous le dessin et dans le tableau.">${g}</svg>`;
   });
+  TOILES.add({ host: $(".figbox", el), vu: 1, draw: () => fig.draw() });
   const res = r => !r.up ? "ne décolle pas" : `${fmt(Math.round(r.alt))} m`;
   const desc = q => [`poussée ${["faible", "moyenne", "forte"][q.pou]}`, `${["petit", "grand", "géant"][q.tank]} réservoir`.replace("géant réservoir", "réservoir géant"), ["", "œuf", "caméra"][q.cha], q.nose ? "coiffe" : "sommet plat", q.fins ? "ailerons" : "sans ailerons", q.lieu ? "Mars" : "Terre"].filter(Boolean).join(" · ");
   const table = () => {
@@ -85,7 +91,7 @@ WID.bureau = el => {
   };
   function car() {
     const M = [["m1", "Trouve une fusée qui reste au sol, moteur allumé."], ["m2", "Sur Terre, fais monter l'œuf à plus de 100 m."], ["m3", "Lance la même fusée sur Terre, puis sur Mars."]];
-    $("[data-car]", el).innerHTML = `<p class="lab3">Mes missions <span class="chip">non noté</span></p><ul>${M.map(([k, t]) => `<li class="${K[k] ? "done" : ""}"><span class="bx" aria-hidden="true">${K[k] ? "✓" : ""}</span><span>${nb(t)}${K[k] ? " <b>✓ réussie</b>" : ""}</span></li>`).join("")}</ul>` + FPQ.filter(q => K[q.need]).map(q => `<div class="fpq"><p><b>${nb(q.t)}</b></p><div class="opts" role="radiogroup" aria-label="${esc(q.t)}">${qorder(S, "fp" + q.k, q.o).map((j, n) => `<button type="button" class="opt ${K[q.k] === j ? j === q.a ? "is-ok" : "is-bad" : ""}" role="radio" aria-checked="${K[q.k] === j}" data-q="${q.k}${j}"><span class="k">${"ABC"[n]}</span><span>${nb(q.o[j])}</span></button>`).join("")}</div>${K[q.k] === undefined ? "" : `<div class="fb ${K[q.k] === q.a ? "ok" : "bad"}"><p class="h">${K[q.k] === q.a ? "✓ Juste." : "✗ Pas encore."}</p><p>${nb(q.fb[K[q.k]])}</p></div>`}</div>`).join("");
+    $("[data-car]", el).innerHTML = `<p class="lab3">Mes missions <span class="chip">non noté</span></p><ul>${M.map(([k, t]) => `<li class="${K[k] ? "done" : ""}"><span class="bx" aria-hidden="true">${K[k] ? "✓" : ""}</span><span>${nb(t)}${K[k] ? " <b>réussie</b>" : ""}</span></li>`).join("")}</ul>` + FPQ.filter(q => K[q.need]).map(q => `<div class="fpq"><p><b>${nb(q.t)}</b></p><div class="opts" role="radiogroup" aria-label="${esc(q.t)}">${qorder(S, "fp" + q.k, q.o).map((j, n) => `<button type="button" class="opt ${K[q.k] === j ? j === q.a ? "is-ok" : "is-bad" : ""}" role="radio" aria-checked="${K[q.k] === j}" data-q="${q.k}${j}"><span class="k">${"ABC"[n]}</span><span>${nb(q.o[j])}</span></button>`).join("")}</div>${K[q.k] === undefined ? "" : `<div class="fb ${K[q.k] === q.a ? "ok" : "bad"}"><p class="h">${K[q.k] === q.a ? "✓ Juste." : "✗ Pas encore."}</p><p>${nb(q.fb[K[q.k]])}</p></div>`}</div>`).join("");
     $$("[data-q]", el).forEach(b => b.onclick = () => { const v = b.dataset.q; K[v.slice(0, 2)] = +v[2]; save(); car(); const n = $(`[data-q="${v}"]`, el); if (n) n.focus({ preventScroll: true }); });
   }
   function record() {

@@ -11,6 +11,9 @@ PAGES = {
          a0=("acca", 1000, 76, 0), a1=("accb", 1000, 76, 0), a2=("accc", 1000, 76, 0), he=("hero", 1700, 70, 0), hp=("herop", 860, 70, 0), **{f"b{j}{r}": (f"b{j}{r}", 340, 82, 0) for j in (1, 2, 3) for r in (0, 1)})),
  "mal": ("infirmerie et muscle", "base_mars", dict(he=("inf", 1500, 88, 0), hp=("infp", 900, 86, 0), m0=("mus0", 1300, 86, 0), m1=("mus1", 1300, 86, 0))),
  "eol": ("éolienne, soufflerie et base sur Mars", "base_mars", dict(he=("eher", 1700, 70, 0), hp=("eherp", 900, 70, 0), so=("souf", 1400, 74, 0), te=("terre", 1000, 74, 0), ma=("mars", 1000, 74, 0), gr=("grille", 1500, 80, 0), ms=("mat", 1500, 80, 0), mt=("matt", 1100, 80, 0), mm=("matm", 1100, 80, 0), ro=("rotor", 640, 82, 0), ve=("ventilo", 460, 78, 0))),
+ "fus": ("fusée, pièces de minifusée et pas de tir", "base_mars", dict(he=("fhe", 1700, 72, 0), hp=("fhep", 900, 72, 0), cp=("coupe", 640, 84, 0), pt=("padt", 1000, 76, 0), pm=("padm", 1000, 76, 0), fm=("fmini", 300, 82, 1), pa=("para", 420, 82, 1),
+         **{k: (f, 270, 84, 0) for k, f in dict(c0="co0", c1="co1", c2="co2", no="coif", pl="plat", ai="ailr", tu="tuy", e1="cha1", e2="cha2").items()})),
+ "mou": ("rover martien et sa piste", "base_mars", dict(rv=("rover", 640, 84, 1), pi=("piste", 1500, 74, 0), fm=("fmini", 260, 82, 1))),
 }
 T = {}; G = {}; nom, src, L = PAGES[sys.argv[1]]; D = pathlib.Path(sys.argv[2]); A = pathlib.Path(__file__).parent.parent
 for k, (f, w, q, det) in L.items():
