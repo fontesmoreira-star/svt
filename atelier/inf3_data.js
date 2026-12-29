@@ -1,4 +1,4 @@
-/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 3 · Le devenir des bactéries dans le corps : contenus =====
+/* ===== 3e SVT · Chapitre 3 · Le monde microbien et la santé · Activité 3 · Le devenir des micro-organismes dans le corps : contenus =====
    D'après la fiche « Activité 3 · Le devenir des micro-organismes dans le corps humain » du professeur : questions 1 à 3 (docs 1 à 5).
    Version complète choisie par le professeur le 2026-12-17. */
 const PROBLEM = "Que deviennent les bactéries et les virus une fois les barrières de notre organisme franchies ?";
@@ -6,13 +6,13 @@ const gap = `<span class="gap">………</span>`;
 const HOME = { slug: "devenir-bacteries", short: "Le devenir des micro-organismes", last: "c1", lastG: "p4", lastK: 0, dur: "environ 55 minutes",
   kicker: "Chapitre 3 · Le monde microbien et la santé · Activité 3", title: "Une bactérie, puis des milliers",
   intro: "Dans l'activité 2, tu as vu qu'une blessure de la peau ouvre une porte aux micro-organismes. Une fois les barrières franchies (c'est la contamination), que se passe-t-il ? Tu vas suivre le bacille du tétanos après une blessure, regarder des bactéries se multiplier, chercher les conditions qui leur sont favorables, puis découvrir comment un virus, celui de l'herpès, se multiplie.",
-  lab: "Le problème à résoudre", goal: "Objectif : expliquer comment évolue le nombre de bactéries après une contamination, trouver les conditions favorables à leur multiplication, puis expliquer ce que deviennent les virus dans l'organisme.",
+  lab: "Le problème à résoudre", obj: "Le problème à résoudre", goal: "Explique comment évolue le nombre de bactéries après une contamination, trouve les conditions favorables à leur multiplication, puis explique ce que deviennent les virus dans l'organisme.",
   fact: "En 24 heures, si rien ne l'arrêtait, une seule bactérie qui se divise toutes les 20 minutes donnerait un nombre de bactéries à 22 chiffres !",
   parts: "Les quatre parties de l'activité", recop: "Fiche mémo à recopier dans le cahier",
   txt: "ACTIVITÉ 3 · LE DEVENIR DES MICRO-ORGANISMES DANS LE CORPS\n3e SVT · Chapitre 3 · Le monde microbien et la santé",
   comps: { lire: "Extraire des informations", mod: "Observer, manipuler", calc: "Calculer", conn: "Mobiliser ses connaissances", rais: "Raisonner, expliquer" },
-  vers: { g: { icon: "🧭", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je manipule, puis je réponds avec des choix." },
-    l: { icon: "🔬", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes manipulations, mais je calcule et je rédige : je vois → je sais → j'en déduis." } },
+  vers: { g: { ic: "gui", short: "Guidée", name: "Version guidée", q: "guidee", desc: "Je manipule, puis je réponds avec des choix." },
+    l: { ic: "exi", short: "Exigeante", name: "Version exigeante", q: "exigeante", desc: "Les mêmes manipulations, mais je calcule et je rédige : je vois → je sais → j'en déduis." } },
   extraTitle: "Mes cultures de bactéries",
   extra: () => `MES CULTURES (6 h)\n${myCult().map(x => "- " + x).join("\n") || "- aucune"}\n`,
   extraHTML: () => `<ul class="ul">${myCult().map(x => `<li>${nb(esc(x))}</li>`).join("") || "<li>Aucune culture.</li>"}</ul>` };
@@ -21,10 +21,10 @@ const myCult = () => Object.keys(xst().cu || {}).map(k => { const [t, f] = k.spl
 const DOCT = { title: "Document · Le tétanos", html: `<p>${nb("Le tétanos est une maladie due à une bactérie, le bacille du tétanos, présent dans la terre, sur le sol, les clous rouillés, les épines de rosier… Il entre le plus souvent par une plaie (piqûre, blessure).")}</p><p>${nb("Le bacille ne se répand pas dans le corps : il se multiplie au niveau de la plaie. Il fabrique des toxines, des substances qui agissent sur le système nerveux et déclenchent des contractions involontaires de tous les muscles.")}</p>` };
 const DOC1 = { title: "Doc 1 · Quantité de bacilles du tétanos dans divers organes", html: `<div class="tablewrap"><table class="t"><thead><tr><th></th><th>Peu après la blessure</th><th>Trois semaines après</th></tr></thead><tbody><tr><th>Au niveau de la plaie</th><td>+</td><td>+++</td></tr><tr><th>Dans le sang</th><td>−</td><td>−</td></tr><tr><th>Muscle du visage</th><td>−</td><td>−</td></tr></tbody></table></div><p class="cap">${nb("− : aucun · + : peu · +++ : beaucoup")}</p>` };
 const DOC2 = { title: "Doc 2 · La multiplication des bactéries", html: `<p>${nb("En culture, les bactéries se multiplient en se divisant : une bactérie donne deux bactéries. Dans un milieu de vie favorable, une bactérie se divise en deux toutes les 20 minutes et peut donner des centaines de nouvelles bactéries en quelques heures.")}</p>` };
-const DOC3 = { title: "Doc 3 · Des conditions favorables", html: `<p>${nb("Une bactérie de la bouche, observée au microscope électronique (× 12 000), en train de se diviser. Dans des conditions favorables (nourriture abondante et température de 37 °C), une bactérie en donne 2 toutes les 20 minutes. Dans l\'organisme contaminé, elle se multiplie dans les liquides qui baignent les cellules, provoquant une infection bactérienne.")}</p>` };
+const DOC3 = { title: "Doc 3 · Des conditions favorables", html: `<figure class="d3i">${photo("bd9", "Bactérie allongée, pincée en son milieu")}<figcaption>${nb("Image de synthèse : une bactérie en train de se diviser.")}</figcaption></figure><p>${nb("Une bactérie de la bouche, observée au microscope électronique (× 12 000), en train de se diviser. Dans des conditions favorables (nourriture abondante et température de 37 °C), une bactérie en donne 2 toutes les 20 minutes. Dans l\'organisme contaminé, elle se multiplie dans les liquides qui baignent les cellules, provoquant une infection bactérienne.")}</p>` };
 
 const DOC4 = { title: "Doc 4 · La multiplication du virus de l'herpès", html: `<p>${nb("Le virus de l'herpès provoque un bouton de fièvre. Il pénètre dans une cellule hôte (de la muqueuse des lèvres, par exemple) et s'y multiplie. De nouveaux virus sont alors libérés à l'extérieur de la cellule, qui meurt. Ils peuvent alors infecter d'autres cellules : c'est l'infection virale.")}</p>` };
-const DOC5 = { title: "Doc 5 · Nombre de virus lors d'une infection virale de cellules en culture", html: doc5SVG() + `<p class="cap">${nb("Échelle verticale : chaque graduation est 10 fois plus grande que la précédente. Valeurs lues sur le document (approximatives).")}</p>` };
+const DOC5 = { title: "Doc 5 · Nombre de virus lors d'une infection virale de cellules en culture", html: `<div data-w="doc5"></div><p class="cap">${nb("Échelle verticale : chaque graduation est 10 fois plus grande que la précédente. Valeurs lues sur le document (approximatives).")}</p>` };
 
 const BIL = ["Quand un micro-organisme franchit la peau ou une muqueuse, c'est la <u>contamination</u>. Il se <u>multiplie</u> ensuite dans l'organisme : c'est l'<u>infection</u>.",
   "Le bacille du tétanos, par exemple, se multiplie <u>au niveau de la plaie</u> : sa quantité augmente très vite.",
@@ -36,7 +36,7 @@ const bilanHTML = () => BIL.map(x => `<p>${nb(x)}</p>`).join("");
 
 const plTask = { t: "task", c: "mod", label: "Observe les cinq moments, de la blessure à 21 jours.", okMsg: "Les cinq moments sont observés.", done: () => { const n = Object.keys(xst().dv || {}).length; return { ok: n >= 5, msg: `${n}/5 moments observés.` }; } };
 const dvTask = { t: "task", c: "mod", label: "Avance jusqu'à 2 heures (120 minutes).", okMsg: "Tu es arrivé à 2 heures.", done: () => { const g = xst().gmax || 0; return { ok: g >= 6, msg: `${g * 20} min atteintes sur 120.` }; } };
-const cuTask = { t: "task", c: "mod", label: "Teste au moins quatre conditions, dont 37 °C avec nourriture.", okMsg: "Quatre conditions testées.", done: () => { const c = xst().cu || {}, n = Object.keys(c).length; return { ok: n >= 4 && !!c["37-1"], msg: `${n}/4 conditions testées${c["37-1"] ? "" : " · teste aussi 37 °C avec nourriture"}.` }; } };
+const cuTask = { t: "task", c: "mod", label: "Teste au moins quatre conditions, dont 37 °C avec nourriture.", okMsg: "Quatre conditions testées.", done: () => { const c = xst().cu || {}, n = Object.keys(c).length; return { ok: n >= 4 && !!c["37-1"], msg: `${Math.min(n, 4)}/4 conditions testées${c["37-1"] ? "" : " · teste aussi 37 °C avec nourriture"}.` }; } };
 const viTask = { t: "task", c: "mod", label: "Regarde les quatre étapes.", okMsg: "Les quatre étapes sont vues.", done: () => { const n = Object.keys(xst().vs || {}).length; return { ok: n >= 4, msg: `${n}/4 étapes vues.` }; } };
 const rowsBV = { t: "rows", c: "rais", label: "Bactérie ou virus ?", choices: ["Bactérie", "Virus"],
   rows: [{ txt: "Se multiplie par division (une donne deux)", a: 0 }, { txt: "Se multiplie à l'intérieur d'une cellule hôte", a: 1 }, { txt: "Se multiplie dans les liquides qui baignent les cellules", a: 0 }, { txt: "Fait mourir la cellule en la quittant", a: 1 }] };
@@ -46,17 +46,17 @@ const rowsCult = { t: "rows", c: "lire", label: "Après 6 heures de culture, les
   rows: [{ txt: "à 37 °C avec nourriture", a: 0 }, { txt: "à 20 °C avec nourriture", a: 1 }, { txt: "à 4 °C (frigo) avec nourriture", a: 2 }, { txt: "à 60 °C avec nourriture", a: 2 }, { txt: "à 37 °C sans nourriture", a: 2 }] };
 
 const GROUPS = [
-{ id: "p1", n: 1, icon: "🩹", tab: "Le tétanos", title: "Après une blessure", sub: "Doc 1 et animation · environ 12 minutes.",
+{ id: "p1", n: 1, ic: "clou", tab: "Le tétanos", title: "Après une blessure", sub: "Doc 1 et animation · environ 12 minutes.",
   items: [
   { id: "a1", lvl: "easy", title: "Le bacille du tétanos", docs: [DOCT, DOC1],
-    widget: { title: "Animation · Trois semaines après une blessure", w: "plaie", sim: "Schéma simplifié" },
+    widget: { title: "Animation · Trois semaines après une blessure", w: "plaie", sim: "Images de synthèse, schéma simplifié" },
     parts: [plTask, rowsWhere,
       { t: "choice", c: "lire", label: "Au niveau de la plaie, la quantité de bacilles…", o: ["augmente : de « + » à « +++ » en trois semaines", "diminue", "reste la même"], a: 0 },
       { t: "choice", c: "rais", label: "Il n'y a aucun bacille dans les muscles du visage, et pourtant ils se contractent. Pourquoi ?", o: ["Les toxines fabriquées par les bacilles agissent loin de la plaie", "Les bacilles sont passés dans les muscles", "La blessure fait mal"], a: 0 }],
     hints: ["Avance jusqu'à 21 jours et compare les trois cases.", "Relis le document : le bacille « ne se répand pas », mais il fabrique quelque chose.", "Plaie oui, sang non, visage non · augmente · les toxines."],
     corr: "Les bacilles ne se trouvent qu'au niveau de la plaie, où leur quantité augmente (de + à +++) : ils s'y multiplient. Ils ne vont ni dans le sang ni dans les muscles, mais leurs toxines agissent sur le système nerveux et déclenchent des contractions de tous les muscles." }] },
 
-{ id: "p2", n: 2, icon: "🧫", tab: "La multiplication", title: "Comment les bactéries se multiplient", sub: "Docs 2 et 3, deux manipulations · environ 22 minutes.",
+{ id: "p2", n: 2, ic: "divi", tab: "Les bactéries", title: "Comment les bactéries se multiplient", sub: "Docs 2 et 3, deux manipulations · environ 22 minutes.",
   items: [
   { id: "b1", lvl: "mid", title: "Une bactérie toutes les 20 minutes", docs: [DOC2],
     widget: { title: "Manipulation · Une culture minute par minute", w: "division", sim: "Modèle simplifié" },
@@ -77,10 +77,10 @@ const GROUPS = [
     hints: ["Lance une culture pour chaque condition et lis le résultat.", "Compare 37 °C avec et sans nourriture : un seul facteur change.", "Beaucoup, peu, pas, meurent, pas · nourriture et 37 °C · corps à 37 °C · le froid ralentit."],
     corr: "À 37 °C avec nourriture : environ 262 000 bactéries en 6 h. À 20 °C : peu (64). À 4 °C et sans nourriture : pas de multiplication. À 60 °C : les bactéries meurent. Les conditions favorables sont une nourriture abondante et une température de 37 °C, comme dans notre corps. Le froid du réfrigérateur ralentit leur multiplication sans les tuer." }] },
 
-{ id: "p3", n: 3, icon: "🦠", tab: "Les virus", title: "Et les virus ?", sub: "Docs 4 et 5 · environ 12 minutes.",
+{ id: "p3", n: 3, ic: "virus", tab: "Les virus", title: "Et les virus ?", sub: "Docs 4 et 5 · environ 12 minutes.",
   items: [
   { id: "v1", lvl: "hard", title: "Le virus de l'herpès", docs: [DOC4, DOC5],
-    widget: { title: "Animation · Un virus et ses cellules hôtes", w: "virus", sim: "Schéma simplifié" },
+    widget: { title: "Animation · Un virus et ses cellules hôtes", w: "virus", sim: "Images de synthèse, schéma simplifié" },
     parts: [viTask,
       { t: "choice", c: "lire", label: "Le virus de l'herpès se multiplie…", o: ["à l'intérieur d'une cellule hôte", "dans les liquides, entre les cellules", "par division, comme une bactérie"], a: 0 },
       { t: "choice", c: "lire", label: "Que devient la cellule hôte ?", o: ["Elle meurt en libérant de nombreux nouveaux virus, qui infectent d'autres cellules", "Elle guérit et chasse le virus", "Elle se divise en deux"], a: 0 },
@@ -89,7 +89,7 @@ const GROUPS = [
     hints: ["Regarde les quatre étapes de l'animation et relis le doc 4.", "Sur le doc 5, chaque graduation verticale est 10 fois plus grande que la précédente.", "Dans la cellule hôte · elle meurt et libère des virus · de 50 à 60 000 · bactérie, virus, bactérie, virus."],
     corr: "Le virus de l'herpès pénètre dans une cellule hôte, où de nombreux nouveaux virus sont fabriqués. La cellule meurt en les libérant ; ils infectent d'autres cellules. Le nombre de virus passe d'environ 50 à 60 000 en 3 jours. Une bactérie se multiplie par division, dans les liquides qui baignent les cellules ; un virus se multiplie à l'intérieur d'une cellule hôte." }] },
 
-{ id: "p4", n: 4, icon: "✍", tab: "Bilan", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 8 minutes.",
+{ id: "p4", n: 4, ic: "cah", tab: "À retenir", title: "Le bilan", sub: "Le bilan à compléter, puis la fiche mémo · environ 8 minutes.",
   items: [
   { id: "c1", lvl: "easy", title: "Le bilan à compléter", recop: true,
     parts: [{ t: "rows", c: "conn", label: "Choisis le mot qui complète chaque phrase.", choices: ["contamination", "infection", "division", "deux", "20 minutes", "nourriture", "37 °C", "toxines", "intérieur des cellules"],
@@ -160,5 +160,12 @@ c1: { parts: [
   hints: ["Relis les docs 2 et 3.", "Pense à ta culture la plus réussie.", "contamination · infection · division · double · nourriture et 37 °C · toxines · cellule."] }
 };
 [RAPPEL, ...GROUPS.flatMap(g => g.items)].forEach(it => { if (EXPERT[it.id]) it.L = EXPERT[it.id]; });
-const RESUME = `Le problème : ${PROBLEM}\n${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
+const RESUME = `Le problème : ${PROBLEM}\nObjectif : ${HOME.goal}\n\nFiche mémo à recopier\n${BIL.map(x => "- " + x.replace(/<\/?u>/g, "")).join("\n")}`;
 typo(GROUPS); typo(RAPPEL);
+
+/* ---------- réglages de mise en page (voir hni_ui.js et inf3_ui.js) ---------- */
+const LVN = { easy: "Facile", mid: "Moyen", hard: "Défi" };
+Display.onChange = () => layoutClass();
+window.addEventListener("resize", () => layoutClass());
+/* hors du site (fichier ouvert seul), le fil d'Ariane ne mène nulle part : on garde le texte sans les liens */
+if (!/github\.io$/.test(location.hostname)) $$(".band .eyebrow a").forEach(a => { const s = document.createElement("span"); s.textContent = a.textContent; a.replaceWith(s); });

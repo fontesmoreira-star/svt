@@ -1,0 +1,26 @@
+/* ===== 3e SVT · Chapitre 3 · Activité 3 « Une bactérie, puis des milliers » : illustrations =====
+   Images 3D : inf_img.js (gen3d/plaie.py), affichées par eist_toile.js. Ici : icônes, visage et quatre lieux de culture au trait d'encre (240 × 150). */
+Object.assign(IC, {
+  clou: '<path d="M14.500 3.200l6.300 6.300M17.600 6.300 13.800 10M13.800 10 4 20l1.300-3.700 6.500-8.300zM2.500 21.500l1.500-1.500"/>',
+  divi: '<path d="M3 12a4 4 0 0 1 4-4h2.200c1.600 0 1.600 1.600 2.800 1.600S13.200 8 14.800 8H17a4 4 0 0 1 0 8h-2.200c-1.600 0-1.600-1.600-2.800-1.600S10.800 16 9.200 16H7a4 4 0 0 1-4-4zM12 4.500v2M12 17.500v2"/>',
+  virus: '<circle cx="12" cy="12" r="5.200"/><path d="M12 6.800V3.500M12 20.500v-3.300M6.800 12H3.500M20.500 12h-3.300M8.300 8.300 6 6M18 18l-2.300-2.300M8.300 15.700 6 18M18 6l-2.300 2.300"/>',
+  pain: '<path d="M4 11.500C4 8 7.500 5.500 12 5.500s8 2.500 8 6v6H4zM8 8.500l1.500 2.500M12 7.500l1.500 2.500M4 14.500h16"/>',
+  vide: '<path d="M4 11.500C4 8 7.500 5.500 12 5.500s8 2.500 8 6v6H4zM3.500 20.500 20.500 3.500"/>',
+  horl: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>'
+});
+/* visage : muscles relâchés, puis contractés (dents serrées, sourcils levés) */
+const visage = c => tete0({ s: PEAU[0], ch: "#5a3a24" }, c
+  ? vL("M-23 -18L-7 -10M23 -18L7 -10", 4) + vL("M-20 -8L-9 -3L-20 1M20 -8L9 -3L20 1", 3) + vL("M-3 7Q0 9 3 7", 2.4) + vF("M-15 19Q0 13 15 19L17 28Q0 24 -17 28Z", "#fffdf5", 2.8) + vL("M-15 23.500Q0 18.500 15 23.500M-8 17V26M0 16V25M8 17V26", 1.8) + vL("M-26 8Q-22 16 -24 26M26 8Q22 16 24 26M-3 -14V-20M3 -14V-20", 2.4, "#b9744f") + vF("M29 -20Q35 -11 30 -8Q24 -10 29 -20Z", "#8fd3ea", 2)
+  : `<ellipse cx="-12" cy="-4" rx="3" ry="4" fill="${INK}"/><ellipse cx="12" cy="-4" rx="3" ry="4" fill="${INK}"/>` + vL("M-20 -14Q-13 -18 -7 -15M20 -14Q13 -18 7 -15", 3) + vL("M-3 7Q0 10 3 7", 2.6) + vL("M-10 20Q0 25 10 20", 3) + `<ellipse cx="-20" cy="10" rx="6" ry="4" fill="#ee9a86" opacity=".7"/><ellipse cx="20" cy="10" rx="6" ry="4" fill="#ee9a86" opacity=".7"/>`);
+/* boîte de culture vue de trois quarts */
+const boiteC = (x, y, s) => gT(x, y, s, 0, `<ellipse cx="0" cy="9" rx="34" ry="12" fill="#dfeeee" stroke="${INK}" stroke-width="3"/><path d="M-34 0V9M34 0V9" stroke="${INK}" stroke-width="3"/><ellipse cx="0" cy="0" rx="34" ry="12" fill="#f3dca4" stroke="${INK}" stroke-width="3"/><path d="M-22 -3C-14 -8 -2 -9 8 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`);
+const ecr = (x, y, t, c) => vF(`M${x - 26} ${y - 12}H${x + 26}V${y + 12}H${x - 26}Z`, "#10261c", 2.4) + `<text x="${x}" y="${y + 7}" text-anchor="middle" style="fill:${c};font-size:19px;font-weight:800;font-family:var(--titres)">${t}</text>`;
+Object.assign(SCN, {
+  c4: () => scBg("#dfe8d8", "#b9bfa8", 132) + vF("M52 6H176V142H52Z", "#f4f9f9") + vF("M64 18H164V132H64Z", "#bfe0ea", 2.6) + vL("M64 62H164M64 102H164", 4, INK) + vL("M64 60H164M64 100H164", 2, "#fff") + vF("M176 6L222 18V150L176 142Z", "#e3eeee") + vL("M184 40L212 46M184 92L212 98", 4, "#a9c2c6") + vF("M76 34H92V60H76ZM98 26H108V60H98Z", "#8fbf6a", 2.4) + vF("M124 44C124 34 150 34 150 44V60H124Z", "#e36b56", 2.4) + boiteC(114, 88, .78) + vF("M74 112H104V130H74Z", "#fffdf7", 2.4) + vF("M120 114C130 106 146 108 152 118V131H118Z", "#ffac5c", 2.4) + vL("M20 26v24M10 32l20 12M30 32L10 44", 4, "#3f8fa6"),
+  c20: () => scBg("#fbe8cf") + vF("M20 14H112V84H20Z", "#a9d9e6") + vF("M20 64C44 50 70 60 112 54V84H20Z", "#8fbf6a", 2.4) + `<circle cx="88" cy="34" r="10" fill="#ffd061" stroke="${INK}" stroke-width="2.600"/>` + vL("M66 14V84M20 48H112", 4) + vF("M-6 108H246V156H-6Z", "#c98a4f") + vL("M-6 122H246", 2, "#8a5230", .7) + boiteC(118, 104, 1.05) + vF("M182 104V70H212V104Z", "#e36b56", 2.6) + vF("M197 70C182 62 180 46 184 36C192 44 196 50 197 60C200 46 208 36 216 34C218 50 210 64 197 70Z", "#669a4c", 2.6),
+  c37: () => scBg("#e9e2d2", "#b9ad95", 134) + vF("M34 14H206V140H34Z", "#dfe7e8") + vF("M50 46H190V130H50Z", "#5a2e1c", 2.8) + `<rect x="54" y="50" width="132" height="76" fill="#f08a3c" opacity=".55"/>` + vL("M50 92H190", 4) + boiteC(120, 80, .82) + boiteC(88, 116, .6) + boiteC(152, 116, .6) + ecr(120, 30, "37 °C", "#ffb45e") + `<circle cx="176" cy="30" r="6" fill="#7fd06a" stroke="${INK}" stroke-width="2.400"/><path d="M58 122L84 52H98L72 122Z" fill="#fff" opacity=".22"/>`,
+  c60: () => scBg("#e3dfe8", "#9b93a6", 126) + vL("M84 44C76 34 92 28 84 14M120 40C112 30 128 24 120 8M156 44C148 34 164 28 156 14", 6, "#fff") + vF("M44 58H196V132H44Z", "#c9d3d6") + vF("M52 58C52 48 188 48 188 58C188 70 52 70 52 58Z", "#7cc3d0", 2.8) + boiteC(120, 54, .72) + vL("M44 78H30V92H44M196 78H210V92H196", 5) + ecr(120, 102, "60 °C", "#ff7d5e") + vL("M62 142Q68 134 64 128M90 144Q96 136 92 130M150 144Q156 136 152 130M178 142Q184 134 180 128", 5, "#ff7d5e")
+});
+/* dessin SVG prêt à peindre sur une toile */
+const SVIM = {};
+function svgIm(k, w, h, body, fini) { if (!SVIM[k]) { const i = SVIM[k] = new Image(); i.onload = () => { i.ok = 1; if (fini) fini(); }; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w * 2}" height="${h * 2}" viewBox="${-w / 2} ${-h / 2} ${w} ${h}">${body}</svg>`); } return SVIM[k]; }
