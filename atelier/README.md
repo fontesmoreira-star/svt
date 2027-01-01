@@ -116,6 +116,16 @@ Même base que la 5e (`hni_ui.js` + `hni.css`, puis `eist.css`), avec une couche
 - Le tableau de l'élève (`LIVE`) se place après `.itemroot` : à l'intérieur de la grille, l'outil collant passerait dessus.
 - Test : `node test/flow_auto.js DOSSIER LARGEUR [sombre]` lit les réponses dans les données de l'app et les parties dans `test/DOSSIER/flow.py` ; les gestes des manipulations sont dans `test/DOSSIER/taches.js`. À lancer à 820, 1180 et 390 sombre.
 
+### Habillage des pages de physique-chimie du Cours Miya (« la rue des électrons »)
+
+Chapitre 4 (`cours-miya/physique-chimie/ch4-tableau-periodique/`) : mémo animé, Électron Rush, QCM et devoir partagent une même rue en 3D dont les lieux s'allument quand on avance. Construire : `python3 atelier/pc.py [memo] [rush] [qcm] [devoir]` (les pages sont écrites directement à leur place).
+
+- `pc/ui.css` et `pc/ui.js` : habillage commun (bandeau, rue d'accueil `PC.rue`, vue rapprochée d'un lieu `PC.crop`, fenêtres de progression `PC.fen`, icônes `PC.ic`, configurations colorées `PC.cfg` : s en ambre, p en bleu). Texte 24 px, A−/A+, Contraste + (images du mémo remplacées par des formes plates), clair / sombre.
+- `pc/entrainement.js` : moteur d'exercices commun au jeu et au devoir (choice, classify, int, num, build, cell, cfg, boss) ; `pc/qcm.js` ; `pc/s5_memo.js` ; données dans `pc/s5_*_data.js`. Les séances 1 à 4 de PC utilisent le même genre de moteur et peuvent reprendre `ui.css` / `ui.js`.
+- Images : `gen3d/electrons.py DOSSIER IMAGE…` (`RES=40` pour un essai ; environ 20 min en tout), puis `gen3d/ranger.py pc DOSSIER` → `pc_img.js`. Les échantillons d'éléments ne s'affichent qu'une fois la réponse trouvée (jamais d'indice).
+- Test : `node atelier/test/pc/parcours.js` joue les 4 pages avec des erreurs prévues et compare bilan et sauvegarde à `reference.json` (relevé sur les pages d'avant la refonte). Variables `L`, `H`, `FS`, `HC`, `RM`, `SOMBRE`. Si une question change, refaire la référence avec `--noter DOSSIER`.
+- Page de chapitre illustrée : clés facultatives `illustration` (chapitre) et `image` (activité) du catalogue, voir `ILLUS_CSS` dans `outils/generer_pages.py`.
+
 ## Bibliothèques communes
 - `core.js` / `core.css` : `$`, `$$`, `Store` (localStorage protégé), `fmt`, `parseNum`, `fuzzy`, `normTxt`, `esc`, `Display` (A+/A−, sombre, projection), `armButton` (validation en deux temps), `renderBilanTools` (.txt, Copier, Montrer), `showOverlay`, `mountChart`, `buildTable`.
 - `kit.js` : `nb()` / `typo()` (espaces insécables), `tbl()`, `liveSVG(host, (W, F) => svg)` (redessin à la largeur réelle), `sT()` (texte SVG), `TK()`, `arrow()`, `animCtl()` (Lancer / Pause / Recommencer).

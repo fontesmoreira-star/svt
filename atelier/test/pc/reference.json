@@ -1,0 +1,965 @@
+{
+ "qcm": {
+  "bilan": "QCM DE FIN DE SÉANCE 5 — PHYSIQUE-CHIMIE 2nde\nConfiguration électronique et tableau périodique\nÉlève : (écris ton prénom)\nFait le 01/01/2026 à 12h00 · durée : 1 min\n\nSCORE TOTAL : 5/10\nPartie 1 · Les configurations : 1/3 (À revoir)\nPartie 2 · La position dans le tableau : 2/3 (Fragile)\nPartie 3 · Valence et familles : 2/4 (Fragile)\n\nDÉTAIL (réponse donnée / bonne réponse)\nQ1 ✓ A\nQ2 ✗ D : 1s² 2s² 2p⁶ 3s² 3p⁵ (attendu C : 1s² 2s² 2p⁸)\nQ3 ✗ je ne sais pas encore (attendu B : Z = 16)\nQ4 ✓ D\nQ5 ✗ C : en colonne 1, sous l'hydrogène (attendu B : en colonne 18, avec les gaz nobles)\nQ6 ✓ A\nQ7 ✗ je ne sais pas encore (attendu C : 7)\nQ8 ✗ A : dans la même ligne du tableau (attendu D : dans la même colonne du tableau)\nQ9 ✓ B\nQ10 ✓ C\n\nNOTIONS À REVOIR\n- Q2 : Repérer une sous-couche qui déborde\n- Q3 : Retrouver Z à partir de la configuration\n- Q5 : Cas de l'hélium\n- Q7 : Électrons de valence = toute la dernière couche\n- Q8 : Famille = colonne\n\nCONSEIL\nPriorité à la partie 1 · Les configurations. Somme des exposants = Z, aucune sous-couche ne déborde (s ≤ 2, p ≤ 6), et 3s se remplit avant 3p.",
+  "sauvegarde": {
+   "i": 9,
+   "intro": false,
+   "started": true,
+   "done": true,
+   "ans": {
+    "0": {
+     "c": 0,
+     "ok": true
+    },
+    "1": {
+     "c": 3,
+     "ok": false
+    },
+    "2": {
+     "c": -1,
+     "ok": false
+    },
+    "3": {
+     "c": 3,
+     "ok": true
+    },
+    "4": {
+     "c": 2,
+     "ok": false
+    },
+    "5": {
+     "c": 0,
+     "ok": true
+    },
+    "6": {
+     "c": -1,
+     "ok": false
+    },
+    "7": {
+     "c": 0,
+     "ok": false
+    },
+    "8": {
+     "c": 1,
+     "ok": true
+    },
+    "9": {
+     "c": 2,
+     "ok": true
+    }
+   },
+   "t0": 1767268800000,
+   "t1": 1767268800000,
+   "sel": null
+  }
+ },
+ "memo": {
+  "bilan": "MÉMO ANIMÉ — SÉANCE 5 — PHYSIQUE-CHIMIE 2nde\nConfiguration électronique et tableau périodique\nÉlève : (écris ton prénom)\nFait le 01/01/2026 à 12h00 · durée : 1 min\n\nQUESTIONS « À TOI » : 2/4\nNotion 1 · L'immeuble des électrons : ✓ C\nNotion 2 · Du code à la case : ✗ A (attendu B : en période 2, colonne 15)\nNotion 3 · Les familles : ✓ A\nNotion 4 · La mission inverse : ✗ B (attendu C : 1s2 2s2 2p5)\n\nÀ REVOIR\n- Notion 2 · Du code à la case : rejoue l'animation\n- Notion 4 · La mission inverse : rejoue l'animation\n\nCONSEIL\nRejoue l'animation de la notion ratée, puis lance Électron Rush (séance 5).",
+  "sauvegarde": {
+   "started": true,
+   "s": 3,
+   "k": 4,
+   "ans": {
+    "0": {
+     "c": 2,
+     "ok": true
+    },
+    "1": {
+     "c": 0,
+     "ok": false
+    },
+    "2": {
+     "c": 0,
+     "ok": true
+    },
+    "3": {
+     "c": 1,
+     "ok": false
+    }
+   },
+   "t0": 1767268800000,
+   "t1": 1767268800000,
+   "end": true
+  }
+ },
+ "devoir": {
+  "bilan": "SÉANCE 5 — DEVOIR MAISON — PHYSIQUE-CHIMIE 2nde\nConfiguration électronique et tableau périodique\nÉlève : (écris ton prénom)\nFait le 01/01/2026 à 12h00 · durée : 1 min\n\nSCORE AU PREMIER ESSAI : 7/14 (50 %)\nPartie 1 · Écrire des configurations : 4/8 (50 %, Fragile)\nPartie 2 · Le tableau et les familles : 3/6 (50 %, Fragile)\nIndices utilisés : 10\n\nPAR EXERCICE\nEx 1 [Facile] L'azote, sans l'immeuble : 2/3 · 2 indices\nEx 2 [Moyen] Le soufre : 1/3 · 2 indices\nEx 3 [Moyen] Corrige Léo : 1/2 · 2 indices\nEx 4 [Défi] Le chemin inverse : 2/3 · 2 indices\nEx 5 [Moyen] Les gaz nobles : 1/3 · 2 indices\n\nERREURS AU PREMIER ESSAI (1re réponse / attendu)\n- Ex 1 q2 : 3 / attendu 2 (1 indice avant)\n- Ex 2 q2 : A (bloc s) / attendu B (bloc p) (1 indice avant)\n- Ex 2 q3 : 17 / attendu 16\n- Ex 3 q2 : 1s² 2s² 2p⁷ / attendu 1s² 2s² 2p⁶ 3s² (1 indice avant)\n- Ex 4 q3 : A (le silicium (Si)) / attendu D (l'aluminium (Al)) (1 indice avant)\n- Ex 5 q2 : A (ils ont la même masse) / attendu D (ils ont le même nombre d'électrons de valence : 8, couche externe pleine)\n- Ex 5 q3 : C (ils forment des molécules à deux atomes) / attendu B (ils sont très stables et ne réagissent presque pas) (1 indice avant)\n\nNOTIONS À REVOIR\n- Écrire une configuration et en déduire la période\n- Écrire une configuration et en déduire la colonne\n- Repérer et corriger une sous-couche qui déborde\n- Position dans le tableau → configuration → élément\n- Famille des gaz nobles\n\nCONSEIL\nPriorité à la partie 1 · Écrire des configurations. Somme des exposants = Z ; s ≤ 2, p ≤ 6 ; 3s avant 3p.",
+  "sauvegarde": {
+   "started": true,
+   "done": true,
+   "e": 4,
+   "intro": false,
+   "recap": null,
+   "t0": 1767268800000,
+   "t1": 1767268800000,
+   "R": {
+    "0-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "v": "1s² 2s² 2p³"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "1s² 2s² 2p³",
+     "hintsBefore": 0
+    },
+    "0-1": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "v": "2"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "3",
+     "hintsBefore": 1
+    },
+    "0-2": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "v": "5"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "5 électrons",
+     "hintsBefore": 0
+    },
+    "1-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "v": "1s² 2s² 2p⁶ 3s² 3p⁴"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "1s² 2s² 2p⁶ 3s² 3p⁴",
+     "hintsBefore": 0
+    },
+    "1-1": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "c": 1
+     },
+     "last": {
+      "c": 1,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "A (bloc s)",
+     "hintsBefore": 1
+    },
+    "1-2": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 0,
+     "first": false,
+     "shown": true,
+     "val": {
+      "v": "17"
+     },
+     "last": null,
+     "msg": "✗ Pas encore. Relis la question, prends un indice ou réessaie.",
+     "msgType": "",
+     "why": "",
+     "firstAns": "17",
+     "hintsBefore": 0
+    },
+    "2-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "c": 1
+     },
+     "last": {
+      "c": 1,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "B (La sous-couche 2p ne peut pas contenir 8 électrons)",
+     "hintsBefore": 0
+    },
+    "2-1": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "v": "1s² 2s² 2p⁶ 3s²"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "1s² 2s² 2p⁷",
+     "hintsBefore": 1
+    },
+    "3-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "v": "1s² 2s² 2p⁶ 3s² 3p¹"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "1s² 2s² 2p⁶ 3s² 3p¹",
+     "hintsBefore": 0
+    },
+    "3-1": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "v": "13"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "13",
+     "hintsBefore": 0
+    },
+    "3-2": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "c": 3
+     },
+     "last": {
+      "c": 3,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "A (le silicium (Si))",
+     "hintsBefore": 1
+    },
+    "4-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "c": 2
+     },
+     "last": {
+      "c": 2,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "C (gaz nobles)",
+     "hintsBefore": 0
+    },
+    "4-1": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 0,
+     "first": false,
+     "shown": true,
+     "val": {
+      "c": 0
+     },
+     "last": {
+      "c": 0,
+      "ok": false
+     },
+     "msg": "✗ Pas encore. Relis la question, prends un indice ou réessaie.",
+     "msgType": "",
+     "why": "",
+     "firstAns": "A (ils ont la même masse)",
+     "hintsBefore": 0
+    },
+    "4-2": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "c": 1
+     },
+     "last": {
+      "c": 1,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "C (ils forment des molécules à deux atomes)",
+     "hintsBefore": 1
+    }
+   },
+   "xp": 0,
+   "combo": 0,
+   "best": 0,
+   "xpp": {}
+  }
+ },
+ "rush": {
+  "bilan": "SÉANCE 5 — ÉLECTRON RUSH — PHYSIQUE-CHIMIE 2nde\nConfiguration électronique et tableau périodique\nÉlève : (écris ton prénom)\nFait le 01/01/2026 à 12h00 · durée : 1 min\n\nSCORE AU PREMIER ESSAI : 23/37 (62 %)\nNiveau 1 · L'immeuble des électrons : 5/9 (56 %, Fragile, ★☆☆)\nNiveau 2 · Le tableau : 3/6 (50 %, Fragile, ★☆☆)\nNiveau 3 · Les familles : 12/16 (75 %, Fragile, ★★☆)\nNiveau 4 · Le boss : 3/6 (50 %, Fragile, ★☆☆)\nXP : 275 · meilleur combo : ×2\nBoss : vaincu ✓\nIndices utilisés : 18\n\nPAR EXERCICE\nEx 1 [Facile] Le carbone : 1/1\nEx 2 [Facile] Le sodium : 0/1 · 2 indices\nEx 3 [Moyen] L'aluminium : 1/1\nEx 4 [Moyen] Le chlore : 1/1\nEx 5 [Défi] Chasse aux erreurs : 2/5 · 2 indices\nEx 6 [Facile] Où est-il ? (1) : 0/1\nEx 7 [Facile] Où est-il ? (2) : 1/1\nEx 8 [Moyen] Où est-il ? (3) : 0/1 · 2 indices\nEx 9 [Moyen] Où est-il ? (4) : 1/1\nEx 10 [Moyen] Où est-il ? (5) : 1/1\nEx 11 [Défi] Le cas spécial : 0/1 · 2 indices\nEx 12 [Facile] Compte les électrons de valence : 2/4 · 2 indices\nEx 13 [Moyen] Range-les dans leur famille : 6/6\nEx 14 [Moyen] Vrai ou faux ? : 2/4 · 4 indices\nEx 15 [Défi] L'hélium, le rebelle : 2/2\nEx 16 [Facile] Énigme 1 : 0/1 · 2 indices\nEx 17 [Moyen] Énigme 2 : 1/1\nEx 18 [Moyen] Énigme 3 : 1/1\nEx 19 [Défi] Énigme 4 : 0/1 · 2 indices\nEx 20 [Défi] Énigme 5 : 0/1\nEx 21 [Moyen] Énigme finale : 1/1\n\nERREURS AU PREMIER ESSAI (1re réponse / attendu)\n- Ex 2 : 1s² 2s¹ / attendu 1s² 2s² 2p⁶ 3s¹ (1 indice avant)\n- Ex 5 : Mg (Z = 12) : 1s² 2s² 2p⁸ → une sous-couche est sautée ; P (Z = 15) : 1s² 2s² 2p⁶ 3p⁵ → le total n'est pas Z ; Si (Z = 14) : 1s² 2s² 2p⁶ 3s² 3p² → ça déborde / attendu Mg (Z = 12) : 1s² 2s² 2p⁸ → ça déborde ; P (Z = 15) : 1s² 2s² 2p⁶ 3p⁵ → une sous-couche est sautée ; Si (Z = 14) : 1s² 2s² 2p⁶ 3s² 3p² → correcte (1 indice avant)\n- Ex 6 : période 2, colonne 2 / attendu période 2, colonne 1\n- Ex 8 : période 2, colonne 16 / attendu période 2, colonne 15 (1 indice avant)\n- Ex 11 : période 2, colonne 1 / attendu période 1, colonne 18 (1 indice avant)\n- Ex 12 q2 : 7 électrons de valence / attendu 6 électrons de valence\n- Ex 12 q3 : 2 électron de valence / attendu 1 électron de valence (1 indice avant)\n- Ex 14 q1 : A (Vrai) / attendu B (Faux) (1 indice avant)\n- Ex 14 q4 : B (Faux) / attendu A (Vrai) (1 indice avant)\n- Ex 16 : sodium Na / attendu néon Ne (1 indice avant)\n- Ex 19 : argon Ar / attendu chlore Cl (1 indice avant)\n- Ex 20 : lithium Li / attendu hélium He\n\nNOTIONS À REVOIR\n- Écrire une configuration électronique dans l'ordre\n- Repérer une configuration fausse : débordement, sous-couche sautée, total ≠ Z\n- Placer un élément dans le tableau à partir de sa configuration\n- Période = numéro n de la dernière couche\n- Cas de l'hélium : couche pleine, colonne 18\n- Électrons de valence = tous les électrons de la dernière couche\n- Famille = colonne, pas ligne\n- Énigme : période et couche pleine\n- Énigme : même famille, une couche de plus\n- Énigme : le cas de l'hélium\n\nCONSEIL\nPriorité au niveau 2 · Le tableau. Ligne = n de la dernière couche (2p → ligne 2, 3p → ligne 3). Case dans la ligne = nombre d'électrons de valence. Et l'hélium va en colonne 18.",
+  "sauvegarde": {
+   "started": true,
+   "done": true,
+   "e": 20,
+   "intro": false,
+   "recap": null,
+   "t0": 1767268800000,
+   "t1": 1767268800000,
+   "R": {
+    "0-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cnt": [
+       2,
+       2,
+       2,
+       0,
+       0
+      ]
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "1s² 2s² 2p²",
+     "hintsBefore": 0
+    },
+    "1-0": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "cnt": [
+       2,
+       2,
+       6,
+       1,
+       0
+      ]
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "1s² 2s¹",
+     "hintsBefore": 1
+    },
+    "2-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cnt": [
+       2,
+       2,
+       6,
+       2,
+       1
+      ]
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "1s² 2s² 2p⁶ 3s² 3p¹",
+     "hintsBefore": 0
+    },
+    "3-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cnt": [
+       2,
+       2,
+       6,
+       2,
+       5
+      ]
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "1s² 2s² 2p⁶ 3s² 3p⁵",
+     "hintsBefore": 0
+    },
+    "4-0": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 2,
+     "first": false,
+     "shown": false,
+     "val": {
+      "p": [
+       1,
+       0,
+       2,
+       3,
+       0
+      ]
+     },
+     "last": {
+      "items": [
+       true,
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstExp": "Mg (Z = 12) : 1s² 2s² 2p⁸ → ça déborde ; P (Z = 15) : 1s² 2s² 2p⁶ 3p⁵ → une sous-couche est sautée ; Si (Z = 14) : 1s² 2s² 2p⁶ 3s² 3p² → correcte",
+     "firstAns": "Mg (Z = 12) : 1s² 2s² 2p⁸ → une sous-couche est sautée ; P (Z = 15) : 1s² 2s² 2p⁶ 3p⁵ → le total n'est pas Z ; Si (Z = 14) : 1s² 2s² 2p⁶ 3s² 3p² → ça déborde",
+     "hintsBefore": 1
+    },
+    "5-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 0,
+     "first": false,
+     "shown": true,
+     "val": {
+      "cell": "2-1"
+     },
+     "last": {
+      "cell": "2-1",
+      "ok": false
+     },
+     "msg": "✗ Bonne ligne (période), mais pas la bonne colonne : compte les électrons de valence.",
+     "msgType": "",
+     "why": "Bonne ligne (période), mais pas la bonne colonne : compte les électrons de valence.",
+     "firstAns": "période 2, colonne 2",
+     "hintsBefore": 0
+    },
+    "6-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cell": "3-4"
+     },
+     "last": {
+      "cell": "3-4",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "période 3, colonne 15",
+     "hintsBefore": 0
+    },
+    "7-0": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "cell": "2-4"
+     },
+     "last": {
+      "cell": "2-4",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "période 2, colonne 16",
+     "hintsBefore": 1
+    },
+    "8-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cell": "3-1"
+     },
+     "last": {
+      "cell": "3-1",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "période 3, colonne 2",
+     "hintsBefore": 0
+    },
+    "9-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cell": "2-6"
+     },
+     "last": {
+      "cell": "2-6",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "période 2, colonne 17",
+     "hintsBefore": 0
+    },
+    "10-0": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "cell": "1-7"
+     },
+     "last": {
+      "cell": "1-7",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "période 2, colonne 1",
+     "hintsBefore": 1
+    },
+    "11-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "v": "4"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "4 électrons de valence",
+     "hintsBefore": 0
+    },
+    "11-1": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 0,
+     "first": false,
+     "shown": true,
+     "val": {
+      "v": "7"
+     },
+     "last": null,
+     "msg": "✗ Pas encore. Relis la question, prends un indice ou réessaie.",
+     "msgType": "",
+     "why": "",
+     "firstAns": "7 électrons de valence",
+     "hintsBefore": 0
+    },
+    "11-2": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "v": "1"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "2 électron de valence",
+     "hintsBefore": 1
+    },
+    "11-3": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "v": "8"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "8 électrons de valence",
+     "hintsBefore": 0
+    },
+    "12-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 6,
+     "first": true,
+     "shown": false,
+     "val": {
+      "p": [
+       0,
+       1,
+       2,
+       3,
+       1,
+       3
+      ]
+     },
+     "last": {
+      "items": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstExp": "",
+     "firstAns": "",
+     "hintsBefore": 0
+    },
+    "13-0": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "c": 1
+     },
+     "last": {
+      "c": 1,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "A (Vrai)",
+     "hintsBefore": 1
+    },
+    "13-1": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "c": 0
+     },
+     "last": {
+      "c": 0,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "A (Vrai)",
+     "hintsBefore": 0
+    },
+    "13-2": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "c": 1
+     },
+     "last": {
+      "c": 1,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "B (Faux)",
+     "hintsBefore": 0
+    },
+    "13-3": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "c": 0
+     },
+     "last": {
+      "c": 0,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "B (Faux)",
+     "hintsBefore": 1
+    },
+    "14-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "v": "2"
+     },
+     "last": null,
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "2 électrons",
+     "hintsBefore": 0
+    },
+    "14-1": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "c": 1
+     },
+     "last": {
+      "c": 1,
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "B (Parce que sa couche externe (n = 1) est pleine, comme celle des gaz nobles)",
+     "hintsBefore": 0
+    },
+    "15-0": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "cell": "2-7"
+     },
+     "last": {
+      "cell": "2-7",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "sodium Na",
+     "hintsBefore": 1
+    },
+    "16-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cell": "3-1"
+     },
+     "last": {
+      "cell": "3-1",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "magnésium Mg",
+     "hintsBefore": 0
+    },
+    "17-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cell": "2-5"
+     },
+     "last": {
+      "cell": "2-5",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "oxygène O",
+     "hintsBefore": 0
+    },
+    "18-0": {
+     "done": true,
+     "tries": 2,
+     "hints": 2,
+     "pts": 0,
+     "first": false,
+     "shown": false,
+     "val": {
+      "cell": "3-6"
+     },
+     "last": {
+      "cell": "3-6",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "argon Ar",
+     "hintsBefore": 1
+    },
+    "19-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 0,
+     "first": false,
+     "shown": true,
+     "val": {
+      "cell": "2-0"
+     },
+     "last": {
+      "cell": "2-0",
+      "ok": false
+     },
+     "msg": "✗ Ce n'est pas le lithium. Relis l'énigme, ou prends un indice.",
+     "msgType": "",
+     "why": "Ce n'est pas le lithium. Relis l'énigme, ou prends un indice.",
+     "firstAns": "lithium Li",
+     "hintsBefore": 0
+    },
+    "20-0": {
+     "done": true,
+     "tries": 1,
+     "hints": 0,
+     "pts": 1,
+     "first": true,
+     "shown": false,
+     "val": {
+      "cell": "1-0"
+     },
+     "last": {
+      "cell": "1-0",
+      "ok": true
+     },
+     "msg": "",
+     "msgType": "",
+     "why": "",
+     "firstAns": "hydrogène H",
+     "hintsBefore": 0
+    }
+   },
+   "xp": 275,
+   "combo": 1,
+   "best": 2,
+   "xpp": {
+    "1": 60,
+    "2": 40,
+    "3": 135,
+    "4": 40
+   }
+  }
+ }
+}

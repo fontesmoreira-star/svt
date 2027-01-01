@@ -3,7 +3,7 @@
    PAGE : une clé de PAGES. Une image absente du dossier est signalée et laissée de côté."""
 import base64, io, json, pathlib, sys
 from PIL import Image, ImageEnhance, ImageFilter
-# clé : (fichier, largeur finale, qualité, 1 : détourer au plus près, 2 : flou[, qualité de la transparence])
+# clé : (fichier, largeur finale, qualité, 1 : détourer au plus près, 2 : flou, 3 : détourer et noter le cadre (x0, y0, x1, y1) dans MPT[clé], 4 : éclaircir (petites vignettes)[, qualité de la transparence])
 PAGES = {
  "mch": ("élevage de mouches", "elevage", dict(dos=("dos", 420, 80, 1), pro=("profil", 460, 80, 1), vol=("vol", 420, 80, 1), cou=("couple", 460, 80, 1), l0=("larve0", 300, 80, 1), l1=("larve1", 290, 80, 1), l2=("larve2", 310, 80, 1),
          pu=("pupe", 260, 80, 1), pb=("pupeb", 260, 80, 1), pv=("vide", 240, 80, 1), po=("ponte", 300, 80, 1), of=("ourf", 300, 78, 1), om=("ourm", 300, 78, 1),
@@ -21,17 +21,21 @@ PAGES = {
  "bar": ("mannequin ouvert, muqueuse des bronches, muqueuse de l'intestin, bactéries", "remparts", dict(he=("hero", 1800, 72, 0), hec=("heroc", 1800, 72, 0), hm=("herom", 1150, 74, 0), hmc=("heromc", 1150, 74, 0), hp=("herop", 900, 72, 0), hpc=("heropc", 900, 72, 0), corps=("corps", 900, 82, 0, 80),
          **{f"z_{z}": (f"z_{z}", 600, 10, 0, 85) for z in ("peau", "nez", "bouche", "bronches", "estomac", "intestin", "rectum")}, muq=("muq", 1400, 74, 0), mucus=("mucusr", 930, 74, 0, 80), cir=("cir", 465, 70, 0, 70), **{f"ci{i}": (f"ci{i}", 465, 66, 0, 65) for i in range(10)},
          intestin=("intestin", 1400, 72, 0), **{f"am{i}": (f"am{i}", 260, 74, 0, 70) for i in range(4)}, **{f"me{i}": (f"me{i}", 340, 72, 0, 70) for i in range(6)}, **{f"mi{i}": (f"mi{i}", 150, 78, 0, 75) for i in range(3)}, lp=("lpeau", 460, 76, 0), ai=("aiguille", 760, 74, 0), et=("eternue", 760, 74, 0))),
+ "pc": ("rue des électrons, immeuble, 18 éléments, Golem, verrerie, enseigne au néon", "electrons", dict(**{f"{k}{f}{e}": (f"{k}{f}{e}", 1700 if f == "l" else 980, 78, 0) for k in ("nl", "sr") for f in "lp" for e in "01"}, imm=("imm", 1050, 80, 0), **{f"el{z}": (f"el{z}", 210, 82, 4) for z in range(1, 19)},
+         be0=("bec0", 1000, 80, 0), be1=("bec1", 1000, 80, 0), ne0=("neon0", 900, 76, 0), ne1=("neon1", 900, 80, 0), cl2=("cl2", 420, 82, 0), pas=("pastille", 130, 78, 1), bal=("ballon", 150, 74, 0), lam=("lampe", 150, 74, 0), **{f"g{n}": (f"g_{n}", 760, 78, 3) for n in ("Na", "Cl", "Mg", "O", "Ar", "C", "tete")})),
  "mou": ("rover martien et sa piste", "base_mars", dict(rv=("rover", 560, 84, 0), pi=("piste", 1500, 74, 0), fm=("fmini", 260, 82, 1))),
 }
-T = {}; G = {}; nom, src, L = PAGES[sys.argv[1]]; D = pathlib.Path(sys.argv[2]); A = pathlib.Path(__file__).parent.parent
+T = {}; G = {}; CADRES = {}; nom, src, L = PAGES[sys.argv[1]]; D = pathlib.Path(sys.argv[2]); A = pathlib.Path(__file__).parent.parent
 for k, (f, w, q, det, *qa) in L.items():
     p = D / f"{f}.png"
     if not p.exists(): print("manque", f); continue
     im = Image.open(p)
     if det == 1: im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 6 else 0).getbbox())
+    if det == 3: c = im.getchannel("A").point(lambda v: 255 if v > 6 else 0).getbbox(); CADRES[k] = [round(c[0] / im.width, 4), round(c[1] / im.height, 4), round(c[2] / im.width, 4), round(c[3] / im.height, 4)]; im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS) if im.width > w else im; im = im.crop([round(q * im.width) for q in CADRES[k]])
     if det == 2: im = ImageEnhance.Brightness(ImageEnhance.Color(im.convert("RGB")).enhance(.80)).enhance(.85).filter(ImageFilter.GaussianBlur(im.width * .017))      # version floue et sombre
+    if det == 4: im = ImageEnhance.Brightness(im.convert("RGB")).enhance(1.45)
     if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     b = io.BytesIO(); (im if im.mode == "RGBA" else im.convert("RGB")).save(b, "WEBP", quality=q, method=6, alpha_quality=qa[0] if qa else 88); T[k] = len(b.getvalue()); G[k] = [im.width, im.height, "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()]
-P = json.loads((D / "points.json").read_text())
+P = json.loads((D / "points.json").read_text()) | CADRES
 (A / f"{sys.argv[1]}_img.js").write_text(f"/* Images 3D ({nom}), calculées avec Blender (gen3d/{src}.py) à partir de modèles originaux ; ne pas modifier à la main */\nconst MIMG = " + json.dumps(G) + ";\nconst MPT = " + json.dumps(P) + ";\n")
 print(sum(T.values()) // 1024, "Ko :", ", ".join(f"{k} {v // 1024}" for k, v in sorted(T.items(), key=lambda e: -e[1])))

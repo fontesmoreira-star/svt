@@ -1,0 +1,45 @@
+const S=t=>`<span class="step">${t}</span>`;
+const CONF={store:"qcm-s5-tableau-v1",h1:"QCM de fin de séance : configuration et tableau périodique",dur:"8 minutes",
+ head:"QCM DE FIN DE SÉANCE 5 — PHYSIQUE-CHIMIE 2nde",sub:"Configuration électronique et tableau périodique",
+ subj:"Bilan QCM séance 5 PC – Tableau périodique",file:"bilan-QCM-seance5-tableau.txt",
+ allGood:"tout est en place pour le contrôle. Fais le devoir pour t'entraîner à écrire les configurations à la main."};
+const PARTS=[
+ {n:1,title:"Partie 1 · Les configurations",cover:"Écrire et vérifier une configuration électronique.",
+  advice:"Somme des exposants = Z, aucune sous-couche ne déborde (s ≤ 2, p ≤ 6), et 3s se remplit avant 3p."},
+ {n:2,title:"Partie 2 · La position dans le tableau",cover:"Ligne, colonne, et l'inverse.",
+  advice:"Ligne = n de la dernière couche ; case dans la ligne = nombre d'électrons de valence ; l'hélium va en colonne 18."},
+ {n:3,title:"Partie 3 · Valence et familles",cover:"Électrons de valence, familles chimiques. Calculatrice inutile.",
+  advice:"Électrons de valence = toute la dernière couche (s + p). Une famille = une colonne : alcalins (1), halogènes (17), gaz nobles (18)."}
+];
+const Q=[
+ {p:1,stem:"La configuration électronique du sodium (Z = 11) est&nbsp;:",opts:["1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>7</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3p<sup>1</sup>","1s<sup>2</sup> 2s<sup>8</sup> 3s<sup>1</sup>"],a:0,
+  notion:"Écrire une configuration (ordre, s ≤ 2, p ≤ 6)",
+  why:"On remplit dans l'ordre sans déborder : 2 + 2 + 6 + 1 = 11. 2p<sup>7</sup> déborde (p : 6 maximum), 3p<sup>1</sup> saute 3s, 2s<sup>8</sup> déborde (s : 2 maximum)."},
+ {p:1,stem:"Laquelle de ces configurations est <b>impossible</b>&nbsp;?",opts:["1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>4</sup>","1s<sup>2</sup> 2s<sup>1</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>8</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup>"],a:2,
+  notion:"Repérer une sous-couche qui déborde",
+  why:"2p<sup>8</sup> : une sous-couche p n'a que 6 places. Les trois autres respectent l'ordre et les maximums."},
+ {p:1,stem:"Un atome a pour configuration 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup>. Son numéro atomique est&nbsp;:",opts:["Z = 6","Z = 16","Z = 4","Z = 18"],a:1,
+  notion:"Retrouver Z à partir de la configuration",
+  why:"Z = nombre d'électrons de l'atome = somme des exposants : 2 + 2 + 6 + 2 + 4 = <b>16</b>. 6, ce sont ses électrons de valence ; 4, le dernier exposant ; 18, si 3p était plein."},
+ {p:2,stem:"Où se trouve l'élément de configuration 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>5</sup>&nbsp;?",opts:["période 5, colonne 2","période 3, colonne 17","période 2, colonne 15","période 2, colonne 17"],a:3,
+  notion:"Configuration → position dans le tableau",
+  why:"Dernière couche n = 2 → <b>période 2</b>. Électrons de valence : 2 + 5 = 7 → 7<sup>e</sup> case de la ligne → <b>colonne 17</b> (c'est le fluor). Le 5 de 2p<sup>5</sup> n'est pas une période."},
+ {p:2,stem:"L'hélium (1s<sup>2</sup>) est placé dans le tableau&nbsp;:",opts:["en colonne 2, à côté du béryllium","en colonne 18, avec les gaz nobles","en colonne 1, sous l'hydrogène","nulle part : il n'est pas dans le tableau"],a:1,
+  notion:"Cas de l'hélium",
+  why:"Sa couche externe (n = 1) est pleine avec 2 électrons : il est très stable, comme les gaz nobles, donc rangé en <b>colonne 18</b>."},
+ {p:2,stem:"Un élément de la 3<sup>e</sup> période a 4 électrons de valence. Sa configuration est&nbsp;:",opts:["1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>2</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>4</sup>","1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3p<sup>4</sup>"],a:0,
+  notion:"Position → configuration (chemin inverse)",
+  why:"Période 3 : couches 1 et 2 pleines (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>). 4 électrons de valence sur n = 3 : <b>3s<sup>2</sup> 3p<sup>2</sup></b>. 3p<sup>4</sup> en donnerait 6 ; 2p<sup>4</sup> est en période 2 ; « 3p<sup>4</sup> » seul saute 3s."},
+ {p:3,stem:"Combien d'électrons de valence possède le chlore (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup>)&nbsp;?",opts:["5","17","7","8"],a:2,
+  notion:"Électrons de valence = toute la dernière couche",
+  why:"On compte tous les électrons de la dernière couche (n = 3) : 3s<sup>2</sup> 3p<sup>5</sup> → 2 + 5 = <b>7</b>. 5, c'est seulement 3p ; 17, c'est Z."},
+ {p:3,stem:"Les éléments d'une même famille chimique sont&nbsp;:",opts:["dans la même ligne du tableau","dans le même bloc","de masses voisines","dans la même colonne du tableau"],a:3,
+  notion:"Famille = colonne",
+  why:"Même colonne = même nombre d'électrons de valence = propriétés chimiques communes. Une ligne regroupe des éléments très différents : le lithium et le néon, par exemple."},
+ {p:3,stem:"Ce qui rend les gaz nobles si stables&nbsp;:",opts:["ils ont tous 8 électrons au total","leur couche externe est pleine","ils réagissent vivement avec l'eau","ils sont tous dans la période 3"],a:1,
+  notion:"Stabilité des gaz nobles",
+  why:"Couche externe saturée (2 électrons pour He, 8 pour Ne et Ar) : ils ne réagissent presque pas. Ce sont les alcalins qui réagissent vivement avec l'eau."},
+ {p:3,stem:"Le lithium (1s<sup>2</sup> 2s<sup>1</sup>) et le sodium (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup>) appartiennent à la famille des&nbsp;:",opts:["gaz nobles","halogènes","alcalins","alcalino-terreux"],a:2,
+  notion:"Reconnaître la famille des alcalins",
+  why:"1 électron de valence, colonne 1 (sauf l'hydrogène) : les <b>alcalins</b>. Les alcalino-terreux sont en colonne 2, les halogènes en 17, les gaz nobles en 18."}
+];

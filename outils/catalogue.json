@@ -1481,27 +1481,37 @@
       {
        "id": "ch4-tableau-periodique",
        "titre": "Chapitre 4 · Configuration électronique et tableau périodique",
+       "illustration": {
+        "ciel": "#020b20",
+        "large": "images/rue.webp",
+        "haut": "images/rue-p.webp",
+        "alt": "Une rue la nuit : un immeuble en coupe dont les sièges portent des électrons, et une façade où le tableau périodique brille au néon."
+       },
        "activites": [
         {
          "fichier": "seance-5-memo-anime.html",
+         "image": "images/memo.webp",
          "tag": "Séance 5 · Mémo animé",
          "titre": "L'immeuble des électrons et le tableau qui se construit",
          "desc": "Remplir 1s → 3p, les deux pièges (2p⁸, 3s sauté), placer un élément, les familles (sodium dans l'eau, enseigne au néon), la mission inverse."
         },
         {
          "fichier": "seance-5-electron-rush.html",
+         "image": "images/rush.webp",
          "tag": "Séance 5 · Jeu de révision",
          "titre": "Électron Rush",
          "desc": "4 niveaux avec XP et combos : construire des configurations, placer les éléments, électrons de valence et familles, puis un boss final en 6 énigmes."
         },
         {
          "fichier": "seance-5-qcm.html",
+         "image": "images/qcm.webp",
          "tag": "Séance 5 · QCM",
          "titre": "QCM de fin de séance 5",
          "desc": "10 questions en 3 parties : configurations, position dans le tableau, valence et familles."
         },
         {
          "fichier": "seance-5-devoir.html",
+         "image": "images/devoir.webp",
          "tag": "Devoir maison",
          "titre": "Devoir de la séance 5",
          "desc": "Écrire soi-même les configurations au clavier, corriger une erreur, le chemin inverse et les gaz nobles."

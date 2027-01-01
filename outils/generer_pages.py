@@ -321,6 +321,25 @@ def virgules(t):
     return t.replace(" · ", ", ")
 
 
+# Chapitre illustré (facultatif) : clé « illustration » du chapitre dans le catalogue = { "ciel": couleur du haut de l'image, "large": image, "haut": image pour téléphone, "alt": texte },
+# et clé « image » de ses activités = vignette. Chemins relatifs au dossier du chapitre. Ce CSS n'est ajouté qu'aux pages illustrées.
+ILLUS_CSS = """
+header.top.ciel{background:var(--ciel);padding-bottom:0;--band-muted:#b9c9e6}
+.ciel .tete{z-index:2}
+.vue{position:relative;display:block;margin:-6px calc(-1*var(--bord)) 0;overflow:hidden}
+.vue img{display:block;width:100%;max-width:1480px;height:auto;margin:0 auto}
+.vue::before,.vue::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(var(--ciel),transparent 24%)}
+.vue::after{display:none}
+@media (min-width:1480px){.vue::after{display:block;inset:0 calc(50% - 740px);background:linear-gradient(90deg,var(--ciel),transparent 9%,transparent 91%,var(--ciel))}}
+a.act.im{grid-template-columns:13rem minmax(0,1fr) 28px;grid-template-rows:auto 1fr;gap:4px 24px}
+.im .vg{grid-row:1/3;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--ciel)}
+.im .tag,.im .corps{grid-column:2}.im .fl{grid-column:3;grid-row:1/3}
+.im .tag{align-self:end}.im .tag b,.im .tag span{display:inline}.im .tag b::after{content:" "}
+@media (hover:hover){.im .vg{transition:filter .15s}a.act.im:hover .vg{filter:brightness(1.18)}}
+@media (max-width:720px){a.act.im{grid-template-columns:minmax(0,1fr) 28px;grid-template-rows:auto}.im .vg{grid-row:1;grid-column:1/3;aspect-ratio:5/2;margin-bottom:8px}a.act.im .tag,a.act.im .corps{grid-column:1}a.act.im .fl{grid-column:2;grid-row:2/4}}
+"""
+
+
 COLLINES = ('<svg class="collines" viewBox="0 0 760 96" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="currentColor">'
             '<path d="M0 96C120 88 210 62 330 60S560 78 760 40V96Z"/>'
             '<path d="M398 66v-14h5v14ZM400 14c10 12 16 24 16 32a16 14 0 0 1-32 0c0-8 6-20 16-32Z"/>'
@@ -329,14 +348,16 @@ COLLINES = ('<svg class="collines" viewBox="0 0 760 96" preserveAspectRatio="xMa
             '<path d="M690 60V46h4v14ZM692 20a15 14 0 1 1 0 29 15 14 0 1 1 0-29Z"/></g></svg>')
 
 
-def page(title, desc, depth, couleur, crumbs, sous, h1, body, cache=False, plis=None, roche=None, bande="", roches=(), coupe="", socle=""):
-    """coupe : couches de l'accueil ; bande : texte de la couche affichée sous le titre d'une classe."""
+def page(title, desc, depth, couleur, crumbs, sous, h1, body, cache=False, plis=None, roche=None, bande="", roches=(), coupe="", socle="", illus=None):
+    """illus : image du chapitre (voir ILLUS_CSS) ; coupe : couches de l'accueil ; bande : texte de la couche affichée sous le titre d'une classe."""
     crumb_html = ""
     if crumbs:
         parts = [f'<a href="{href}">{E(label)}</a>' for label, href in crumbs]
         crumb_html = f'<nav class="crumbs" aria-label="Fil d\'Ariane">{"<span aria-hidden=true>/</span>".join(parts)}</nav>'
     if roche:
         coupe = (f'<div class="etage v0"><div class="couche bande">{vague(0)}<span>{E(bande)}</span>{objet(ROCHES[roche]["objet"])}</div></div>')
+    vue = (f'<picture class="vue"><source media="(max-width:700px)" srcset="{E(illus["haut"])}"><img src="{E(illus["large"])}" alt="{E(illus["alt"])}"></picture>') if illus else ""
+    css_plus = f'{ILLUS_CSS}:root{{--ciel:{illus["ciel"]}}}' if illus else ""
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -345,10 +366,10 @@ def page(title, desc, depth, couleur, crumbs, sous, h1, body, cache=False, plis=
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">{ROBOTS if cache else ""}
 <link rel="icon" href="{FAVICON}">
-<style>{CSS}{roches_css(sorted(set(roches) | ({roche} if roche else set())))}</style>
+<style>{CSS}{roches_css(sorted(set(roches) | ({roche} if roche else set())))}{css_plus}</style>
 </head>
 <body class="c-{couleur}{f" r-{roche}" if roche else ""}"{plis_attr(plis)}>
-<header class="top">
+<header class="top{" ciel" if illus else ""}">
   <div class="tete">
     <div class="brand">
       {crumb_html}
@@ -362,7 +383,7 @@ def page(title, desc, depth, couleur, crumbs, sous, h1, body, cache=False, plis=
     </div>
   </div>
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
-  {COLLINES if not roche else ""}
+  {COLLINES if not roche else vue}
 </header>
 {coupe}
 {f"<main>{body}</main>" if body else ""}
@@ -398,14 +419,15 @@ BOUTONS_PLIS = ('<div class="plis"><button class="pbtn" id="ouvrir" type="button
 FLECHE = '<svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg>'
 
 
-def card(a, href):
+def card(a, href, vignette=False):
     """Une activité sur une ligne : type à gauche, titre et description à droite. « noté » dans l'étiquette = pastille pleine."""
     lang = f' hreflang="{a["lang"]}"' if a.get("lang") else ""
     tl = f' lang="{a["lang"]}"' if a.get("lang") else ""
     type_, _, detail = a["tag"].partition(" · ")
     note = " note" if "noté" in type_.lower() else ""
     detail = f'<span>{E(virgules(detail)[:1].upper() + virgules(detail)[1:])}</span>' if detail else ""
-    return (f'<li><a class="act" href="{href}"{lang}><div class="tag{note}"><b>{E(type_.replace("sur ", "sur\u00a0"))}</b>{detail}</div>'
+    im = f'<img class="vg" src="{E(a["image"])}" alt="" loading="lazy">' if vignette and a.get("image") else ""
+    return (f'<li><a class="act{" im" if im else ""}" href="{href}"{lang}>{im}<div class="tag{note}"><b>{E(type_.replace("sur ", "sur\u00a0"))}</b>{detail}</div>'
             f'<div class="corps"><h4{tl}>{E(a["titre"])}</h4><p>{E(a["desc"])}</p></div>{FLECHE}</a></li>')
 
 
@@ -665,7 +687,7 @@ def main():
                 cdir = f'{tdir}/{c["id"]}'
                 cnum, cnom, disc = chap_label(n, t, c)
                 clab = cnum if "." in cnum else f'{n.get("mot_chapitre", "Chapitre")} {cnum}'
-                body = actes(card(a, href(a, a.get("fichier", ""), 3)) for a in c["activites"])
+                body = actes(card(a, href(a, a.get("fichier", ""), 3), True) for a in c["activites"])
                 nav = []
                 if i > 0:
                     p_ = ouverts[i - 1]
@@ -678,7 +700,7 @@ def main():
                 written.append(write(f"{cdir}/index.html", page(f'{cnom} · {court}', theme_title(n, t), 3, tcol,
                                                                  [(home, "../../../"), (court, "../../"), (f"{mot} {num}", "../")],
                                                                  clab + (f", {disc[0].lower() if disc[0] != 'SVT' else 'SVT'}" if disc else ""),
-                                                                 cnom, body, cache, None, theme_roche(n, t), plural(chap_count(c), "activité"))))
+                                                                 cnom, body, cache, None, theme_roche(n, t), plural(chap_count(c), "activité"), illus=c.get("illustration"))))
 
     # ---------- redirections ----------
     for old, new in CAT.get("redirections", {}).items():

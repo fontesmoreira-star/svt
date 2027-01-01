@@ -167,10 +167,24 @@ main+footer .etage{margin-top:0}
 .v2{--vague:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'><path d='M0 19C110 22 230 8 400 7S720 23 880 22 1090 6 1200 12V28H0Z'/></svg>")}
 .r-pc{--r:#8fb6f2;--rs:#e2ecfc;--rp:#cddef9;--motif:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='44'><g opacity='0.2' fill='none' stroke='%2310261c' stroke-width='2' stroke-linecap='round'><path d='M0 1H72M0 23H72M22 1L14 23M58 23L50 45'/></g></svg>")}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .r-pc{--r:#1c3f7a;--rs:#13283e;--rp:#496595;--motif:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='44'><g opacity='0.13' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'><path d='M0 1H72M0 23H72M22 1L14 23M58 23L50 45'/></g></svg>")}}
-</style>
+
+header.top.ciel{background:var(--ciel);padding-bottom:0;--band-muted:#b9c9e6}
+.ciel .tete{z-index:2}
+.vue{position:relative;display:block;margin:-6px calc(-1*var(--bord)) 0;overflow:hidden}
+.vue img{display:block;width:100%;max-width:1480px;height:auto;margin:0 auto}
+.vue::before,.vue::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(var(--ciel),transparent 24%)}
+.vue::after{display:none}
+@media (min-width:1480px){.vue::after{display:block;inset:0 calc(50% - 740px);background:linear-gradient(90deg,var(--ciel),transparent 9%,transparent 91%,var(--ciel))}}
+a.act.im{grid-template-columns:13rem minmax(0,1fr) 28px;grid-template-rows:auto 1fr;gap:4px 24px}
+.im .vg{grid-row:1/3;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--ciel)}
+.im .tag,.im .corps{grid-column:2}.im .fl{grid-column:3;grid-row:1/3}
+.im .tag{align-self:end}.im .tag b,.im .tag span{display:inline}.im .tag b::after{content:" "}
+@media (hover:hover){.im .vg{transition:filter .15s}a.act.im:hover .vg{filter:brightness(1.18)}}
+@media (max-width:720px){a.act.im{grid-template-columns:minmax(0,1fr) 28px;grid-template-rows:auto}.im .vg{grid-row:1;grid-column:1/3;aspect-ratio:5/2;margin-bottom:8px}a.act.im .tag,a.act.im .corps{grid-column:1}a.act.im .fl{grid-column:2;grid-row:2/4}}
+:root{--ciel:#020b20}</style>
 </head>
 <body class="c-pc r-pc">
-<header class="top">
+<header class="top ciel">
   <div class="tete">
     <div class="brand">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../../../">Accueil</a><span aria-hidden=true>/</span><a href="../../">Cours Miya</a><span aria-hidden=true>/</span><a href="../">Thème 2</a></nav>
@@ -184,10 +198,10 @@ main+footer .etage{margin-top:0}
     </div>
   </div>
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
-  
+  <picture class="vue"><source media="(max-width:700px)" srcset="images/rue-p.webp"><img src="images/rue.webp" alt="Une rue la nuit : un immeuble en coupe dont les sièges portent des électrons, et une façade où le tableau périodique brille au néon."></picture>
 </header>
 <div class="etage v0"><div class="couche bande"><svg class="contact" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C130 3 280 2 430 13S760 27 930 17 1120 5 1200 9"/></svg><span>4 activités</span><svg class="objet" viewBox="0 0 120 84" aria-hidden="true"><g transform="translate(60 42)"><ellipse rx="46" ry="16"/><ellipse rx="46" ry="16" transform="rotate(60)"/><ellipse rx="46" ry="16" transform="rotate(120)"/><circle class="n" r="6"/></g></svg></div></div>
-<main><ul class="actes"><li><a class="act" href="seance-5-memo-anime.html"><div class="tag"><b>Séance 5</b><span>Mémo animé</span></div><div class="corps"><h4>L&#x27;immeuble des électrons et le tableau qui se construit</h4><p>Remplir 1s → 3p, les deux pièges (2p⁸, 3s sauté), placer un élément, les familles (sodium dans l&#x27;eau, enseigne au néon), la mission inverse.</p></div><svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg></a></li><li><a class="act" href="seance-5-electron-rush.html"><div class="tag"><b>Séance 5</b><span>Jeu de révision</span></div><div class="corps"><h4>Électron Rush</h4><p>4 niveaux avec XP et combos : construire des configurations, placer les éléments, électrons de valence et familles, puis un boss final en 6 énigmes.</p></div><svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg></a></li><li><a class="act" href="seance-5-qcm.html"><div class="tag"><b>Séance 5</b><span>QCM</span></div><div class="corps"><h4>QCM de fin de séance 5</h4><p>10 questions en 3 parties : configurations, position dans le tableau, valence et familles.</p></div><svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg></a></li><li><a class="act" href="seance-5-devoir.html"><div class="tag"><b>Devoir maison</b></div><div class="corps"><h4>Devoir de la séance 5</h4><p>Écrire soi-même les configurations au clavier, corriger une erreur, le chemin inverse et les gaz nobles.</p></div><svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg></a></li></ul><nav class="pager" aria-label="Autres chapitres du thème"><a class="prev" href="../ch3-mouvement/"><span>Chapitre précédent</span>Chapitre 3 · Décrire un mouvement</a></nav></main>
+<main><ul class="actes"><li><a class="act im" href="seance-5-memo-anime.html"><img class="vg" src="images/memo.webp" alt="" loading="lazy"><div class="tag"><b>Séance 5</b><span>Mémo animé</span></div><div class="corps"><h4>L&#x27;immeuble des électrons et le tableau qui se construit</h4><p>Remplir 1s → 3p, les deux pièges (2p⁸, 3s sauté), placer un élément, les familles (sodium dans l&#x27;eau, enseigne au néon), la mission inverse.</p></div><svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg></a></li><li><a class="act im" href="seance-5-electron-rush.html"><img class="vg" src="images/rush.webp" alt="" loading="lazy"><div class="tag"><b>Séance 5</b><span>Jeu de révision</span></div><div class="corps"><h4>Électron Rush</h4><p>4 niveaux avec XP et combos : construire des configurations, placer les éléments, électrons de valence et familles, puis un boss final en 6 énigmes.</p></div><svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg></a></li><li><a class="act im" href="seance-5-qcm.html"><img class="vg" src="images/qcm.webp" alt="" loading="lazy"><div class="tag"><b>Séance 5</b><span>QCM</span></div><div class="corps"><h4>QCM de fin de séance 5</h4><p>10 questions en 3 parties : configurations, position dans le tableau, valence et familles.</p></div><svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg></a></li><li><a class="act im" href="seance-5-devoir.html"><img class="vg" src="images/devoir.webp" alt="" loading="lazy"><div class="tag"><b>Devoir maison</b></div><div class="corps"><h4>Devoir de la séance 5</h4><p>Écrire soi-même les configurations au clavier, corriger une erreur, le chemin inverse et les gaz nobles.</p></div><svg class="fl" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 5l9 9-9 9"/></svg></a></li></ul><nav class="pager" aria-label="Autres chapitres du thème"><a class="prev" href="../ch3-mouvement/"><span>Chapitre précédent</span>Chapitre 3 · Décrire un mouvement</a></nav></main>
 <footer><div class="etage v1"><div class="couche"><svg class="contact" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8C160 20 300 26 470 17S770 2 940 8 1130 22 1200 18"/></svg><p>Aucun compte, aucune collecte de données : la progression reste sur l'appareil de l'élève. Les données simulées sont signalées dans chaque activité.</p><p data-signature><b>Mr Moreira, Vauban Luxembourg</b></p></div></div></footer>
 <script>
 (function(){

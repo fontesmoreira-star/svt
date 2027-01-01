@@ -151,7 +151,7 @@ def fond_labo(w, h, path):
 def emissif(path, k=1.0):
     im = bpy.data.images.load(str(path))
     def b(nt, p): N, L = nt.nodes, nt.links; t = N.new("ShaderNodeTexImage"); t.image = im; e = N.new("ShaderNodeEmission"); e.inputs[1].default_value = k; L.new(t.outputs[0], e.inputs[0]); L.new(e.outputs[0], N["Material Output"].inputs[0])
-    return mat("fond", b)
+    return mat(f"fond-{pathlib.Path(path).stem}-{k}", b)
 def ecran(path, x0, x1, y, z0, z1, k=1.0):
     me = bpy.data.meshes.new("e"); me.from_pydata([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], [], [(0, 1, 2, 3)]); u = me.uv_layers.new();
     for i, q in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]): u.data[i].uv = q
